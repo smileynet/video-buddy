@@ -1,9 +1,9 @@
 {
-  "fixture": "ticket18-source-learning-v8",
+  "fixture": "ticket18-user-pathways-v9",
   "date": "2026-10-27",
   "source_url": "https://www.youtube.com/watch?v=ABeo1kKueRs",
   "source_title": "I tested the big AI voice models so you don't have to",
-  "guide_role": "Frozen teaching-format guide; identical content in A and B; outcome, prerequisites, mechanism, Do/Why/Check, optional application and reference",
+  "guide_role": "Source decision teaching with setup-free application, immediate recovery and separate optional implementation; identical A/B content",
   "frame_role": "CLI-captured full source frame, visually inspected at requested 402 seconds; no OCR",
   "recovery": "Guide and frame retained in this spike branch. For source refresh use video-buddy fetch and frames --video-json <source JSON> --at 402 --ocr off. Remote source may change; retained hashes identify this fixture.",
   "video_bundled": false,
@@ -17,14 +17,14 @@
     },
     {
       "path": "sample-guide.md",
-      "bytes": 8828,
-      "sha256": "e47e00ad1c69fcaa478b60f49ceafcc6c9aea0190e3cff93750caf25fd709123",
+      "bytes": 11420,
+      "sha256": "dfdbdf40266ac75c56a487b095e7ee44ea198ec58325c802a3e1b29949cd13a4",
       "hash_encoding": "UTF-8 normalized LF text"
     },
     {
       "path": "worked-example.md",
-      "bytes": 23232,
-      "sha256": "0d93c89f7f172e9f9a21e12df395c29ed5d8033fdc1ed8abccba27dec8930587",
+      "bytes": 23395,
+      "sha256": "b5acc7021d6e60b94df05b5af954ce91627c8c03cf1e67996b1969498b7b34ed",
       "hash_encoding": "UTF-8 normalized LF text"
     }
   ],

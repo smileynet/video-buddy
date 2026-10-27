@@ -1,3 +1,9 @@
+## Latest revision: pathways v9
+
+The shared narration content adds a setup-free first action, local-only fit guidance, missing-program blocker and recovery prompts. Internal source classification is omitted from reader headings. Optional review prompts collapse; topic navigation remains visible. Companion links open separately, carry the originating topic/view and return to the original tab when available. Fallback links restore the topic only; notes remain memory-only. Evidence has an explicit return action.
+
+Authoring guidance and template now select concept or source-walkthrough bodies and distinguish readiness from executed results. Browser checks cover content parity, recovery text, source-frame placement, companion return/draft retention, mobile and local links. No human learning/layout winner is claimed.
+
 # Ticket18 narration review v2 — prepared, no reader outcome
 
 Updated 2026-10-27 at the user’s request. Open prototype.html?variant=A, then switch to B. The frozen seven-step sample-guide.md is the completed guide for Jake Van Clief’s video ABeo1kKueRs, not the earlier Git fixture. That fixture remains recoverable at2898fe9b7505b0d668661b531fc03b4a450bbe59.

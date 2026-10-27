@@ -4,6 +4,8 @@ Use this companion when you want to practice or implement the production pattern
 
 **Status:** written plan, with the local text-to-speech component measured. The complete joining/captioned-export workflow has not been implemented or validated. Choose a route and scope before requesting a build.
 
+[Return to the production-pattern topic](prototype.html?variant=A&step=5#step-6). In the interactive views, keep the original guide tab open to retain its notes.
+
 ## Sample guide: build a repeatable narration workflow
 
 ### Your result
