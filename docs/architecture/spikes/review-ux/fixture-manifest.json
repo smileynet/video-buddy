@@ -1,9 +1,9 @@
 {
-  "fixture": "ticket18-narration-help-v12",
+  "fixture": "ticket18-narration-task-v13",
   "date": "2026-10-27",
   "source_url": "https://www.youtube.com/watch?v=ABeo1kKueRs",
   "source_title": "I tested the big AI voice models so you don't have to",
-  "guide_role": "Source decision teaching with setup-free application, immediate recovery and separate optional implementation; identical A/B content",
+  "guide_role": "Task-led manual narration application, source comparisons support decisions; optional automation and model qualification separate",
   "frame_role": "CLI-captured full source frame, visually inspected at requested 402 seconds; no OCR",
   "recovery": "Guide and frame retained in this spike branch. For source refresh use video-buddy fetch and frames --video-json <source JSON> --at 402 --ocr off. Remote source may change; retained hashes identify this fixture.",
   "video_bundled": false,
@@ -17,8 +17,8 @@
     },
     {
       "path": "sample-guide.md",
-      "bytes": 24401,
-      "sha256": "c2e57d6d9f6b0ba911744c54c750b16b81fb97890216c43aa3da28663ee1e929",
+      "bytes": 25467,
+      "sha256": "27f227f75c2158eca9ec871bbb5dc0a2c03ca3989d3b4d187f94b13957bf110b",
       "hash_encoding": "UTF-8 normalized LF text"
     },
     {
@@ -31,5 +31,5 @@
   "researched_extension": "Official starting routes added equally in A/B; documentary support, not tested implementation",
   "choice_basis": "Qualitative fit, setup and total-cost judgments for a first short hosted narration; pricing checked2026-10-27, not a measured user/account quote",
   "local_options": "Eight measured English generation cases; machine ASR agreement, no human quality winner; replay ../local-narration/README.md",
-  "guide_mode": "Decision/concept teaching first. Proposed worked example and measured tool qualification are separate optional material."
+  "guide_mode": "Practical narration workflow; observable output checks rather than required learner answers"
 }
