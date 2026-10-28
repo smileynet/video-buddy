@@ -51,11 +51,11 @@ he preferred ElevenLabs for his business narration tests and described local exe
 
 <figure class="teaching-visual"><div class="visual-flow" role="img" aria-label="Job + constraints, then Eligible route, then Your test"><span>Job + constraints</span><b aria-hidden="true">→</b><span>Eligible route</span><b aria-hidden="true">→</b><span>Your test</span></div><figcaption>Our decision map; it summarizes the source’s fit questions.</figcaption></figure>
 
-**Try:** Name the narration job and one constraint that rules out a route.
+<details class="reading-block action" data-help-key="0-try"><summary><strong>Try:</strong> Name the narration job and one constraint that rules out a route.<span class="help-hint">Steps and supporting detail</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Write one sentence describing the output and its audience.</li><li>Name the strongest constraint: local handling, input type, language, turnaround, permitted use or cost.</li><li>Exclude routes that violate it before comparing voices.</li></ol></div></details>
 
-**Check:** The route fits input type, handling and intended use.
+<details class="reading-block check" data-help-key="0-check"><summary><strong>Check:</strong> The route fits input type, handling and intended use.<span class="help-hint">Success criteria and limits</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Explain why the candidate supports that input and constraint.</li><li>If local handling is required, include the entire processing path, not only the model location.</li></ol></div></details>
 
-**If stuck:** Complete: “I need this result; this constraint rules out that route.”
+<details class="reading-block recovery" data-help-key="0-recovery"><summary><strong>If stuck:</strong> Complete: “I need this result; this constraint rules out that route.”<span class="help-hint">Troubleshooting and next steps</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Complete the sentence in the summary using a concrete job.</li><li>If two routes still fit, choose one small comparison criterion rather than a model ranking exercise.</li></ol></div></details>
 
 **For your situation:** if audio must remain on your machine, start with a local workflow; the creator's hosted preference does not satisfy that constraint. Before using sensitive material, check the full handling path, including downloads, runtime and any external services. The optional example contains our measured local candidates, not a guarantee of end-to-end private operation.
 
@@ -76,11 +76,11 @@ The creator asks about monthly volume, local handling, commercial use, live resp
 
 <figure class="teaching-visual"><div class="visual-flow" role="img" aria-label="Voice likeness, then Delivery + clarity, then Audience fit"><span>Voice likeness</span><b aria-hidden="true">→</b><span>Delivery + clarity</span><b aria-hidden="true">→</b><span>Audience fit</span></div><figcaption>Our comparison dimensions. One score cannot answer every question.</figcaption></figure>
 
-**Try:** Listen to a passage like the one your audience will hear.
+<details class="reading-block action" data-help-key="1-try"><summary><strong>Try:</strong> Listen to a passage like the one your audience will hear.<span class="help-hint">Steps and supporting detail</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Choose a short passage representative of the intended audience.</li><li>Assess pronunciation/clarity, pace and pauses separately from resemblance to a reference.</li><li>Use existing samples for reasoning; generate or upload only within an authorized trial.</li></ol></div></details>
 
-**Check:** Judge pace, pauses and clarity separately from resemblance.
+<details class="reading-block check" data-help-key="1-check"><summary><strong>Check:</strong> Judge pace, pauses and clarity separately from resemblance.<span class="help-hint">Success criteria and limits</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Record a specific audible observation for each dimension, rather than one overall score.</li><li>Explain whether the delivery helps the audience understand the passage.</li></ol></div></details>
 
-**If stuck:** Ask whether a close-sounding voice would still be tiring or unclear.
+<details class="reading-block recovery" data-help-key="1-recovery"><summary><strong>If stuck:</strong> Ask whether a close-sounding voice would still be tiring or unclear.<span class="help-hint">Troubleshooting and next steps</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>If it sounds similar but feels unsuitable, identify the distracting pause, pace or emphasis.</li><li>Change one delivery factor before assuming the model or voice identity must change.</li></ol></div></details>
 
 <details>
 <summary>Why this works · source context</summary>
@@ -99,11 +99,11 @@ In the creator's blind listening test, the option he preferred did not have the 
 
 
 
-**Try:** Choose script, direction or model as the next trial variable.
+<details class="reading-block action" data-help-key="2-try"><summary><strong>Try:</strong> Choose script, direction or model as the next trial variable.<span class="help-hint">Steps and supporting detail</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Keep a copy of the passage and current settings.</li><li>Choose one variable: wording, delivery instruction or model. State what you expect it to change.</li><li>Compare the same passage while holding the other conditions fixed.</li></ol></div></details>
 
-**Check:** The passage and other conditions stay comparable.
+<details class="reading-block check" data-help-key="2-check"><summary><strong>Check:</strong> The passage and other conditions stay comparable.<span class="help-hint">Success criteria and limits</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Identify the particular word, pause or style difference you were trying to improve.</li><li>If multiple conditions changed, treat the result as exploratory rather than proof of one cause.</li></ol></div></details>
 
-**If stuck:** Use a concrete delivery instruction; avoid changing everything together.
+<details class="reading-block recovery" data-help-key="2-recovery"><summary><strong>If stuck:</strong> Use a concrete delivery instruction; avoid changing everything together.<span class="help-hint">Troubleshooting and next steps</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Replace vague directions with a concrete intention, such as a calmer explanation or a clearer pause.</li><li>If the next reading is worse, return to the previous take/settings and narrow the change.</li></ol></div></details>
 
 <details>
 <summary>Why this works · source context</summary>
@@ -122,11 +122,11 @@ The creator reports better results when his test sent shorter passages than his 
 
 
 
-**Try:** Identify whether your input is text or a recording whose expression should remain.
+<details class="reading-block action" data-help-key="3-try"><summary><strong>Try:</strong> Identify whether your input is text or a recording whose expression should remain.<span class="help-hint">Steps and supporting detail</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Identify the input: written text or an existing recording.</li><li>List what should remain from a recording, such as timing or expressive delivery.</li><li>Match the workflow to that requirement before selecting a tool.</li></ol></div></details>
 
-**Check:** The route supports the actual input and intended result.
+<details class="reading-block check" data-help-key="3-check"><summary><strong>Check:</strong> The route supports the actual input and intended result.<span class="help-hint">Success criteria and limits</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Explain what the candidate receives and what it produces.</li><li>If preservation matters, listen/compare that property in the specific trial; a documented goal is not an observed guarantee.</li></ol></div></details>
 
-**If stuck:** Compare what timing and expression need to be preserved.
+<details class="reading-block recovery" data-help-key="3-recovery"><summary><strong>If stuck:</strong> Compare what timing and expression need to be preserved.<span class="help-hint">Troubleshooting and next steps</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Use a single sentence or short recorded passage as the comparison unit.</li><li>A new spoken reading of lyrics is not the same job as transforming an existing musical performance.</li></ol></div></details>
 
 <details>
 <summary>Why this works · source context</summary>
@@ -145,11 +145,11 @@ Writing text for a system to speak and changing the sound of an existing perform
 
 
 
-**Try:** Include retakes, setup, compute and upkeep; check current terms.
+<details class="reading-block action" data-help-key="4-try"><summary><strong>Try:</strong> Include retakes, setup, compute and upkeep; check current terms.<span class="help-hint">Steps and supporting detail</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>List expected accepted-output volume and likely retakes.</li><li>Include provider usage/subscription or local compute, setup and maintenance time.</li><li>Check current provider and exact checkpoint terms for the intended use before purchase or publication.</li></ol></div></details>
 
-**Check:** The route is permitted and affordable for your intended use.
+<details class="reading-block check" data-help-key="4-check"><summary><strong>Check:</strong> The route is permitted and affordable for your intended use.<span class="help-hint">Success criteria and limits</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>State the assumptions behind the estimate and the required paid features, if any.</li><li>Separate code license, checkpoint terms and rights in source recordings; they are different checks.</li></ol></div></details>
 
-**If stuck:** List the costs that remain even when you already own the hardware.
+<details class="reading-block recovery" data-help-key="4-recovery"><summary><strong>If stuck:</strong> List the costs that remain even when you already own the hardware.<span class="help-hint">Troubleshooting and next steps</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Start by listing non-purchase costs, even if hardware is already owned.</li><li>If rates or terms are unclear, record the unresolved item instead of inventing a numeric winner.</li></ol></div></details>
 
 <details>
 <summary>Why this works · source context</summary>
@@ -168,11 +168,11 @@ The video compares subscription fees with hardware, setup and maintenance effort
 
 <figure class="teaching-visual"><div class="visual-flow" role="img" aria-label="Paragraph takes, then Assemble audio, then Derive timing, then Captions + visuals"><span>Paragraph takes</span><b aria-hidden="true">→</b><span>Assemble audio</span><b aria-hidden="true">→</b><span>Derive timing</span><b aria-hidden="true">→</b><span>Captions + visuals</span></div><figcaption>Our explanation of the source’s dependency chain.</figcaption></figure><figure class="teaching-visual"><a href="frame_00402000.jpg" target="_blank"><img src="frame_00402000.jpg" alt="Creator’s settings and custom command at 6:42"></a><figcaption>Source screengrab · 6:42. This is application configuration, not a complete provider API payload.</figcaption></figure>
 
-**Try:** Trace what happens when one replacement paragraph becomes longer.
+<details class="reading-block action" data-help-key="5-try"><summary><strong>Try:</strong> Trace what happens when one replacement paragraph becomes longer.<span class="help-hint">Steps and supporting detail</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Draw one row for each paragraph take and keep unchanged takes identifiable.</li><li>On paper, increase one paragraph duration and follow the effect through assembly, word timing, captions and visual cues.</li><li>Use the separate worked-example plan only when you want to implement the production pattern.</li></ol></div></details>
 
-**Check:** Keep unchanged takes; recheck assembly, timings, captions and visual cues.
+<details class="reading-block check" data-help-key="5-check"><summary><strong>Check:</strong> Keep unchanged takes; recheck assembly, timings, captions and visual cues.<span class="help-hint">Success criteria and limits</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Keep unchanged takes, but inspect the rebuilt timeline around the replacement and downstream cues.</li><li>A successful generation sample does not establish correct joining, captions or a final export.</li></ol></div></details>
 
-**If stuck:** Follow one changed duration downstream before attempting an implementation.
+<details class="reading-block recovery" data-help-key="5-recovery"><summary><strong>If stuck:</strong> Follow one changed duration downstream before attempting an implementation.<span class="help-hint">Troubleshooting and next steps</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Return to the first artifact whose duration or order changed.</li><li>The creator’s custom automation is absent; do not treat the shown configuration as a recovered runnable program.</li></ol></div></details>
 
 **Missing piece:** the creator's custom automation program is not supplied. You can still trace the dependency chain here. To try generation and joining, use the separate example plan; those steps require their own implementation.
 
@@ -193,11 +193,11 @@ The creator describes a shared voice configuration, a script split into paragrap
 
 
 
-**Try:** Choose a candidate, an acceptance check and a reason to change course.
+<details class="reading-block action" data-help-key="6-try"><summary><strong>Try:</strong> Choose a candidate, an acceptance check and a reason to change course.<span class="help-hint">Steps and supporting detail</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Write a candidate route, the job it should improve and one measurable or observable acceptance check.</li><li>Record a reason you would reject or change it.</li><li>Keep source observations separate from the evidence your own trial still needs.</li></ol></div></details>
 
-**Check:** Your decision separates source evidence from what still needs testing.
+<details class="reading-block check" data-help-key="6-check"><summary><strong>Check:</strong> Your decision separates source evidence from what still needs testing.<span class="help-hint">Success criteria and limits</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Explain whether the candidate met the stated check, with the limits of that observation.</li><li>A personal preference or machine text check is not a general quality ranking.</li></ol></div></details>
 
-**If stuck:** Write one keep/reject criterion; a full pipeline is not needed to reason about fit.
+<details class="reading-block recovery" data-help-key="6-recovery"><summary><strong>If stuck:</strong> Write one keep/reject criterion; a full pipeline is not needed to reason about fit.<span class="help-hint">Troubleshooting and next steps</span></summary><div class="help-body"><p class="help-origin">Application help</p><ol><li>Use a keep/reject criterion tied to the actual audience or workflow.</li><li>If evidence is missing, specify the smallest useful test instead of expanding into a full pipeline build.</li></ol></div></details>
 
 <details>
 <summary>Why this works · source context</summary>

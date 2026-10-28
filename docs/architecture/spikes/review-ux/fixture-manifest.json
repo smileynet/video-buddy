@@ -1,5 +1,5 @@
 {
-  "fixture": "ticket18-narration-context-v11",
+  "fixture": "ticket18-narration-help-v12",
   "date": "2026-10-27",
   "source_url": "https://www.youtube.com/watch?v=ABeo1kKueRs",
   "source_title": "I tested the big AI voice models so you don't have to",
@@ -17,8 +17,8 @@
     },
     {
       "path": "sample-guide.md",
-      "bytes": 14786,
-      "sha256": "11bb9cfb29f0d9661465e5052c8d0c02769489c61c3439aa792581e076d76b30",
+      "bytes": 24401,
+      "sha256": "c2e57d6d9f6b0ba911744c54c750b16b81fb97890216c43aa3da28663ee1e929",
       "hash_encoding": "UTF-8 normalized LF text"
     },
     {
