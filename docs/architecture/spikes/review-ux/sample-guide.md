@@ -4,6 +4,16 @@
 
 Use the creator's comparison to decide what to test for your own narration job. By the end, you should be able to explain **when hosted or local voice generation fits**, **why delivery matters beyond voice similarity**, and **how paragraph-level audio supports revision**.
 
+### The whole approach at a glance
+
+Choose for **your job**, judge **delivery on your actual script**, and keep generation in **replaceable passages**. A finished timeline depends on the final assembled audio, so revisions can require new caption/visual checks.
+
+- **Choose a fit (topics 1, 4, 5):** input type, local/hosted handling, permitted use and total cost.
+- **Judge the reading (topics 2–3):** likeness is separate from clarity, pace and direction.
+- **Plan revision (topics 6–7):** replace one passage, recheck downstream timing, then decide from your own test.
+
+The creator preferred ElevenLabs for his tests. That is a starting hypothesis, not a universal winner. The custom automation program is absent; building our proposed example remains separate.
+
 **Start here:** choose one narration job and write its hardest constraint: local handling, turnaround, language, delivery or cost. Use topic 1 to turn that into a starting route. You can complete this guide without installing tools or generating audio.
 
 **If you have ten minutes:** read topics 1 and 2, then write the one check that would change your choice. The production pattern in topic 6 is useful when you return to revision and captions.
@@ -14,95 +24,171 @@ Choose for the work you need to do, then listen to the system reading your real 
 
 **Creator's recommendation:** he preferred ElevenLabs for his business narration tests and described local execution for cases requiring more control or a changed real performance. His result comes from his voice and test lines. ElevenLabs is a hosted voice-generation provider, not a local runtime. Treat his preference as a starting hypothesis, not a recommendation for every situation.
 
+
 ### 1. Start with the job
 
-The creator asks about monthly volume, local handling, commercial use, live response, performance conversion and existing hardware. These questions establish fit before choosing a model.
+**Fit comes before the model.**
 
-**Use the idea:** name the job and one constraint that could rule out a route. A prerecorded product demo, a live conversation and conversion of a sung performance need different checks.
+<figure class="teaching-visual"><div class="visual-flow" role="img" aria-label="Job + constraints, then Eligible route, then Your test"><span>Job + constraints</span><b aria-hidden="true">→</b><span>Eligible route</span><b aria-hidden="true">→</b><span>Your test</span></div><figcaption>Our decision map; it summarizes the source’s fit questions.</figcaption></figure>
 
-**Check your understanding:** explain one reason to consider hosted generation and one reason to consider local execution.
+**Try:** Name the narration job and one constraint that rules out a route.
+
+**Check:** The route fits input type, handling and intended use.
+
+**If stuck:** Complete: “I need this result; this constraint rules out that route.”
 
 **For your situation:** if audio must remain on your machine, start with a local workflow; the creator's hosted preference does not satisfy that constraint. Before using sensitive material, check the full handling path, including downloads, runtime and any external services. The optional example contains our measured local candidates, not a guarantee of end-to-end private operation.
 
-**If you are unsure:** write “I need [result], and [constraint] rules out [route].” A concrete exclusion is enough to begin; you do not need a model ranking.
+<details>
+<summary>Why this works · source context</summary>
+
+The creator asks about monthly volume, local handling, commercial use, live response, performance conversion and existing hardware. These questions establish fit before choosing a model.
+
+</details>
 
 **Source:** [5:44 — questions before choosing](https://www.youtube.com/watch?v=ABeo1kKueRs&t=344s).
 
+
+
 ### 2. Listen beyond voice similarity
+
+**Likeness and useful delivery are different tests.**
+
+<figure class="teaching-visual"><div class="visual-flow" role="img" aria-label="Voice likeness, then Delivery + clarity, then Audience fit"><span>Voice likeness</span><b aria-hidden="true">→</b><span>Delivery + clarity</span><b aria-hidden="true">→</b><span>Audience fit</span></div><figcaption>Our comparison dimensions. One score cannot answer every question.</figcaption></figure>
+
+**Try:** Listen to a passage like the one your audience will hear.
+
+**Check:** Judge pace, pauses and clarity separately from resemblance.
+
+**If stuck:** Ask whether a close-sounding voice would still be tiring or unclear.
+
+<details>
+<summary>Why this works · source context</summary>
 
 In the creator's blind listening test, the option he preferred did not have the highest acoustic-similarity score. He emphasizes pace, energy and pauses as part of the experience of hearing a person speak.
 
-**Use the idea:** judge a voice on a passage like the one your audience will hear. Keep resemblance and useful delivery as separate questions.
-
-**Check your understanding:** why could a close-sounding voice still be a poor choice for a training video?
-
-**If you are stuck:** Try separating “sounds like the person” from “teaches comfortably”; pace and pauses can matter even when likeness is close.
+</details>
 
 **Source:** [1:13 — listening preference versus similarity](https://www.youtube.com/watch?v=ABeo1kKueRs&t=73s). This is the creator's reported experiment, not a universal ranking.
 
+
+
 ### 3. Direct delivery in manageable passages
+
+**Direct one manageable passage, then change one variable.**
+
+
+
+**Try:** Choose script, direction or model as the next trial variable.
+
+**Check:** The passage and other conditions stay comparable.
+
+**If stuck:** Use a concrete delivery instruction; avoid changing everything together.
+
+<details>
+<summary>Why this works · source context</summary>
 
 The creator reports better results when his test sent shorter passages than his production tool had been sending. A model release also changed during that comparison, so the video does not isolate chunk length as the sole cause. He then describes adjusting directions after exaggerated tags produced an unsuitable delivery.
 
-**Use the idea:** make a direction specific enough to describe the performance you want, then listen and adjust one factor. Treat paragraph size as a useful trial variable rather than a fixed rule for every model.
-
-**Check your understanding:** which part of a disappointing reading would you adjust first—script, direction or model—and what would your next comparison hold constant?
-
-**If you are stuck:** Choose one variable to change and keep the passage and other conditions the same. If the next take changes, you have a narrower explanation.
+</details>
 
 **Source:** [1:52 — passage length](https://www.youtube.com/watch?v=ABeo1kKueRs&t=112s), [2:34 — delivery direction](https://www.youtube.com/watch?v=ABeo1kKueRs&t=154s).
 
+
+
 ### 4. Separate narration from performance conversion
+
+**A new reading and a changed performance need different workflows.**
+
+
+
+**Try:** Identify whether your input is text or a recording whose expression should remain.
+
+**Check:** The route supports the actual input and intended result.
+
+**If stuck:** Compare what timing and expression need to be preserved.
+
+<details>
+<summary>Why this works · source context</summary>
 
 Writing text for a system to speak and changing the sound of an existing performance are different jobs. The creator's local project used a permissioned recording history to work with an artist's existing performance and vocal identity.
 
-**Use the idea:** decide whether the input is a script or a performance whose timing and expression you want to keep. Choose the workflow around that distinction.
-
-**Check your understanding:** why would generating a spoken reading of lyrics be different from transforming the voice of a recorded song?
-
-**If you are stuck:** Compare the inputs: text versus an existing performance. Which route needs to retain timing and expression?
+</details>
 
 **Source:** [3:00 — the local performance case](https://www.youtube.com/watch?v=ABeo1kKueRs&t=180s). The story illustrates his use case; it does not establish that every local setup or hosted service has the same capabilities.
 
+
+
 ### 5. Count the whole cost and check the terms
+
+**Count accepted output, not just headline price.**
+
+
+
+**Try:** Include retakes, setup, compute and upkeep; check current terms.
+
+**Check:** The route is permitted and affordable for your intended use.
+
+**If stuck:** List the costs that remain even when you already own the hardware.
+
+<details>
+<summary>Why this works · source context</summary>
 
 The video compares subscription fees with hardware, setup and maintenance effort. It also warns that downloadable weights can carry restrictions on commercial use. A free download and a useful, permitted result are separate questions.
 
-**Use the idea:** compare the cost of accepted output, including retakes and your time. Check the exact checkpoint and provider terms for the intended use. Use current prices when making a purchase decision; the video's figures are dated.
-
-**Check your understanding:** what costs remain when you already own a suitable GPU?
-
-**If you are stuck:** Count setup time, electricity, maintenance and rejected takes as well as the download.
+</details>
 
 **Source:** [3:54 — operating costs](https://www.youtube.com/watch?v=ABeo1kKueRs&t=234s), [5:23 — the license warning](https://www.youtube.com/watch?v=ABeo1kKueRs&t=323s).
 
+
+
 ### 6. Understand the paragraph-based pipeline
 
-The creator describes a shared voice configuration, a script split into paragraphs, one audio result per request, assembly, and word timing to drive captions and visuals.
+**A paragraph change can affect the final timeline.**
 
-**The dependency chain:** script → paragraph requests → audio files → assembled narration → timings → captions and visual cues.
+<figure class="teaching-visual"><div class="visual-flow" role="img" aria-label="Paragraph takes, then Assemble audio, then Derive timing, then Captions + visuals"><span>Paragraph takes</span><b aria-hidden="true">→</b><span>Assemble audio</span><b aria-hidden="true">→</b><span>Derive timing</span><b aria-hidden="true">→</b><span>Captions + visuals</span></div><figcaption>Our explanation of the source’s dependency chain.</figcaption></figure><figure class="teaching-visual"><a href="frame_00402000.jpg" target="_blank"><img src="frame_00402000.jpg" alt="Creator’s settings and custom command at 6:42"></a><figcaption>Source screengrab · 6:42. This is application configuration, not a complete provider API payload.</figcaption></figure>
 
-The settings frame at 6:42 shows his application configuration and a custom command. It helps explain the architecture; understanding it does not require reconstructing that program.
+**Try:** Trace what happens when one replacement paragraph becomes longer.
+
+**Check:** Keep unchanged takes; recheck assembly, timings, captions and visual cues.
+
+**If stuck:** Follow one changed duration downstream before attempting an implementation.
 
 **Missing piece:** the creator's custom automation program is not supplied. You can still trace the dependency chain here. To try generation and joining, use the separate example plan; those steps require their own implementation.
 
-**If the chain is confusing:** change just one paragraph's duration on paper. Keep the other audio takes, then mark the assembly, word timings and caption/visual cues that may need another check. No tool setup is needed.
+<details>
+<summary>Why this works · source context</summary>
 
-**Check your understanding:** if a replacement paragraph becomes longer, which later parts of this chain could need another check?
+The creator describes a shared voice configuration, a script split into paragraphs, one audio result per request, assembly, and word timing to drive captions and visuals.
+
+</details>
 
 **Source:** [6:32 — production pattern](https://www.youtube.com/watch?v=ABeo1kKueRs&t=392s), [6:42 — settings frame](https://www.youtube.com/watch?v=ABeo1kKueRs&t=402s).
 
+
+
 ### 7. Turn the recommendation into your own test
+
+**Treat the creator’s preference as a hypothesis for your work.**
+
+
+
+**Try:** Choose a candidate, an acceptance check and a reason to change course.
+
+**Check:** Your decision separates source evidence from what still needs testing.
+
+**If stuck:** Write one keep/reject criterion; a full pipeline is not needed to reason about fit.
+
+<details>
+<summary>Why this works · source context</summary>
 
 The creator suggests recurring narration uses such as lessons, demos and support content. The transferable idea is to test a voice on real work and keep revisions manageable.
 
-**Use the idea:** write down a candidate route, what you expect it to improve and the evidence you would need before relying on it. You can do that without creating an account or building a pipeline.
-
-**Check your understanding:** explain what would make you keep or change your candidate. Separate the video's evidence from anything you still need to test.
-
-**If you are stuck:** Write one acceptance check and one reason to reject the route; a reasoned decision is sufficient here, without running a pipeline.
+</details>
 
 **Source:** [7:15 — reusable narration](https://www.youtube.com/watch?v=ABeo1kKueRs&t=435s).
+
+
 
 ### Apply the decision framework — optional
 
