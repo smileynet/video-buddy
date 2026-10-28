@@ -4,6 +4,26 @@
 
 Use the creator's comparison to decide what to test for your own narration job. By the end, you should be able to explain **when hosted or local voice generation fits**, **why delivery matters beyond voice similarity**, and **how paragraph-level audio supports revision**.
 
+<section class="guide-context" aria-labelledby="context-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="context-title">Speech generation and audio production</h2>
+<p>This guide connects a speech-generation task with the production workflow around it. Text-to-speech starts from a script; voice conversion starts from an existing recording. Voice cloning concerns the voice identity, while a paragraph workflow concerns revision and assembly.</p>
+<div class="concept-contrast"><div><strong>Generation task</strong><p>What goes in: a script or an existing performance? What should the resulting voice do?</p></div><div><strong>Production workflow</strong><p>How do you accept, replace and assemble takes, then check the final timeline?</p></div></div>
+<p class="context-caption">Our framing, not a named standard or a universal model ranking. The creator’s preference remains evidence from his own test.</p>
+<details><summary>Compare related approaches</summary>
+
+| Related direction | The job it serves | Important distinction |
+| --- | --- | --- |
+| Text-to-speech | Generate speech from written text | Judge delivery on the actual passage |
+| Voice cloning / personalization | Use a particular voice identity | Does not establish performance quality, permitted use or a complete workflow |
+| Voice conversion / speech-to-speech | Transform an existing recorded performance | Preserving delivery is a task goal to check, not a blanket guarantee |
+| Timing / caption alignment | Associate words with the final audio timeline | Recheck after edits; timing estimates need validation |
+
+First-party starting points: [text-to-speech and voice options](https://elevenlabs.io/docs/overview/capabilities/text-to-speech), [voice conversion](https://elevenlabs.io/docs/overview/capabilities/voice-changer), and [Whisper’s transcription/timing implementation](https://github.com/openai/whisper). These explain adjacent tasks; they do not require choosing that provider or building an extra example. Our complete production workflow remains a separate plan.
+
+</details>
+</section>
+
 ### The whole approach at a glance
 
 Choose for **your job**, judge **delivery on your actual script**, and keep generation in **replaceable passages**. A finished timeline depends on the final assembled audio, so revisions can require new caption/visual checks.
@@ -12,18 +32,18 @@ Choose for **your job**, judge **delivery on your actual script**, and keep gene
 - **Judge the reading (topics 2–3):** likeness is separate from clarity, pace and direction.
 - **Plan revision (topics 6–7):** replace one passage, recheck downstream timing, then decide from your own test.
 
-The creator preferred ElevenLabs for his tests. That is a starting hypothesis, not a universal winner. The custom automation program is absent; building our proposed example remains separate.
+The creator preferred ElevenLabs, a hosted voice-generation service, for his tests. That is a starting hypothesis, not a universal winner. The custom automation program is absent; building our proposed example remains separate.
 
 **Start here:** choose one narration job and write its hardest constraint: local handling, turnaround, language, delivery or cost. Use topic 1 to turn that into a starting route. You can complete this guide without installing tools or generating audio.
 
 **If you have ten minutes:** read topics 1 and 2, then write the one check that would change your choice. The production pattern in topic 6 is useful when you return to revision and captions.
 
-### The main idea
+<details>
+<summary>Creator’s recommendation · test scope</summary>
 
-Choose for the work you need to do, then listen to the system reading your real script. Similarity scores, model rankings and headline prices answer only part of that decision.
+he preferred ElevenLabs for his business narration tests and described local execution for cases requiring more control or a changed real performance. His result comes from his voice and test lines. ElevenLabs is a hosted voice-generation provider, not a local runtime. Treat his preference as a starting hypothesis, not a recommendation for every situation.
 
-**Creator's recommendation:** he preferred ElevenLabs for his business narration tests and described local execution for cases requiring more control or a changed real performance. His result comes from his voice and test lines. ElevenLabs is a hosted voice-generation provider, not a local runtime. Treat his preference as a starting hypothesis, not a recommendation for every situation.
-
+</details>
 
 ### 1. Start with the job
 
