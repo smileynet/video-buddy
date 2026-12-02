@@ -1,7 +1,7 @@
 ---
 id: "54"
 title: "Run the 2.5D projection guide with real fSpy, Ucupaint and a real painting"
-status: open
+status: in_progress
 blocked_by: []
 spec: "apply-build"
 priority: medium
