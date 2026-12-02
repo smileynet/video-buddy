@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 12 Principles for Directing and Reviewing AI Animation</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:30ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#fff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-a{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-b{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-c{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-d{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13243a;border:1px solid #3a5878;border-left:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0;font-size:1.15rem}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.principle{background:#0f2036;border:1px solid #355075;border-radius:12px;padding:16px 18px;margin:18px 0}
+.principle h3{margin:0 0 6px;font-size:1.12rem}
+.principle .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.principle .row>div{background:#0b1a2d;border:1px solid #2e4868;border-radius:8px;padding:10px 12px;font-size:.92rem}
+.principle .row p{margin:.25em 0}
+.lbl{display:block;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.l-what{color:#a5ccff}
+.l-break{color:#f0d398}
+.l-lever{color:#96e4ca}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.t-src{background:#174a3f;border:1px solid #449c85;color:#cbf5e6}
+.t-ours{background:#34264f;border:1px solid #8b6bc4;color:#eadcff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0}
+.copy-btn{align-self:flex-start;font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.checklist li{margin:8px 0}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.principle .row,.prompt-grid,.pair{grid-template-columns:1fr}.map{grid-template-columns:1fr}table{min-width:560px}}
+</style>
+</head>
+<body>
+<header>
+<ul class="suite-nav" aria-label="AI 2D animation guides">
+  <li><a href="../ai-2d-dialogue-scenes/guide.html">Dialogue scenes (Tarmac method)</a></li>
+  <li><a href="../ai-animation-ready-stills/guide.html">Animation-ready stills</a></li>
+  <li><a href="../animation-principles-for-ai/guide.html" aria-current="page">12 principles for AI</a></li>
+  <li><a href="../blender-2-5d-projection/guide.html">2.5D painted sets in Blender</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#job">1 · Your job changes</a>
+  <a href="#motion">2 · Motion</a>
+  <a href="#readability">3 · Readability</a>
+  <a href="#design">4 · Design</a>
+  <a href="#review">5 · Review a clip</a>
+  <a href="#handy">Keep handy</a>
+  <a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+
+<p class="eyebrow">Concept guide · animation fundamentals applied to AI video</p>
+<h1>The 12 principles as a toolkit for directing and reviewing AI animation</h1>
+<p class="lead">You will be able to name what feels wrong in an AI-generated clip, trace it to one of the twelve principles, and choose a prompt change, a reference change or an edit that fixes it.</p>
+
+<div class="pills">
+  <span class="pill p-a">Alan Becker: practical rules</span>
+  <span class="pill p-b">StudioBinder: history &amp; film examples</span>
+  <span class="pill p-c">AI examples: Simay (Flick), Albert Bozesan</span>
+  <span class="pill p-d">No paid tool required to learn</span>
+</div>
+
+<section class="box context" aria-labelledby="fits-heading">
+  <h2 id="fits-heading">Where this fits</h2>
+  <p>The twelve principles come from Disney animators Frank Thomas and Ollie Johnston, two of the studio's "Nine Old Men". They set them out in their 1981 book <em>Disney Animation: The Illusion of Life</em> (Abbeville Press), describing practice the studio had been refining since the 1930s. They remain standard teaching for drawn, 3D and stop-motion animation.</p>
+  <p><strong>One distinction prevents a misunderstanding.</strong> The principles describe what makes motion read as alive and understandable; they are not drawing rules only. With a video model you no longer draw in-betweens, but you still choose the key images, describe the motion and decide which take to keep. That makes the principles your <em>prompt vocabulary</em> and your <em>review criteria</em>. <span class="tag t-ours">our framing</span></p>
+</section>
+
+<section class="box overview" aria-labelledby="glance-heading">
+  <h2 id="glance-heading">The whole approach at a glance</h2>
+  <p>A video model invents the in-between motion for you, and its defaults are smooth, constant-speed, camera-happy and realistic. Most "AI look" problems are principles being broken in predictable ways. Group the twelve by the question they answer, watch a clip against each group, and fix the cause at the cheapest level: the reference image first, then the prompt, then the edit.</p>
+  <ul class="map">
+    <li><strong>Motion: does it have weight?</strong>Squash &amp; stretch, slow in/out, arcs, follow-through &amp; overlap, timing.</li>
+    <li><strong>Readability: do we get it first time?</strong>Anticipation, staging, secondary action, exaggeration.</li>
+    <li><strong>Design &amp; method: will it survive motion?</strong>Pose to pose vs straight ahead, solid drawing, appeal.</li>
+  </ul>
+  <p style="margin-bottom:0">Each principle below has three parts: <strong>what it is</strong> (from the sources), <strong>how AI clips break it</strong>, and <strong>a lever</strong> you can pull. Tags mark which levers a source creator demonstrated <span class="tag t-src">source</span> and which are our application <span class="tag t-ours">our application</span>, not yet tested.</p>
+</section>
+
+<div class="start">
+  <strong>First action:</strong> take one AI clip you have already generated (or any short animation), watch it three times, once at full speed, once muted, once frame by frame, and write down the single moment that feels most "off". Then find its principle in the <a href="#handy">Keep handy</a> table.
+</div>
+
+<h2 id="job">1 · Your job changes from drawing in-betweens to choosing keys and judging motion</h2>
+<p>Traditional pose-to-pose animation works top down: key poses, then extremes, then breakdowns, then in-betweens. Becker stresses perfecting each level before moving to the next (video 8:53). A video model does the bottom layers for you. What is left for you is the top of the hierarchy and the final judgement.</p>
+
+<figure>
+  <svg viewBox="0 0 880 250" role="img" aria-labelledby="pipe-t pipe-d" xmlns="http://www.w3.org/2000/svg">
+    <title id="pipe-t">Who does what: traditional pose to pose versus AI video generation</title>
+    <desc id="pipe-d">Top row: animator draws keys, extremes, breakdowns and in-betweens. Bottom row: you supply key images and a motion description, the model generates the in-betweens, and you review against the principles and keep, re-prompt or edit.</desc>
+    <rect width="880" height="250" rx="12" fill="#0b1829"/>
+    <g font-family="system-ui,sans-serif">
+      <text x="20" y="30" fill="#edf5ff" font-size="15" font-weight="700">Traditional pose to pose</text>
+      <g font-size="13" fill="#dceeff">
+        <rect x="20" y="44" width="190" height="54" rx="8" fill="#173d66" stroke="#4d87c9"/><text x="34" y="76">Keys (animator)</text>
+        <rect x="230" y="44" width="190" height="54" rx="8" fill="#173d66" stroke="#4d87c9"/><text x="244" y="76">Extremes (animator)</text>
+        <rect x="440" y="44" width="190" height="54" rx="8" fill="#173d66" stroke="#4d87c9"/><text x="454" y="76">Breakdowns (animator)</text>
+        <rect x="650" y="44" width="210" height="54" rx="8" fill="#173d66" stroke="#4d87c9"/><text x="664" y="76">In-betweens (assistant)</text>
+      </g>
+      <text x="20" y="140" fill="#edf5ff" font-size="15" font-weight="700">AI video generation</text>
+      <g font-size="13">
+        <rect x="20" y="154" width="190" height="70" rx="8" fill="#174a3f" stroke="#449c85"/><text x="34" y="182" fill="#cbf5e6">Key images &amp;</text><text x="34" y="200" fill="#cbf5e6">references (you)</text>
+        <rect x="230" y="154" width="190" height="70" rx="8" fill="#174a3f" stroke="#449c85"/><text x="244" y="182" fill="#cbf5e6">Motion &amp; timing</text><text x="244" y="200" fill="#cbf5e6">description (you)</text>
+        <rect x="440" y="154" width="190" height="70" rx="8" fill="#2a2f3e" stroke="#7d8aa3"/><text x="454" y="182" fill="#d5dceb">Everything between</text><text x="454" y="200" fill="#d5dceb">(the model)</text>
+        <rect x="650" y="154" width="210" height="70" rx="8" fill="#34264f" stroke="#8b6bc4"/><text x="664" y="182" fill="#eadcff">Review against the</text><text x="664" y="200" fill="#eadcff">principles (you)</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption><strong>Our diagram.</strong> The model's share is everything you did not specify, which is why its defaults matter so much.</figcaption>
+</figure>
+
+<p>Albert Bozesan's production of the animated sitcom <em>Tarmac</em> takes this literally: "I will not be asking you to prompt your keyframes." He composites every key image by hand from reusable assets so that "every pixel is exactly where you want it", then lets Seedance animate between them (<a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=146s">dRDU8HXVzi8 2:26</a>). That is pose to pose applied to AI. The <a href="../ai-2d-dialogue-scenes/guide.html">dialogue-scenes guide</a> teaches his method step by step.</p>
+
+<figure>
+  <img src="evidence/pose-to-pose-0912.jpg" alt="Alan Becker's pose-to-pose diagram: three coloured passes of a figure jumping onto a table, labelled Pose to Pose 1, 2 and 3." loading="lazy">
+  <figcaption><strong>Source frame, Alan Becker 9:12.</strong> Pose to pose as a hierarchy: each pass refines the one above it. In AI work your key images are pass 1.</figcaption>
+</figure>
+
+<h2 id="motion">2 · Motion: does it have weight?</h2>
+<p>These five principles describe how mass and inertia look. They are where AI clips most often feel "floaty": parts move at one speed, along straight lines, all at once.</p>
+
+<div class="principle" id="p-squash">
+  <h3>Squash &amp; stretch</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Objects flatten and elongate to show speed and mass. More squash reads softer, less reads stiffer. <strong>Volume must stay constant</strong>: if it stretches one way it thins the other (Becker 0:10–1:30; StudioBinder 2:38).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>Shapes morph and swell instead of conserving volume; or a soft character moves like a rigid one because nothing in the prompt says what it is made of.</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Name the material and its give ("soft, rubbery, squashes on landing and springs back"); reject takes where heads or bodies change size between poses. <span class="tag t-ours">our application</span></p></div>
+  </div>
+</div>
+<div class="pair">
+  <figure><img src="evidence/squash-ball-0022.jpg" alt="Bouncing ball with a faded trail of earlier positions; the ball stretches as it falls and squashes at the bottom of each bounce." loading="lazy"><figcaption><strong>Source frame, Becker 0:22.</strong> Stretch on the fall, squash on contact.</figcaption></figure>
+  <figure><img src="evidence/squash-soft-stiff-0045.jpg" alt="Two balls on a line: the left labelled water balloon, more squash and stretch, softer; the right less squash and stretch, stiffer." loading="lazy"><figcaption><strong>Source frame, Becker 0:45.</strong> The amount of squash tells the viewer what the object is made of.</figcaption></figure>
+</div>
+
+<div class="principle" id="p-slow">
+  <h3>Slow in &amp; slow out</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Movement eases out of a pose and into the next. "Robots are one of the only things that actually move their parts at a constant speed" (Becker 11:17). In computer animation this is an S-curve or easing (StudioBinder 13:35).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>The conveyor belt. Simay's beetle "glided across the paper at one constant speed… legs barely moving", because her own prompt said "its body glides forward smoothly" (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=692s">JOYoetswdQY 11:32</a>).</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Describe rhythm, not smoothness: bursts, stops, pauses. Her working prompt asked for "a short, quick burst… then a stop… an uneven rhythm, never a constant speed" (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=755s">12:35</a>). Avoid the words "smooth" and "glides" for living things. <span class="tag t-src">source</span></p></div>
+  </div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 880 200" role="img" aria-labelledby="sp-t sp-d" xmlns="http://www.w3.org/2000/svg">
+    <title id="sp-t">Even spacing versus eased spacing</title>
+    <desc id="sp-d">Two rows of eleven dots between a start and end pose. In the top row, constant speed, the dots are evenly spaced. In the bottom row, slow in and slow out, dots bunch near both ends and spread out in the middle.</desc>
+    <rect width="880" height="200" rx="12" fill="#0b1829"/>
+    <g font-family="system-ui,sans-serif" font-size="13">
+      <text x="20" y="34" fill="#f0d398" font-weight="700">Constant speed: reads mechanical</text>
+      <g fill="#e6bd70">
+        <circle cx="60" cy="64" r="8"/><circle cx="136" cy="64" r="8"/><circle cx="212" cy="64" r="8"/><circle cx="288" cy="64" r="8"/><circle cx="364" cy="64" r="8"/><circle cx="440" cy="64" r="8"/><circle cx="516" cy="64" r="8"/><circle cx="592" cy="64" r="8"/><circle cx="668" cy="64" r="8"/><circle cx="744" cy="64" r="8"/><circle cx="820" cy="64" r="8"/>
+      </g>
+      <text x="20" y="124" fill="#96e4ca" font-weight="700">Slow in &amp; slow out: drawings bunch near the poses</text>
+      <g fill="#6bd2b4">
+        <circle cx="60" cy="154" r="8"/><circle cx="72" cy="154" r="8"/><circle cx="102" cy="154" r="8"/><circle cx="160" cy="154" r="8"/><circle cx="260" cy="154" r="8"/><circle cx="440" cy="154" r="8"/><circle cx="620" cy="154" r="8"/><circle cx="720" cy="154" r="8"/><circle cx="778" cy="154" r="8"/><circle cx="808" cy="154" r="8"/><circle cx="820" cy="154" r="8"/>
+      </g>
+    </g>
+  </svg>
+  <figcaption><strong>Our diagram.</strong> Each dot is one frame's position. To see this in your own clip, make a contact sheet (section 5) and compare how far the subject moves between tiles.</figcaption>
+</figure>
+<figure>
+  <img src="evidence/ease-curve-1158.jpg" alt="Becker's slow in and slow out demo: a row of overlapping ball positions above a motion-over-time graph with an S-shaped curve." loading="lazy">
+  <figcaption><strong>Source frame, Becker 11:58.</strong> The S-curve: little change at the start and end, most change in the middle.</figcaption>
+</figure>
+
+<div class="principle" id="p-arcs">
+  <h3>Arcs</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Living things move along curved paths. In-betweening by midpoint looks mechanical and can shrink the shape; very fast arcs can be drawn as a smear (Becker 12:57–14:36; StudioBinder 14:42).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>Limbs and heads slide in straight lines between poses; feet skate across the ground; objects morph through their midpoint instead of travelling.</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Name contact and path: Simay asked that "each foot plants and pushes off, no sliding or gliding" (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=755s">JOYoetswdQY 12:35</a>) <span class="tag t-src">source</span>. For swings and turns, say "in an arc", "swings up and over" <span class="tag t-ours">our application</span>.</p></div>
+  </div>
+</div>
+<div class="pair">
+  <figure><img src="evidence/arcs-graph-1335.jpg" alt="Becker's arcs demo: a ball's arc above a value-over-time graph showing the x position rising linearly and the y position as a curve." loading="lazy"><figcaption><strong>Source frame, Becker 13:35.</strong> An arc is two curves: horizontal travel plus a vertical ease.</figcaption></figure>
+  <figure><img src="evidence/arc-smear-1436.jpg" alt="A stick figure swinging a staff, with a pale filled smear tracing the arc of the swing." loading="lazy"><figcaption><strong>Source frame, Becker 14:36.</strong> A smear stands in for a very fast arc.</figcaption></figure>
+</div>
+
+<div class="principle" id="p-follow">
+  <h3>Follow-through &amp; overlapping action</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Parts keep moving after the body stops, and start moving after it starts (drag). Tips settle last (Becker 9:14). StudioBinder adds the <strong>moving hold</strong>: living things never go fully still; they breathe and blink (StudioBinder 12:35).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>Hair, clothes and tails move in lockstep with the body or not at all. In held shots characters freeze like stills, or fidget in place with no purpose. Simay's "walk cycle on twos" beetle "just fidgeted in place" (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=692s">11:32</a>).</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Name the trailing parts and their lag ("coat tails swing after he stops"); for holds, ask for one small living motion (a breath, a blink) rather than "subtle movement". <span class="tag t-ours">our application</span></p></div>
+  </div>
+</div>
+
+<div class="principle" id="p-timing">
+  <h3>Timing</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>The number of drawings changes the meaning. Becker's head turn reads as a blow with no in-betweens and as a slow, searching look with many (16:11). Animating <strong>on twos</strong> (one drawing per two frames) is common and can look smoother for slow moves. <em>Spider-Verse</em> mixed rates on one character as characterisation (StudioBinder 18:40).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>Video models default to fully smooth motion on ones, which is part of what reads as "AI" in a 2D style. Clip length can also dictate timing: a 10-second clip fills 10 seconds whether the action needs it or not.</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Albert's style prefix asks for "2D character animation on twos" with the 3D background "on ones" and "rough switches between character poses" (<a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=1179s">dRDU8HXVzi8 19:39</a>). He also times dialogue scenes from a clean voice recording (<a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=193s">3:13</a>). <span class="tag t-src">source</span> But "on twos" is a style word, not a motion description: on its own it gave Simay a fidgeting bug. Pair it with what moves and how.</p></div>
+  </div>
+</div>
+<div class="pair">
+  <figure><img src="evidence/timing-none-1640.jpg" alt="A head tilted to one side with markers labelled begin and end and no in-between circles." loading="lazy"><figcaption><strong>Source frame, Becker 16:40.</strong> No in-betweens: the head snaps as if struck.</figcaption></figure>
+  <figure><img src="evidence/timing-seven-1710.jpg" alt="The same head between begin and end markers with seven small in-between circles." loading="lazy"><figcaption><strong>Source frame, Becker 17:10.</strong> Seven in-betweens: in Becker's words, trying to get a better look at something.</figcaption></figure>
+</div>
+<figure>
+  <svg viewBox="0 0 880 170" role="img" aria-labelledby="tw-t tw-d" xmlns="http://www.w3.org/2000/svg">
+    <title id="tw-t">On ones versus on twos</title>
+    <desc id="tw-d">Twelve frames. On ones, every frame is a new drawing, numbered 1 to 12. On twos, each drawing is held for two frames, so drawings 1 to 6 each cover two frames.</desc>
+    <rect width="880" height="170" rx="12" fill="#0b1829"/>
+    <g font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
+      <text x="20" y="32" text-anchor="start" fill="#a5ccff" font-weight="700" font-size="13">On ones (12 drawings per 12 frames)</text>
+      <g fill="#173d66" stroke="#4d87c9">
+        <rect x="20" y="42" width="64" height="36" rx="5"/><rect x="90" y="42" width="64" height="36" rx="5"/><rect x="160" y="42" width="64" height="36" rx="5"/><rect x="230" y="42" width="64" height="36" rx="5"/><rect x="300" y="42" width="64" height="36" rx="5"/><rect x="370" y="42" width="64" height="36" rx="5"/><rect x="440" y="42" width="64" height="36" rx="5"/><rect x="510" y="42" width="64" height="36" rx="5"/><rect x="580" y="42" width="64" height="36" rx="5"/><rect x="650" y="42" width="64" height="36" rx="5"/><rect x="720" y="42" width="64" height="36" rx="5"/><rect x="790" y="42" width="64" height="36" rx="5"/>
+      </g>
+      <g fill="#dceeff"><text x="52" y="65">1</text><text x="122" y="65">2</text><text x="192" y="65">3</text><text x="262" y="65">4</text><text x="332" y="65">5</text><text x="402" y="65">6</text><text x="472" y="65">7</text><text x="542" y="65">8</text><text x="612" y="65">9</text><text x="682" y="65">10</text><text x="752" y="65">11</text><text x="822" y="65">12</text></g>
+      <text x="20" y="112" text-anchor="start" fill="#96e4ca" font-weight="700" font-size="13">On twos (6 drawings, each held 2 frames)</text>
+      <g fill="#174a3f" stroke="#449c85">
+        <rect x="20" y="122" width="134" height="36" rx="5"/><rect x="160" y="122" width="134" height="36" rx="5"/><rect x="300" y="122" width="134" height="36" rx="5"/><rect x="440" y="122" width="134" height="36" rx="5"/><rect x="580" y="122" width="134" height="36" rx="5"/><rect x="720" y="122" width="134" height="36" rx="5"/>
+      </g>
+      <g fill="#cbf5e6"><text x="87" y="145">1</text><text x="227" y="145">2</text><text x="367" y="145">3</text><text x="507" y="145">4</text><text x="647" y="145">5</text><text x="787" y="145">6</text></g>
+    </g>
+  </svg>
+  <figcaption><strong>Our diagram.</strong> On twos halves the drawings and gives 2D animation its slightly stepped feel.</figcaption>
+</figure>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> rewrite one motion line in rhythm words.<span class="hint">Open for a before/after and Simay's full sequence of failed prompts</span></summary>
+  <div class="body">
+    <p>Simay's beetle went through four prompts (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=692s">JOYoetswdQY 11:32–12:35</a>):</p>
+    <ol>
+      <li>"its body glides forward smoothly" → constant-speed conveyor belt (breaks slow in/out, timing).</li>
+      <li>"hand-drawn walk cycle, animated on twos, locked camera" → kept the drawn look but fidgeted in place.</li>
+      <li>"natural movement" → better motion, but glossy, realistic 3D insect: the style was lost.</li>
+      <li>Lock the look first, then describe how a real beetle moves: bursts, tripod gait, stops, antenna twitch, turn, pause, feet that plant and push off, uneven rhythm → worked.</li>
+    </ol>
+    <p>Take one of your own motion lines and replace adjectives ("smooth", "natural", "dynamic") with beats: what moves first, where it pauses, what changes speed.</p>
+  </div>
+</details>
+<details class="reading-block check">
+  <summary><strong>Check:</strong> the new take has visible speed changes and planted contacts.<span class="hint">Use a contact sheet to see spacing</span></summary>
+  <div class="body"><ul><li>Spacing between tiles varies: tight near stops, wide mid-move.</li><li>Feet or hands that touch the ground stay put while weight passes over them.</li><li>The style is unchanged from your reference.</li></ul></div>
+</details>
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> motion improved but the style drifted toward realism.<span class="hint">Simay's fix: lock the style in the same prompt</span></summary>
+  <div class="body"><p>Asking for realistic motion often brings realistic rendering with it (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=722s">12:02</a>). Put a style lock before the motion: name the medium ("hand-drawn graphite and charcoal drawing") and exclude the realistic alternatives ("no glossy highlights, no 3D render, no realistic photography"). If it still drifts, the reference image probably has too much rendered detail. See <a href="../ai-animation-ready-stills/guide.html">animation-ready stills</a>.</p></div>
+</details>
+
+<h2 id="readability">3 · Readability: does the audience get it first time?</h2>
+<p>Becker's test is that the audience should understand the action "without having to watch it twice" (3:32). These four principles are about attention.</p>
+
+<div class="principle" id="p-anticipation">
+  <h3>Anticipation</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>A preparatory move before the action: the crouch before the jump, the wind-up before the punch. It gives the energy a source and tells the viewer where to look (Becker 2:07; Gaston's punch, StudioBinder 4:54).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>Actions start from nowhere, or the wind-up gets cut because the prompt only describes the main action.</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Write the wind-up as its own beat ("crouches low, pauses, then leaps"), with time for it. Albert's dialogue prompt is written as beats with a pause: "he smiles but then frowns after a short pause, he pulls his ID card out" (<a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=1396s">dRDU8HXVzi8 23:16</a>). <span class="tag t-ours">our application</span> of a source pattern.</p></div>
+  </div>
+</div>
+<figure><img src="evidence/anticipation-0257.jpg" alt="Two faces side by side labelled with anticipation and without anticipation; the left face looks up with eyebrows and hair raised, the right is faint." loading="lazy"><figcaption><strong>Source frame, Becker 2:57.</strong> The same reaction with and without a preparatory beat.</figcaption></figure>
+
+<div class="principle" id="p-staging">
+  <h3>Staging</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Present one idea so it is "completely and unmistakably clear": control the eye, wide for big actions and close for expressions, one action at a time (Becker 4:14). StudioBinder adds Pixar's <strong>silhouette test</strong>: if the pantomime reads without the face, the face only adds (Pete Docter, 8:12).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>The camera moves without motivation; details you wrote get a push-in even in a locked wide shot (Simay, <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=630s">10:30</a>); characters stare into the lens because reference pupils face the camera (Albert, <a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=654s">10:54</a>); background text turns to gibberish and competes for attention (<a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=487s">8:07</a>).</p></div>
+    <div><span class="lbl l-lever">Lever</span><p><strong>Match the prompt to the shot size</strong>: in a long shot, write only what can be seen from far away (Simay, <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=661s">11:01</a>). Prompt "static camera" unless a move has a reason (Albert, <a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=1233s">20:33</a>). Edit reference pupils to look past camera. Design characters that read in silhouette from far away (Simay, <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=276s">zakFNEOPq0M 4:36</a>). <span class="tag t-src">source</span></p></div>
+  </div>
+</div>
+<div class="pair">
+  <figure><img src="evidence/staging-before-0611.jpg" alt="A heavy man at a small table with two slices of pizza and a bottle on a side table; plain set." loading="lazy"><figcaption><strong>Source frame, Becker 6:11.</strong> The idea "he overeats" is not yet clear.</figcaption></figure>
+  <figure><img src="evidence/staging-after-0626.jpg" alt="The same man, larger in frame, surrounded by stacked pizza boxes, reaching for a soda bottle." loading="lazy"><figcaption><strong>Source frame, Becker 6:26.</strong> Set dressing, framing and a timed reach make it unmistakable.</figcaption></figure>
+</div>
+
+<div class="principle" id="p-secondary">
+  <h3>Secondary action</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Gestures that support the main action and add personality, but never dominate or hide it. The tear-wipe must not cover the sad face (Becker 15:21); Anastasia's hands never cross her face (StudioBinder 16:57).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>The model adds secondary motion you did not ask for: drifting dust, background bustle, music. Hands and props cross faces during dialogue.</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Prompt against the model's habits: Albert adds "no music" and "no dust in the air" because Seedance tends to add both (<a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=1261s">21:01</a>) <span class="tag t-src">source</span>. Then specify the one secondary action you do want, and that it stays clear of the face <span class="tag t-ours">our application</span>.</p></div>
+  </div>
+</div>
+
+<div class="principle" id="p-exaggeration">
+  <h3>Exaggeration</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Push poses and expressions to be "more convincing, not more distorted" (Becker 18:51). A single extreme frame reads milder in motion, so hold it longer or push it further (19:23). StudioBinder: exaggeration serves emotional truth (Lion King, 20:39).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>Models drift toward the average: polite expressions, realistic proportions, "natural" motion that also becomes natural rendering (Simay, <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=722s">12:02</a>).</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Exaggerate in the reference: give the model an expression-sheet pose that is already pushed (Albert's expression sheets, <a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=288s">4:48</a>). In the edit, freeze-frame the extreme for a few frames, Becker's "stay on screen longer". <span class="tag t-ours">our application</span></p></div>
+  </div>
+</div>
+
+<h2 id="design">4 · Design &amp; method: will it survive being animated?</h2>
+
+<div class="principle" id="p-pose">
+  <h3>Straight ahead vs pose to pose</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Pose to pose (keys first) gives control and catches problems early; straight ahead (frame after frame) suits fire, water, dust and anything unpredictable (Becker 6:33; StudioBinder 9:13).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>A text-only prompt is effectively straight ahead: the model improvises from the first frame and you discover the result at the end. Continuity drifts between shots.</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Supply keys: a composited keyframe per angle and frame-numbered cuts ("at frame 0 cut to… at frame 192 cut to", Albert, <a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=1396s">23:16</a>); a start frame plus a recorded 3D camera path (Simay, <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=495s">zakFNEOPq0M 8:15</a>). Save the straight-ahead freedom for effects. <span class="tag t-src">source</span></p></div>
+  </div>
+</div>
+
+<div class="principle" id="p-solid">
+  <h3>Solid drawing</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Forms have volume, weight and balance in 3D space: construct with spheres, cubes and cylinders; avoid <strong>twinning</strong>, where paired limbs do the same thing (Becker 19:55). Disney used maquettes for hard angles (StudioBinder 22:19).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>Characters change between angles; turnaround sheets made in one shot drift ("each view looked like a slightly different person", Simay, <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=282s">4:42</a>); symmetrical, stiff poses.</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Build turnarounds angle by angle: Albert prompts each angle separately and assembles a high-resolution sheet (<a href="https://www.youtube.com/watch?v=dRDU8HXVzi8&amp;t=545s">9:05</a>); Simay has Seedance rotate the front view a quarter turn at a time and saves each angle (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=282s">4:42</a>). Give a reference for every place the camera sees (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=421s">zakFNEOPq0M 7:01</a>). <span class="tag t-src">source</span> Ask for asymmetric poses to avoid twinning <span class="tag t-ours">our application</span>.</p></div>
+  </div>
+</div>
+
+<div class="principle" id="p-appeal">
+  <h3>Appeal</h3>
+  <div class="row">
+    <div><span class="lbl l-what">What it is</span><p>Characters are interesting to look at: varied shapes, played-with proportions and fewer details, "because you're going to be drawing those details hundreds of times" (Becker 22:41). StudioBinder: simplicity, and appeal with purpose (Mickey's ears, Anton Ego; 24:22–25:25).</p></div>
+    <div><span class="lbl l-break">How AI breaks it</span><p>Generic faces and over-detailed designs. Detail that is cheap in a still has to be regenerated on every frame, so it shimmers and drifts: Simay's textured ink-and-wash character "falls apart" once it moves (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=250s">4:10</a>).</p></div>
+    <div><span class="lbl l-lever">Lever</span><p>Simplify the reference before animating ("same design, same shapes, much less texture"), and design for a readable silhouette (tall/thin vs short/big; a big hat; a white ferret on a dark dress, <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=276s">zakFNEOPq0M 4:36</a>). Becker's rule and Simay's lesson are the same rule. <span class="tag t-src">source</span></p></div>
+  </div>
+</div>
+<div class="pair">
+  <figure><img src="evidence/appeal-before-2247.jpg" alt="A detailed sketch of an average-looking fisherman in layered outdoor gear." loading="lazy"><figcaption><strong>Source frame, Becker 22:47.</strong> Average proportions, lots of detail.</figcaption></figure>
+  <figure><img src="evidence/appeal-after-2254.jpg" alt="The fisherman beside a stretched version with red guide lines showing longer legs and torso." loading="lazy"><figcaption><strong>Source frame, Becker 22:54.</strong> Proportions pushed to make lankiness his point of appeal.</figcaption></figure>
+</div>
+
+<div class="caution"><strong>Where the design work lives.</strong> Most fixes in this section happen in the still images, before any video generation. The <a href="../ai-animation-ready-stills/guide.html">animation-ready stills guide</a> covers that preparation in full. For hand-built sets with a controlled camera, see <a href="../blender-2-5d-projection/guide.html">2.5D painted sets in Blender</a>.</div>
+
+<h2 id="review">5 · Review a clip against the principles (optional)</h2>
+<p>Use this when a take "feels off" and you can't say why, or before paying to upscale a draft. It takes about five minutes per clip. <span class="tag t-ours">our application</span></p>
+
+<details class="reading-block" open>
+  <summary><strong>Try:</strong> watch three ways, then make a contact sheet.<span class="hint">Full speed · muted · frame by frame</span></summary>
+  <div class="body">
+    <ol>
+      <li><strong>Full speed, once.</strong> Note the first moment your attention snags.</li>
+      <li><strong>Muted.</strong> Dialogue and music hide motion problems. Does the action still read? (Staging, anticipation.)</li>
+      <li><strong>Frame by frame</strong> through the snag. Most players step with <code>,</code> and <code>.</code> (VLC uses <code>E</code> for next frame).</li>
+      <li><strong>Contact sheet</strong> to see spacing (slow in/out, timing, arcs) at a glance. With <a href="https://ffmpeg.org/">FFmpeg</a> installed:
+        <pre>ffmpeg -i clip.mp4 -vf "fps=6,scale=320:-1,tile=6x4" -frames:v 1 spacing.png</pre>
+        This tiles 24 frames sampled at 6 per second, so it covers the first 4 seconds. Add <code>-ss 3</code> before <code>-i</code> to start at 3 seconds.</li>
+    </ol>
+  </div>
+</details>
+
+<ul class="checklist">
+  <li><strong>Weight:</strong> do moves ease in and out, or slide at one speed? Do feet stay planted? Does anything change volume?</li>
+  <li><strong>Paths:</strong> do swings and turns travel in arcs, or slide straight between poses?</li>
+  <li><strong>Lag:</strong> do hair, clothes and tails trail and settle after the body? In holds, is there a breath or blink?</li>
+  <li><strong>Timing:</strong> does the speed fit the meaning? Is a 2D style rendered on twos, or on smooth ones?</li>
+  <li><strong>Read:</strong> is there a wind-up before big actions? One idea at a time? Does the camera move for a reason? Is anyone staring into the lens?</li>
+  <li><strong>Distractions:</strong> unrequested dust, music, background motion or garbled text?</li>
+  <li><strong>Design:</strong> does the character stay the same person from every angle? Does detail shimmer?</li>
+  <li><strong>Silhouette:</strong> blur your eyes or the frame: does the pose still read?</li>
+</ul>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> every problem you found has a principle and a level.<span class="hint">Reference image · prompt · edit</span></summary>
+  <div class="body">
+    <p>Write one line per problem: <em>what</em>, <em>principle</em>, <em>level to fix it</em>. Fix at the cheapest level that works. Simay's rule is that "every problem you solve in the image is one you don't have to pay for again and again in video" (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=346s">5:46</a>). Edit-level fixes (freeze frames, trims, cuts to a reaction shot) cost nothing to regenerate.</p>
+  </div>
+</details>
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> you can't tell what's wrong, only that it feels off.<span class="hint">Two quick diagnostics</span></summary>
+  <div class="body">
+    <ul>
+      <li>Compare with a reference: a scene from a film in the style you want, at the same shot size. Watch both muted.</li>
+      <li>Try a high-contrast pass to judge shapes instead of detail:
+        <pre>ffmpeg -i clip.mp4 -vf "format=gray,lutyuv=y='if(lt(val,110),0,255)'" -an contrast.mp4</pre>
+        Lower or raise <code>110</code> to move the threshold. This only produces filled silhouettes when the character is darker than the background; on line art it shows outlines (tested on Becker's line-art video, below).</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="handy">Keep handy</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Principle</th><th>Watch for in AI clips</th><th>First lever</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#p-squash">Squash &amp; stretch</a></td><td>Volume swelling, rigid soft things</td><td>Name material and give</td></tr>
+    <tr><td><a href="#p-slow">Slow in &amp; out</a></td><td>Constant-speed gliding</td><td>Rhythm words: burst, stop, pause; drop "smooth"</td></tr>
+    <tr><td><a href="#p-arcs">Arcs</a></td><td>Straight-line slides, skating feet</td><td>"Plants and pushes off, no sliding"; "in an arc"</td></tr>
+    <tr><td><a href="#p-follow">Follow-through</a></td><td>Lockstep hair and cloth; frozen or fidgeting holds</td><td>Name trailing parts; one breath or blink</td></tr>
+    <tr><td><a href="#p-timing">Timing</a></td><td>Smooth "on ones" 2D; timing set by clip length</td><td>"On twos" plus a motion description; time to recorded audio</td></tr>
+    <tr><td><a href="#p-anticipation">Anticipation</a></td><td>Actions from nowhere</td><td>Write the wind-up as a beat</td></tr>
+    <tr><td><a href="#p-staging">Staging</a></td><td>Unmotivated camera, push-ins, lens stares</td><td>Static camera; match detail to shot size; pupils past camera</td></tr>
+    <tr><td><a href="#p-secondary">Secondary action</a></td><td>Dust, music, hands over faces</td><td>"No music, no dust"; specify the one you want</td></tr>
+    <tr><td><a href="#p-exaggeration">Exaggeration</a></td><td>Average, polite performances</td><td>Pushed expression references; hold extremes in edit</td></tr>
+    <tr><td><a href="#p-pose">Pose to pose</a></td><td>Improvised shots that drift</td><td>Keyframes, start frames, frame-numbered cuts</td></tr>
+    <tr><td><a href="#p-solid">Solid drawing</a></td><td>Character changes between angles</td><td>Turnarounds angle by angle; reference every angle</td></tr>
+    <tr><td><a href="#p-appeal">Appeal</a></td><td>Generic or shimmering detail</td><td>Simplify the reference; silhouette-first design</td></tr>
+  </tbody>
+</table>
+</div>
+
+<details>
+  <summary>Optional practice: diagnose a clip you didn't make</summary>
+  <p>Pick a short AI animation from social media. Using the checklist, find the two most visible broken principles and write the prompt or reference change you would try for each.</p>
+  <p><strong>Hint:</strong> start with slow in/out and staging; they are the most common.</p>
+  <p><strong>You've got it when</strong> each problem names a moment (timestamp), a principle and a level (reference, prompt or edit), and the fix is something you could actually type or do.</p>
+</details>
+
+<details id="sources">
+  <summary>Sources, evidence and status</summary>
+  <p><strong>Teaching sources.</strong></p>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=uDqjIdI4bF4">12 Principles of Animation (Official Full Series)</a>, AlanBeckerTutorials, 2017-05-30. Primary practical rules. Figure times are exact frame times; other Becker times come from its chapters or the Whisper transcript, which runs a few seconds early.</li>
+    <li><a href="https://www.youtube.com/watch?v=tYc1yUt0IeA">The 12 Principles of Animation Explained</a>, StudioBinder (The Shot List ep. 15), 2024-04-15. History and film examples. Cited by timestamp only; its film clips are not reproduced here.</li>
+  </ul>
+  <p><strong>AI examples.</strong></p>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=JOYoetswdQY">How to Make 2D AI Animation with Seedance</a>, Flick (Simay Ezer Pekcan), 2026-11-30.</li>
+    <li><a href="https://www.youtube.com/watch?v=dRDU8HXVzi8">How to Make Pro-Level AI Animation</a>, Curious Refuge (Albert Bozesan), 2026-11-27.</li>
+    <li><a href="https://www.youtube.com/watch?v=zakFNEOPq0M">Making AI Animation with a Traditional Animator's Mindset</a>, Flick (Simay Ezer Pekcan), 2026-10-30.</li>
+  </ul>
+  <p>AI-example quotes come from local Whisper transcripts (YouTube captions were rate-limited); on-screen prompt text was not frame-checked for this guide, so quotes are as spoken.</p>
+  <p><strong>Researched context</strong> (checked 2026-12-02): authorship, title, 1981 date and Abbeville Press publisher of <em>Disney Animation: The Illusion of Life</em> (<a href="https://en.wikipedia.org/wiki/Disney_Animation:_The_Illusion_of_Life">Wikipedia</a>; <a href="https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation">Twelve basic principles of animation</a>).</p>
+  <p><strong>Evidence.</strong> Thirteen frames from the Becker video, visually inspected; hashes in <code>provenance.json</code>. Diagrams are ours.</p>
+  <p><strong>Status.</strong> Ready to read. The review checklist's two FFmpeg commands were run on a 4-second excerpt of the Becker video with FFmpeg 8.0.1 on Linux: the contact sheet showed ball spacing clearly; the contrast pass produced outlines, not filled shapes, on that line art. Levers tagged "our application" have not been tested on a video model. No reader has used this guide yet.</p>
+</details>
+
+</main>
+</body>
+</html>

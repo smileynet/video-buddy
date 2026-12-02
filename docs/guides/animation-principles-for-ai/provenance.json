@@ -1,0 +1,191 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "video_id": "uDqjIdI4bF4",
+      "url": "https://www.youtube.com/watch?v=uDqjIdI4bF4",
+      "title": "12 Principles of Animation (Official Full Series)",
+      "channel": "AlanBeckerTutorials",
+      "published": "2017-05-30",
+      "role": "primary teaching source; frames used",
+      "source_json_sha256": "2d2e02ed53d359b8430bbb88674d7db7094e7111210ab91781c5a1c0c00306cb",
+      "transcript_json_sha256": "af4f7325c4f202f0f80dd908a1d9d822e235578576f07ddb4b5dcbb16a0ee0da",
+      "finalized_note": "vb-workspace/notes/12-principles-of-animation-official-full-series.md"
+    },
+    {
+      "video_id": "tYc1yUt0IeA",
+      "url": "https://www.youtube.com/watch?v=tYc1yUt0IeA",
+      "title": "The 12 Principles of Animation Explained",
+      "channel": "StudioBinder",
+      "published": "2024-04-15",
+      "role": "history and examples; cited by timestamp only, no frames",
+      "transcript_json_sha256": "a778bd6b1af68a2a485e956266386892582efb2dcab0f7e9bfd3a8bd92c5f1b5"
+    },
+    {
+      "video_id": "JOYoetswdQY",
+      "url": "https://www.youtube.com/watch?v=JOYoetswdQY",
+      "role": "AI examples (Simay); quotes as spoken, from transcript"
+    },
+    {
+      "video_id": "dRDU8HXVzi8",
+      "url": "https://www.youtube.com/watch?v=dRDU8HXVzi8",
+      "role": "AI examples (Albert Bozesan); quotes as spoken, from transcript"
+    },
+    {
+      "video_id": "zakFNEOPq0M",
+      "url": "https://www.youtube.com/watch?v=zakFNEOPq0M",
+      "role": "AI examples (Simay); quotes as spoken, from transcript"
+    }
+  ],
+  "caption_provenance": "Local Whisper transcripts (YouTube timedtext returned HTTP 429); not independent human listening",
+  "researched": [
+    {
+      "claim": "Thomas and Johnston published Disney Animation: The Illusion of Life in 1981 (Abbeville Press); the principles describe Disney practice from the 1930s",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Disney_Animation:_The_Illusion_of_Life",
+        "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      ],
+      "checked": "2026-12-02"
+    }
+  ],
+  "executed": [
+    {
+      "check": "contact-sheet command",
+      "command": "ffmpeg -i clip.mp4 -vf \"fps=6,scale=320:-1,tile=6x4\" -frames:v 1 spacing.png",
+      "input": "4 s excerpt (20-24 s) of uDqjIdI4bF4",
+      "env": "FFmpeg 8.0.1, Linux",
+      "result": "24-tile sheet; bouncing-ball spacing and squash/stretch visible"
+    },
+    {
+      "check": "contrast/silhouette command",
+      "command": "ffmpeg -i clip.mp4 -vf \"format=gray,lutyuv=y='if(lt(val,110),0,255)'\" -an contrast.mp4",
+      "input": "same excerpt",
+      "env": "FFmpeg 8.0.1, Linux",
+      "result": "black-on-white outlines; line art does not become filled silhouettes"
+    }
+  ],
+  "not_tested": [
+    "levers tagged 'our application' on any video model",
+    "reader use of the guide"
+  ],
+  "files": [
+    {
+      "path": "evidence/squash-ball-0022.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 22.0,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/exact_0022s.jpg",
+      "bytes": 72527,
+      "sha256": "02a1043887e9c6a250eae6f27dd0c35ca939fb41a9b080690074681b3ccdd12a",
+      "role": "exact-timestamp ffmpeg frame from a 720p yt-dlp download; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/squash-soft-stiff-0045.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 45.0,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/exact_0045s.jpg",
+      "bytes": 83313,
+      "sha256": "d483c925ad26bddd205b0d0a7c0ebde6baa939416774f89db0c3fa12c5d3f672",
+      "role": "exact-timestamp ffmpeg frame from a 720p yt-dlp download; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/anticipation-0257.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 176.719,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/frame_00176719.jpg",
+      "bytes": 77562,
+      "sha256": "d8275d141e7f9e87dcbd819ade80cdaaa446e51aead28f29f7aaa6bce3d5c024",
+      "role": "CLI-selected source frame (frames --ocr off); resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/staging-before-0611.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 371.472,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/frame_00371472.jpg",
+      "bytes": 87980,
+      "sha256": "bbc98b427c99e269cb62b69cd0b5d51ade9f9d92bd4ae063bdb61feaa4de87e8",
+      "role": "CLI-selected source frame (frames --ocr off); resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/staging-after-0626.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 385.898,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/frame_00385898.jpg",
+      "bytes": 101843,
+      "sha256": "dae365fa96a72cee0f122fc6d056ea8a592cb3adffce253c9e13dafdd03bd871",
+      "role": "CLI-selected source frame (frames --ocr off); resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/pose-to-pose-0912.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 551.797,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/frame_00551797.jpg",
+      "bytes": 105395,
+      "sha256": "7a543006b0d15b0d914a9d4fb5dbb938550b03e026274a28bcb4ab523fdaf973",
+      "role": "CLI-selected source frame (frames --ocr off); resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/ease-curve-1158.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 717.697,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/frame_00717697.jpg",
+      "bytes": 94338,
+      "sha256": "400e6eada14ab8db575c24ba04b25c42167f79b5c2fbb353cdc2e107cccf85d9",
+      "role": "CLI-selected source frame (frames --ocr off); resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/arcs-graph-1335.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 815.0,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/exact_0815s.jpg",
+      "bytes": 86702,
+      "sha256": "313f2b230d59ef0ba69ec46c4a95da47abdea33cb63954c1f609dca6ac004d73",
+      "role": "exact-timestamp ffmpeg frame from a 720p yt-dlp download; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/arc-smear-1436.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 876.0,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/exact_0876s.jpg",
+      "bytes": 56594,
+      "sha256": "7a2c77ef894d45141ab5142eec8fd3d7b1b974e8df17a8a9c747e5573ddac302",
+      "role": "exact-timestamp ffmpeg frame from a 720p yt-dlp download; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/timing-none-1640.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 1000.0,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/exact_1000s.jpg",
+      "bytes": 65045,
+      "sha256": "d4f9ff4b73f94cd51550b2af3ce6ae22b779d4481a6734b58f83299528cb8dd8",
+      "role": "exact-timestamp ffmpeg frame from a 720p yt-dlp download; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/timing-seven-1710.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 1030.0,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/exact_1030s.jpg",
+      "bytes": 68506,
+      "sha256": "95d16ea89aadda17a03e1a6ea05b5db2f5309ff68f86f472062de2cb9edc5e9b",
+      "role": "exact-timestamp ffmpeg frame from a 720p yt-dlp download; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/appeal-before-2247.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 1366.871,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/frame_01366871.jpg",
+      "bytes": 90142,
+      "sha256": "8f0081227567aa9b2008a4f206f3d55e458b288d8f88b58e3c276e624a69244d",
+      "role": "CLI-selected source frame (frames --ocr off); resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/appeal-after-2254.jpg",
+      "source_video": "uDqjIdI4bF4",
+      "source_seconds": 1374.084,
+      "workspace_original": "vb-workspace/notes/media/uDqjIdI4bF4/frame_01374084.jpg",
+      "bytes": 118393,
+      "sha256": "e611a8d002af3e8342ad0aab5ca99bee8e5dd2349a662688d3b8b683d2649586",
+      "role": "CLI-selected source frame (frames --ocr off); resized to 960 px wide; visually inspected"
+    }
+  ]
+}

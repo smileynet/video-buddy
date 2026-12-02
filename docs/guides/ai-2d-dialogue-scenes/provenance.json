@@ -1,0 +1,99 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=dRDU8HXVzi8",
+  "source_title": "How to Make Pro-Level AI Animation (Complete Guide) \u2014 Curious Refuge (Albert Bozesan)",
+  "source_upload_date": "2026-11-27",
+  "caption_provenance": "Local Whisper transcript via CLI (YouTube captions rate-limited, HTTP 429); prompt text read from on-screen frames; not independent human listening",
+  "source_json_sha256": "3bc69d4176e829cd2d5e0c53fbd5b58778624743bf63f213b44aedae94c46e45",
+  "transcript_json_sha256": "7913bd0a0373127b7ebcaffbedf0009c2e8861413ea9cce086b1ad0b98994af8",
+  "supporting_sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=JOYoetswdQY",
+      "use": "texture/background readiness, quarter-turn turnaround (transcript only)"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Ww7nSHLCmGg",
+      "use": "480p draft then upscale; 2D style anchor (transcript only)"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/frame_0200s.jpg",
+      "source_seconds": 200,
+      "bytes": 77479,
+      "sha256": "db8e67949dda68ff6997d496a0344e1f069cc3a1433f38887b717cea1cc465ed",
+      "role": "Source frame (finished shot); ffmpeg exact-timestamp extract from CLI-downloaded 1080p video, scaled to 1280 wide; visually inspected"
+    },
+    {
+      "path": "evidence/frame_0330s.jpg",
+      "source_seconds": 330,
+      "bytes": 67434,
+      "sha256": "7f25ddc4df71c85e6a6147069e3cb46762e568669d9d33dc888e85e44329e65e",
+      "role": "Source frame (expression sheet); ffmpeg exact-timestamp extract from CLI-downloaded 1080p video, scaled to 1280 wide; visually inspected"
+    },
+    {
+      "path": "evidence/frame_0360s.jpg",
+      "source_seconds": 360,
+      "bytes": 55492,
+      "sha256": "81168f300019891335561e5652a3da0cf9a77171aa421c32400fd6038ca1f72e",
+      "role": "Source frame (clean poster plate); ffmpeg exact-timestamp extract from CLI-downloaded 1080p video, scaled to 1280 wide; visually inspected"
+    },
+    {
+      "path": "evidence/frame_0600s.jpg",
+      "source_seconds": 600,
+      "bytes": 56235,
+      "sha256": "cec39a8faef5ddc1ca1715f91c72acf65f576bec469874dcd2a0797c6db32413",
+      "role": "Source frame (turnaround prompt + settings); ffmpeg exact-timestamp extract from CLI-downloaded 1080p video, scaled to 1280 wide; visually inspected"
+    },
+    {
+      "path": "evidence/frame_0800s.jpg",
+      "source_seconds": 800,
+      "bytes": 77774,
+      "sha256": "c817634b17688b4edfe7666369cf9d9a69cd7f0831778bf8d651de4c9e863231",
+      "role": "Source frame (pose prompt); ffmpeg exact-timestamp extract from CLI-downloaded 1080p video, scaled to 1280 wide; visually inspected"
+    },
+    {
+      "path": "evidence/frame_1050s.jpg",
+      "source_seconds": 1050,
+      "bytes": 82674,
+      "sha256": "57db63240dff5f7a3b8a2f6fc2767f094c0804ae510d8c7c0ae8f099b1dd3415",
+      "role": "Source frame (Photoshop layer stack); ffmpeg exact-timestamp extract from CLI-downloaded 1080p video, scaled to 1280 wide; visually inspected"
+    },
+    {
+      "path": "evidence/frame_1350s.jpg",
+      "source_seconds": 1350,
+      "bytes": 97841,
+      "sha256": "210c4170ae31d4cc9bafd891319a54d51f6d72d5b266383224eed1a02773e406",
+      "role": "Source frame (Seedance prefix + reference definitions); ffmpeg exact-timestamp extract from CLI-downloaded 1080p video, scaled to 1280 wide; visually inspected"
+    },
+    {
+      "path": "evidence/frame_1460s.jpg",
+      "source_seconds": 1460,
+      "bytes": 102685,
+      "sha256": "31d8badf662d2b6d1af652284b2fc15f59c85c733b554677dab0f06e6dd0728a",
+      "role": "Source frame (frame-numbered cut prompt); ffmpeg exact-timestamp extract from CLI-downloaded 1080p video, scaled to 1280 wide; visually inspected"
+    }
+  ],
+  "researched": {
+    "checked": "2026-12-02",
+    "method": "web search summaries; vendor pages not opened directly",
+    "links": [
+      "https://argolink.io/en/blog/seedance-2-0-api-pricing",
+      "https://higgsfield.ai/blog/seedance-2-5-pricing-2026",
+      "https://www.magnific.com/pricing",
+      "https://www.renderahouse.com/blog/magnific-ai-pricing",
+      "https://fal.ai/models/bytedance/seedance-2.0/reference-to-video",
+      "https://wavespeed.ai/blog/posts/seedance-2-0-complete-guide-multimodal-video-creation/",
+      "https://www.aipricing.guru/models/gpt-image-2-6-sunburst/"
+    ]
+  },
+  "executed_checks": [
+    "Local asset and in-page anchor resolution (python script): all 8 images present, no missing anchors",
+    "Headless Chromium (Playwright chrome-headless-shell 1255) screenshots at 1280 and 390 px wide, visually inspected"
+  ],
+  "not_executed": [
+    "Any image or video generation",
+    "Live price checkout on any host",
+    "Keyboard/disclosure interaction in a real browser",
+    "Reader trial"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "guide": "guide.html",
+  "prepared": "2026-12-02",
+  "channel": "Flick (presenter: Simay Ezer Pekcan)",
+  "sources": [
+    {
+      "video_id": "JOYoetswdQY",
+      "url": "https://www.youtube.com/watch?v=JOYoetswdQY",
+      "title": "How to Make 2D AI Animation with Seedance (Without Wasting Credits)",
+      "published": "2026-11-30",
+      "duration": "13:31",
+      "source_json_sha256": "c4a959f1ebb701e51b87c5cf0180613d4106750df9c7cce928cf1117dd375d23",
+      "transcript_json_sha256": "11f53016f15b6d5bcf3d015aba46ca9aae1d80c29ef0bd223560713d6997a1b0"
+    },
+    {
+      "video_id": "Bf_ZGWc5l1o",
+      "url": "https://www.youtube.com/watch?v=Bf_ZGWc5l1o",
+      "title": "How to Make AI Animation That Doesn't Look Generic (Full Breakdown)",
+      "published": "2026-10-02",
+      "duration": "8:02",
+      "source_json_sha256": "92a7ba809bce7f68fb283803ef5dd230d985976e4bea9060e2da7bde4b26602f",
+      "transcript_json_sha256": "59686cf6eef75c42b8cc50285614422869aa9285370e5281b13205e54c03c5e3"
+    },
+    {
+      "video_id": "zakFNEOPq0M",
+      "url": "https://www.youtube.com/watch?v=zakFNEOPq0M",
+      "title": "Making AI Animation with a Traditional Animator's Mindset",
+      "published": "2026-10-30",
+      "duration": "9:37",
+      "source_json_sha256": "6c060594d173a3f26d4fc8dfe5f789c9fb67ac4e24dd513b09ca8dafab6c4507",
+      "transcript_json_sha256": "317cc8419a1ee3f1ef33a0976b88d12fbab5cd2266f0a9b0ff001d44dc71318d"
+    }
+  ],
+  "transcript_provenance": "Local Whisper transcription by the Video Buddy CLI (YouTube captions rate-limited, HTTP 429); not an independent listening pass",
+  "files": [
+    {
+      "path": "evidence/joy-style-exploration.jpg",
+      "video_id": "JOYoetswdQY",
+      "source_seconds": 204.672,
+      "bytes": 171903,
+      "sha256": "61f86bd1557c4e5420dfd4197f6365942dfbec8aa59590652e559eb2d4115310",
+      "role": "CLI-selected frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/joy-textured-reference.jpg",
+      "video_id": "JOYoetswdQY",
+      "source_seconds": 241.149,
+      "bytes": 283459,
+      "sha256": "4f604862a084e7d37c661c3866c3ad954b672eede7952c5226cc5d71b24b7d32",
+      "role": "CLI-selected frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/joy-shot-prompt.jpg",
+      "video_id": "JOYoetswdQY",
+      "source_seconds": 468.112,
+      "bytes": 120905,
+      "sha256": "98814c2576e2232ee0d837b7629e1a396c6715ae1bba75a9e8ce89753a8325d8",
+      "role": "CLI-selected frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/joy-spotlight.jpg",
+      "video_id": "JOYoetswdQY",
+      "source_seconds": 585.646,
+      "bytes": 158994,
+      "sha256": "a148304539800b6ec6c399f087be0e83afcff30d820b9827b88398bfe8b967ae",
+      "role": "CLI-selected frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/joy-beetle-prompt.jpg",
+      "video_id": "JOYoetswdQY",
+      "source_seconds": 711.287,
+      "bytes": 155040,
+      "sha256": "75243a4c1d5611b10086893f84a7dc880b0417291fde311dc9866a1003fa41c1",
+      "role": "CLI-selected frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/bf-texture-warning.jpg",
+      "video_id": "Bf_ZGWc5l1o",
+      "source_seconds": 100,
+      "bytes": 332271,
+      "sha256": "c1602c43a344464f87ad2d24d0ece71600efe2365a82af2508be1087f8a1138b",
+      "role": "ffmpeg exact-timestamp frame from a temporary yt-dlp download (CLI frame selection covered only 0:00-1:40); visually inspected"
+    },
+    {
+      "path": "evidence/bf-blocking-pillars.jpg",
+      "video_id": "Bf_ZGWc5l1o",
+      "source_seconds": 300,
+      "bytes": 123999,
+      "sha256": "e9a090e57051ddd6fa47fb4959894e156d3d5a099f47d6b45c68e313c6da9c76",
+      "role": "ffmpeg exact-timestamp frame (same method); visually inspected"
+    },
+    {
+      "path": "evidence/bf-orbit-settings.jpg",
+      "video_id": "Bf_ZGWc5l1o",
+      "source_seconds": 320,
+      "bytes": 110404,
+      "sha256": "39e221ebba8b54a20276309d33ac6079781566f93e683346411f77467094699f",
+      "role": "ffmpeg exact-timestamp frame (same method); visually inspected"
+    },
+    {
+      "path": "evidence/zak-storyboard.jpg",
+      "video_id": "zakFNEOPq0M",
+      "source_seconds": 375,
+      "bytes": 213524,
+      "sha256": "c7dacca11ac4c94cfcf98c57ffedf288fd518e6c96c8b8bc47caeab181099023",
+      "role": "ffmpeg exact-timestamp frame (CLI frame selection covered only 0:00-1:50); visually inspected"
+    },
+    {
+      "path": "evidence/zak-white-clay-train.jpg",
+      "video_id": "zakFNEOPq0M",
+      "source_seconds": 505,
+      "bytes": 165441,
+      "sha256": "e69f75eacc9f91163c58948156c2a51e0a9b32989fae717dc8ac802a0ba7d1a8",
+      "role": "ffmpeg exact-timestamp frame (same method); visually inspected"
+    },
+    {
+      "path": "evidence/zak-reference-roster.jpg",
+      "video_id": "zakFNEOPq0M",
+      "source_seconds": 520,
+      "bytes": 124007,
+      "sha256": "80f45aa5793e4f452d4d09d2aa4d6256bd1c391a9c7d346d55fbbf24a99ef191",
+      "role": "ffmpeg exact-timestamp frame (same method); visually inspected"
+    }
+  ],
+  "researched": [
+    {
+      "url": "https://flick.art/docs/model-credit-cost",
+      "checked": "2026-12-02",
+      "used_for": "Plan allowances (Casual 500, Standard 2,500, Pro 8,000, Studio 24,000 credits); Seedance 2.0 frame-to-video 60/120/270 credits per 5 s at 480p/720p/1080p; Seedance 2.5 105/240/540; Casual cannot reach Seedance; image model costs"
+    },
+    {
+      "url": "https://flick.art/docs/how-credits-work",
+      "checked": "2026-12-02",
+      "used_for": "Failed generations refunded; finished ones charged; 100 daily credits that do not carry over"
+    },
+    {
+      "url": "https://flick.art/docs/omni-reference",
+      "checked": "2026-12-02",
+      "used_for": "One job per reference; unmentioned references may be ignored"
+    },
+    {
+      "url": "https://flick.art/docs/blender-to-ai-clip",
+      "checked": "2026-12-02",
+      "used_for": "Blender video + restyled first frame via Omni Reference with Seedance; image reference guides but does not lock the first frame"
+    },
+    {
+      "url": "https://flick.art/pricing",
+      "checked": "2026-12-02",
+      "used_for": "Not read: page needs JavaScript; dollar plan prices not quoted"
+    },
+    {
+      "url": "https://dreamina.capcut.com/seedance/seedance-2-0-pricing",
+      "checked": "2026-12-02",
+      "used_for": "Existence of Dreamina web route (search result only)"
+    },
+    {
+      "url": "https://www.byteplus.com/en/topic/578667",
+      "checked": "2026-12-02",
+      "used_for": "ModelArk API route, token billing (search result only; third-party reports conflict)"
+    }
+  ],
+  "executed": [
+    "CLI ingest (enrichment) for all three sources with an ephemeral yt-dlp 2026.11.23 overlay (uv run --frozen --with); locked yt-dlp 2026.03.17 got HTTP 403",
+    "CLI frames --max-frames 60 for Bf_ZGWc5l1o and zakFNEOPq0M: selection still covered only the first ~2 minutes",
+    "HTML tag-balance check and local link/anchor check",
+    "Headless Chromium screenshots at 1280 px and 390 px widths, inspected"
+  ],
+  "not_executed": [
+    "No image or video generation; no Flick account used",
+    "No reader has tried the guide",
+    "Keyboard navigation not exercised beyond native <details> elements"
+  ]
+}

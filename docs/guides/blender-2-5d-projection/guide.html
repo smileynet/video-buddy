@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn a painting into a 2.5D Blender set with projection mapping · Video Buddy guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}body{margin:0}
+header,main{max-width:940px;margin:auto;padding:24px}
+header{padding-bottom:0}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:20px auto 50px}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;max-width:30ch;color:#edf5ff}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.4em;padding-top:14px;border-top:3px solid #6689bc;color:#edf5ff}
+h3{color:#edf5ff;margin-bottom:.3em}
+p,li{max-width:76ch}
+a{color:#87bdff}a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+.tag{color:#a7bed9;margin:0 0 8px}
+code{background:#0b192b;color:#c5e1ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#0b192b;color:#c5e1ff;padding:14px 16px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:14px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:600;color:#bdd9ff}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #365575}
+th{color:#edf5ff}
+.lead{font-size:1.1rem;color:#d2e4ff}
+.box{border-radius:12px;padding:20px;margin:24px 0}
+.context{background:#13263e;border:1px solid #3c5a80;border-top:4px solid #8fa8d6}
+.overview{background:#162641;border:1px solid #405d86;border-top:4px solid #8eafff}
+.context h2,.overview h2{margin:0 0 12px;padding:0;border:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:#a7bed9;margin:0 0 4px}
+.contrast{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.contrast div{background:#0f2036;border:1px solid #354e73;border-radius:10px;padding:12px}
+.contrast p{margin:.3em 0 0}
+.map{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#132038;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}.map li:nth-child(3){border-top-color:#c8a3eb}.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{padding:8px 11px;background:#20456b;border:1px solid #608bb6;border-radius:8px;font-weight:600;font-size:.9rem;color:#edf5ff}
+.flow span.gate{background:#163c39;border-color:#4fa58f}
+.flow b{color:#8fc5ff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:12px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:7px 0}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}.recovery>summary strong{color:#f0d398}
+.start{background:#1c3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:8px;padding:14px 16px}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:8px;padding:14px 16px}
+.caution strong:first-child{color:#f0d398}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#a8bdd7}
+figure{margin:18px 0;padding:14px;background:#152d48;border:1px solid #41658a;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
+.label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.l-source{background:#24466e;color:#d6e8ff}.l-ours{background:#3d2f57;color:#eadcff}.l-tested{background:#174a3f;color:#c9f3e5}.l-docs{background:#4a3a1a;color:#f6e2b8}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:560px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="tag">Video guide · method walkthrough</p>
+<nav aria-label="Guide shortcuts"><a href="#approach">The whole approach</a><a href="#step-1">The eight steps</a><a href="#decide">Card or projection?</a><a href="#limits">Camera-move limits</a><a href="#your-setup">Tools and costs</a><a href="#keep-handy">Keep handy</a></nav>
+</header>
+<main>
+<h1>Turn a painting into a 2.5D Blender set and move a camera through it</h1>
+<p>Based on <a href="https://www.youtube.com/watch?v=G2EGrci6E6A">Pat &amp; Purry Draw Stuff’s <em>How to make 2.5D Blender scenes with Projection Mapping (no AI)</em></a> (17:47, published 29 November 2026). Prepared 2 December 2026 for someone who paints or generates backgrounds and wants a gentle, believable camera move through one of them.</p>
+<p class="lead">You will learn the creator’s method for turning one finished illustration into a Blender set: which parts of the painting become projected 3D shapes, which become flat cards, how to match the camera, and how to move a camera without breaking the illusion. No AI is involved; every step is deterministic and repeatable.</p>
+<p class="caution"><strong>Before you plan around this:</strong> the illusion only survives <strong>small camera moves</strong>. Anything the painting never showed—the side of a fridge, the floor behind a table—has no paint to show, so big moves reveal smears or holes (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=110s">1:50</a>). You also need to repaint parts of your illustration as separate layers; the creator calls this part “a lot of trial and error” (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=775s">12:55</a>).</p>
+
+<section class="box context" aria-labelledby="context-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="context-title">2.5D: a painting given just enough depth</h2>
+<p>“2.5D” here means the picture is still the painting, but parts of it sit on simple 3D shapes, so a moving camera sees real parallax. It is the same idea film matte painters call <em>camera projection</em>. The key distinction: the painting supplies all colour and lighting; the 3D shapes only supply depth.</p>
+<div class="contrast">
+<div><strong>Projection mapping (this guide)</strong><p>One painting, shot from one camera, wrapped onto boxes. Looks exactly like the painting, but only near that camera.</p></div>
+<div><strong>Cards in a 3D room</strong><p>Separate drawn characters or props standing as flat planes in a real-scale room. Freer camera, but the room must be built. See route C in the <a href="../claude-blender-workflow/guide.html">combined Claude + Blender workflow guide</a>.</p></div>
+<div><strong>Full 3D set</strong><p>Modelled and textured; any camera works. The most work, and it rarely looks like your painting.</p></div>
+</div>
+<details><summary>How this connects to the other animation guides from this batch</summary>
+<p>This framing is ours. A projected set can serve as the layered background for an AI dialogue scene (<a href="../ai-2d-dialogue-scenes/guide.html">AI 2D dialogue scenes guide</a>), whose keyframes are built from foreground, midground and background layers—the same split you make in step 1 here. The walking cat in step 7 is a direct application of timing and arcs from the <a href="../animation-principles-for-ai/guide.html">12 principles guide</a>. If you plan to animate inside a painted set with a video model, the <a href="../ai-animation-ready-stills/guide.html">animation-ready stills guide</a> covers preparing references and blocking a camera path.</p>
+</details>
+</section>
+
+<section class="box overview" id="approach" aria-labelledby="approach-title">
+<h2 id="approach-title">The whole approach at a glance</h2>
+<p>Break the illustration into <strong>transparent layers</strong>, one for every object that sticks out. <strong>Match Blender’s camera to the painting</strong> with fSpy and never touch that camera again. Build <strong>simple boxes</strong> where things are, <strong>project</strong> each layer onto its box from that camera with an emission shader, and use <strong>flat cards</strong> wherever an object is flat enough to get away with it. Add one small animated element. Finally, <strong>duplicate the camera</strong> and move the copy, tuning the move to stay inside what the painting can show.</p>
+<figure>
+<div class="flow" role="img" aria-label="Steps: 1 split layers, 2 make flats, 3 match camera, 4 block shapes, 5 project, 6 cards and focal object, 7 animated element, 8 move a duplicate camera. Steps 3, 5 and 8 are checked through the camera."><span>1 Split layers</span><b aria-hidden="true">→</b><span>2 Flats</span><b aria-hidden="true">→</b><span class="gate">3 Match camera</span><b aria-hidden="true">→</b><span>4 Block shapes</span><b aria-hidden="true">→</b><span class="gate">5 Project</span><b aria-hidden="true">→</b><span>6 Cards &amp; hero object</span><b aria-hidden="true">→</b><span>7 Animate one thing</span><b aria-hidden="true">→</b><span class="gate">8 Move a copy camera</span></div>
+<figcaption>Our diagram of the source’s order. Green steps are checked by looking through a camera.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>Paint (1–2)</strong>Layers for protruding objects; flat objects un-skewed into texture sheets.</li>
+<li><strong>Camera (3)</strong>fSpy vanishing lines give Blender the painting’s exact camera.</li>
+<li><strong>Set (4–6)</strong>Boxes with projected paint; cards for flat things; extra care on the focal object.</li>
+<li><strong>Motion (7–8)</strong>One animated element, then a small move on a duplicate camera.</li>
+</ul>
+<figure>
+<img src="evidence/frame_0078s.jpg" alt="Blender 5.1.1 viewport showing the finished projected kitchen from a slightly moved camera: fridge, cabinets, counters, a fallen chair and tiled floor, all in the painted style." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>1:18. The finished set seen from a moved camera in Blender 5.1.1. The boxes are invisible; only the painting reads.</figcaption>
+</figure>
+</section>
+
+<p class="start"><strong>Start here:</strong> pick one of your illustrations with a clear floor, two walls and three or four large objects. List which objects stick out (they get boxes) and which are nearly flat (they become cards). You need no software for this.</p>
+
+<h2 id="step-1">1. Split the painting: every protruding object gets its own layer</h2>
+<p class="lead"><strong>Anything that sticks out toward the camera needs its own transparent PNG, so it can be projected onto its own shape.</strong></p>
+<figure>
+<img src="evidence/frame_0085s.jpg" alt="Clip Studio Paint with the kitchen illustration and a long layer list of separated parts such as fridge, counters and cabinets." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>1:25. The illustration in Clip Studio Paint, broken into many named layers. Each will be exported as its own transparent PNG.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>The painting began in Procreate. Pat isolates each major element on its own layer, paints in what was hidden behind it where needed, and saves each as a transparent PNG (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=76s">1:16</a>). Frames show Clip Studio Paint and Photoshop also being used.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Export three layers: the background (walls and floor), one big object, one small object.<span class="hint">What to separate and how</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>Duplicate your painting file first; keep the original untouched.</li>
+<li>For each object that sticks out (fridge, counter, chair), cut it to its own layer.</li>
+<li>On the layer underneath, paint in what the object was covering—roughly is fine. When the camera moves, this hidden area will show.</li>
+<li>Export every layer at the painting’s full canvas size, as PNG with transparency. Keeping the full canvas keeps every layer aligned to the same camera.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Stacking your PNGs in order recreates the original painting exactly.<span class="hint">Alignment test</span></summary><div class="body"><ol><li>Open them as layers in any image editor; there should be no shift or gap.</li><li>Hide one object layer: the background beneath it should be plausibly painted, not a hole.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Only split what the camera move will reveal.<span class="hint">When there are too many objects</span></summary><div class="body"><ol><li>Decide the rough camera move first (step 8). Objects that will barely shift can stay on the background layer.</li><li>Group small clutter into one layer; you can split it in Blender later (step 6).</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=40s">0:40—what the finished set needs</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=76s">1:16—split into transparent PNGs</a>.</p>
+
+<h2 id="step-2">2. Make flats: un-skew nearly flat objects into texture sheets</h2>
+<p class="lead"><strong>Cabinet doors, papers and drawer fronts can be flat cards. Straighten them so Blender’s camera, not the drawing, supplies the perspective.</strong></p>
+<figure>
+<img src="evidence/frame_0150s.jpg" alt="Photoshop with a cabinet door being skewed with a transform box until it is a straight, flat rectangle, beside other already straightened doors." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>2:30. A cabinet door cut from the painting and skewed back into a flat front view in Photoshop.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>Flat objects are “just imported flat”. They must not keep the painting’s perspective, because Blender will angle them. Pat extracts each, skews it flat, and groups several onto one texture sheet. Awkward objects like a chair are torn apart into a “packet of flat textures” with some paint-over (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=146s">2:26</a>–<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=180s">3:00</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Straighten one door or picture frame with a perspective/skew transform.<span class="hint">Steps</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>Copy the object to a new document.</li>
+<li>Use the editor’s perspective or distort transform, dragging corners until edges that are parallel in reality are parallel on screen.</li>
+<li>Place several flats on one transparent sheet with space between them. One sheet means one image to manage in Blender.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> The flat looks like a straight-on photo of the object.<span class="hint">What good looks like</span></summary><div class="body"><ol><li>Rectangular things are rectangles; handles and knobs are not stretched.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Paint over instead of fixing distortion.<span class="hint">When the skew smears details</span></summary><div class="body"><ol><li>Pat repaints parts of chairs rather than forcing a transform; a rough paint-over at the right size reads better than a stretched original.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=110s">1:50—flat images and their limits</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=146s">2:26—straighten and make sheets</a>. Sponsor segment: 3:00–4:40.</p>
+
+<h2 id="step-3">3. Match the camera with fSpy</h2>
+<p class="lead"><strong>fSpy works out the painting’s camera from two sets of parallel lines. That camera is the one you project from.</strong></p>
+<figure>
+<img src="evidence/frame_0312s.jpg" alt="fSpy window: two vanishing points, red lines along the x direction of the counters and green lines along the y direction, with the axis gizmo placed at the floor in the middle of the kitchen." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>5:12. fSpy with two vanishing points: red pairs for x, green pairs for y, the 3D axes straight, and the origin moved down to the floor.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>Drag the painting into fSpy, place the red lines on edges running to one vanishing point and the green lines on edges to the other, keep the XYZ gizmo straight, move the origin to the floor, then save a <code>.fspy</code> file. In Blender, File › Import › fSpy creates the matched camera with the painting as its background (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=280s">4:40</a>–<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=356s">5:56</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Calibrate your painting in fSpy and import it.<span class="hint">Download, calibrate, import</span></summary><div class="body"><p class="origin">Source steps with researched links</p><ol>
+<li>Install fSpy (free, open source) from <a href="https://fspy.io/">fspy.io</a>. The latest stable release is 1.0.3 (January 2019), with Windows, macOS and Linux AppImage builds; 1.1.0 betas exist from April 2020 (<a href="https://github.com/stuffmatic/fSpy/releases">releases</a>, checked 2 December 2026).</li>
+<li>Choose two vanishing points. Put each pair of lines on long, clearly straight edges (counter tops, cabinet bottoms, floor tiles), far apart.</li>
+<li>Drag the origin to a point on the floor. Save the project.</li>
+<li>Install the importer add-on (next panel), then File › Import › fSpy (.fspy).</li></ol></div></details>
+<details class="reading-block"><summary><strong>Which importer works with my Blender?</strong><span class="hint">Version notes, checked 2 December 2026</span></summary><div class="body"><p class="origin">Docs and source observation—not tested here</p><ul>
+<li><span class="label l-source">Source</span>The creator imports a <code>.fspy</code> in <strong>Blender 5.1.1</strong> (version read from the title bar, 5:56). The video doesn’t say which importer build.</li>
+<li><span class="label l-docs">Docs</span>The official importer, <a href="https://github.com/stuffmatic/fSpy-Blender">fSpy-Blender</a>, last released 1.0.3 in July 2019 and declares Blender 2.80+. It is a legacy add-on: in Blender 4.2 and later install the zip with Edit › Preferences › Add-ons › Install from Disk. A <a href="https://blenderartists.org/t/install-fspy-on-blender-4-2-2-lts/1561632">Blender Artists thread</a> reports it working on 4.2/4.3 after a restart.</li>
+<li><span class="label l-docs">Docs</span>An independent alternative, <a href="https://superhivemarket.com/products/blenspy">Blenspy</a> (Superhive), lists Blender 3.5–5.2 support as an extension. Price not checked.</li>
+<li>Our attempt to install and exercise the official importer in Blender 4.5.9 was not run, so compatibility on 4.5 and 5.x is reported, not tested.</li></ul></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Looking through the imported camera, a cube on the floor sits on the painted floor.<span class="hint">Alignment test</span></summary><div class="body"><ol><li>Add a cube at the origin and look through the camera (Numpad 0). Its bottom edges should follow the floor tiles’ directions.</li><li>Render resolution should now match your painting’s pixel size.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Re-place the lines on longer edges, or flip the axis.<span class="hint">Tilted or upside-down cameras</span></summary><div class="body"><ol><li>Short or curved edges give a skewed camera. Use the longest straight edges you can find, spread across the image.</li><li>Users report imports arriving upside down; swap the vanishing-point axis assignment in fSpy and re-import.</li><li>For a painting with loose perspective, accept a near match and fix the remainder by moving the boxes, not the camera.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=280s">4:40—fSpy</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=330s">5:30—import into Blender</a>.</p>
+
+<h2 id="step-4">4. Block simple shapes—and leave the camera alone</h2>
+<p class="lead"><strong>Build boxes and planes where the painting’s objects and surfaces are. Keep the fSpy camera locked for the whole project.</strong></p>
+<p><span class="label l-source">Source</span>Pat splits the scene into one collection locked to the camera and another that is easier to edit, then shapes cubes to “match your geometries as much as you can” (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=356s">5:56</a>). Make geometry slightly bigger than its texture needs: with transparent textures, any overlap is invisible (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=455s">7:35</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Block the floor, two walls and one large object while looking through the camera.<span class="hint">Steps</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>Lock the fSpy camera: in the Outliner, disable selection for it, or use Object › Transform locks on location, rotation and scale.</li>
+<li>Look through the camera and add a plane for the floor, two planes for walls, and a cube for the biggest object.</li>
+<li>Scale and move each shape (not the camera) until its edges sit on the painted edges. A second 3D view from another angle helps you judge depth.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Through the camera, every box outline sits on its painted object.<span class="hint">What good looks like</span></summary><div class="body"><ol><li>From a side view, the boxes are at sensible depths: the fridge is against the wall, not floating halfway to the camera.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Move along the camera’s line of sight.<span class="hint">When a box looks right but sits at the wrong depth</span></summary><div class="body"><ol><li>Through the camera, a bigger box further away looks the same as a smaller one nearby. Fix depth from a side view first, then scale to match.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=356s">5:56—arrange cubes</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=566s">9:26—floor, walls, ceiling</a>.</p>
+
+<h2 id="step-5">5. Project each layer from the camera with an emission shader</h2>
+<p class="lead"><strong>UV › Project from View paints the layer onto the box exactly as the camera sees it. Emission means Blender adds no lighting of its own.</strong></p>
+<figure>
+<img src="evidence/frame_0398s.jpg" alt="Blender dialog 'Quick Ucupaint Node Setup' from Ucupaint 2.4.8: Type Emission, Enable Alpha checked, Use Linear Color Blending checked." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>6:38. Ucupaint 2.4.8’s quick setup: type <strong>Emission</strong>, <strong>Enable Alpha</strong> on. The painting now controls the lighting.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>In Edit Mode, select all faces, then UV › Project from View while looking through the camera. Assign the texture with Ucupaint set to Emission with alpha, open the layer’s image, and the white areas disappear. Projections look warped at first; select everything and subdivide a couple of times (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=375s">6:15</a>–<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=427s">7:07</a>).</p>
+<figure>
+<img src="evidence/frame_0437s.jpg" alt="Blender showing the fridge layer projected onto a box. The material panel lists a Mix Shader of Transparent BSDF and Emission driven by the Ucupaint layer." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>7:17. The fridge layer on its box. The material panel shows what Ucupaint built: a Mix Shader between <strong>Transparent BSDF</strong> and <strong>Emission</strong>, driven by the layer. You can build the same thing by hand.</figcaption>
+</figure>
+<details class="reading-block"><summary><strong>Try:</strong> Project one layer onto its box, with or without Ucupaint.<span class="hint">Both routes</span></summary><div class="body"><p class="origin">Source route plus our plain-node equivalent</p><ol>
+<li>Select the box, Tab into Edit Mode, A to select all, then through the camera: UV › Project from View (Bounds). The camera view must match the render frame exactly—use the camera view, not a nearby angle.</li>
+<li><strong>Ucupaint route</strong> (source): Ucupaint panel › Quick Ucupaint Node Setup › Type <em>Emission</em>, <em>Enable Alpha</em> on › add an image layer and open your PNG.</li>
+<li><strong>Plain nodes route</strong> (ours): Image Texture (your PNG) → Color into an Emission shader. Image Alpha → Factor of a Mix Shader whose top input is Transparent BSDF and bottom input is the Emission. Mix Shader → Material Output.</li>
+<li>Right-click › Subdivide two or three times if the texture bends across large faces.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Rendered from the fSpy camera, the set is indistinguishable from the painting.<span class="hint">Pixel-match test</span></summary><div class="body"><ol><li>Render one frame from the locked camera and toggle between it and the original painting. Nothing should shift.</li><li>Set Color Management › View Transform to <em>Standard</em> so Blender doesn’t restyle your painting’s colours.</li><li><span class="label l-tested">Tested</span>In our starter (below), the locked-camera render differed from the painting by 0.42 of 255 on average.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Wrong UV map, wrong view, or too few faces.<span class="hint">Three common causes</span></summary><div class="body"><ol><li><strong>Texture scrambled:</strong> a cube already has a default “UVMap”. Make your projected map the active render map (the camera icon in Object Data › UV Maps) or point the Image Texture at it with a UV Map node. Our starter hit exactly this.</li><li><strong>Slightly off:</strong> you projected from a view that wasn’t the camera. Look through the camera (Numpad 0) and project again.</li><li><strong>Bending:</strong> subdivide more; projection only stays straight across small faces.</li><li><strong>Dull or shaded:</strong> the material isn’t pure emission, or the colour transform is AgX/Filmic. Use Emission and the Standard transform.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=375s">6:15—project from view</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=392s">6:32—Ucupaint emission with alpha</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=427s">7:07—subdivide</a>.</p>
+
+<h2 id="step-6">6. Place cards, then give the focal object extra depth</h2>
+<p class="lead"><strong>Use a flat card whenever you can get away with it. Spend the saved time on the object everyone looks at.</strong></p>
+<figure>
+<img src="evidence/frame_0705s.jpg" alt="Blender with the cabinet-door texture sheet on one plane, being split into separate door objects, beside the projected kitchen." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>11:45. One sheet of cabinet doors imported as a single plane, then split into separate objects so each door can be placed and opened.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>Pat imports a whole sheet of countertop clutter as one image, splits the faces into separate objects and places each (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=637s">10:37</a>). The open drawer is a card folded once, so its side turns away (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=674s">11:14</a>). The fridge, the focal point, gets separate door and handle pieces and a hole cut into its top so the freezer has depth (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=460s">7:40</a>–<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=564s">9:24</a>). The table top needed a real extruded edge; its post could stay flat (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=704s">11:44</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Import a flats sheet as a plane and split it into objects.<span class="hint">Built-in importer</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>File › Import › Images as Planes. <span class="label l-tested">Tested</span> This importer is built into Blender 4.5.9 (operator <code>image.import_as_mesh_planes</code>); no add-on needed.</li>
+<li>In Edit Mode, cut around each flat with the Knife tool or by subdividing, select one piece’s faces, and press P › Selection to make it its own object.</li>
+<li>Position and rotate each card while looking through your moving camera (step 8), not the projection camera—cards carry their own image, so they can go anywhere.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> During your planned move, no card turns edge-on to the camera.<span class="hint">Scrub the move</span></summary><div class="body"><ol><li>A card that turns toward edge-on visibly thins and gives itself away.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Promote the card to a box, or a box to a real edge.<span class="hint">Use the decision table below</span></summary><div class="body"><ol><li>Pat did exactly this with the table: a plane failed, so he cut the curve and extruded a real edge.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=460s">7:40—the fridge</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=637s">10:37—clutter sheet</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=704s">11:44—doors, table, chairs</a>.</p>
+
+<h3 id="decide">Card, projected box, or real edge?</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Object</th><th>Use</th><th>Why</th><th>Source example</th></tr></thead>
+<tbody>
+<tr><td>Nearly flat, facing the camera (doors, posters, papers)</td><td>Flat card from a straightened sheet</td><td>Cheapest; holds for small moves</td><td>Cabinet doors, clutter (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=110s">1:50</a>)</td></tr>
+<tr><td>Flat with one visible side</td><td>Card folded once</td><td>Side turns away convincingly</td><td>Open drawer (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=674s">11:14</a>)</td></tr>
+<tr><td>Chunky, sticks out (fridge, counter, cabinets)</td><td>Projected box</td><td>Real parallax on its sides</td><td>Fridge, counters (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=427s">7:07</a>)</td></tr>
+<tr><td>Thin edge the camera passes (table top, chair seat)</td><td>Projected mesh with a real modelled edge</td><td>A plane’s missing thickness shows</td><td>Table top, chair seat (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=704s">11:44</a>)</td></tr>
+<tr><td>The focal object</td><td>Split into parts, cut holes for depth</td><td>The viewer studies it longest</td><td>Fridge door, handles, freezer (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=460s">7:40</a>)</td></tr>
+</tbody></table></div>
+<p>Rows are the creator’s decisions; the table layout is ours. His rule: “Anytime you can get away with a flat texture, it’s going to be a lot easier” (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=775s">12:55</a>).</p>
+
+<h2 id="step-7">7. Bring one element to life</h2>
+<p class="lead"><strong>A single moving element—here, a walking cat—makes the set feel alive without breaking the painted look.</strong></p>
+<figure>
+<img src="evidence/frame_0840s.jpg" alt="Moho with the black cat drawing broken into layered parts on bones, mid-walk, with a timeline at the bottom." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>14:00. The cat from the original illustration, cut into parts and warped into a simple walk in Moho.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>Pat roughs a walk from reference, then rebuilds it in Moho from the original drawing, warping parts so it “would still feel like a drawing”. Moho exports an animated GIF, which Blender imports as an image sequence. The cat walks in place, so he moves the card at a rate that makes the walk convincing (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=808s">13:28</a>–<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=885s">14:45</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Animate a short loop, export PNGs, and put them on a card.<span class="hint">Any animation tool</span></summary><div class="body"><p class="origin">Our adaptation</p><ol>
+<li>Animate a short in-place loop (8–12 drawings is plenty) in any tool listed under <a href="#your-setup">Tools and costs</a>.</li>
+<li>Export a <strong>PNG sequence with transparency</strong> rather than a GIF. GIF transparency is on or off per pixel, so soft painted edges get jagged. <span class="label l-tested">Tested</span> Blender 4.5.9 lists <code>.gif</code> as a movie format, not an image format.</li>
+<li>Images as Planes › select the first PNG, enable the image-sequence option, and set it to loop.</li>
+<li>Keyframe the card’s position so it travels at the speed its feet push. Count how far a foot moves per loop and match it.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Feet don’t slide.<span class="hint">Watch the planted foot</span></summary><div class="body"><ol><li>Scrub frame by frame: a planted foot should stay on the same floor spot until it lifts.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Change the card speed, not the drawings.<span class="hint">Sliding or moonwalking</span></summary><div class="body"><ol><li>If feet slide forward, slow the card; if they slide back, speed it up.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=795s">13:15—adding cats</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=868s">14:28—import and timing the walk</a>.</p>
+
+<h2 id="step-8">8. Move a duplicate camera, never the original</h2>
+<p class="lead"><strong>The fSpy camera is your projection. Ctrl+D a copy, make it active, and animate only the copy.</strong></p>
+<p><span class="label l-source">Source</span>“If we move the camera, all of a sudden the projection is going to be completely messed up.” Pat duplicates the camera (Ctrl+D, click away), names it, makes it the active camera, turns on Lock Camera to View, then keyframes start and end positions and tunes the move to avoid showing gaps. “The most important thing is do not move your original fSpy camera,” so you can always reproject (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=926s">15:26</a>–<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=1031s">17:11</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Make a 3-second push-in with a slight arc.<span class="hint">Steps</span></summary><div class="body"><p class="origin">Source steps; move size is our suggestion</p><ol>
+<li>Select the fSpy camera, Ctrl+D, then right-click to cancel the move so the copy stays in place. Rename it <code>MoveCam</code>.</li>
+<li>In Scene properties, set <code>MoveCam</code> as the scene camera.</li>
+<li>Sidebar (N) › View › enable <em>Lock Camera to View</em>, so navigating the viewport moves <code>MoveCam</code>.</li>
+<li>Insert a keyframe (I) at frame 1, go to frame 72, nudge the camera a small amount, insert another keyframe.</li>
+<li>Give the move an ease in and out—a constant-speed camera reads mechanical (see slow in, slow out in the <a href="../animation-principles-for-ai/guide.html">12 principles guide</a>).</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> At every frame, no unpainted surface or set edge is visible.<span class="hint">Scrub the whole move</span></summary><div class="body"><ol><li>Watch the edges of frame and the sides of boxes. White slivers, stretched streaks or the empty world mean the move went too far.</li><li>Frame 1 of <code>MoveCam</code> should still look exactly like the painting.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Shrink the move, or repaint what it reveals.<span class="hint">Two options</span></summary><div class="body"><ol><li>Shorten the move, or make it a push-in instead of an orbit; push-ins reveal less new surface.</li><li>If the revealed area matters, paint it on a new layer and project it onto that surface from a second camera placed where the moving camera ends.</li><li>If you accidentally moved the fSpy camera: Ctrl+Z, or re-import the <code>.fspy</code> and project again.</li></ol></div></details>
+<figure>
+<img src="evidence/frame_0998s.jpg" alt="Blender viewport from a camera moved too far: the projected kitchen is visible but its flat card edges, white unpainted strips and the empty world beyond the set show around the frame." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>16:38. While tuning the move: from this position you can see where cards end and unpainted areas begin. The final move stays inside the set.</figcaption>
+</figure>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=926s">15:26—don’t move the original camera</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=959s">15:59—duplicate and lock to view</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=995s">16:35—keyframe and tune</a>.</p>
+
+<h2 id="limits">Camera-move limits, shown on a toy set</h2>
+<p><span class="label l-ours">Our example</span><span class="label l-tested">Tested</span> To show why moves must stay small, our <a href="starter/README.md">starter script</a> renders a stand-in “painting” of a room corner, projects it back onto grey boxes from the same camera, then moves a duplicate camera a little and a lot.</p>
+<figure>
+<img src="starter/evidence/projection_contact.jpg" alt="Four renders: 1 the flat outlined stand-in painting; 2 the projected boxes from the locked camera, identical to it; 3 a small orbit where the boxes show convincing parallax; 4 a large orbit where the red box's colour is smeared onto the green counter behind it and the fridge side shows a stretched sliver." width="1280" height="720" loading="lazy">
+<figcaption><span class="label l-ours">Our render</span>Blender 4.5.9, Cycles CPU, 2 December 2026. Panel 2 matches panel 1 (mean difference 0.42/255). Panel 3’s small move holds. In panel 4 the red box’s paint is “cast” onto the counter behind it—the counter has no paint for the area the box hid—and the fridge’s side is a stretched strip. These are the same failures step 8 asks you to scrub for.</figcaption>
+</figure>
+<p>Rule of thumb from this test (ours, not the creator’s): a camera rotation of about 6° around the set held; 35° did not. Your limit depends on how much hidden area you painted in step 1.</p>
+
+<h2 id="your-setup">For your setup: tools and costs</h2>
+<p><strong>Recommended starting point: Blender plus fSpy, with any paint app that exports layered PNGs.</strong> All three can be free. The creator’s paid tools (Procreate, Clip Studio Paint, Photoshop, Moho) are interchangeable with the free options below.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Job</th><th>Creator used</th><th>Free alternative</th><th>Notes (checked 2 December 2026)</th></tr></thead>
+<tbody>
+<tr><td>Paint and split layers</td><td>Procreate, Clip Studio Paint, Photoshop</td><td>Krita, GIMP</td><td>Any editor that exports full-canvas PNG layers with transparency works.</td></tr>
+<tr><td>Camera match</td><td>fSpy + importer</td><td>Same (free, open source)</td><td>fSpy 1.0.3 stable (2019). Importer 1.0.3 (2019) is a legacy add-on; reported working on 4.2/4.3; creator uses some importer on Blender 5.1.1. Blenspy is a paid extension alternative listing 3.5–5.2.</td></tr>
+<tr><td>Emission + alpha material</td><td>Ucupaint</td><td>Plain nodes (step 5)</td><td><a href="https://extensions.blender.org/add-ons/ucupaint/">Ucupaint</a> is free (GPL-3.0) and installs on Blender 4.2+ via Edit › Preferences › Get Extensions. The video calls it built in; it is a separate add-on.</td></tr>
+<tr><td>Animate one element</td><td>Moho</td><td>Blender Grease Pencil, Krita, OpenToonz</td><td>Moho is Windows/macOS only: Debut 14 is $59.99 one-time on the <a href="https://moho.lostmarble.com/upgrade">vendor page</a>; Pro 14 about $399.99. Krita and OpenToonz are free and export PNG sequences; Grease Pencil keeps everything inside Blender.</td></tr>
+<tr><td>Render</td><td>Blender (5.1.1)</td><td>Blender</td><td>Emission-only scenes render fast; our 960×540 stills took about 35 seconds for four renders including setup on CPU.</td></tr>
+</tbody></table></div>
+<details><summary>Using an AI-generated background instead of a painting</summary>
+<p>This is our adaptation. The method doesn’t care where the image came from, but AI images often have inconsistent perspective, which makes fSpy’s lines disagree. Pick images with long, straight architectural edges, generate the “hidden” areas as separate inpainting passes, and expect to fix more depth by hand in step 4.</p>
+</details>
+
+<h2 id="starter">Optional companion: the projected-set starter</h2>
+<p><span class="label l-ours">Our example</span>The <a href="starter/README.md">starter folder</a> holds <code>projected_set.py</code>, a single Blender script that builds the toy set above headlessly. It doesn’t use fSpy or a real painting: it renders its own stand-in painting, so the projection camera is known exactly. It demonstrates steps 4, 5 and 8, and the camera-move limits. <span class="label l-tested">Tested</span> Ran end to end with Blender 4.5.9 LTS on Linux, 2 December 2026.</p>
+
+<h2 id="keep-handy">Keep handy</h2>
+<details><summary>Practice task: a 4-second push-in on your own painting</summary>
+<p>Take one illustration, split out two objects, match the camera, project, and render a 4-second push-in. <strong>Hint:</strong> start with the floor, back wall and one box before adding cards. <strong>It works when:</strong> frame 1 matches the painting; no frame shows a white sliver, a smeared shadow or the empty world; and the box visibly shifts against the wall.</p>
+</details>
+<details><summary>Work-time reference</summary>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>Where</th></tr></thead><tbody>
+<tr><td>Project from camera</td><td>Edit Mode › A › UV › Project from View (Bounds), while in camera view (Numpad 0)</td></tr>
+<tr><td>Fix bending</td><td>Edit Mode › right-click › Subdivide</td></tr>
+<tr><td>Import flats</td><td>File › Import › Images as Planes</td></tr>
+<tr><td>Split a sheet</td><td>Edit Mode › select faces › P › Selection</td></tr>
+<tr><td>Copy camera</td><td>Ctrl+D, right-click to cancel the move</td></tr>
+<tr><td>Fly the camera</td><td>N › View › Lock Camera to View</td></tr>
+<tr><td>Keep painting colours</td><td>Render › Color Management › View Transform: Standard</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>Sources and status of this guide</summary>
+<ul>
+<li>Source: transcript by local Whisper (YouTube captions were rate-limited) plus frames extracted at exact timestamps and visually inspected. The creator’s Blender version (5.1.1) and Ucupaint version (2.4.8) come from on-screen text.</li>
+<li>Researched: fSpy and importer releases (GitHub), Ucupaint extension listing, Blenspy listing, Moho vendor pricing—all checked 2 December 2026.</li>
+<li>Tested on this machine (Linux, Blender 4.5.9 LTS): the starter script end to end; the built-in Images as Planes operator; Blender’s GIF handling.</li>
+<li>Not tested: the fSpy app, either fSpy importer, Ucupaint, Moho, and any real painting. No reader has used this guide yet.</li>
+</ul>
+</details>
+</main>
+</body>
+</html>

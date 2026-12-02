@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a recurring 2D dialogue scene with AI · AI animation guides</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.p-src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-tool{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+.label{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid;margin-right:4px;vertical-align:1px}
+.l-src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.l-docs{background:#2c2350;border-color:#8b6bc4;color:#eadcff}
+.l-ours{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.l-untested{background:#473517;border-color:#b38840;color:#ffe6b5}
+.context{background:#14283b;border:1px solid #3a5a74;border-left:4px solid #69cfbe;border-radius:10px;padding:15px 18px;margin:18px 0}
+.ts{font-size:.8rem;color:#9fc0e6;font-family:ui-monospace,monospace}
+.step-takeaway{font-weight:600;color:#edf5ff}
+.stack{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:4px;max-width:420px}
+.stack li{background:#0e1e33;border:1px solid #345075;border-radius:6px;padding:6px 10px;font-size:.88rem;font-family:ui-monospace,monospace}
+.stack li.blur{border-left:4px solid #c8a3eb}
+.stack li.sharp{border-left:4px solid #6bd2b4}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">AI animation guide set</p>
+<ul class="suite-nav" aria-label="AI animation guide set">
+  <li><a href="guide.html" aria-current="page">G1 · 2D dialogue scenes</a></li>
+  <li><a href="../ai-animation-ready-stills/guide.html">G2 · Animation-ready stills</a></li>
+  <li><a href="../animation-principles-for-ai/guide.html">G3 · 12 principles for AI</a></li>
+  <li><a href="../blender-2-5d-projection/guide.html">G4 · 2.5D painted sets</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#glance">At a glance</a>
+  <a href="#step-1">1 · Dialogue</a>
+  <a href="#step-2">2 · Asset library</a>
+  <a href="#step-3">3 · Layered set</a>
+  <a href="#step-4">4 · Pose images</a>
+  <a href="#step-5">5 · Keyframe</a>
+  <a href="#step-6">6 · Video prompt</a>
+  <a href="#step-7">7 · Draft &amp; finish</a>
+  <a href="#where">Where to run it</a>
+  <a href="#keep-handy">Keep handy</a>
+  <a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+
+<h1>Make a recurring 2D dialogue scene with AI: the <em>Tarmac</em> method</h1>
+<p class="lead">Build your cast, props and sets once. Then, for each shot, composite the keyframe yourself and give the video model only what it needs: the keyframe, the expressions in play, the recorded line and a few clear rules. Every new scene of the series reuses the same library.</p>
+
+<div class="pills">
+  <span class="pill p-src">Source: Albert Bozesan · Curious Refuge · 26:25 · 27 Nov 2026</span>
+  <span class="pill p-tool">Seedance 2.0 video · GPT Image 2.6 stills · any layered image editor</span>
+  <span class="pill p-cost">Paid generation: budget before you start</span>
+</div>
+
+<section class="box overview" id="glance" aria-labelledby="glance-heading">
+  <h2 id="glance-heading">The whole approach at a glance</h2>
+  <p>Albert makes his adult animated sitcom <em>Tarmac</em> the way TV animation saves money: a core cast and a few sets, reused from episode to episode. AI generates the <strong>parts</strong>: turnarounds, expressions, poses and props. You <strong>place every pixel of the keyframe</strong> in an image editor. The video model then animates from that keyframe. Its prompt gives it the style rules, what each reference is for, the clean dialogue recording and the frame where each cut happens. Lens effects, music and grain are added in the edit, never by the model.</p>
+  <ul class="map">
+    <li><strong>1 · Record &amp; collect</strong>Get clean dialogue. Build turnaround, expression and prop sheets on neutral grey, with no text on them.</li>
+    <li><strong>2 · Composite</strong>Put generated poses between the layers of the set (foreground / midground / background). Blur by depth. Frame the shot.</li>
+    <li><strong>3 · Direct the model</strong>Write a style prefix, then one job for each reference, then the audio reference, then the action with frame-numbered cuts and off-screen lines.</li>
+    <li><strong>4 · Finish</strong>Draft cheaply. Upscale or regenerate only the takes you'll keep. Add grain, vignette and music in the edit.</li>
+  </ul>
+  <p style="margin-bottom:0"><strong>Result:</strong> a 10 to 12 second, two-angle dialogue shot whose characters look the same as in every other scene. In the source, a 12-second, two-angle shot <span class="ts">[24:35]</span>.</p>
+</section>
+
+<figure>
+  <img src="evidence/frame_0200s.jpg" alt="Finished Tarmac shot: a 2D-drawn colonel at his desk on a green phone, a woman in the blurred foreground with her back to camera, a semi-realistic wood-panelled office behind" width="1280" height="720" loading="lazy">
+  <figcaption><strong>The target <span class="label l-src">Source</span>, 3:20.</strong> 2D characters (on twos) over a 3D-style background. The foreground character is blurred by depth, and the poster behind the colonel stays legible. Every element in this shot came from the reusable library.</figcaption>
+</figure>
+
+<div class="start">
+  <strong>First action:</strong> Choose one recurring scene: two characters and one set. Make a folder for it, with sub-folders <code>dialogue/</code>, <code>characters/</code>, <code>expressions/</code>, <code>props/</code>, <code>set-layers/</code> and <code>keyframes/</code>. Record or generate the dialogue for one 10 to 12 second exchange first. Its length sets the shot.
+</div>
+
+<div class="caution">
+  <strong>Before you spend credits:</strong> generating images and video is paid on every host listed below, and prices change often. A 12-second 720p Seedance 2.0 clip cost roughly <strong>US$1.80</strong> at BytePlus list rates in late November 2026 (third-party figures, see <a href="#where">Where to run it</a>). Do steps 1 to 5 first. They cost little or nothing beyond still images. The image editor can be free.
+</div>
+
+<details class="context">
+  <summary><strong>Where this fits:</strong> limited animation, with AI doing the in-betweens <span class="label l-ours">Our framing</span></summary>
+  <p>TV animation has always cut costs by reusing <em>model sheets</em> (approved character drawings), <em>layouts</em> (staged backgrounds) and a small cast. Albert applies the same economics to AI <span class="ts">[01:27–02:26]</span>. The mistake to avoid is treating the video model as the artist. In this workflow it is closer to an in-betweener and lip-sync pass: it animates <em>from</em> a frame you composed. If your shots are cinematic camera moves rather than dialogue, the reference-first method in <a href="../ai-animation-ready-stills/guide.html">G2 · Animation-ready stills</a> fits better. The two share the rule "fix it in the still before you pay for video".</p>
+</details>
+
+<h2 id="step-1">1 · Record clean dialogue first <span class="ts">[03:13–03:59]</span></h2>
+<p class="step-takeaway">The recording sets the timing and the acting. Make it completely dry.</p>
+<p>Albert voices the Colonel himself. The video model follows the recording's timing, so it must have <strong>no reverb, music or sound effects</strong>, just the line. You can also generate the voice (he names ElevenLabs <span class="ts">[22:22]</span>).</p>
+<details class="reading-block check"><summary><strong>Check:</strong> One file per character per shot, dry, the same length as the shot.<span class="hint">What a good take looks like</span></summary><div class="body"><ul><li>Solo the file. You hear only the voice: no room echo, no music bed.</li><li>Its length sets the clip length. The source used 12 s of audio for a 12 s generation <span class="ts">[24:09]</span>.</li><li><span class="label l-docs">Docs</span> Third-party API documentation lists a cap of about 15 s of reference audio per Seedance 2.0 request (WaveSpeed, checked 2 Dec 2026). Keep each exchange under that.</li></ul></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> No voice actor? Give the model a voice <em>sample</em> instead of the line.<span class="hint">The source's alternative</span></summary><div class="body"><p>Without a recording, give the model an example of the voice saying <strong>different sentences with different emotions</strong>. Say in the prompt that it is a voice example, then write the actual dialogue in the action. Albert calls this "the best recipe for consistency in voice between generations" <span class="ts">[22:22–22:50]</span>.</p></div></details>
+
+<h2 id="step-2">2 · Build a reusable asset library <span class="ts">[03:59–06:10], [08:36–11:51]</span></h2>
+<p class="step-takeaway">Per character: a high-resolution turnaround, plus expression sheets for the emotions this scene needs. Per prop: a sheet. All on neutral grey, with no text.</p>
+
+<div class="cards">
+  <div class="card"><h3>Turnaround, one angle at a time</h3><p>Ask for front, side and back in one image and the model loses detail. Instead, generate <strong>each angle separately</strong>, feed the sheet you have so far back in as the reference, fix errors in the editor, and assemble a high-resolution sheet <span class="ts">[09:05–10:26]</span>.</p></div>
+  <div class="card"><h3>Expressions for this scene only</h3><p>You don't need every emotion. You need the handful this scene shows, e.g. grinning, surprised, irritated <span class="ts">[04:48–05:15]</span>. Name the characters in the prompt.</p></div>
+  <div class="card"><h3>Pupils past the camera</h3><p>AI references tend to put the pupils dead centre. In the video, characters then stare into the lens. <strong>Edit the pupils to look just past camera</strong>. Albert calls this "a lifesaver" <span class="ts">[10:26–11:23]</span>.</p></div>
+  <div class="card"><h3>Grey, plain, no labels</h3><p>Grey backgrounds for neutrality. No biographies or captions on the sheet: "completely distracting to any AI model". Keep only text that is physically on the object, like the phone's numbers <span class="ts">[11:23–11:51]</span>.</p></div>
+</div>
+
+<figure>
+  <img src="evidence/frame_0600s.jpg" alt="Magnific image generation panel showing a prompt to create a left over-the-shoulder view from a reference, with chips for 2:3, GPT 2.6, medium, Thinking Medium, Transparent background, Sunburst, 2048x3072" width="1280" height="720" loading="lazy">
+  <figcaption><strong>One extra turnaround angle <span class="label l-src">Source</span>, 10:00.</strong> The prompt on screen reads: "use @img1 as a reference image. Stick to it precisely, with the rough pencil outlines. Transparent background. Create a left side 'over the shoulder' view of the character with his back slightly rotated, the face not visible. More back than side." The settings chips read 2:3 · GPT 2.6 · medium · Thinking Medium · Transparent background · Sunburst · 2048×3072. He stresses that transparency has to be switched on in the settings, not just written in the prompt <span class="ts">[09:59]</span>.</figcaption>
+</figure>
+
+<figure>
+  <img src="evidence/frame_0330s.jpg" alt="Expression sheet of the colonel on grey: grinning, smug and wide-eyed surprised" width="1280" height="720" loading="lazy">
+  <figcaption><strong>Expression sheet <span class="label l-src">Source</span>, 5:30.</strong> Three expressions on plain grey, chosen for what this scene needs.</figcaption>
+</figure>
+
+<details class="reading-block check"><summary><strong>Check:</strong> Lay the sheet beside your original design. Same outlines, same costume details, pupils off-camera, grey background, no stray text.<span class="hint">Before it goes in the library</span></summary><div class="body"><ul><li>Zoom to 100%. Is the line quality the same as the original (e.g. rough pencil outlines)?</li><li>Look for hallucinated details. Albert's angle generation repeated the three stars on the collar, and he fixed it in Photoshop <span class="ts">[10:26]</span>.</li><li>File naming that survives a series: <code>character_angle_v001.png</code>, as on his layers (<code>Sitting phone front-left_v001</code>). <span class="label l-ours">Our suggestion</span></li></ul></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Angles drift or lose detail? Generate fewer at once and paint the fix in the still.<span class="hint">Recovery options</span></summary><div class="body"><ol><li>Generate one angle per request, with the existing sheet attached as the style reference <span class="label l-src">Source</span>.</li><li>Alternative from Simay (Flick) <span class="label l-src">Source</span>: have the video model turn the front view a quarter turn at a time, pause at each angle and save the frame, then rebuild the sheet from those frames (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=282s">JOYoetswdQY 4:42</a>).</li><li>Texture boils once it moves? Ask for "same design, much less texture" before animating. A high-resolution image isn't necessarily ready to animate (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=250s">JOYoetswdQY 4:10</a>).</li><li>A 2D character came out looking 3D? Feed in a finished 2D sheet as the style anchor and ask for a restyle (<a href="https://www.youtube.com/watch?v=Ww7nSHLCmGg&amp;t=364s">Ww7nSHLCmGg 6:04</a>).</li></ol></div></details>
+
+<h2 id="step-3">3 · Build the set in layers, plus a clean plate behind each speaker <span class="ts">[05:42–08:36]</span></h2>
+<p class="step-takeaway">Split each camera angle into foreground, midground and background so characters can sit between layers. Keep a close-up plate of anything detailed behind a head that will move.</p>
+<p>How you make the set doesn't matter. <em>Tarmac</em> uses semi-realistic 3D-style rooms built from Blender viewport renders, so the AI has real shapes to work from <span class="ts">[07:09]</span>. You can also prompt angles, as long as the room stays consistent between them. Albert split each angle into layers with AI.</p>
+<figure>
+  <img src="evidence/frame_0360s.jpg" alt="Close crop of the framed newspaper poster on the wood-panelled wall behind the colonel's chair" width="1280" height="720" loading="lazy">
+  <figcaption><strong>Clean plate behind the speaker <span class="label l-src">Source</span>, 6:00.</strong> When the Colonel moves his head, the model has to invent what's behind it. This crop of the poster goes in with every Colonel-at-desk shot, so the gag text stays readable instead of turning to gibberish <span class="ts">[05:42–06:10]</span>.</figcaption>
+</figure>
+<details class="reading-block check"><summary><strong>Check:</strong> Can you place a character <em>between</em> the desk and the chair? Does the set hold up at every angle you plan to use?<span class="hint">Set readiness</span></summary><div class="body"><ul><li>At least three layers per angle: background, midground (desk, chair) and foreground.</li><li>Background layer is at the widest framing you'll ever need. You'll crop in per shot <span class="ts">[16:09]</span>.</li><li>No fine text on the walls beyond what you've made a clean plate for. "It's too much detail. Don't make the same mistake I did" <span class="ts">[08:07]</span>.</li></ul></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Want a 3D-consistent room without modelling? Use a painted or projected set.<span class="hint">Set-building routes</span></summary><div class="body"><ul><li><a href="../blender-2-5d-projection/guide.html">G4 · 2.5D painted sets</a>: project one painting onto simple Blender geometry, then render each camera angle as layers.</li><li><a href="../claude-blender-workflow/guide.html#choose">Claude + Blender workflow, route C</a>: drawn characters as cards in a real-scale 3D room. Its renders can serve as the background and midground layers here.</li><li>Clean up an AI-generated background for animation <em>before</em> generating video. Simay's rough first video came from an uncleaned background (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=315s">JOYoetswdQY 5:15–6:19</a>).</li></ul></div></details>
+
+<h2 id="step-4">4 · Generate each pose with its references named in the prompt <span class="ts">[12:48–14:42]</span></h2>
+<p class="step-takeaway">State what each image is first. Then set the style for each element. Then describe the pose, the facing and "transparent background, no drop shadow".</p>
+<figure>
+  <img src="evidence/frame_0800s.jpg" alt="Magnific image generator with a prompt naming img3 as character reference and img2 as phone reference, followed by style and pose instructions" width="1280" height="720" loading="lazy">
+  <figcaption><strong>Pose prompt <span class="label l-src">Source</span>, 13:20.</strong> References first, style per element, then the pose. Full text is in <a href="#prompts">the prompt skeleton</a> below.</figcaption>
+</figure>
+<p>Albert generates only what the shot shows. Sara is seen from behind and blurred in the foreground, so he reuses her standing over-the-shoulder image and places it behind a chair. It reads as seated, with no new generation <span class="ts">[15:11–15:38]</span>. A leg that the model cut off gets hidden behind a prop.</p>
+<details class="reading-block check"><summary><strong>Check:</strong> Correct facing (towards the other character), the scene's expression, the prop in the right hand, and a real transparent background.<span class="hint">Accept or regenerate</span></summary><div class="body"><ul><li>Facing direction matches the shot's eyeline. He specified "facing toward frame left" <span class="ts">[13:17]</span>.</li><li>Small errors that won't survive animation can stay. He left minor "nonsense on his chest" <span class="ts">[13:44]</span>.</li><li>Mixed styles hold: the 3D phone stayed 3D while the 2D character stayed 2D <span class="ts">[14:14]</span>.</li></ul></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Style drifts, or the model blends the references together?<span class="hint">Tighten the reference roles</span></summary><div class="body"><ol><li>Restate each role: "precise expression reference", "precise character reference", "precise reference of the phone".</li><li>Remove any reference the pose doesn't need.</li><li>Not cut out? Remove the background in your editor. Albert notes that older models (Nano Banana) made this "rough" <span class="ts">[14:42]</span>.</li></ol></div></details>
+
+<h2 id="step-5">5 · Composite the keyframe yourself <span class="ts">[14:42–19:09]</span></h2>
+<p class="step-takeaway">This is the step that makes the method work. You decide composition, eyelines and depth, not the model.</p>
+<div class="contrast">
+  <div><strong>Layer stack seen at 17:30 <span class="label l-src">Source</span></strong>
+    <ul class="stack" aria-label="Photoshop layer order, top to bottom">
+      <li class="blur">Foreground_v001 · Gaussian blur 8</li>
+      <li class="blur">Default back-right_v001 (Sara) · blur ≈2.5</li>
+      <li class="sharp">Midground_v001 (desk)</li>
+      <li class="sharp">Sitting phone front-left_v001 (Colonel)</li>
+      <li class="sharp">Colonel chair_v001</li>
+      <li class="blur">Background_v003 · blur</li>
+    </ul>
+    <p style="font-size:.85rem;margin:6px 0 0">Purple edge = blurred. Teal = sharp focal plane.</p>
+  </div>
+  <figure style="margin:0">
+    <img src="evidence/frame_1050s.jpg" alt="Photoshop with the composited keyframe and the Layers panel showing Foreground, Default back-right, Midground, Sitting phone front-left, Colonel chair and Background layers with Gaussian Blur smart filters" width="1280" height="720" loading="lazy">
+    <figcaption><strong>Keyframe in Photoshop <span class="label l-src">Source</span>, 17:30.</strong> Smart-filter blur on the foreground layers. Alt-drag copies a filter to another layer <span class="ts">[17:10]</span>.</figcaption>
+  </figure>
+</div>
+<ol>
+  <li><strong>Place the characters between layers</strong>, e.g. the Colonel behind the desk midground and Sara behind the foreground chair.</li>
+  <li><strong>Cheat freely:</strong> a standing figure behind a chair reads as sitting. Cover the phone base or a cut-off leg with another layer <span class="ts">[15:38–16:09]</span>.</li>
+  <li><strong>Frame the shot</strong> by scaling all the layers together. The set is bigger than any one shot <span class="ts">[16:09–16:40]</span>.</li>
+  <li><strong>Blur by depth:</strong> foreground about 8 px, nearer-the-focus layers about 2.5 px, the speaker sharp, the background blurred <span class="ts">[16:40–18:11]</span>. Convert a layer to a smart object if the filter won't copy.</li>
+  <li><strong>Leave out lens effects.</strong> No grain, vignette or chromatic aberration in the reference: the model will move or remove them. "Grain is way too fine to be added by AI models right now." <span class="ts">[18:11–18:39]</span></li>
+</ol>
+<p>The keyframe is <strong>a representative moment, not necessarily the first frame</strong>. His Colonel keyframe shows the irritated middle of the shot <span class="ts">[04:20]</span>. Make one keyframe per camera angle.</p>
+<details class="reading-block check"><summary><strong>Check:</strong> Would you be happy if this exact image were a still from the episode?<span class="hint">Keyframe sign-off</span></summary><div class="body"><ul><li>Eyelines meet across the cut. Albert regrets that Paul "is kind of looking past camera left" <span class="ts">[04:48]</span>.</li><li>No grain, vignette or colour effects in the file you upload.</li><li>Every visible detailed element has a reference: the poster plate, the ID-card prop.</li></ul></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> No Photoshop? Any layered editor works.<span class="hint">Free editors</span></summary><div class="body"><p>"Any free option like Photopea or Affinity is just as good" <span class="ts">[06:20]</span>. <span class="label l-ours">Our additions</span> <a href="https://www.photopea.com/">Photopea</a> runs in the browser and has layers and Gaussian blur, but not Photoshop's editable smart filters, so re-apply the blur after resizing. <a href="https://www.gimp.org/">GIMP</a> and <a href="https://krita.org/">Krita</a> are free desktop options. Krita also suits painting fixes to turnarounds.</p></div></details>
+
+<h2 id="step-6">6 · Direct the video model in four blocks <span class="ts">[19:09–24:35]</span></h2>
+<p class="step-takeaway">Prefix (style and camera rules) → reference definitions → audio reference → action with frame-numbered cuts.</p>
+<div class="cards">
+  <div class="card"><h3>1 · Prefix</h3><p>Defines the animation style and the camera, and reuses unchanged across the series. "On twos" for characters, "on ones" for the 3D background, a static camera unless the move has a reason, and bans on the model's habits: <strong>no music, no dust in the air</strong> <span class="ts">[19:39–21:28]</span>.</p></div>
+  <div class="card"><h3>2 · Reference definitions</h3><p>One line per reference. Expressions matter more than turnarounds here: the keyframes already show what the characters look like. "AI can get confused" by too many references <span class="ts">[21:28–22:22]</span>.</p></div>
+  <div class="card"><h3>3 · Audio</h3><p>"@audio1 is the voice of the colonel. Stick to it precisely, using the exact timing and dialogue." Or a voice sample, as in step 1 <span class="ts">[21:55–22:50]</span>.</p></div>
+  <div class="card"><h3>4 · Action and cuts</h3><p>"At frame 0 cut to @img6…" then the acting beats and the quoted lines, then "at frame 192 cut to @img7". Let the speaker carry on <strong>off-screen</strong> over the reaction shot <span class="ts">[23:16–24:09]</span>.</p></div>
+</div>
+<div class="contrast">
+  <figure style="margin:0"><img src="evidence/frame_1350s.jpg" alt="Magnific video generator prompt: prefix ending Static Camera, NO MUSIC, No dust in the air, then img1, img5, img4 expression references, img2 ID card, img3 wall poster, audio1 voice of the colonel" width="1280" height="720" loading="lazy"><figcaption><strong>Prefix and reference definitions <span class="label l-src">Source</span>, 22:30.</strong></figcaption></figure>
+  <figure style="margin:0"><img src="evidence/frame_1460s.jpg" alt="Magnific prompt continuing: at frame 0 cut to img6, Colonel dialogue; at frame 192 cut to img7, Sara and Paul exchange an awkward questioning look" width="1280" height="720" loading="lazy"><figcaption><strong>Frame-numbered cuts <span class="label l-src">Source</span>, 24:20.</strong> Final settings: 720p, 12 s, 16:9, sound on.</figcaption></figure>
+</div>
+<p><strong>Settings in the source:</strong> Seedance 2.0 (2.5 is needed if you give a <em>video</em> reference) <span class="ts">[21:28]</span>; 720p "is plenty"; 12 s to match the audio; sound on, music off <span class="ts">[24:09]</span>. <span class="label l-ours">Our arithmetic</span> At 24 fps, frame 192 is the 8-second mark. Check your host's output frame rate before you place cuts.</p>
+<details class="reading-block check"><summary><strong>Check the generation:</strong> Lips follow the recording, the cut lands at your frame, nobody stares into the lens, and there's no music, dust or camera drift.<span class="hint">Review list</span></summary><div class="body"><ul><li>Dialogue matches the audio word for word.</li><li>Characters match the expression sheets. The keyframe expression appears when the script says it should, not from frame 0.</li><li>Background text (the poster) stays legible when heads move.</li><li>Camera static unless you asked otherwise.</li><li>For motion-quality review vocabulary (timing, arcs, twinning), see <a href="../animation-principles-for-ai/guide.html">G3 · 12 principles for AI</a>.</li></ul></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Music appears, the camera moves, or pupils lock onto the lens?<span class="hint">Targeted fixes</span></summary><div class="body"><ol><li><strong>Music:</strong> keep "NO MUSIC" in the prefix and set the host's music option off if it has one <span class="ts">[24:09]</span>.</li><li><strong>Unmotivated camera moves:</strong> "Static camera." Models "overuse it if you don't prompt against it" <span class="ts">[20:33–21:01]</span>.</li><li><strong>Floating particles:</strong> "No dust in the air" <span class="ts">[21:01]</span>.</li><li><strong>Staring into the lens:</strong> fix the pupils in the expression sheets and keyframe (step 2). Albert admits it still happens in the show <span class="ts">[10:54]</span>.</li><li><strong>Expression or identity drift:</strong> check that each reference line names the character and says what the image controls.</li></ol></div></details>
+
+<h2 id="step-7">7 · Draft cheaply, then finish in the edit</h2>
+<p class="step-takeaway">Test acting and timing at low resolution. Pay for full resolution only on takes you'll keep. Add grain, vignette and music in the edit.</p>
+<p>Albert generates straight at 720p. kaye.creatives (Higgsfield) drafts every shot in Seedance 2.5 at <strong>480p</strong>, iterates the prompt, then upscales only the winners to 1080p. Her 9-scene film cost 572.5 credits <span class="ts">(<a href="https://www.youtube.com/watch?v=Ww7nSHLCmGg&amp;t=557s">Ww7nSHLCmGg 9:17–14:24</a>)</span>. <span class="label l-ours">Our adaptation</span> For lip-synced dialogue, check mouth sync at the draft resolution before upscaling. An upscale can't fix a wrong mouth shape.</p>
+<details class="reading-block check"><summary><strong>Check:</strong> Locked takes upscaled. Effects, music and room tone added in your editor, consistently across shots.<span class="hint">Finish list</span></summary><div class="body"><ul><li>Lens effects match across every shot in the scene, because they come from your edit, not the model <span class="ts">[18:11]</span>.</li><li>Music runs continuously under the cut instead of changing per clip <span class="ts">[21:01]</span>.</li></ul></div></details>
+
+<h2 id="prompts">Prompt skeleton <span class="label l-src">Source wording</span> <span class="label l-ours">our placeholders</span></h2>
+<p>Text read from on-screen frames at 13:20, 22:30 and 24:20. Replace the <code>[bracketed]</code> parts. The <code>@img</code>/<code>@audio</code> tags are Magnific's reference chips. Other hosts use similar tags.</p>
+<div class="prompt-grid">
+  <div class="prompt-card teal">
+    <div class="prompt-head"><strong>Pose image (still)</strong><div class="prompt-meta"><span>GPT Image 2.6 · transparent on</span></div></div>
+<pre>@img1 is precise expression reference of the [Character].
+@img3 is precise character reference of the [Character].
+@img2 is precise reference of the [prop].
+
+Stick to the exact 2D style of the [character] for the character, and the 3D style of the [prop] for the [prop].
+
+Show me the [Character] in [frontal 3/4 view] [pose and action], [holding the prop in his frame right hand], with an [irritated] expression. No chair. Transparent background. No drop shadow.</pre>
+    <div class="prompt-foot"><p class="prompt-why">Roles first, style per element, then the pose.</p><button type="button" class="copy-btn">Copy prompt</button></div>
+  </div>
+  <div class="prompt-card">
+    <div class="prompt-head"><strong>Extra turnaround angle</strong><div class="prompt-meta"><span>2:3 · transparent on</span></div></div>
+<pre>use @img1 as a reference image. Stick to it precisely, with the [rough pencil outlines]. Transparent background.
+Create a [left side "over the shoulder"] view of the character with his back slightly rotated, the face not visible. More back than side.</pre>
+    <div class="prompt-foot"><p class="prompt-why">One angle per request. Feed the growing sheet back in.</p><button type="button" class="copy-btn">Copy prompt</button></div>
+  </div>
+  <div class="prompt-card violet" style="grid-column:1/-1">
+    <div class="prompt-head"><strong>Dialogue shot (video)</strong><div class="prompt-meta"><span>Seedance 2.0</span><span>720p · length = audio · sound on</span></div></div>
+<pre>high-end 2D animated series, 2D character animation on twos and background on ones, rough switches between character poses, vector character animation, fully detailed 3D backgrounds. Static Camera. NO MUSIC. No dust in the air.
+
+@img1 shows the facial expressions of [Character A].
+@img5 shows the facial expressions of [Character B].
+@img2 is reference of the [prop].
+@img3 is reference for the [wall poster in the background behind Character A].
+@audio1 is the voice of [Character A]. Stick to it precisely, using the exact timing and dialogue.
+
+at frame 0 cut to @img6. [Character A acting beat, tone, business with props]. [Character A]: "[line 1]" [reaction beat]. [action], then says: "[line 2]"
+
+at frame [192] cut to @img7. [Characters B and C reaction]. [Character A, off-screen, continuing action]. [Character A]: "[line 3]"</pre>
+    <div class="prompt-foot"><p class="prompt-why">Prefix reused across the series. One line per reference. Cuts by frame number. Off-screen dialogue over reactions.</p><button type="button" class="copy-btn">Copy prompt</button></div>
+  </div>
+</div>
+
+<h2 id="where">Where to run it, and what it costs</h2>
+<p class="step-takeaway">Recommendation: use whichever host gives you <strong>both</strong> GPT Image 2.6 (with a transparent-background toggle) and Seedance 2.0 with audio and multi-image references under one plan. That's the source's setup (Magnific). Compare by the cost of a 12 s 720p clip, not by the plan headline.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">What you get</th><th scope="col">Cost signal (dated)</th><th scope="col">Fit</th></tr></thead>
+<tbody>
+<tr><td><strong>Magnific</strong> (formerly Freepik) <span class="label l-src">Source's host</span></td><td>Image generator with GPT 2.6 and transparent output. Video generator with Seedance 2.0 / 2.5 and reference chips. Voice and lip-sync tools.</td><td><span class="label l-docs">Docs</span> No free plan. Third-party summaries quote Premium ≈ US$16/mo, Premium+ ≈ $37, Pro ≈ $90 (Aug–Oct 2026 articles). One lists Seedance 2.5 at 1,760 credits per 4 s at 720p. <a href="https://www.magnific.com/pricing">Live pricing</a></td><td>Matches every step in this guide. Check that the music toggle and frame rate are as shown.</td></tr>
+<tr><td><strong>Higgsfield</strong></td><td>Seedance 2.0 / 2.5 with low-resolution drafts and upscale. Soul image model with mood boards. GPT image.</td><td><span class="label l-docs">Docs</span> Higgsfield's own Seedance 2.5 post: 8 s clip ≈ 24 credits at 480p, 56 at 720p, 128 at 1080p. Plus plan $49/mo for 1,000 credits. Third-party tier figures conflict. <a href="https://higgsfield.ai/blog/seedance-2-5-pricing-2026">Higgsfield post</a></td><td>Good for the draft-then-upscale loop (step 7). Check that audio-reference support matches the source.</td></tr>
+<tr><td><strong>BytePlus ModelArk API</strong> (vendor) or API resellers (fal.ai and others)</td><td>Seedance 2.0 directly, billed per token. Reference-to-video with images and audio, tagged <code>@Image1</code>/<code>@Audio1</code>.</td><td><span class="label l-docs">Docs</span> Third-party conversions of BytePlus list rates (24 Nov 2026): ≈ $0.07/s at 480p, $0.15/s at 720p, $0.37/s at 1080p for Standard. Third-party docs list up to 9 images and 3 audio files (≈ 15 s audio). <a href="https://argolink.io/en/blog/seedance-2-0-api-pricing">ArgoLink comparison</a> · <a href="https://fal.ai/models/bytedance/seedance-2.0/reference-to-video">fal.ai reference-to-video</a></td><td>Cheapest per clip, and you can script it. You give up the click-to-tag UI.</td></tr>
+<tr><td><strong>Image editor</strong></td><td>Compositing (step 5)</td><td>Photopea, GIMP and Krita are free. Photoshop is a subscription.</td><td>Any editor with layers and Gaussian blur.</td></tr>
+</tbody></table></div>
+<details><summary>Why these cost figures are approximate, and how to check them</summary>
+<p>All figures were gathered by web search on 2 December 2026. None comes from a vendor price sheet we opened directly. BytePlus bills Seedance per token, and per-second figures are conversions. GPT Image 2.6 per-image costs are third-party estimates: about $0.09 for a 2048² medium-quality image by one calculator. Transparent-background support for 2.6 is shown working in the source video, but we did not find it in OpenAI's own docs. Before budgeting a series, run one shot on your chosen host and note the credits it actually used.</p>
+</details>
+
+<section class="context" aria-labelledby="your-setup">
+  <h2 id="your-setup" style="margin-top:0;border:0;padding:0">For your setup: <em>Dad, Tell Me a Story</em> <span class="label l-ours">Our application</span> <span class="label l-untested">Not tried</span></h2>
+  <p>The Act 1 cold open (Raccoon Dad, Pip and Clover bantering in the 90s living room, at most 35 s) has the same economics as <em>Tarmac</em>: a recurring cast, one recurring set, and dialogue-driven shots. A direct mapping:</p>
+  <ul>
+    <li><strong>Library:</strong> turnarounds for Dad, Pip and Clover with off-camera pupils, plus expression sheets per episode beat. Props: the 90s artifact of the episode and the CRT.</li>
+    <li><strong>Set layers:</strong> the living room from the existing Blender spike (<a href="../claude-blender-workflow/guide.html#choose">route C</a>) rendered per camera angle as background / armchair midground / foreground. Make a clean plate of the CRT screen and any wall text.</li>
+    <li><strong>Prefix:</strong> keep "NO MUSIC" in the prefix. The episode's Suno track is laid in during the edit, so it carries across the cut to the SNES act.</li>
+    <li><strong>Budget check:</strong> a 35 s cold open is about three 12 s generations per take. At the late-2026 API figures above that's roughly $5–6 per take at 720p, before retakes.</li>
+  </ul>
+</section>
+
+<details>
+  <summary>Optional practice: one 10-second, two-angle exchange</summary>
+  <p><strong>Task:</strong> two characters you own, one set, one line and one reaction. Produce the two keyframes (step 5) and the video prompt (step 6) before generating anything.</p>
+  <p><strong>Hint:</strong> write the reaction shot so the first character keeps talking off-screen.</p>
+  <p><strong>You've got it when:</strong> both keyframes would pass as episode stills; the prompt has all four blocks; the cut frame lands on a line break in the audio; and one 480p or 720p generation keeps both characters on-model.</p>
+</details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Rule</th><th scope="col">Why</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td>Dry dialogue first; clip length = audio length</td><td>Timing and acting follow the recording</td><td><span class="ts">03:13, 24:09</span></td></tr>
+<tr><td>Turnaround one angle at a time</td><td>One-shot sheets lose detail</td><td><span class="ts">09:05</span></td></tr>
+<tr><td>Pupils just past camera</td><td>Otherwise characters stare into the lens</td><td><span class="ts">10:26</span></td></tr>
+<tr><td>Grey, text-free asset sheets</td><td>Text distracts the model</td><td><span class="ts">11:23</span></td></tr>
+<tr><td>Clean plate behind moving heads</td><td>Keeps background text legible</td><td><span class="ts">05:42</span></td></tr>
+<tr><td>Composite keyframes, don't prompt them</td><td>Every pixel where you want it</td><td><span class="ts">02:26</span></td></tr>
+<tr><td>No grain, vignette or aberration in references</td><td>The model moves or drops them; add in edit</td><td><span class="ts">18:11</span></td></tr>
+<tr><td>Prefix: on twos / bg on ones / static camera / NO MUSIC / no dust</td><td>Style lock and the model's bad habits</td><td><span class="ts">19:39</span></td></tr>
+<tr><td>Fewer references; expressions over turnarounds</td><td>Too many references confuse the model</td><td><span class="ts">21:55</span></td></tr>
+<tr><td>"At frame N cut to @img"; off-screen lines</td><td>Edit inside one generation</td><td><span class="ts">23:16</span></td></tr>
+<tr><td>Draft at 480p, upscale winners</td><td>Pay full price only for keepers</td><td>Ww7nSHLCmGg <span class="ts">09:17</span></td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources and status</h2>
+<ul>
+  <li><strong>Primary:</strong> <a href="https://www.youtube.com/watch?v=dRDU8HXVzi8">How to Make Pro-Level AI Animation (Complete Guide)</a>, Curious Refuge, presented by Albert Bozesan (<em>Tarmac</em>, co-directed with Robert Sladeczek), 27 Nov 2026, 26:25. Transcript: local Whisper. Prompt text read from 1080p frames at 10:00, 13:20, 22:30 and 24:20.</li>
+  <li><strong>Supporting:</strong> <a href="https://www.youtube.com/watch?v=JOYoetswdQY">How to Make 2D AI Animation with Seedance</a> (Flick / Simay, 30 Nov 2026) for texture and background readiness. <a href="https://www.youtube.com/watch?v=Ww7nSHLCmGg">3 Steps to Master AI Animation in 2026</a> (kaye.creatives, 11 Nov 2026) for draft-then-upscale and the 2D style anchor. That video recreates a studio film's characters, so treat it as workflow evidence only.</li>
+  <li><strong>Researched (2 Dec 2026, web search; third-party unless noted):</strong> <a href="https://argolink.io/en/blog/seedance-2-0-api-pricing">ArgoLink Seedance 2.0 API pricing</a>, <a href="https://higgsfield.ai/blog/seedance-2-5-pricing-2026">Higgsfield Seedance 2.5 pricing (vendor blog)</a>, <a href="https://www.magnific.com/pricing">Magnific pricing (vendor)</a>, <a href="https://www.renderahouse.com/blog/magnific-ai-pricing">Renderahouse Magnific summary</a>, <a href="https://fal.ai/models/bytedance/seedance-2.0/reference-to-video">fal.ai Seedance 2.0 reference-to-video</a>, <a href="https://wavespeed.ai/blog/posts/seedance-2-0-complete-guide-multimodal-video-creation/">WaveSpeed Seedance 2.0 guide</a>, <a href="https://www.aipricing.guru/models/gpt-image-2-6-sunburst/">GPT Image 2.6 Sunburst pricing</a>.</li>
+  <li><strong>Source-first note:</strong> the digest breakdown <code>vb-workspace/notes/digests/2026-12-02/video_dRDU8HXVzi8.md</code> (ignored workspace), with Visual Notes from this guide's frames.</li>
+</ul>
+<p><strong>Status:</strong> ready to read and ready to try. Steps, checks, recovery and prompts are present. <span class="label l-untested">Not executed</span> No generation was run for this guide, and prices are not confirmed against a live checkout. No reader has tried it yet.</p>
+
+<nav class="suite-footer" aria-label="Guide set">
+  <a href="../ai-animation-ready-stills/guide.html">Next: G2 · Animation-ready stills →</a>
+</nav>
+</main>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pre=btn.closest('.prompt-card')?.querySelector('pre');
+    if(!pre)return;
+    navigator.clipboard?.writeText(pre.innerText).then(()=>{
+      const orig=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>{btn.textContent=orig;},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>

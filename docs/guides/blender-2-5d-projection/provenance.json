@@ -1,0 +1,141 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=G2EGrci6E6A",
+  "source_title": "How to make 2.5D Blender scenes with Projection Mapping (no AI) — Pat & Purry Draw Stuff",
+  "source_published": "2026-11-29",
+  "duration_seconds": 1067,
+  "caption_provenance": "YouTube captions rate-limited (HTTP 429); transcript by local Whisper via the CLI; not independent human listening",
+  "source_json_sha256": "1c855d7dc9ec2dd5647817317f97de618feb905e55aaad0ba9be0319d2e4ce25",
+  "transcript_json_sha256": "e9db17f9e078a67dfbefbc9115d76f7661f48a3c494dd625f57ab6729a5957be",
+  "files": [
+    {
+      "path": "evidence/frame_0078s.jpg",
+      "source_seconds": 78,
+      "bytes": 170966,
+      "sha256": "d78002d152bd6f6c9fa8fa3698d1c104acc6afc6833962f6957709487f745cf5",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: finished set from a moved camera, Blender 5.1.1 title bar"
+    },
+    {
+      "path": "evidence/frame_0085s.jpg",
+      "source_seconds": 85,
+      "bytes": 164481,
+      "sha256": "21bb7ddd4326b148e79775be60d1bacffa17383e24b34fed0c8a5337d41ad6b9",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: Clip Studio Paint layer split"
+    },
+    {
+      "path": "evidence/frame_0150s.jpg",
+      "source_seconds": 150,
+      "bytes": 66178,
+      "sha256": "5ff762134134f42ae07efd56141c877750dff053a163dd56f281e5c9523d7d42",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: Photoshop door flat being straightened"
+    },
+    {
+      "path": "evidence/frame_0312s.jpg",
+      "source_seconds": 312,
+      "bytes": 60829,
+      "sha256": "eba53e9a02e07ddb3df457abfa2091eb9e9aa26627fbf78c6dfa79e26e78771a",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: fSpy two-vanishing-point calibration"
+    },
+    {
+      "path": "evidence/frame_0398s.jpg",
+      "source_seconds": 398,
+      "bytes": 82717,
+      "sha256": "be7cba85437bdb6f444a96dab82744d002da19ef684e9fe356797ad7fc423731",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: Ucupaint 2.4.8 Quick Node Setup: Emission, Enable Alpha"
+    },
+    {
+      "path": "evidence/frame_0437s.jpg",
+      "source_seconds": 437,
+      "bytes": 99003,
+      "sha256": "2e75d58bde53a085c71bc531cbd34e550cd87f65ccb43d08a63267b839043968",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: fridge projected; Mix Shader of Transparent BSDF and Emission"
+    },
+    {
+      "path": "evidence/frame_0705s.jpg",
+      "source_seconds": 705,
+      "bytes": 110362,
+      "sha256": "1a4a1b7f276b91d3c3622292e87d002373d01de2083ef4211c08ead94a5d7e08",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: cabinet-door sheet split into objects"
+    },
+    {
+      "path": "evidence/frame_0840s.jpg",
+      "source_seconds": 840,
+      "bytes": 92460,
+      "sha256": "2c75d2d787016c579866c7aa2ab76c73011ffd0b444e737bf5d70e2a2d14a632",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: Moho cat walk"
+    },
+    {
+      "path": "evidence/frame_0998s.jpg",
+      "source_seconds": 998,
+      "bytes": 129533,
+      "sha256": "a8f773553f299904f34da74566f468a9870176c94d73665df378e7de2180c57a",
+      "role": "exact-timestamp source frame (ffmpeg on a 1080p download, scaled to 1280 wide); visually inspected: over-far camera reveals card edges and unpainted areas"
+    },
+    {
+      "path": "starter/evidence/projection_contact.jpg",
+      "bytes": 30592,
+      "sha256": "fc16699306a6aca556867a924d1695c6792df202f144142d66501649b6dd4fa7",
+      "role": "our starter's output from the 2026-12-02 run, not source evidence"
+    },
+    {
+      "path": "starter/evidence/large_move.jpg",
+      "bytes": 13025,
+      "sha256": "e4ef839c748edc215708f34af6614490d252fdbacb6072a910c1d531c118ef10",
+      "role": "our starter's output from the 2026-12-02 run, not source evidence"
+    }
+  ],
+  "researched_2026_12_02": [
+    {
+      "claim": "fSpy latest stable 1.0.3 (2019-01-02) with Win/macOS/Linux AppImage; 1.1.0-beta.3 2020-04-14",
+      "url": "https://github.com/stuffmatic/fSpy/releases"
+    },
+    {
+      "claim": "fSpy-Blender importer latest 1.0.3 (2019-07-22), bl_info blender (2,80,0), legacy add-on",
+      "url": "https://github.com/stuffmatic/fSpy-Blender"
+    },
+    {
+      "claim": "user report: importer 1.0.3 works on Blender 4.2/4.3 via Install from Disk",
+      "url": "https://blenderartists.org/t/install-fspy-on-blender-4-2-2-lts/1561632"
+    },
+    {
+      "claim": "Blenspy extension lists Blender 3.5-5.2",
+      "url": "https://superhivemarket.com/products/blenspy"
+    },
+    {
+      "claim": "Ucupaint free GPL-3.0, Get Extensions on Blender 4.2+",
+      "url": "https://extensions.blender.org/add-ons/ucupaint/"
+    },
+    {
+      "claim": "Moho Debut 14 $59.99 one-time, Windows/macOS; Pro 14 ~$399.99 (third-party listing)",
+      "url": "https://moho.lostmarble.com/upgrade"
+    }
+  ],
+  "executed_checks": [
+    {
+      "check": "starter/projected_set.py end to end",
+      "environment": "Linux, Blender 4.5.9 LTS, Cycles CPU 8 samples, 960x540, 2026-12-02",
+      "result": "4 PNGs; locked-camera render vs painting mean abs diff 0.42/255, p99 4; ~35 s wall"
+    },
+    {
+      "check": "bpy.ops.image.import_as_mesh_planes exists",
+      "environment": "Blender 4.5.9 --factory-startup",
+      "result": "True (built in)"
+    },
+    {
+      "check": ".gif in bpy.path.extensions_image / extensions_movie",
+      "environment": "Blender 4.5.9",
+      "result": "image False, movie True"
+    },
+    {
+      "check": "headless Chromium render of guide.html",
+      "environment": "Playwright chromium-headless-shell 1255, 1280x900 and 390x844, 2026-12-02",
+      "result": "no broken images, no console errors, no horizontal overflow, 30 details elements, Enter toggles a disclosure, all in-page anchors resolve, local sibling links exist"
+    }
+  ],
+  "not_executed": [
+    "fSpy app",
+    "fSpy-Blender importer install/import (attempt not run: blocked by session permission policy)",
+    "Ucupaint",
+    "Moho",
+    "real painting end to end"
+  ]
+}

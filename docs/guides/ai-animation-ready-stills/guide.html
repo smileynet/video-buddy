@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepare stills so AI animation keeps its style · Video Buddy guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}body{margin:0}
+header,main{max-width:940px;margin:auto;padding:24px}
+header{padding-bottom:0}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:20px auto 50px}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;max-width:28ch;color:#edf5ff}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.4em;padding-top:14px;border-top:3px solid #6689bc;color:#edf5ff}
+h3{color:#edf5ff;margin-bottom:.3em}
+p,li{max-width:76ch}
+a{color:#87bdff}a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+.tag{color:#a7bed9;margin:0 0 8px}
+code{background:#0b192b;color:#c5e1ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#0b192b;color:#c5e1ff;padding:14px 16px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:14px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:600;color:#bdd9ff}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #365575}
+th{color:#edf5ff}
+.lead{font-size:1.1rem;color:#d2e4ff}
+.box{border-radius:12px;padding:20px;margin:24px 0}
+.context{background:#13263e;border:1px solid #3c5a80;border-top:4px solid #8fa8d6}
+.overview{background:#162641;border:1px solid #405d86;border-top:4px solid #8eafff}
+.context h2,.overview h2{margin:0 0 12px;padding:0;border:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:#a7bed9;margin:0 0 4px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast div{background:#0f2036;border:1px solid #354e73;border-radius:10px;padding:12px}
+.contrast p{margin:.3em 0 0}
+.map{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#132038;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}.map li:nth-child(3){border-top-color:#c8a3eb}.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{padding:8px 11px;background:#20456b;border:1px solid #608bb6;border-radius:8px;font-weight:600;font-size:.9rem;color:#edf5ff}
+.flow span.gate{background:#163c39;border-color:#4fa58f}
+.flow b{color:#8fc5ff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:12px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol{margin:0;padding-left:22px}
+.reading-block .body li{margin:7px 0}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}.recovery>summary strong{color:#f0d398}
+.start{background:#1c3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:8px;padding:14px 16px}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:8px;padding:14px 16px}
+.caution strong:first-child{color:#f0d398}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#a8bdd7}
+figure{margin:18px 0;padding:14px;background:#152d48;border:1px solid #41658a;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
+.label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.l-source{background:#24466e;color:#d6e8ff}.l-docs{background:#4a3d1c;color:#f6e2b0}.l-ours{background:#3d2f57;color:#eadcff}.l-tested{background:#174a3f;color:#c9f3e5}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:560px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="tag">Video guide · method walkthrough from three sources</p>
+<nav aria-label="Guide shortcuts"><a href="#approach">The whole approach</a><a href="#step-1">The ten steps</a><a href="#your-setup">Your own setup</a><a href="#keep-handy">Keep handy</a><a href="../ai-2d-dialogue-scenes/guide.html">Dialogue-scene guide</a><a href="../animation-principles-for-ai/guide.html">12 principles guide</a></nav>
+</header>
+<main>
+<h1>Prepare stills so AI animation keeps its style—Simay’s method in ten steps</h1>
+<p>Based on three tutorials by motion designer and AI filmmaker Simay Ezer Pekcan, published on Flick’s channel:</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o"><em>How to Make AI Animation That Doesn’t Look Generic</em></a> (8:02, 2 October 2026). One shot from her award-winning <em>Happy Souls Alive</em>.</li>
+<li><a href="https://www.youtube.com/watch?v=zakFNEOPq0M"><em>Making AI Animation with a Traditional Animator’s Mindset</em></a> (9:37, 30 October 2026). Pre-production for <em>Tomris and the Ferret</em>, a chase on a night train.</li>
+<li><a href="https://www.youtube.com/watch?v=JOYoetswdQY"><em>How to Make 2D AI Animation with Seedance (Without Wasting Credits)</em></a> (13:31, 30 November 2026). Seven lessons from her unfinished <em>Between the Lines</em>.</li>
+</ul>
+<p>Prepared 2 December 2026 for someone making a short 2D film with an image model and the Seedance video model who wants every shot to look like the same film.</p>
+<p class="lead">You will learn the order in which Simay makes decisions and the rule behind it: <strong>fix problems in the still image, where a fix is cheap, before you ask the video model to move anything.</strong> You can then take one character and one set from concept to animation-ready references and plan a short sequence of shots that cut together.</p>
+
+<p class="caution"><strong>Before you plan around this:</strong> all three videos are made by and for Flick, an AI filmmaking platform, and every UI step is Flick’s. The method transfers; the buttons don’t. On Flick, Seedance needs a paid plan: the free plan and the 500-credit Casual plan can’t reach it (<a href="#your-setup">costs below</a>). Simay studies films and found images as references. Keep that kind of material for private study and don’t put copyrighted characters or costumes into work you publish.</p>
+
+<section class="box context" aria-labelledby="context-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="context-title">Reference-driven video generation</h2>
+<p>Seedance can generate video from a mix of reference images, reference videos and text. The images carry most of the look. That makes the quality of your stills the main thing you control.</p>
+<div class="contrast">
+<div><strong>Fix by re-generating the video</strong><p>Each attempt costs video credits, and the same flaw (texture that boils, a muddy background, flat light) comes back every time, because it is in the reference.</p></div>
+<div><strong>Fix the still, then generate</strong><p>An image edit costs a few credits and the fix is carried into every shot that uses that reference. “Every problem you solve in the image is one you don’t have to pay for again and again in video” (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=346s">5:46</a>).</p></div>
+</div>
+<details><summary>Compare related approaches</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Approach</th><th>The job it serves</th><th>Important distinction</th></tr></thead>
+<tbody>
+<tr><td>This guide: prepared stills and cinematic shots</td><td>Short films where shots must cut together in one hand-made style</td><td>Planning happens in images, boards and simple 3D; the video model mostly adds motion</td></tr>
+<tr><td><a href="../ai-2d-dialogue-scenes/guide.html">Composited dialogue keyframes</a> (Albert Bozesan’s <em>Tarmac</em> method)</td><td>Recurring characters talking in recurring sets</td><td>Keyframes are assembled by hand from layered assets instead of being generated; recorded dialogue drives timing</td></tr>
+<tr><td><a href="../claude-blender-workflow/guide.html">Claude Code + Blender</a></td><td>Repeatable 3D scenes and renders</td><td>Characters and sets are built from code, so they don’t drift at all, but the look is limited to what you can build</td></tr>
+<tr><td>Text-only prompting</td><td>Quick tests</td><td>“AI fills every gap with something generic” (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=206s">3:26</a>)</td></tr>
+</tbody></table></div>
+<p>This framing is ours.</p>
+</details>
+</section>
+
+<section class="box overview" id="approach" aria-labelledby="approach-title">
+<h2 id="approach-title">The whole approach at a glance</h2>
+<p>Simay follows the traditional animation pipeline—idea, design, storyboard, layout, animation—and uses AI inside each stage instead of skipping straight to a prompt (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=66s">1:06</a>). Start from <strong>one intent sentence</strong> and real-world references. <strong>Lock the style in words</strong> and reuse them. Design characters that <strong>read as silhouettes</strong>. Before animating anything, <strong>test each reference for motion</strong>: strip texture, rebuild turnarounds, clean backgrounds, grade and relight. Then <strong>board and block</strong> the shots cheaply, give every reference <strong>one job</strong> in the prompt, write <strong>only the motion the camera can see</strong>, and stitch the clips.</p>
+<figure>
+<div class="flow" role="img" aria-label="Ten steps in four groups. World: 1 intent and real references, 2 lock the style. Assets: 3 silhouette characters, 4 animation-ready test, 5 grade and relight. Plan: 6 storyboard, 7 block in 3D. Generate: 8 match references, 9 prompt the motion, 10 stitch. Steps 4 and 5 are the checks done on stills before any video is generated."><span>1 Intent</span><b aria-hidden="true">→</b><span>2 Style lock</span><b aria-hidden="true">→</b><span>3 Silhouettes</span><b aria-hidden="true">→</b><span class="gate">4 Ready-to-animate test</span><b aria-hidden="true">→</b><span class="gate">5 Grade &amp; relight</span><b aria-hidden="true">→</b><span>6 Board</span><b aria-hidden="true">→</b><span>7 Block in 3D</span><b aria-hidden="true">→</b><span>8 Match references</span><b aria-hidden="true">→</b><span>9 Prompt motion</span><b aria-hidden="true">→</b><span>10 Stitch</span></div>
+<figcaption>Our diagram of the method synthesised from the three videos. Green steps are the checks you do on stills before spending video credits.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>World (1–2)</strong>One intent, real references, a style description you paste everywhere.</li>
+<li><strong>Assets (3–5)</strong>Readable shapes, low texture, consistent sheets, matching light.</li>
+<li><strong>Plan (6–7)</strong>Cheap sketches and texture-free 3D for shots and camera moves.</li>
+<li><strong>Generate (8–10)</strong>One job per reference, motion written for the shot size, cuts hidden in the edit.</li>
+</ul>
+<p>What this is not: a guarantee. Simay’s newest film is unfinished, and each video shows the failures that led to each rule. Seedance follows references closely but not exactly; Flick’s own docs say “references guide the result; they do not guarantee an exact match”.</p>
+</section>
+
+<p class="start"><strong>Start here:</strong> write one sentence of intent for a 15-second moment from an ordinary day (“a stubborn man has to share his café table with a beetle”). Then collect five real photos of the place it happens. You need no AI tool for this.</p>
+
+<h2 id="step-1">1. Start from one intent and real references</h2>
+<p class="lead"><strong>Name what the film must pull off, then gather real photos before you open an image model.</strong></p>
+<p><span class="label l-source">Source</span>For <em>Tomris and the Ferret</em> the intent was simply “to pull off this chase scene”; every later decision had to serve it. Simay studied chase scenes “like a film student”: tempo, how shots are built, where tension comes from (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=132s">2:12</a>). <em>Between the Lines</em> grew from a real afternoon when a bug landed on her table (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=95s">1:35</a>): “you don’t need a big idea”.</p>
+<p>Real photos come before AI because “AI fills every gap with something generic”. Photos supply details a model can’t guess—the lamps, the fabrics, how a train compartment is built—and the words to ask for them (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=206s">3:26</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Write the intent sentence, then a reference board of real photos and two film scenes.<span class="hint">What to collect</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>One sentence: who, where, and the single thing the sequence must achieve.</li>
+<li>Five to ten real photos of the setting and its objects: furniture, light fittings, materials, period details.</li>
+<li>One or two film scenes with the tempo you want. Note shot sizes and how long each shot lasts.</li>
+<li>Write down the nouns the photos taught you (“brass luggage rack”, “frosted compartment glass”). You will use them in prompts.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> You can reject a shot idea because it doesn’t serve the intent.<span class="hint">What a usable intent looks like</span></summary><div class="body"><ol><li>The sentence names a single achievement, not a theme list.</li><li>Every setting your camera will see has at least one real reference.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Shrink the story to one moment.<span class="hint">When there is no idea yet</span></summary><div class="body"><ol><li>Pick a small irritation from today and someone who resists it.</li><li>Cut the film to three shots: the set-up, the reaction, the change.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=99s">1:39—five stages</a>, <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=167s">2:47—intent</a>, <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=206s">3:26—real references</a>, <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=95s">1:35—story from an ordinary day</a>.</p>
+
+<h2 id="step-2">2. Lock the style in words and reuse them everywhere</h2>
+<p class="lead"><strong>Turn the look you like into a written description and paste the identical words into every prompt that has to cut together.</strong></p>
+<p><span class="label l-source">Source</span>For <em>Happy Souls Alive</em> Simay gave Claude her references and the story context and asked it to describe the brushwork, shapes, shading and textures, then turn that into a reusable style prompt (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=62s">1:02</a>). In the later film she asks ChatGPT to analyse a finished image the same way, then “lock that description” and paste the same words into every scene (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=349s">5:49</a>). She saves the text and reuses it at the start of her video prompts too (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=94s">1:34</a>).</p>
+<p>Choose the style for the feeling, and with motion in mind. 3D styles looked “too smooth and commercial” for the eerie storybook she wanted, so she explored 2D. She kept the versions with visible dry-brush strokes, simplified shapes and minimal facial detail, and rejected one with dense wall textures because “those details might drift during animation”.</p>
+<figure>
+<img src="evidence/bf-texture-warning.jpg" alt="A gaunt, wide-eyed painted character from Happy Souls Alive leaning over a tray, with on-screen text: 'Overly detailed textures may cause pixel drift during animation'." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>1:40 in <em>AI Animation That Doesn’t Look Generic</em>. Simay’s on-screen note while choosing a style: dense detail looks good in a still but drifts once animated.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>Each tool did the job it was best at (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=206s">3:26–4:36</a>): Midjourney for tone and atmosphere, Claude to refine the idea and prompt, ChatGPT image for clean, detailed layouts. Midjourney “is not good at placing characters inside a set” or at repeatable angles.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Ask a chat model to describe your best reference image as a style block.<span class="hint">Prompt and what to keep</span></summary><div class="body"><p class="origin">Our wording of the source’s method</p>
+<pre>Here is a reference image and the story context: [one line].
+Describe its style in detail for reuse in image and video prompts:
+brushwork or line, shapes and proportions, shading, texture, light,
+colour palette. Write it as one paragraph of concrete visual terms,
+no story content, under 80 words.</pre>
+<ol><li>Edit out anything that adds fine detail you don’t want animated (dense patterns, paper grain at high strength).</li><li>Save it as a text file. Paste it unchanged at the start of every image and video prompt for this film.</li><li>If your image model has a mood board or style reference feature, put your references and your successful results in it.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Two images generated on different days look like the same film.<span class="hint">Side-by-side test</span></summary><div class="body"><ol><li>Generate a person and an object with the same style block. Put them side by side.</li><li>Line, palette and texture should match without being described again in the subject prompt.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> The look drifts between images.<span class="hint">Tighten the anchor</span></summary><div class="body"><ol><li>Attach your best existing image as a style reference as well as the text.</li><li>Remove adjectives that compete (“realistic”, “cinematic lighting”) from subject prompts.</li><li>Use the same model for all images of one film; switching models changes the look.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=62s">1:02—style prompt from Claude</a>, <a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=94s">1:34—think ahead to video, mood board</a>, <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=349s">5:49—lock the description</a>.</p>
+
+<h2 id="step-3">3. Design characters that read as silhouettes</h2>
+<p class="lead"><strong>Let shape and posture carry personality, so the character reads from far away and in low light.</strong></p>
+<p><span class="label l-source">Source</span>Simay designs like a traditional animator, starting with the silhouette: “Can I recognise them from far away?” Her two detectives are one tall and thin, one short and big; Tomris has a huge hat; the ferret is white so it never disappears in low light or against Tomris’s dark dress (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=276s">4:36</a>).</p>
+<p>For <em>Between the Lines</em> she described Tom’s personality through his body: “short, compact, square-shouldered… his face lost in shadow, except for small rectangular glasses catching the light like two pale windows… rigid posture, feet pressed together.” Because his face is hidden, emotion has to come from posture and light (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=192s">3:12</a>). She also kept him simple on purpose: an early design had wrinkles, folds, outlines and “a face full of lines” (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=159s">2:39</a>).</p>
+<figure>
+<img src="evidence/joy-style-exploration.jpg" alt="Midjourney results grid: four coat-wearing men in pencil and wash on cream paper, from detailed to simplified, then two near-solid black silhouettes with only small glowing rectangular glasses. The prompt text beside them describes a compact, square-shouldered man in his 50s, rigid posture, feet pressed together, brush ink and grey wash on textured cream paper, silhouette lighting." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>3:24 in <em>2D AI Animation with Seedance</em>. Midjourney exploration for Tom, ending in the silhouette version. Note that the prompt describes shape and posture, not facial features.</figcaption>
+</figure>
+<details class="reading-block"><summary><strong>Try:</strong> Write a character prompt with no facial detail, then test it as a black shape.<span class="hint">Prompt shape and silhouette test</span></summary><div class="body"><p class="origin">Prompt structure from the source; test is our addition</p><ol>
+<li>Describe: overall shape (tall/compact/round), shoulders, posture, how the feet stand, one distinctive accessory, then your style block.</li>
+<li>Fill the result solid black in any image editor, or ask the image model for a silhouette version.</li>
+<li>Put the silhouettes of all your characters side by side at thumbnail size.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> You can tell every character apart from their black shape alone.<span class="hint">Thumbnail test</span></summary><div class="body"><ol><li>At about 100 pixels tall, each silhouette is still identifiable.</li><li>No character depends on a facial expression to read as themselves.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Two characters look alike.<span class="hint">Push the contrast</span></summary><div class="body"><ol><li>Change one in height or width, not detail.</li><li>Give one a single large shape (a hat, a coat collar, a tail).</li><li>Use value: a white animal against a dark costume, as Simay does with the ferret.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=276s">4:36—characters that read from far away</a>, <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=192s">3:12—Tom’s prompt</a>. The <a href="../animation-principles-for-ai/guide.html">12 principles guide</a> covers the related ideas of appeal and staging in silhouette.</p>
+
+<h2 id="step-4">4. Test every reference for motion before you animate it</h2>
+<p class="lead"><strong>“A high-res image isn’t a ready one.” Check texture, turnarounds, backgrounds, continuity and props on stills first.</strong></p>
+<figure>
+<img src="evidence/joy-textured-reference.jpg" alt="Flick image viewer showing a richly textured colored-pencil drawing of Tom in a heavy dark coat walking a green bicycle with a leather satchel, on grainy cream paper. The side panel lists GPT Image 2.5, 2048 by 2048 pixels, prompt weight high, and a long structured prompt including paper grain at 20 percent opacity." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>4:01 in <em>2D AI Animation with Seedance</em>. A high-resolution reference that “looks beautiful as a still”. In animation, every pencil stroke and the paper grain has to move, and the result fell apart. The fix was the same design with much less texture.</figcaption>
+</figure>
+<h3>Texture</h3>
+<p><span class="label l-source">Source</span>The ink, grey wash and paper grain on Tom boiled in motion. She edited the image to keep the “same design, same shapes, much less texture”, and the animation came out cleaner (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=250s">4:10</a>). Her earlier film makes the same point on screen: “Overly detailed textures may cause pixel drift during animation” (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=100s">1:40</a>).</p>
+<h3>Turnarounds</h3>
+<p><span class="label l-source">Source</span>Asking for front, side and back views in one image gave angles that “never quite matched the front”. Instead she took only the front view and asked Seedance to turn him around a quarter turn at a time, paused the video at each angle, saved those frames, and built the sheet from them (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=282s">4:42–5:15</a>). For <em>Happy Souls Alive</em> she asked ChatGPT for front, side and back views of an approved design, then used that sheet as the style reference for the next character (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=130s">2:10</a>). She upscales sheets (Topaz) because they must be high quality (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=306s">5:06</a>).</p>
+<h3>Backgrounds</h3>
+<p><span class="label l-source">Source</span>A shot generated straight from her original café painting came out rough. She asked the chat to “clean up the background for animation, without losing its style”, generated again from the edited image, and got a much cleaner video (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=315s">5:15–6:19</a>).</p>
+<h3>Continuity sheets and props</h3>
+<p><span class="label l-source">Source</span>Once the ferret rides on Tomris’s shoulder, she made a sheet of the two together, which avoided a ferret on the wrong shoulder or floating in the air. When the ferret steals a watch, the costume sheet changes too: “in traditional animation, these are your model sheets” (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=310s">5:10</a>). When text couldn’t explain a costume—a garment with arrows stuck through it—she generated the garment as its own prop image, fixed it in the still, and told the video model that clothing comes from the prop image and identity from the character sheet (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=159s">2:39–3:09</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Run each reference through the five checks below before using it in video.<span class="hint">Readiness checklist</span></summary><div class="body"><p class="origin">Checklist is our arrangement of the source’s fixes</p><ol>
+<li><strong>Texture:</strong> would every mark have to move? Ask the image model for “same design, same shapes, much less texture”.</li>
+<li><strong>Turnaround:</strong> do all angles look like the same person? If not, rebuild from the front view one angle at a time (by image generation, or by a short turnaround video you pause and capture).</li>
+<li><strong>Background:</strong> generate a two-second test from the set alone. If it is rough, ask for a clean-up “for animation, without losing its style”.</li>
+<li><strong>Continuity:</strong> for any shot where characters touch or objects change hands, make a combined or updated sheet.</li>
+<li><strong>Props:</strong> anything hard to describe gets its own image, fixed in the still.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> A short, cheap test clip holds the design with no boiling texture.<span class="hint">How to test cheaply</span></summary><div class="body"><ol><li>Use the lowest resolution and shortest duration available. Simay’s beetle test frame shows Seedance 2.5 Draft at 480p for 5 seconds (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=711s">11:51</a>).</li><li>Watch at full size: lines should stay put, flat areas should stay flat, and the face, costume and props should match the sheet.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> The simplified version loses the charm of the original.<span class="hint">Keep style, drop noise</span></summary><div class="body"><ol><li>Keep the line quality and palette; remove grain, hatching inside shapes and small folds first.</li><li>Keep texture on the background but not the character, or the other way round, and test which one boils.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=231s">3:51–6:19—texture, turnaround and background fixes</a>, <a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=306s">5:06—sheet quality and continuity</a>, <a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=130s">2:10–3:09—turnaround chain and prop image</a>.</p>
+
+<h2 id="step-5">5. Grade and relight references before you generate</h2>
+<p class="lead"><strong>“Whatever colour is in your reference ends up in your video.” Match colour and light across references while they are still images.</strong></p>
+<p><span class="label l-source">Source</span>Simay adjusts exposure, contrast, saturation and temperature on every reference to match the mood of the film; fixing colour afterwards is much harder (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=517s">8:37</a>). Tom is a silhouette, so “light is everything”: if the light on him doesn’t match the scene, the shots stop feeling consistent. She turned the image into a simple 3D scene, added a spotlight from the left, checked the camera preview, saved it to the canvas, and asked the chat to take the light from that render: edit the shadows and highlights to match, keep the final Tom as the character reference, keep him a silhouette (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=563s">9:23–10:00</a>). Before, he almost blended into the wall; after, his shadow falls on the wall.</p>
+<figure>
+<img src="evidence/joy-spotlight.jpg" alt="Flick 3D Stage with a simple grey block scene. A spotlight panel shows position, rotation, round shape, intensity and diffusion sliders; the camera preview shows a lit orange block with a hard shadow. A caption reads 'move it where the light comes from'." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>9:45 in <em>2D AI Animation with Seedance</em>. A spotlight placed in Flick’s 3D Stage. The render is only a lighting guide; the chat then relights the painted image to match it.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>In the video (Flick)</th><th>For your setup</th></tr></thead>
+<tbody><tr><td>Flick adjustment sliders; 3D Stage → Add Component → spotlight → save camera export → chat edit.</td><td><span class="label l-ours">Adaptation</span>Grade in any editor (Photopea, GIMP, Krita). For relighting, block the room in Blender with grey boxes and one light, render a still from your shot angle, and give it to an image-edit model with “match the light direction, shadows and highlights of image 2; keep image 1’s style and character”. Not tested here.</td></tr></tbody></table></div>
+<details class="reading-block check"><summary><strong>Check:</strong> Lay all references for one scene side by side; light comes from the same side and the palette matches.<span class="hint">Contact sheet</span></summary><div class="body"><ol><li>Shadows fall the same way in every reference.</li><li>A silhouetted character still separates from the background.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> The relit image changes the character.<span class="hint">Protect the character</span></summary><div class="body"><ol><li>Attach the character sheet and say it is the character reference; ask to change only shadows and highlights.</li><li>Relight the background alone, then composite the character back in.</li></ol></div></details>
+
+<h2 id="step-6">6. Storyboard: the cheapest step in the film</h2>
+<p class="lead"><strong>Draw rough panels with camera and character in different colours; each panel becomes one shot in the prompt.</strong></p>
+<p><span class="label l-source">Source</span>“Redrawing a panel takes seconds. Regenerating a shot doesn’t.” Simay’s boards are quick sketches; they tell her how many shots, which angles and which references she needs. She draws <strong>camera moves in green and the character in purple</strong>, which is how she later describes each shot to the AI: what the camera does, what the character does, and when. She gives Claude the panels and notes and it writes the prompt shot by shot (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=349s">5:49–6:23</a>).</p>
+<figure>
+<img src="evidence/zak-storyboard.jpg" alt="Six rough storyboard panels for the train chase: tracking shots and static cameras, with green arrows for camera moves and purple marks for the character's movement; handwritten notes such as 'static cam, train is passing' and 'Tomris enters the frame, turns back'. A painted still of Tomris with the ferret on her shoulder is inset." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>6:15 in <em>Traditional Animator’s Mindset</em>. Quick panels: green for what the camera does, purple for what the character does, with a note under each.</figcaption>
+</figure>
+<details class="reading-block"><summary><strong>Try:</strong> Board three panels, then ask a chat model to turn them into a shot-structured prompt.<span class="hint">Board rules and prompt</span></summary><div class="body"><p class="origin">Board colours from the source; prompt wording is ours</p><ol>
+<li>Sketch stick figures. Draw camera framing and arrows in one colour, character poses and paths in another.</li>
+<li>Under each panel write: shot size, camera move, action, duration.</li>
+<li>Upload the panels and notes with: “Write one video prompt with a section per panel. For each: SHOT n — angle, camera (locked or move) and seconds; FRAMING; ACTION with timings. Start with this style block: [paste].”</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> The board lists every reference image you need.<span class="hint">Reference inventory</span></summary><div class="body"><ol><li>For each panel you can name the character sheet, set image and prop image it needs.</li><li>Anything the camera sees that has no reference is now a to-do item (see step 8).</li></ol></div></details>
+
+<h2 id="step-7">7. Block shots and camera moves in simple 3D</h2>
+<p class="lead"><strong>Use texture-free 3D to fix layout and camera paths; the painted look comes from your references, not from the 3D.</strong></p>
+<p><span class="label l-source">Source</span>For the train, Simay asked ChatGPT for a floor plan of the whole interior and a <strong>white clay 3D model</strong> of it—“it’s only for previs, so it doesn’t need any textures”—then converted it to 3D in Flick and set up cameras for exact compositions (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=455s">7:35–8:15</a>). For <em>Happy Souls Alive</em> she recreated a found layout with cubes and simple models, then had ChatGPT combine the 3D screenshot with her atmosphere image, character references and a poster to make the start frame (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=222s">3:42–4:43</a>).</p>
+<figure>
+<img src="evidence/zak-white-clay-train.jpg" alt="Flick 3D Stage showing an untextured grey model of a long train carriage interior seen from above, with coloured blocks for characters, a camera properties panel, a camera preview and a multi-track timeline below." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>8:25 in <em>Traditional Animator’s Mindset</em>. The whole train as a texture-free 3D model in Flick’s 3D Stage, with coloured blocks standing in for characters and a camera move on the timeline.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>An orbit around a character “is difficult to achieve with text alone… could take countless re-rolls”. She set a camera to <strong>Orbit</strong> around the character, adjusted duration, direction and distance, previewed it on the small timeline, recorded it, and used <em>Extract Image</em> to take the first frame. She replaced the cube placeholders in that frame with her real characters to make the start image (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=283s">4:43–5:47</a>).</p>
+<figure>
+<img src="evidence/bf-orbit-settings.jpg" alt="Flick 3D Stage camera segment properties: Move set to Orbit, Subject Human 1, Angle 360 degrees, a two-button Direction toggle, Duration 15 seconds." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>5:20 in <em>AI Animation That Doesn’t Look Generic</em>. The orbit settings: subject, angle, direction and duration. The panel shows 15 seconds here; the prompt she describes later asks for a 10-second orbit.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>In the video (Flick 3D Stage)</th><th>For your setup</th></tr></thead>
+<tbody>
+<tr><td>Convert an image to 3D, place cubes, set camera Orbit (duration, direction, extent), record the move, Extract Image for the first frame.</td><td><span class="label l-docs">Docs</span>Flick documents a <a href="https://flick.art/docs/blender-to-ai-clip">Blender to AI clip</a> route (checked 2 December 2026): animate camera and action in Blender, export the video and its first frame, restyle the first frame with an image edit (“keep the camera angle, framing, subject positions and poses unchanged”), then use Omni Reference with Seedance, the frame as an image reference and the Blender video as a video reference. The docs say Seedance reference models use image references rather than a dedicated start-frame input, so the image guides the opening look but doesn’t lock it.<br><span class="label l-ours">Adaptation</span>In Blender: grey boxes for walls and furniture, a capsule per character, an Empty at the character with the camera parented to it, and a 360° rotation keyed over 10 seconds gives a steady orbit. The <a href="../blender-2-5d-projection/guide.html">2.5D projection guide</a> and <a href="../claude-blender-workflow/guide.html">Claude + Blender workflow guide</a> cover building such sets.</td></tr>
+</tbody></table></div>
+<details class="reading-block check"><summary><strong>Check:</strong> The first frame of the 3D move and your start image share the same composition.<span class="hint">Overlay test</span></summary><div class="body"><ol><li>Overlay them at 50% opacity: horizon, character positions and frame edges line up.</li><li>The 3D video has no texture or colour you’d mind the model copying.</li></ol></div></details>
+
+<h2 id="step-8">8. Give every reference one job and name it in the prompt</h2>
+<p class="lead"><strong>Whatever the camera sees that isn’t in a reference, the model guesses—and the guess changes your style.</strong></p>
+<p><span class="label l-source">Source</span>In one train shot Simay gave no reference for the outside of the train. The style came out wrong and Tomris ran through a carriage with the lights off: “saying it in the prompt isn’t always enough” (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=421s">7:01</a>). For each new shot she adds the previous clip, a 3D render from exactly the same angle—telling Seedance what that image is—and images of every place the character interacts with, plus a description of the general action, which “really helps the character’s performance” (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=495s">8:15–8:50</a>).</p>
+<p><span class="label l-source">Source</span>For the orbit shot she explains what each reference controls: the painted image controls character design, costumes, lighting and style; “the 3D video is only for camera movement”, so she tells the model to follow only its camera path; then she describes “one smooth clockwise orbit, keeping a steady speed and the same distance from the characters for the full 10 seconds”, and the action—the tailor keeps working (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=377s">6:17</a>).</p>
+<figure>
+<img src="evidence/zak-reference-roster.jpg" alt="Seedance 2.5 Draft panel, 4:3, 480p, 8 seconds, one image and one video reference, 168 credits. The prompt's REFERENCE ROSTER reads: video1 = THE PREVIS. Camera path, camera height, lens, speed, timing and subject placement ONLY. The red block is Tomris with the ferret on her shoulder; it marks her exact position, size and screen placement in every frame. The grey geometry marks the train interiors and doorways. Copy its camera movement, speed and framing exactly. Take nothing from its look: no red block, no grey shapes, no flat 3D surfaces appear in the final image. @TOMRISHALLWAYRUN = Tomris running in the corridor: character, framing, environment and lighting reference; this image is a reference, never the opening frame." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>8:40 in <em>Traditional Animator’s Mindset</em>. A “reference roster” at the top of the prompt gives each attachment one job, and says what to take nothing from. This draft test is 480p, 8 seconds, 168 credits.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Reference</th><th>Its one job</th><th>Say in the prompt</th></tr></thead>
+<tbody>
+<tr><td>Start frame / painted still</td><td>Look: style, light, costume, composition</td><td>“Start exactly from @Image1” or “@Image1 controls the look”</td></tr>
+<tr><td>Character sheet</td><td>Identity from every angle</td><td>“Keep the character from @Image2”</td></tr>
+<tr><td>Prop image</td><td>An object or costume detail text can’t explain</td><td>“The clothing and arrows come from @Image3”</td></tr>
+<tr><td>Set or place images</td><td>Every space the camera or character reaches</td><td>“The baggage car looks like @Image4”</td></tr>
+<tr><td>3D or Blender video</td><td>Camera path and blocking only</td><td>“Follow only the camera path of @Video1”</td></tr>
+<tr><td>Previous clip</td><td>Continuity into this shot</td><td>“Continue from @Video2”</td></tr>
+</tbody></table></div>
+<p><span class="label l-docs">Docs</span>Flick’s <a href="https://flick.art/docs/omni-reference">Omni Reference</a> page gives the same rules (checked 2 December 2026): “Give each reference a clear job”, “Mention every reference in the prompt. An attached reference that the prompt never mentions may be ignored.” The dialogue-scene guide adds the opposite warning: don’t over-reference when a keyframe already carries the information (<a href="../ai-2d-dialogue-scenes/guide.html#step-6">Seedance prompt step</a>).</p>
+
+<h2 id="step-9">9. Prompt the motion: master shot, shot size, style before motion</h2>
+<p class="lead"><strong>Build shot sequences from one master image, write only what the camera can see, and lock the look before describing movement.</strong></p>
+<h3>Build a sequence from one master shot</h3>
+<p><span class="label l-source">Source</span>A master shot is “one wide image that sets up the scene, with its light, colours and style already in place”; every close-up and new angle is built from it so it stays in the same world (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=379s">6:19</a>). A ChatGPT-edited close-up of the leaf didn’t match the style, so instead she asked Seedance for a sequence: “Shot 1: start exactly from image 1… Shot 2: a top-down close-up of the leaf”, describing framing, angle and action per shot. The result was more natural and consistent than separately generated stills (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=448s">7:28–8:37</a>).</p>
+<figure>
+<img src="evidence/joy-shot-prompt.jpg" alt="Flick video panel with Seedance 2.5 Flash, 16:9, 720p, 20 seconds, three image references and one video reference, cost 640 credits. The highlighted prompt reads: SHOT 1 — HIGH ANGLE, LOCKED (0.0–5.0s). FRAMING: Exactly @Image1. Tom sits on his bicycle at a high angle, facing the lower right, the leaf lying on the pavement just beside his front wheel. ACTION: 0.0–1.0s Tom sits still… 1.0–1.5s Anticipation: he sets his raised foot firmly on the pedal. Image 1, the high-angle bicycle still, is shown beside it." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>7:48 in <em>2D AI Animation with Seedance</em>. A shot-structured Seedance prompt: heading with angle, camera and time range; framing tied to a named image; action in timed beats, including an explicit “Anticipation” beat. This 20-second, 720p generation shows a cost of 640 Flick credits.</figcaption>
+</figure>
+<h3>Match the prompt to the shot size</h3>
+<p><span class="label l-source">Source</span>In a long shot where Tom is small in frame, Simay described every detail—an envelope, a card, a small worn photograph—and wrote that the camera was absolutely locked. “Seedance tries to show everything you write”, so it ignored the locked camera and pushed in with a sudden, awkward zoom. In a long shot the audience sees “a shape, a posture, a path” (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=630s">10:30–11:01</a>).</p>
+<h3>Lock the style first, then describe motion precisely</h3>
+<p><span class="label l-source">Source</span>The hardest shot was the bug (<a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=661s">11:01–12:35</a>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Prompt asked for</th><th>What came back</th></tr></thead>
+<tbody>
+<tr><td>“Its body glides forward smoothly”</td><td>A constant-speed glide, “like it was on a conveyor belt”, legs barely moving</td></tr>
+<tr><td>“Hand-drawn walk cycle, animated on twos, locked camera”</td><td>Kept the drawn look, but the bug fidgeted in place</td></tr>
+<tr><td>“Natural movement”</td><td>Better motion, but a glossy 3D realistic insect: “when you ask for realistic motion, you often get realistic rendering too”</td></tr>
+<tr><td>Style lock + real beetle motion (below)</td><td>Walks, stops, turns, keeps going—and still looks like the film</td></tr>
+</tbody></table></div>
+<figure>
+<img src="evidence/joy-beetle-prompt.jpg" alt="Flick video viewer showing a hand-drawn sepia beetle on cream paper. The side panel lists Reference To Video, Seedance 2.5 Draft, 480p, 5 seconds, and the prompt beginning '@Image1 is the beetle: keep its exact look in every frame, a hand-drawn graphite and charcoal sepia drawing on warm cream textured paper… no glossy highlights, no 3D render, no realistic insect photography… Top-down view looking straight down, camera absolutely locked. The beetle moves the way a real beetle does'." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>11:51 in <em>2D AI Animation with Seedance</em>. The working prompt opens by locking the look, including what it must not become. It was tested with Seedance 2.5 Draft at 480p for 5 seconds.</figcaption>
+</figure>
+<details class="reading-block"><summary><strong>Try:</strong> Write a two-part motion prompt for one moving thing in your film.<span class="hint">Template from the beetle prompt</span></summary><div class="body"><p class="origin">Structure from the source; brackets are ours</p>
+<pre>@Image1 is the [subject]: keep its exact look in every frame,
+[style block]. It stays a hand-made drawing: no glossy highlights,
+no 3D render, no realistic [subject] photography.
+[Shot size / camera: e.g. Top-down view, camera absolutely locked.]
+Motion: [how the real thing moves — gait, bursts, stops, small
+secondary actions]. Each [foot/step] plants and pushes off, no
+sliding or gliding. Uneven rhythm, never a constant speed.</pre>
+<p>The source’s motion wording: “a short, quick burst with an alternating tripod gait. Then a stop, antennae twitching, a little turn, a pause, and off in a new direction.” Watch real footage of your subject and write what you see.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> The motion has stops and speed changes, and the drawing never turns photographic.<span class="hint">What to look for</span></summary><div class="body"><ol><li>No part slides at a constant speed (that reads as mechanical—the principle of slow in and slow out).</li><li>In a long shot, the camera stays where you put it.</li><li>The surface finish matches the reference in the last frame as well as the first.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Camera moves when you asked for locked, or style drifts toward realism.<span class="hint">Two fixes</span></summary><div class="body"><ol><li>Camera creeps in: delete any action detail too small to see at that shot size, or make a separate close-up shot for it.</li><li>Realism creeps in: move the style lock to the very start, add the “no glossy highlights, no 3D render, no photography” negatives, and remove words like “realistic” or “natural” from the motion description.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=379s">6:19—master shot</a>, <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=630s">10:30—shot size</a>, <a href="https://www.youtube.com/watch?v=JOYoetswdQY&amp;t=661s">11:01—the beetle</a>. The <a href="../animation-principles-for-ai/guide.html">12 principles guide</a> explains why constant speed and missing anticipation look wrong.</p>
+
+<h2 id="step-10">10. Stitch clips and hide the cuts</h2>
+<p class="lead"><strong>Generate several clips with matching camera timing and cut where something passes in front of the lens.</strong></p>
+<p><span class="label l-source">Source</span>Simay generated the orbit once per character and costume, brought the clips into her editor, and used the pillars from her 3D blocking: “I hide my cuts when a pillar completely covers the view.” Because the camera movement and timing are very similar, the transition is easy to hide, and several clips play as one continuous camera move (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=412s">6:52–7:22</a>). For the train chase she edits the results together, “keeping the parts you like” (<a href="https://www.youtube.com/watch?v=zakFNEOPq0M&amp;t=530s">8:50</a>).</p>
+<figure>
+<img src="evidence/bf-blocking-pillars.jpg" alt="Flick 3D Stage with a red block for a character, a small figure, and two tall grey pillars between them and the camera; a camera preview in the corner shows the red block partly behind a pillar." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>5:00 in <em>AI Animation That Doesn’t Look Generic</em>. Blocking with tall pillars in the camera’s path. These are the objects that later hide the cuts between clips.</figcaption>
+</figure>
+<details class="reading-block"><summary><strong>Try:</strong> Plan one hidden cut in your blocking.<span class="hint">Placing the wipe</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>In step 7, put a pillar, door frame or passing character between camera and subject at a known moment of the move.</li>
+<li>Generate the clips with the same camera reference and duration.</li>
+<li>Cut on the frame where the foreground object fills the view.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Played at full speed, you can’t spot the join.<span class="hint">Viewing test</span></summary><div class="body"><ol><li>Camera speed is the same either side of the cut.</li><li>Light and palette match across the join (step 5).</li></ol></div></details>
+
+<h2 id="your-setup">For your setup: where to run Seedance and what it costs</h2>
+<p><strong>Recommended starting point: Flick, if you want to follow the videos step by step.</strong> It hosts the image models, the 3D Stage, Seedance and an editor in one canvas, and its docs match the method. Choose another route if you already pay for a Seedance host or want API access.</p>
+<p><span class="label l-docs">Docs</span>Flick’s <a href="https://flick.art/docs/model-credit-cost">model credit costs</a> page (checked 2 December 2026) lists monthly allowances of 500 (Casual), 2,500 (Standard), 8,000 (Pro) and 24,000 (Studio) credits. <strong>Seedance isn’t available on Casual or the free plan.</strong> Per 5-second clip:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model (frame to video)</th><th>480p</th><th>720p</th><th>1080p</th><th>Clips per month on Standard at 480p / 720p</th></tr></thead>
+<tbody>
+<tr><td>Seedance 2.0</td><td>60 credits</td><td>120</td><td>270</td><td>41 / 20</td></tr>
+<tr><td>Seedance 2.5</td><td>105</td><td>240</td><td>540</td><td>23 / 10</td></tr>
+</tbody></table></div>
+<p>Images cost far less: GPT Image 2.6 is 2–40 credits by quality, Midjourney 10. That ratio is the whole argument for fixing stills first. The page also lists a per-second Seedance 2.5 rate and other variants (the videos show “Seedance 2.5 Flash” and “Seedance 2.5 Draft”); prices change, so check the Run button before generating. Flick’s <a href="https://flick.art/docs/how-credits-work">credit rules</a> say failed generations are refunded automatically, but a finished generation is charged even if you don’t like it, and every account gets 100 daily credits that don’t carry over. Plan prices in dollars are on <a href="https://flick.art/pricing">flick.art/pricing</a>, which didn’t render without JavaScript, so they are not quoted here.</p>
+<details><summary>Alternative starting points</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Route</th><th>Fit</th><th>Setup and upkeep</th><th>Cost and constraints</th><th>Choose when</th></tr></thead>
+<tbody>
+<tr><td>Flick (recommended)</td><td>Follows the videos exactly; 3D Stage and Omni Reference built in</td><td>Web app, no install</td><td>Paid plan needed for Seedance; credits as above</td><td>You want the shown workflow</td></tr>
+<tr><td><a href="https://dreamina.capcut.com/seedance/seedance-2-0-pricing">Dreamina</a> (ByteDance/CapCut’s web app)</td><td>Seedance from its maker’s consumer product</td><td>Web app; no API</td><td>Its own credit plans; not checked in detail</td><td>You want Seedance without a third-party host</td></tr>
+<tr><td><a href="https://www.byteplus.com/en/topic/578667">BytePlus ModelArk</a> API</td><td>Scripted or batch generation</td><td>Developer account, API keys, your own references pipeline</td><td>Token-based billing that varies by model, resolution and duration; third-party reports conflict, so confirm in the console</td><td>You want to automate shot lists</td></tr>
+<tr><td>Other hosts (Higgsfield, Magnific, Runway and others)</td><td>Seedance plus their own image models</td><td>Web app</td><td>Each has its own credits; one reported example: Runway Standard $15/month for 625 credits, with a 1080p 8-second Seedance 2.5 clip costing 544</td><td>You already pay for one</td></tr>
+</tbody></table></div>
+<p>Checked 2 December 2026 through web search and the providers’ pages; only Flick’s documentation was read directly. Nothing was generated for this guide. Whether a host exposes image and video references at the same time decides whether steps 7–8 work there; check that before subscribing.</p>
+</details>
+<p class="caution"><strong>Rights:</strong> Simay used a found online layout and a well-known animated film’s costume as private references (<a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o&amp;t=159s">2:39</a>). Study references are fine for working out a look. For anything you publish, generate your own characters and costumes, and read the host’s terms on commercial use and on uploading other people’s images.</p>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>When you need…</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>The rule</td><td>Fix it in the still; every fix there is paid once, not on every video take</td></tr>
+<tr><td>Style lock</td><td>One saved paragraph (line, shapes, shading, texture, light, palette) pasted unchanged into every prompt</td></tr>
+<tr><td>Ready-to-animate checks</td><td>Texture low · turnaround consistent · background clean · continuity sheet updated · hard props as their own image · light and colour matched</td></tr>
+<tr><td>Turnaround that matches</td><td>Rotate the front view a quarter turn at a time (or generate each angle separately), then build the sheet</td></tr>
+<tr><td>Board colours</td><td>Camera in green, character in purple; one panel = one shot</td></tr>
+<tr><td>Shot prompt layout</td><td><code>SHOT n — ANGLE, CAMERA (start–end s)</code> · <code>FRAMING: Exactly @Image1…</code> · <code>ACTION:</code> timed beats</td></tr>
+<tr><td>Reference roles</td><td>Still = look · sheet = identity · prop = detail · set = every place seen · 3D video = camera path only · previous clip = continuity</td></tr>
+<tr><td>Long shot</td><td>Write only shape, posture and path</td></tr>
+<tr><td>Motion prompt</td><td>Lock the look and its negatives first; then gait, stops, uneven rhythm, “no sliding or gliding”</td></tr>
+<tr><td>Cheap test</td><td>Lowest resolution, 5 seconds (Seedance 2.0 at 480p is 60 Flick credits)</td></tr>
+</tbody></table></div>
+
+<h2 id="practice">Optional: prove the method on one shot</h2>
+<p><span class="label l-ours">Our exercise</span>Take one character and one set through steps 2–5, then generate a single 5-second test at the lowest resolution. <strong>You need:</strong> an image model and access to Seedance on any host. <strong>Effort:</strong> an evening; on Flick, about 60–105 credits for the test clip plus a few image edits. <strong>Next action:</strong> write your style block (step 2).</p>
+<details><summary>Hint and what “done” looks like</summary>
+<ol><li>Generate the test twice: once from your first, textured reference and once from the simplified one. Keep the prompt identical.</li><li>Done when the simplified version shows visibly less boiling, the character matches the sheet in the last frame, and the light direction matches your set.</li><li>Not done if you had to describe the character’s look in the motion prompt to keep it—that means the reference isn’t carrying it yet.</li></ol>
+</details>
+
+<details><summary>Sources and execution details</summary>
+<ul>
+<li><strong>Source:</strong> transcripts are local Whisper transcriptions made by the Video Buddy CLI (YouTube captions were rate-limited); they are not a separate listening pass. Frames were captured by the CLI and inspected visually; the ones shown, with their hashes, are listed in <code>provenance.json</code>. OCR from the CLI was noisy, so on-screen prompt text was read from the images.</li>
+<li><strong>Docs:</strong> Flick’s model credit costs, how credits work, Omni Reference and Blender to AI clip pages, read on 2 December 2026. Other hosts’ pricing comes from web search the same day and is indicative only.</li>
+<li><strong>Adaptation:</strong> the readiness checklist, silhouette thumbnail test, Blender orbit set-up, relighting route outside Flick, prompt templates and the practice exercise are ours.</li>
+<li><strong>Not tested:</strong> no image or video was generated for this guide, no Flick account was used, and no reader has tried it yet. The method’s results are the creator’s, on her films.</li>
+<li><strong>Source notes:</strong> per-video breakdowns are in the ignored workspace under <code>vb-workspace/notes/digests/2026-12-02/</code>.</li>
+</ul>
+</details>
+</main>
+</body>
+</html>
