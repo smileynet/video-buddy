@@ -1,7 +1,7 @@
 ---
 id: "53"
 title: "Qualify a local image-to-video route for 2D keyframe-to-clip"
-status: open
+status: cancelled
 blocked_by: []
 spec: "apply-build"
 priority: low
@@ -40,3 +40,10 @@ Spike rules: prototype code and raw outputs stay out of production code; record 
 ## Out of scope
 
 Production pipeline integration; unmeasured "winner" claims; spending beyond the stated cost class without asking.
+
+## Cancellation
+
+- Reason: superseded
+- By: 61
+- Note: Moved to media-helper ticket 72 (smileynet/media-helper): the user asked on 2026-12-02 to adapt the Seedance advice to ~/code/media-helper. Guide relabelling from its result is tracked in ticket 61.
+- Date: 2026-12-02
