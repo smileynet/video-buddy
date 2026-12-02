@@ -212,3 +212,118 @@ def test_render_uses_template_from_config(tmp_path: Path) -> None:
     assert exit_code == 0
     text = (intermediate / "note_abc123def45.md").read_text(encoding="utf-8")
     assert "Obsidian wiki-link bullet list" in text
+
+
+def _ingest_with_existing_transcript(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *extra_args: str
+) -> tuple[Path, list[str], dict]:
+    workspace = tmp_path / "ingest-workspace"
+    video_id = "dQw4w9WgXcQ"
+    payload = {
+        "video_id": video_id,
+        "title": "Test Video",
+        "channel": "Test Channel",
+        "has_captions": False,
+        "captions": [],
+        "source_repos": [],
+        "fetched_at": "2026-05-17T00:00:00+00:00",
+    }
+    monkeypatch.setattr(
+        "video_buddy.cli.fetch_video",
+        lambda url, cookies_from_browser=None: payload,
+    )
+    transcribed: list[str] = []
+
+    def _fake_transcribe(args, context, source_path):
+        transcribed.append(str(source_path))
+        return [{"start": 0.0, "end": 1.0, "text": "fresh"}]
+
+    monkeypatch.setattr("video_buddy.cli._transcribe_path", _fake_transcribe)
+    transcript = workspace / "intermediates" / f"transcript_{video_id}.json"
+    transcript.parent.mkdir(parents=True)
+    transcript.write_text(
+        json.dumps([{"start": 0.0, "end": 1.0, "text": "from digest"}]),
+        encoding="utf-8",
+    )
+
+    exit_code = main(
+        [
+            "--json",
+            "ingest",
+            f"https://www.youtube.com/watch?v={video_id}",
+            "--workspace",
+            str(workspace),
+            "--no-frames",
+            *extra_args,
+        ]
+    )
+
+    assert exit_code == 0
+    return transcript, transcribed, payload
+
+
+def test_ingest_reuses_existing_transcript(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    transcript, transcribed, _ = _ingest_with_existing_transcript(tmp_path, monkeypatch)
+
+    assert transcribed == []
+    assert json.loads(transcript.read_text(encoding="utf-8"))[0]["text"] == (
+        "from digest"
+    )
+    steps = json.loads(capsys.readouterr().out)["steps"]
+    assert {
+        "verb": "transcribe",
+        "scope": "dQw4w9WgXcQ",
+        "path": str(transcript),
+        "reused": True,
+    } in steps
+
+
+def test_ingest_force_transcribe_overwrites_existing_transcript(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    transcript, transcribed, _ = _ingest_with_existing_transcript(
+        tmp_path, monkeypatch, "--force-transcribe"
+    )
+
+    assert len(transcribed) == 1
+    assert json.loads(transcript.read_text(encoding="utf-8"))[0]["text"] == "fresh"
+
+
+def test_ingest_retranscribes_unreadable_transcript(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    workspace = tmp_path / "ingest-workspace"
+    transcript = workspace / "intermediates" / "transcript_dQw4w9WgXcQ.json"
+    transcript.parent.mkdir(parents=True)
+    transcript.write_text("{truncated", encoding="utf-8")
+    monkeypatch.setattr(
+        "video_buddy.cli.fetch_video",
+        lambda url, cookies_from_browser=None: {
+            "video_id": "dQw4w9WgXcQ",
+            "title": "Test Video",
+            "has_captions": False,
+            "captions": [],
+            "source_repos": [],
+        },
+    )
+    monkeypatch.setattr(
+        "video_buddy.cli._transcribe_path",
+        lambda args, context, source_path: [{"start": 0.0, "end": 1.0, "text": "x"}],
+    )
+
+    exit_code = main(
+        [
+            "ingest",
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "--workspace",
+            str(workspace),
+            "--no-frames",
+        ]
+    )
+
+    assert exit_code == 0
+    assert json.loads(transcript.read_text(encoding="utf-8"))[0]["text"] == "x"

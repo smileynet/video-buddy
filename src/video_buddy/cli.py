@@ -201,6 +201,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Skip transcription if captions are missing.",
     )
+    ingest_parser.add_argument(
+        "--force-transcribe",
+        action="store_true",
+        help="Re-transcribe even when transcript_<id>.json already exists "
+        "(by default an existing readable transcript is reused).",
+    )
     ingest_parser.set_defaults(handler=_handle_ingest)
 
     digest_parser = subparsers.add_parser(
@@ -589,9 +595,18 @@ def _handle_ingest(args: argparse.Namespace) -> int:
     steps.append({"verb": "fetch", "scope": scope, "path": str(source_path)})
     if "video_id" in payload:
         video_id = str(payload["video_id"])
-        if not args.no_whisper:
+        transcript_path = context.workspace.transcript_json(video_id)
+        if not args.force_transcribe and _readable_transcript(transcript_path):
+            steps.append(
+                {
+                    "verb": "transcribe",
+                    "scope": video_id,
+                    "path": str(transcript_path),
+                    "reused": True,
+                }
+            )
+        elif not args.no_whisper:
             captions = _transcribe_path(args, context, source_path)
-            transcript_path = context.workspace.transcript_json(video_id)
             transcript_path.write_text(
                 json.dumps(captions, indent=2, sort_keys=True), encoding="utf-8"
             )
@@ -917,6 +932,13 @@ def _resolve_context(args: argparse.Namespace) -> ResolvedContext:
             templates=_path_or_none(getattr(args, "templates", None)),
         )
     )
+
+
+def _readable_transcript(path: Path) -> bool:
+    try:
+        return isinstance(json.loads(path.read_text(encoding="utf-8")), (list, dict))
+    except (OSError, ValueError):
+        return False
 
 
 def _fetch_to_workspace(workspace, url: str, cookies_from_browser: str | None):
