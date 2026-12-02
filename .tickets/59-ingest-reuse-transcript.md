@@ -1,7 +1,7 @@
 ---
 id: "59"
 title: "Reuse an existing transcript instead of re-transcribing on ingest"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -23,6 +23,14 @@ Found during: building the four animation guides on 2026-12-02 (`docs/guides/ai-
 
 ## Acceptance criteria
 
-- [ ] A test covers ingest with an existing transcript: no transcription call, file unchanged.
-- [ ] A force flag re-transcribes, documented in the CLI help.
-- [ ] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
+- [x] A test covers ingest with an existing transcript: no transcription call, file unchanged.
+- [x] A force flag re-transcribes, documented in the CLI help.
+- [x] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
+
+## Resolution (2026-12-02)
+
+ingest now reuses a readable transcript_<id>.json (step marked reused:true) on both normal and enrichment paths; --force-transcribe re-transcribes; an unreadable file is re-transcribed. Commit 103d762. Full suite 120 passed; pre-commit clean on cli.py and test_cli.py.
+
+### Verification
+1. ✓ ingest after digest transcribe leaves transcript_<id>.json unchanged — "Real run: uv run --frozen --with 'yt-dlp[default]>=2026.11' video-buddy --json ingest https://www.youtube.com/watch?v=G2EGrci6E6A --no-frames -> transcribe step reused:true, enrichment:true; transcript sha256 e9db17f9...57be identical before and after"
+2. ✓ tkt validate exits 0 — "tkt validate -> status pass, exit 0 (warnings only: pre-existing dangling external refs)"
