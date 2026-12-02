@@ -1,7 +1,7 @@
 ---
 id: "57"
 title: "Restore YouTube downloads by bumping the locked yt-dlp"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
