@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from video_buddy.batch_digest import (
+    _find_breakdown,
     compile_digest,
     fetch_digest_urls,
     load_urls,
@@ -103,3 +104,25 @@ def test_compile_digest_groups_summaries(tmp_path: Path) -> None:
     assert digest_path.is_file()
     assert "Chan" in digest_path.read_text(encoding="utf-8")
     assert result["missing_summaries"] == []
+
+
+def test_find_breakdown_prefers_given_day_then_searches_all_dates(
+    tmp_path: Path,
+) -> None:
+    workspace = Workspace.resolve(
+        root=tmp_path / "ws", cwd=tmp_path, xdg_cache_home=tmp_path / "cache"
+    )
+    workspace.ensure_layout()
+    digests = workspace.notes / "digests"
+    for day in ("2026-05-17", "2026-06-01"):
+        (digests / day).mkdir(parents=True)
+        (digests / day / "video_abc123def45.md").write_text("x", encoding="utf-8")
+
+    assert _find_breakdown(workspace, "2026-06-01", "abc123def45") == (
+        digests / "2026-06-01" / "video_abc123def45.md"
+    )
+    # The ingest enrichment path passes no day and must still find older digests.
+    assert _find_breakdown(workspace, "", "abc123def45") == (
+        digests / "2026-05-17" / "video_abc123def45.md"
+    )
+    assert _find_breakdown(workspace, "", "missing0000") is None
