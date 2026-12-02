@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import json
 from pathlib import Path
 import re
@@ -139,26 +140,29 @@ def extract_frames(
         if duration <= 0:
             continue
         pattern = raw_dir / f"scene_{index:04d}_%05d.jpg"
-        _run_ffmpeg(
-            [
-                _ffmpeg_bin(ffmpeg_bin),
-                "-hide_banner",
-                "-loglevel",
-                "error",
-                "-ss",
-                f"{start_time:.3f}",
-                "-t",
-                f"{duration:.3f}",
-                "-i",
-                str(video_path),
-                "-vf",
-                f"fps={round(effective_fps, 4)}",
-                "-q:v",
-                "2",
-                "-y",
-                str(pattern),
-            ]
-        )
+        # ffmpeg exits non-zero when the fps filter emits nothing (a scene
+        # shorter than one sample interval); those fall back to the midpoint.
+        with contextlib.suppress(subprocess.CalledProcessError):
+            _run_ffmpeg(
+                [
+                    _ffmpeg_bin(ffmpeg_bin),
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-ss",
+                    f"{start_time:.3f}",
+                    "-t",
+                    f"{duration:.3f}",
+                    "-i",
+                    str(video_path),
+                    "-vf",
+                    f"fps={round(effective_fps, 4)}",
+                    "-q:v",
+                    "2",
+                    "-y",
+                    str(pattern),
+                ]
+            )
         raw_frames = sorted(raw_dir.glob(f"scene_{index:04d}_*.jpg"))
         if not raw_frames:
             midpoint = start_time + duration / 2

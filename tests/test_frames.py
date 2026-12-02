@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -203,15 +204,18 @@ def test_extract_frames_spreads_candidates_across_many_scenes(
         duration = float(args[args.index("-t") + 1])
         fps = float(args[args.index("-vf") + 1].removeprefix("fps="))
         pattern = args[-1]
+        if int(duration * fps) == 0:
+            raise subprocess.CalledProcessError(234, args)
         for i in range(int(duration * fps)):
             Path(pattern % (i + 1)).write_bytes(b"jpg")
 
     monkeypatch.setattr("video_buddy.frames.capture._run_ffmpeg", fake_ffmpeg)
     monkeypatch.setattr(
         "video_buddy.frames.capture._extract_single_frame",
-        lambda video, ts, out, **_: out.write_bytes(b"jpg") or out,
+        lambda video, ts, out, **_: (out.write_bytes(b"jpg"), out)[1],
     )
     scenes = [(i * 5.0, (i + 1) * 5.0) for i in range(100)]
+    scenes.append((500.0, 500.8))
 
     frames = extract_frames(tmp_path / "v.mp4", scenes, tmp_path / "out")
 
