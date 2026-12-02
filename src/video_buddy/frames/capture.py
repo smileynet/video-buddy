@@ -125,10 +125,9 @@ def extract_frames(
     if total_duration <= 0:
         return []
 
-    effective_fps = fps
-    if len(scenes) <= 2 and total_duration > 300:
-        effective_fps = min(fps, max_candidates / total_duration)
-        effective_fps = max(1 / 60.0, effective_fps)
+    # Spread the candidate budget over the whole runtime; stopping once the
+    # budget is spent would leave later scenes of cut-heavy videos unsampled.
+    effective_fps = max(1 / 60.0, min(fps, max_candidates / total_duration))
 
     output_dir.mkdir(parents=True, exist_ok=True)
     raw_dir = output_dir / "_raw"
@@ -183,8 +182,6 @@ def extract_frames(
                 continue
             raw_frame.replace(output_path)
             extracted_frames.append(output_path)
-        if len(extracted_frames) >= max_candidates:
-            break
 
     shutil.rmtree(raw_dir, ignore_errors=True)
     extracted_frames.sort()
@@ -276,7 +273,7 @@ def select_frames(
         idx = (candidate["timestamp_ms"] - min_ts) // bucket_width_ms
         if bucket_counts.get(idx, 0) >= max_per_bucket:
             continue
-        if not candidate["should_include"] and len(selected) < max_frames // 2:
+        if not candidate["should_include"] and len(selected) >= max_frames // 2:
             continue
         selected.append(candidate)
         selected_hashes.append(str(candidate["hash"]))

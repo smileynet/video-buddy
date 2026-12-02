@@ -7,6 +7,7 @@ import pytest
 
 from video_buddy.cli import main
 from video_buddy.frames.capture import (
+    extract_frames,
     format_timestamp_human,
     parse_timestamp_ms,
     select_frames,
@@ -66,6 +67,36 @@ def test_select_frames_returns_chronological_subset(
 
     assert [frame["timestamp_ms"] for frame in selected] == [1000, 2000]
     assert all(frame["video_id"] == "abc123def45" for frame in selected)
+
+
+def test_select_frames_falls_back_to_low_detail_frames(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Soft-focus interview footage never clears the edge-density gate; it must
+    # still yield frames rather than an empty selection.
+    frames = []
+    for ts in range(1000, 9000, 1000):
+        path = tmp_path / f"frame_{ts:08d}.jpg"
+        path.write_bytes(b"jpg")
+        frames.append(path)
+    low_detail = {
+        "edge_density": 1.0,
+        "face_area_ratio": 0.0,
+        "brightness": 120.0,
+        "hash": "0" * 16,
+        "should_ocr": True,
+        "should_include": False,
+    }
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.score_frame", lambda path: low_detail
+    )
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.hash_distance", lambda left, right: 99
+    )
+
+    selected = select_frames(frames, video_id="abc123def45", max_frames=8)
+
+    assert len(selected) == 4
 
 
 def test_apply_ocr_to_metadata_off_leaves_frames_untouched() -> None:
@@ -163,3 +194,27 @@ def test_frames_command_writes_metadata(
 
     assert exit_code == 0
     assert (intermediate / "frames_abc123def45" / "frames_meta.json").is_file()
+
+
+def test_extract_frames_spreads_candidates_across_many_scenes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fake_ffmpeg(args: list[str]) -> None:
+        duration = float(args[args.index("-t") + 1])
+        fps = float(args[args.index("-vf") + 1].removeprefix("fps="))
+        pattern = args[-1]
+        for i in range(int(duration * fps)):
+            Path(pattern % (i + 1)).write_bytes(b"jpg")
+
+    monkeypatch.setattr("video_buddy.frames.capture._run_ffmpeg", fake_ffmpeg)
+    monkeypatch.setattr(
+        "video_buddy.frames.capture._extract_single_frame",
+        lambda video, ts, out, **_: out.write_bytes(b"jpg") or out,
+    )
+    scenes = [(i * 5.0, (i + 1) * 5.0) for i in range(100)]
+
+    frames = extract_frames(tmp_path / "v.mp4", scenes, tmp_path / "out")
+
+    timestamps = [parse_timestamp_ms(frame) for frame in frames]
+    assert max(timestamps) > 450_000
+    assert len(frames) <= 200
