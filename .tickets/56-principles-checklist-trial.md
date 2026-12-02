@@ -1,7 +1,7 @@
 ---
 id: "56"
 title: "Trial G3's review checklist with a fresh reader"
-status: open
+status: in_progress
 blocked_by: []
 spec: "apply-build"
 priority: medium
