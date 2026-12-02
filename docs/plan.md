@@ -34,7 +34,7 @@ Ticket **44 follow-up exploration open**: [concept-linked research and multi-sou
 | 21 | Measure guide versus note usability with a fresh task performer | open |
 | 26 | Compare ordered frames and video input for action evidence | open |
 | 27 | Qualify source acquisition and recovery before integration | open |
-| 22 | Restore CLI startup in a clean checkout by resolving the missing breakdown helper | in_progress |
+| 22 | Restore CLI startup in a clean checkout by resolving the missing breakdown helper | ✅ done |
 | 57 | Restore YouTube downloads by bumping the locked yt-dlp | open |
 | 58 | Make frame selection cover the whole video | open |
 | 59 | Reuse an existing transcript instead of re-transcribing on ingest | open |
