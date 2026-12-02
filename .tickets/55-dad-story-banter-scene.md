@@ -2,7 +2,7 @@
 id: "55"
 title: "Produce one Dad, Tell Me a Story banter scene through G4, G1 and G3"
 status: cancelled
-blocked_by: ["49", "54"]
+blocked_by: ["54"]
 spec: "apply-build"
 priority: medium
 validation_criteria:
