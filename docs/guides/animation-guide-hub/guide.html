@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here: AI 2D animation guides · Video Buddy</title>
+<style>
+
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.map{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.flow-text{font-size:.86rem;color:#b8cee6}
+.status td:first-child{white-space:nowrap}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">AI 2D animation guides</p>
+<ul class="suite-nav" aria-label="AI 2D animation guides">
+<li><a href="../animation-guide-hub/guide.html" aria-current="page">Start · Guide map</a></li>
+<li><a href="../ai-2d-dialogue-scenes/guide.html">G1 · Dialogue scenes</a></li>
+<li><a href="../ai-animation-ready-stills/guide.html">G2 · Animation-ready stills</a></li>
+<li><a href="../animation-principles-for-ai/guide.html">G3 · 12 principles for AI</a></li>
+<li><a href="../blender-2-5d-projection/guide.html">G4 · 2.5D painted sets</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#glance">At a glance</a>
+<a href="#choose">Choose a guide</a>
+<a href="#connect">How they fit together</a>
+<a href="#status">What has been tested</a>
+<a href="#routes">Where to run it</a>
+<a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+<h1>Make 2D animation with AI that keeps its style: start here</h1>
+<p class="lead">Four guides, built from eight videos, cover a small 2D animation workflow. They cover building a set, preparing images that survive motion, making a dialogue scene, and judging the result with the 12 principles of animation.</p>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>The creators in these videos agree on one rule: <strong>fix problems in the still images, not in the video.</strong> Prepare characters, expressions, props and sets so they're ready to animate before you generate anything. Give each reference one job. Use animation vocabulary to describe motion, then judge each clip as an animator would.</p>
+<ul class="map">
+<li><strong>1 · Build the world</strong>Paint a set and move a camera through it (G4), or block shots in 3D (G2).</li>
+<li><strong>2 · Prepare stills</strong>Simplify textures, build turnarounds, grade and relight references, and lock the style (G2).</li>
+<li><strong>3 · Make the scene</strong>Composite keyframes from a reusable asset library, then prompt the dialogue shot (G1).</li>
+<li><strong>4 · Review the motion</strong>Check timing, spacing, staging and appeal, and know what to change (G3).</li>
+</ul>
+</section>
+
+<div class="start"><strong>First action:</strong> pick the row below that matches what you're trying to make, open that guide, and do its first step. Each guide stands alone. You don't need to read them in order.</div>
+
+<div class="caution"><strong>Before you spend credits:</strong> every claim in G1–G3 about what a video model will do is the creator's. We haven't measured any of them yet; see <a href="#status">What has been tested</a>. Study copyrighted films and characters privately for reference, but don't recreate them in work you publish.</div>
+
+<h2 id="choose">1 · Choose a guide by what you're making</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">You want to…</th><th scope="col">Open</th><th scope="col">You'll come away with</th></tr></thead>
+<tbody>
+<tr><td>Make a recurring show where the same characters talk in the same rooms</td><td><a href="../ai-2d-dialogue-scenes/guide.html">G1 · Dialogue scenes</a></td><td>An asset library, a keyframe composited by hand for each camera angle, and a structured prompt for a two-angle dialogue shot (Albert Bozesan's <em>Tarmac</em> method).</td></tr>
+<tr><td>Stop your style drifting or turning generic once things move</td><td><a href="../ai-animation-ready-stills/guide.html">G2 · Animation-ready stills</a></td><td>A ten-step path from intent to shot: style lock, characters designed around their silhouette, a test of whether the art is ready to animate, shots planned from one master shot, 3D camera paths, and motion prompts (Simay's method).</td></tr>
+<tr><td>Explain why a clip feels wrong, and fix it</td><td><a href="../animation-principles-for-ai/guide.html">G3 · 12 principles for AI</a></td><td>Each principle, how AI clips typically break it, a prompt or edit fix, and a review checklist (Alan Becker, StudioBinder).</td></tr>
+<tr><td>Turn a painting into a set with real depth, without AI</td><td><a href="../blender-2-5d-projection/guide.html">G4 · 2.5D painted sets</a></td><td>A Blender scene projected from your painting with a small camera move, plus a starter script that has been run (Pat &amp; Purry).</td></tr>
+</tbody></table></div>
+
+<h2 id="connect">2 · How they fit together</h2>
+<figure>
+<svg viewBox="0 0 900 210" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">How the four guides connect</title>
+<desc id="flow-desc">G4 provides a painted set. G2 makes stills ready to animate. Both feed G1, which composites keyframes and generates the dialogue shot. G3 reviews the result and sends fixes back to G1 and G2.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#edf5ff">
+<rect x="10" y="20" width="200" height="64" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/><text x="110" y="47" text-anchor="middle" font-weight="700">G4 · Painted set</text><text x="110" y="68" text-anchor="middle" font-size="12" fill="#b8cee6">layers, camera, depth</text>
+<rect x="10" y="124" width="200" height="64" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="110" y="151" text-anchor="middle" font-weight="700">G2 · Ready stills</text><text x="110" y="172" text-anchor="middle" font-size="12" fill="#b8cee6">style lock, sheets, light</text>
+<rect x="340" y="72" width="220" height="64" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="450" y="99" text-anchor="middle" font-weight="700">G1 · Dialogue scene</text><text x="450" y="120" text-anchor="middle" font-size="12" fill="#b8cee6">keyframes → video prompt</text>
+<rect x="680" y="72" width="210" height="64" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="785" y="99" text-anchor="middle" font-weight="700">G3 · Review motion</text><text x="785" y="120" text-anchor="middle" font-size="12" fill="#b8cee6">12-principle checklist</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M210 52 L336 92"/><path d="M210 156 L336 116"/><path d="M560 104 L676 104"/>
+<path d="M785 136 C785 200 450 200 450 140" stroke-dasharray="6 5"/>
+</g>
+<text x="620" y="196" font-family="system-ui,sans-serif" font-size="12" fill="#b8cee6" text-anchor="middle">fixes go back to the prompt or the stills</text>
+</svg>
+<figcaption><strong>Our diagram.</strong> The guides don't have to be used in sequence. G4's foreground, midground and background split is the same layer split G1 composites keyframes from. G3's checklist applies to clips from either route.</figcaption>
+</figure>
+
+<h2 id="status">3 · What has been tested</h2>
+<p>Each guide labels its claims: <span class="lbl source">Source</span> means the video shows it, <span class="lbl">Docs</span> means a researched page, and <span class="lbl tested">Tested</span> means we ran it under stated conditions. As of 2 December 2026:</p>
+<div class="table-wrap"><table class="status">
+<thead><tr><th scope="col">Guide</th><th scope="col">Tested so far</th><th scope="col">Still open</th></tr></thead>
+<tbody>
+<tr><td>G1</td><td>Prompt wording read from on-screen frames; costs researched</td><td><span class="lbl open">open</span> No generation run; prices from third-party sources</td></tr>
+<tr><td>G2</td><td>Flick credit costs from Flick's docs; frames inspected</td><td><span class="lbl open">open</span> No generation run</td></tr>
+<tr><td>G3</td><td><span class="lbl tested">Tested</span> The guide's two FFmpeg review commands, on a 4-second excerpt</td><td><span class="lbl open">open</span> Its "our application" fixes haven't been tried on a video model</td></tr>
+<tr><td>G4</td><td><span class="lbl tested">Tested</span> Starter scene on Blender 4.5.9: a 6° orbit held, a 35° orbit smeared</td><td><span class="lbl open">open</span> The real fSpy importer, Ucupaint, and a real painting</td></tr>
+</tbody></table></div>
+<details class="reading-block"><summary><strong>Where the experiments are tracked</strong><span class="hint">Tickets that will turn creator claims into measured results</span></summary><div class="body">
+<ul>
+<li><strong>Video-generation claims</strong> are tested through media-helper (<code>mh flows video</code>, <code>mh image gen</code>, and its deterministic routes) in media-helper tickets 66–74. They cover holds on twos, motion rhythm, reference roles, texture readiness, turnaround methods, preview tiers, a local image-to-video model, a <em>Dad, Tell Me a Story</em> banter scene, and carrying the findings into media-helper's skills.</li>
+<li><strong>In video-buddy:</strong> ticket 54 runs G4 with the real tools, 56 tries G3's checklist on a fresh reader, and 61 relabels each guide's claims once media-helper results land.</li>
+</ul></div></details>
+
+<h2 id="routes">4 · Where to run it</h2>
+<div class="cards">
+<div class="card"><h3>Hosted, as in the videos</h3><p>Seedance through Flick, Magnific or Higgsfield, with image models (Midjourney, GPT image 2.6). G1 and G2 each have a dated cost table. Prices change often, so check them before you spend.</p></div>
+<div class="card"><h3>Your media-helper toolkit</h3><p><code>mh flows video</code> runs Seedance and Veo through ElevenLabs, with a dry run first. <code>mh image gen</code> generates stills, and <code>mh character</code>, viseme lip-sync and <code>mh video</code> cover a deterministic route. Which route to recommend depends on the spikes above.</p></div>
+<div class="card"><h3>Local, no generation</h3><p>G4's Blender projection, plus free editors (Photopea, GIMP, Krita) for compositing keyframes as G1 does.</p></div>
+<div class="card"><h3>Local video model</h3><p>Not qualified yet. media-helper ticket 72 tests an open image-to-video model on the shared GPU.</p></div>
+</div>
+
+<h2 id="sources">5 · Sources</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Used in</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=dRDU8HXVzi8">How to Make Pro-Level AI Animation (Complete Guide)</a></td><td>Curious Refuge</td><td>G1 (main), G3</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=JOYoetswdQY">How to Make 2D AI Animation with Seedance</a></td><td>Flick</td><td>G2, G1, G3</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=Bf_ZGWc5l1o">How to Make AI Animation That Doesn't Look Generic</a></td><td>Flick</td><td>G2</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=zakFNEOPq0M">Making AI Animation with a Traditional Animator's Mindset</a></td><td>Flick</td><td>G2, G3</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=Ww7nSHLCmGg">3 Steps to Master AI Animation in 2026</a></td><td>kaye.creatives</td><td>G1 (draft then upscale only)</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=uDqjIdI4bF4">12 Principles of Animation (Official Full Series)</a></td><td>AlanBeckerTutorials</td><td>G3 (main)</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=tYc1yUt0IeA">The 12 Principles of Animation Explained</a></td><td>StudioBinder</td><td>G3</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=G2EGrci6E6A">How to make 2.5D Blender scenes with Projection Mapping</a></td><td>Pat &amp; Purry Draw Stuff</td><td>G4 (main)</td></tr>
+</tbody></table></div>
+<p>No guide was built from the kaye.creatives video alone. Its useful parts (draft cheaply, then upscale only the winners; anchor the 2D style) are folded into G1 and G2, and the rest recreates a studio film. Related guides: <a href="../claude-blender-workflow/guide.html">Claude Code + Blender workflow</a> (2D cards in a 3D room) and <a href="../blender-ai-addons/guide.html">Blender AI add-ons</a>.</p>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../ai-2d-dialogue-scenes/guide.html">Start with G1 · Dialogue scenes →</a>
+<a href="../animation-principles-for-ai/guide.html">Or G3 · 12 principles →</a>
+</nav>
+</main>
+</body>
+</html>

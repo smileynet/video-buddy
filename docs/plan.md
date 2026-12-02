@@ -1,6 +1,10 @@
 # Work plan
 
-Ticket state projection, updated 2026-10-28. Ticket files are the detailed execution record.
+Ticket state projection, updated 2026-12-02. Ticket files are the detailed execution record.
+
+Tickets **54/56/61 animation guides open**: the [guide hub](guides/animation-guide-hub/guide.html) and four guides (G1–G4) were published 2026-12-02 from an eight-video animation digest. Every generation claim in G1–G3 is the creator's. Their Seedance-related spikes moved to media-helper tickets 66–74 at the user's request (video-buddy 47–53 and 55 were cancelled as superseded by 61). 61 relabels the guides once those results land; check media-helper's board before claiming it. 54 runs G4 with the real fSpy and Ucupaint tools; 56 tries G3's checklist on a fresh reader.
+
+Tickets **57–60 pipeline fixes open**, found while building those guides: the locked yt-dlp gets HTTP 403 from YouTube (57, high; every ingest currently needs `--with "yt-dlp>=2026.11"`); `frames` selects only from the first ~2 minutes (58; may overlap 35); `ingest` re-transcribes existing transcripts (59); pre-commit is missing from the venv (60). Ticket 22's helper landed in 675ec39 and needs only a clean-checkout check to close.
 
 Ticket **45 HTML guide follow-up open**: the Claude Code video P3TCZ2xrvbo has a finalized Markdown source note; its rich HTML teaching artifact remains to publish. The user clarified HTML as the default. Installed/tracked video-guide skill, project authoring and templates now state that contract. Continue the existing guide workstream before broadening scope; ticket18 still awaits reader evidence. Pre-existing diarization/CLI changes were outside this session and remain uncommitted for their owner to reconcile.
 
@@ -23,10 +27,18 @@ Ticket **44 follow-up exploration open**: [concept-linked research and multi-sou
 | 44 | Explore concept-linked research and multi-source learning guides | open |
 | 18 | Compare Markdown and adjacent-evidence review for blocked steps | in_progress |
 | 45 | Publish the Claude Code learning guide as rich HTML | open |
+| 46 | Preserve exact learner returns and qualified UI evidence in reusable guide guidance | open |
+| 61 | Relabel the animation guides' claims from the media-helper spike results | open |
+| 54 | Run the 2.5D projection guide with real fSpy, Ucupaint and a real painting | open |
+| 56 | Trial G3's review checklist with a fresh reader | open |
 | 21 | Measure guide versus note usability with a fresh task performer | open |
 | 26 | Compare ordered frames and video input for action evidence | open |
 | 27 | Qualify source acquisition and recovery before integration | open |
 | 22 | Restore CLI startup in a clean checkout by resolving the missing breakdown helper | open |
+| 57 | Restore YouTube downloads by bumping the locked yt-dlp | open |
+| 58 | Make frame selection cover the whole video | open |
+| 59 | Reuse an existing transcript instead of re-transcribing on ingest | open |
+| 60 | Make pre-commit available from the project environment | open |
 | 30 | Compare Gemini region grounding and temporal evidence | open |
 | 33 | Compare hosted DINO-X grounding against local baselines | open |
 | 34 | Evaluate NVIDIA reasoning for physical demonstration evidence | open |
@@ -43,6 +55,14 @@ Ticket **44 follow-up exploration open**: [concept-linked research and multi-sou
 | 40 | Qualify speech changes with human-verified commands, numbers and timing | backlog |
 | 19 | Evaluate attribution only when it changes the next action | backlog |
 | 20 | Evaluate retrieval when saved solutions become hard to find | backlog |
+| 47 | Measure whether Seedance honours an "on twos" prompt | cancelled (superseded) |
+| 48 | Compare constant-speed and described-gait motion prompts | cancelled (superseded) |
+| 49 | Test whether declaring each reference's role changes Seedance output | cancelled (superseded) |
+| 50 | Measure temporal flicker from textured versus simplified references | cancelled (superseded) |
+| 51 | Compare three ways to build a character turnaround | cancelled (superseded) |
+| 52 | Check whether 480p drafts preview the upscaled result faithfully | cancelled (superseded) |
+| 53 | Qualify a local image-to-video route for 2D keyframe-to-clip | cancelled (superseded) |
+| 55 | Produce one Dad, Tell Me a Story banter scene through G4, G1 and G3 | cancelled (superseded) |
 | 42 | Add a personal blind listening review to the dashboard | ✅ done |
 | 43 | Separate source teaching from optional worked examples | ✅ done |
 | 41 | Compare Qwen3-TTS and Chatterbox-Turbo for paragraph narration | ✅ done |

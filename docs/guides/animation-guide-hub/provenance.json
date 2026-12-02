@@ -1,0 +1,69 @@
+{
+  "guide": "animation-guide-hub",
+  "prepared": "2026-12-02",
+  "role": "Hub page for G1-G4; adds no source claims of its own",
+  "sources": [
+    {
+      "video_id": "dRDU8HXVzi8",
+      "url": "https://www.youtube.com/watch?v=dRDU8HXVzi8",
+      "channel": "Curious Refuge"
+    },
+    {
+      "video_id": "JOYoetswdQY",
+      "url": "https://www.youtube.com/watch?v=JOYoetswdQY",
+      "channel": "Flick"
+    },
+    {
+      "video_id": "Bf_ZGWc5l1o",
+      "url": "https://www.youtube.com/watch?v=Bf_ZGWc5l1o",
+      "channel": "Flick"
+    },
+    {
+      "video_id": "zakFNEOPq0M",
+      "url": "https://www.youtube.com/watch?v=zakFNEOPq0M",
+      "channel": "Flick"
+    },
+    {
+      "video_id": "Ww7nSHLCmGg",
+      "url": "https://www.youtube.com/watch?v=Ww7nSHLCmGg",
+      "channel": "kaye.creatives"
+    },
+    {
+      "video_id": "uDqjIdI4bF4",
+      "url": "https://www.youtube.com/watch?v=uDqjIdI4bF4",
+      "channel": "AlanBeckerTutorials"
+    },
+    {
+      "video_id": "tYc1yUt0IeA",
+      "url": "https://www.youtube.com/watch?v=tYc1yUt0IeA",
+      "channel": "StudioBinder"
+    },
+    {
+      "video_id": "G2EGrci6E6A",
+      "url": "https://www.youtube.com/watch?v=G2EGrci6E6A",
+      "channel": "Pat & Purry Draw Stuff"
+    }
+  ],
+  "status_table_basis": [
+    "../ai-2d-dialogue-scenes/provenance.json",
+    "../ai-animation-ready-stills/provenance.json",
+    "../animation-principles-for-ai/provenance.json",
+    "../blender-2-5d-projection/provenance.json"
+  ],
+  "tracked_experiments": {
+    "media-helper": "tickets 66-74",
+    "video-buddy": "tickets 54, 56, 61"
+  },
+  "files": [
+    {
+      "path": "guide.html",
+      "role": "hub page; inline SVG diagram labelled as ours"
+    }
+  ],
+  "executed_checks": [
+    "2026-12-02 Playwright headless Chromium (cached chromium-1255) on all five pages of the set (hub + G1-G4): no console errors; 0 px horizontal overflow at 1280 and 390 px; all 42 images decode with lazy loading forced eager; Tab reaches every <details> summary (81 total), Enter opens and closes each, and every tab stop shows a visible outline. Hub desktop and mobile renders were visually inspected."
+  ],
+  "not_executed": [
+    "reader trial"
+  ]
+}
