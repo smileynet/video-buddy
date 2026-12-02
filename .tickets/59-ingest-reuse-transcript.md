@@ -1,7 +1,7 @@
 ---
 id: "59"
 title: "Reuse an existing transcript instead of re-transcribing on ingest"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
