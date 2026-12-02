@@ -39,3 +39,7 @@ Recommended:
 5. User environment, the user's choice: add `uv = "0.13.10"` to ~/.config/mise/config.toml. A project mise.toml would need `mise trust` in every new worktree.
 6. Ticket 60: document `uv tool run pre-commit run --files ...` (no lock change); the pre-commit ruff rev (v0.13.0) vs locked ruff (0.15.13) skew is a separate fix.
 Follow-ups: raise `requires-python` to >=3.11 (yt-dlp 2026.11.23 dropped 3.10); decide on D.
+
+## Update (2026-12-02, later): superseded by the environment proposal
+
+See `docs/agents/research/ml-environment-proposal-2026-12.md`. Dropping the unused `whisperx` extra (WhisperX moves to its own `workers/whisperx/` uv project, if built) lets `uv lock --upgrade-package yt-dlp` change only yt-dlp on Python 3.11 and later, in a 201-line lock diff. No `conflicts` declaration is needed. The separate-venv GPU smoke test still applies. Awaiting the user's decision.
