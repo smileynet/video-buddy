@@ -390,7 +390,7 @@ th{color:#edf5ff;background:#0e1e33}
 <div class="caution"><strong>Where the design work lives.</strong> Most fixes in this section happen in the still images, before any video generation. The <a href="../ai-animation-ready-stills/guide.html">animation-ready stills guide</a> covers that preparation in full. For hand-built sets with a controlled camera, see <a href="../blender-2-5d-projection/guide.html">2.5D painted sets in Blender</a>.</div>
 
 <h2 id="review">5 · Review a clip against the principles (optional)</h2>
-<p>Use this when a take "feels off" and you can't say why, or before paying to upscale a draft. It takes about five minutes per clip. <span class="tag t-ours">our application</span></p>
+<p>Use this when a take "feels off" and you can't say why, or before paying to upscale a draft. It takes about five minutes per clip. <span class="tag t-ours">our application</span> In one trial, a fresh agent reader using only this guide found 5 of the 7 problems we planted in three synthetic 4-second clips, chose the table's lever for each, and raised no false alarm on the clean clip. It missed a stare into the lens (<a href="../../architecture/spikes/animation-checklist-trial-results.md">trial results</a>).</p>
 
 <details class="reading-block" open>
   <summary><strong>Try:</strong> watch three ways, then make a contact sheet.<span class="hint">Full speed · muted · frame by frame</span></summary>
@@ -407,11 +407,11 @@ th{color:#edf5ff;background:#0e1e33}
 </details>
 
 <ul class="checklist">
-  <li><strong>Weight:</strong> do moves ease in and out, or slide at one speed? Do feet stay planted? Does anything change volume?</li>
+  <li><strong>Weight:</strong> do moves ease in and out, or slide at one speed? Do feet stay planted? Does anything change volume? Compare its size with something fixed in the background, so a zoom isn't mistaken for swelling.</li>
   <li><strong>Paths:</strong> do swings and turns travel in arcs, or slide straight between poses?</li>
   <li><strong>Lag:</strong> do hair, clothes and tails trail and settle after the body? In holds, is there a breath or blink?</li>
-  <li><strong>Timing:</strong> does the speed fit the meaning? Is a 2D style rendered on twos, or on smooth ones?</li>
-  <li><strong>Read:</strong> is there a wind-up before big actions? One idea at a time? Does the camera move for a reason? Is anyone staring into the lens?</li>
+  <li><strong>Timing:</strong> does the speed fit the meaning? Is a 2D style rendered on twos, or on smooth ones? Smooth ones isn't a fault in itself; it matters when you want a hand-drawn feel. Step through every frame to tell, since the contact sheet samples too sparsely.</li>
+  <li><strong>Read:</strong> is there a wind-up before big actions? One idea at a time? Does the camera move for a reason? Is anyone staring into the lens? Check the pupils in a close crop; they are easy to miss at preview size.</li>
   <li><strong>Distractions:</strong> unrequested dust, music, background motion or garbled text?</li>
   <li><strong>Design:</strong> does the character stay the same person from every angle? Does detail shimmer?</li>
   <li><strong>Silhouette:</strong> blur your eyes or the frame: does the pose still read?</li>
@@ -479,7 +479,7 @@ th{color:#edf5ff;background:#0e1e33}
   <p>AI-example quotes come from local Whisper transcripts (YouTube captions were rate-limited); on-screen prompt text was not frame-checked for this guide, so quotes are as spoken.</p>
   <p><strong>Researched context</strong> (checked 2026-12-02): authorship, title, 1981 date and Abbeville Press publisher of <em>Disney Animation: The Illusion of Life</em> (<a href="https://en.wikipedia.org/wiki/Disney_Animation:_The_Illusion_of_Life">Wikipedia</a>; <a href="https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation">Twelve basic principles of animation</a>).</p>
   <p><strong>Evidence.</strong> Thirteen frames from the Becker video, visually inspected; hashes in <code>provenance.json</code>. Diagrams are ours.</p>
-  <p><strong>Status.</strong> Ready to read. The review checklist's two FFmpeg commands were run on a 4-second excerpt of the Becker video with FFmpeg 8.0.1 on Linux: the contact sheet showed ball spacing clearly; the contrast pass produced outlines, not filled shapes, on that line art. Levers tagged "our application" have not been tested on a video model. No reader has used this guide yet.</p>
+  <p><strong>Status.</strong> Ready to read. The review checklist's two FFmpeg commands were run on a 4-second excerpt of the Becker video with FFmpeg 8.0.1 on Linux: the contact sheet showed ball spacing clearly; the contrast pass produced outlines, not filled shapes, on that line art. Levers tagged "our application" have not been tested on a video model. Checklist trial (2 December 2026): one fresh agent reader, not a human, reviewed three synthetic clips (one clean, two with planted problems) using only this guide. It found 5 of 7 planted problems with no false alarms on the clean clip, missing a lens stare; the Weight, Timing and Read lines were reworded from its feedback. No human reader and no real AI clip have been tried yet (<a href="../../architecture/spikes/animation-checklist-trial-results.md">trial results</a>).</p>
 </details>
 
 </main>

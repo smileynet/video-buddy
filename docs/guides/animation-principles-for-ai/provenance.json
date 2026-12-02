@@ -63,11 +63,19 @@
       "input": "same excerpt",
       "env": "FFmpeg 8.0.1, Linux",
       "result": "black-on-white outlines; line art does not become filled silhouettes"
+    },
+    {
+      "check": "review-checklist trial with a fresh reader (ticket 56)",
+      "reader": "fresh Claude subagent given only this folder plus three clips; not a human",
+      "input": "three synthetic 4 s, 640x360, 24 fps clips rendered with Pillow + ffmpeg libx264 (one clean; two with 3 and 4 planted problems); clip sha256 in the trial results",
+      "env": "FFmpeg 8.0.1, Linux, 2026-12-02",
+      "result": "5/7 planted problems found with a matching principle, level and lever; 0 false alarms on the clean clip; missed: lens stare, and a debatable missing anticipation on a clip that starts mid-motion; checklist Weight, Timing and Read lines reworded",
+      "report": "docs/architecture/spikes/animation-checklist-trial-results.md"
     }
   ],
   "not_tested": [
     "levers tagged 'our application' on any video model",
-    "reader use of the guide"
+    "the checklist with a human reader or on real AI-generated clips"
   ],
   "files": [
     {
