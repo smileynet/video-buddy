@@ -1,7 +1,7 @@
 ---
 id: "56"
 title: "Trial G3's review checklist with a fresh reader"
-status: in_progress
+status: done
 blocked_by: []
 spec: "apply-build"
 priority: medium
@@ -34,9 +34,17 @@ Spike rules: prototype code and raw outputs stay out of production code; record 
 
 ## Acceptance criteria
 
-- [ ] `docs/architecture/spikes/animation-checklist-trial-results.md` records setup, raw-output locations, measurements, limitations and a keep / revise / unresolved disposition.
-- [ ] Each affected guide claim is relabelled (Tested under stated conditions, revised, or left as Source with the gap stated) and its `provenance.json` lists the run.
+- [x] `docs/architecture/spikes/animation-checklist-trial-results.md` records setup, raw-output locations, measurements, limitations and a keep / revise / unresolved disposition.
+- [x] Each affected guide claim is relabelled (Tested under stated conditions, revised, or left as Source with the gap stated) and its `provenance.json` lists the run.
 
 ## Out of scope
 
 Production pipeline integration; unmeasured "winner" claims; spending beyond the stated cost class without asking.
+
+## Resolution (2026-12-02)
+
+Fresh agent reader (given only docs/guides/animation-principles-for-ai/ and three synthetic 4 s clips) found 5/7 planted problems with the guide's principle/level/lever, 0 false alarms on the clean clip; missed a lens stare. Disposition: revise. Three checklist lines reworded; claim relabelled Tested under stated conditions (agent reader, synthetic clips); provenance.json lists the run. Commit 46b76f8. Human reader / real AI clips remain for 21/46.
+
+### Verification
+1. ✓ docs/architecture/spikes/animation-checklist-trial-results.md exists with a disposition — "docs/architecture/spikes/animation-checklist-trial-results.md records setup, retained clips + generator + answer key, scores, reader feedback kept separate from author checks, limitations and a revise disposition"
+2. ✓ tkt validate exits 0 — "tkt validate -> status pass, exit 0 (pre-existing dangling external-ref warnings only)"
