@@ -1,7 +1,7 @@
 ---
 id: "22"
 title: "Restore CLI startup in a clean checkout by resolving the missing breakdown helper"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
