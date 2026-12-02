@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocals, Duets &amp; Audio-to-Band in Suno · Suno v6 Guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Suno v6 Practical Guide Suite</p>
+<ul class="suite-nav" aria-label="Suno v6 guide suite">
+  <li><a href="../suno-v6-guide-hub/guide.html">Start · Mastery Map</a></li>
+  <li><a href="../suno-v6-prompting/guide.html">1 · Prompting &amp; Lyrics</a></li>
+  <li><a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a></li>
+  <li><a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0</a></li>
+  <li><a href="../suno-v6-vocals-duets-and-audio/guide.html" aria-current="page">4 · Vocals &amp; Duets</a></li>
+  <li><a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI</a></li>
+  <li><a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#duets">1. Deterministic duets</a>
+  <a href="#voice-to-band">2. Voice to full band</a>
+  <a href="#voices-personas">3. Voices &amp; Personas</a>
+  <a href="#voice-swap">4. Real-voice fallback</a>
+  <a href="#keep-handy">Keep handy</a>
+  <a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+<h1>Vocals, Duets &amp; Audio-to-Band in Suno</h1>
+<p class="lead">Stop gambling on lyric tags to split singers or carry a specific voice. Use Suno Studio stems, instrument-targeted Covers, saved Voices, and optional external voice cloning to control every vocal and layer on purpose.</p>
+<div class="pills">
+  <span class="pill p-v6">Suno v6 + Studio</span>
+  <span class="pill p-pro">Pro: Voices · Stems · Custom Models</span>
+  <span class="pill p-premier">Premier: Suno Studio</span>
+  <span class="pill p-cost">Section 4 uses external paid service</span>
+</div>
+
+<div class="box overview">
+  <h2>Four workflows at a glance</h2>
+  <p>Each workflow solves a different vocal or audio-input job without rewriting the whole song from scratch.</p>
+  <ul class="map" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <li><strong>1. Deterministic duets</strong>Generate an opposite-gender Cover, split stems, align both music beds, and crossfade vocal lines in Studio.</li>
+    <li><strong>2. Voice to full band</strong>Beatbox drums, hum bass, sing riffs, and run instrument Covers onto your main Studio tracks.</li>
+    <li><strong>3. Voices &amp; Personas</strong>Lock a singer’s tone across tracks with saved Voices, Personas, or 6+ track Custom Models.</li>
+    <li><strong>4. Real-voice fallback</strong>Swap an isolated Suno vocal stem externally and re-import the <code>.wav</code> onto a Studio track.</li>
+  </ul>
+</div>
+
+<h2 id="duets">1. Build deterministic duets in Studio</h2>
+<p><strong>Takeaway: Lyric tags cannot guarantee who sings which line, so comping an opposite-gender Cover inside Suno Studio is the reliable way to build a clean call-and-response or overlapping duet.</strong></p>
+<p>Square-bracket lyric tags like <code>[Male]</code> or <code>[Female]</code> are suggestions, not track assignments. Even stacking synonyms such as <code>[female, woman, girl, lady]</code> or <code>[male, dude, guy, man, boy]</code> still misfires unpredictably during generation.</p>
+<p>Instead, generate a second singer as a tempo-locked <code>Cover</code>, split both versions into <strong>stems</strong> (isolated vocal and instrumental tracks extracted from a full mix), align them bar-for-bar, and blend edits with <strong>crossfades</strong> (short volume fades at clip edges that prevent clicks).</p>
+
+<div class="contrast">
+  <div class="bad">
+    <strong>Why duet metatags fail</strong>
+    <p>Putting gender tags or stacked synonyms in the Lyrics box leaves voice switching up to random dice rolls. Suno often keeps one singer for an entire verse or flips singers mid-phrase, and cannot reliably stage two different voices singing overlapping lines in one pass.</p>
+  </div>
+  <div class="good">
+    <strong>Studio stem-comping &amp; 2nd-track overlaps</strong>
+    <p>An opposite-gender Cover keeps the chord progression while giving you a separate vocal stem to mute, trim, and crossfade phrase by phrase. For simultaneous harmonies or overlapping call-and-response, generate a second vocal track in Studio (it still reads your Lyrics box) or use <code>A:</code> / <code>B:</code> line labels and recursive stem splitting.</p>
+  </div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 860 290" role="img" aria-label="Deterministic Studio Duet Timeline showing four tracks, Shift+Click alignment, deleting the cover music bed, and diagonal crossfade trims">
+    <rect x="0" y="0" width="860" height="290" rx="10" fill="#0b1829" stroke="#2f4d70"/>
+    <rect x="0" y="0" width="860" height="34" rx="10" fill="#132742"/>
+    <text x="16" y="22" fill="#edf5ff" font-size="13" font-weight="700">Suno Studio · Deterministic 4-Track Duet Timeline</text>
+    <text x="844" y="22" text-anchor="end" fill="#96e4ca" font-size="12" font-weight="700">Metronome: ON · 94 BPM · On Beat</text>
+
+    <!-- Bar ruler -->
+    <line x1="210" y1="34" x2="210" y2="250" stroke="#2c486b" stroke-dasharray="3 3"/>
+    <line x1="365" y1="34" x2="365" y2="250" stroke="#2c486b" stroke-dasharray="3 3"/>
+    <line x1="520" y1="34" x2="520" y2="250" stroke="#2c486b" stroke-dasharray="3 3"/>
+    <line x1="675" y1="34" x2="675" y2="250" stroke="#2c486b" stroke-dasharray="3 3"/>
+    <line x1="830" y1="34" x2="830" y2="250" stroke="#2c486b" stroke-dasharray="3 3"/>
+    <text x="214" y="49" fill="#93b6e0" font-size="11">Bar 1 (First lyric)</text>
+    <text x="369" y="49" fill="#93b6e0" font-size="11">Bar 5</text>
+    <text x="524" y="49" fill="#93b6e0" font-size="11">Bar 9</text>
+    <text x="679" y="49" fill="#93b6e0" font-size="11">Bar 13</text>
+
+    <!-- Track 1: Original Music Bed -->
+    <rect x="14" y="58" width="186" height="40" rx="6" fill="#172c46" stroke="#3c5c82"/>
+    <text x="24" y="75" fill="#edf5ff" font-size="12" font-weight="700">1 · Original Music Bed</text>
+    <text x="24" y="91" fill="#96e4ca" font-size="10.5">Active · Backing track kept</text>
+    <rect x="210" y="58" width="620" height="40" rx="6" fill="#5e3319" stroke="#e89254" stroke-width="1.5"/>
+    <text x="224" y="83" fill="#ffd9bd" font-size="12" font-weight="600">Instrumental stem (locked to 94 BPM grid)</text>
+
+    <!-- Track 2: Male Vocals -->
+    <rect x="14" y="106" width="186" height="40" rx="6" fill="#172c46" stroke="#3c5c82"/>
+    <text x="24" y="123" fill="#edf5ff" font-size="12" font-weight="700">2 · Male Vocals</text>
+    <text x="24" y="139" fill="#b8cee6" font-size="10.5">Verse 1 &amp; Chorus handoff</text>
+    <rect x="210" y="106" width="175" height="40" rx="5" fill="#1c5c45" stroke="#6bd2b4" stroke-width="1.5"/>
+    <text x="220" y="130" fill="#d9fff1" font-size="11.5" font-weight="600">Male sings bars 1–4</text>
+    <line x1="373" y1="146" x2="385" y2="106" stroke="#ffffff" stroke-width="2"/>
+    <text x="370" y="158" text-anchor="middle" fill="#ffe6b5" font-size="10">/</text>
+    <rect x="520" y="106" width="310" height="40" rx="5" fill="#1c5c45" stroke="#6bd2b4" stroke-width="1.5"/>
+    <line x1="520" y1="146" x2="533" y2="106" stroke="#ffffff" stroke-width="2"/>
+    <text x="540" y="130" fill="#d9fff1" font-size="11.5" font-weight="600">Male returns (overlap + harmony)</text>
+
+    <!-- Track 3: Female Cover Music Bed -->
+    <rect x="14" y="156" width="186" height="40" rx="6" fill="#291d38" stroke="#8b6bc4" stroke-dasharray="4 3"/>
+    <text x="24" y="173" fill="#eadcff" font-size="12" font-weight="700">3 · Female Cover Bed</text>
+    <text x="24" y="189" fill="#e6bd70" font-size="10.5">Align guide → Delete after</text>
+    <rect x="210" y="156" width="620" height="40" rx="6" fill="#3a2042" stroke="#c8a3eb" stroke-dasharray="5 4"/>
+    <text x="224" y="180" fill="#e2cbf7" font-size="11.5">Used with Shift+Click to match waveform peaks bar-for-bar, then deleted</text>
+
+    <!-- Track 4: Female Vocals -->
+    <rect x="14" y="204" width="186" height="40" rx="6" fill="#172c46" stroke="#3c5c82"/>
+    <text x="24" y="221" fill="#edf5ff" font-size="12" font-weight="700">4 · Female Vocals</text>
+    <text x="24" y="237" fill="#87bdff" font-size="10.5">Aligned pair · / crossfades</text>
+    <rect x="365" y="204" width="248" height="40" rx="5" fill="#1e4d6b" stroke="#87bdff" stroke-width="1.5"/>
+    <line x1="365" y1="244" x2="378" y2="204" stroke="#ffffff" stroke-width="2"/>
+    <line x1="600" y1="244" x2="613" y2="204" stroke="#ffffff" stroke-width="2"/>
+    <text x="382" y="228" fill="#e5f2ff" font-size="11.5" font-weight="600">Female bars 4–9 (overlap)</text>
+
+    <!-- Shift+Click bracket -->
+    <path d="M 203 176 L 196 176 L 196 224 L 203 224" fill="none" stroke="#87bdff" stroke-width="2"/>
+    <text x="16" y="274" fill="#b8cee6" font-size="11.5"><tspan fill="#edf5ff" font-weight="700">Shift+Click</tspan> tracks 3 + 4 to drag together · Pull bottom-corner <tspan fill="#edf5ff" font-weight="700">/</tspan> handles on every cut for pop-free crossfades.</text>
+  </svg>
+  <figcaption><strong>Studio duet comping layout:</strong> Align the Cover’s music bed and vocal stem as a locked pair against the original instrumental, delete the duplicate music bed, then trim and crossfade vocal handoffs.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/duet-cover-setup.jpg" target="_blank" rel="noopener"><img src="evidence/duet-cover-setup.jpg" alt="Suno Studio showing original stems, On Beat tempo toggle, Stems Extract panel, and female Cover style prompt" width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>1. Split original stems and configure an opposite-gender Cover:</strong> Check <code>Tempo: On Beat</code>, extract <code>Vocals</code> + <code>Instrumental</code>, select the full mix clip, and open <code>Clip → Remix → Cover</code> with an opposite-gender Style prompt (shown here in Suno Studio pre-v6). <a href="evidence/duet-cover-setup.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<div class="prompt-grid">
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <strong>Opposite-Gender Duet Cover — Smooth Female R&amp;B</strong>
+      <div class="prompt-meta">
+        <span>Clip → Remix → Cover</span>
+        <span>Vocal Gender: Female</span>
+      </div>
+    </div>
+    <pre>A smooth female lead vocal delivers intimate, controlled phrasing, emotional and expressive runs</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Swaps a male R&amp;B lead to an expressive female singer while keeping <code>Lyrics</code> and sliders untouched so both versions stay tempo-locked.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </div>
+  <div class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>Opposite-Gender Duet Cover — Counterpart Male Pop-Rock</strong>
+      <div class="prompt-meta">
+        <span>Clip → Remix → Cover</span>
+        <span>Vocal Gender: Male</span>
+      </div>
+    </div>
+    <pre>A warm male pop-rock lead vocal with crisp midrange grit, steady tempo, and tight chorus phrasing</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Counterpart prompt when starting from a female vocal track; matching the original genre and pacing reduces BPM drift across the Cover.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </div>
+</div>
+
+<figure>
+  <a href="evidence/duet-4track-align.jpg" target="_blank" rel="noopener"><img src="evidence/duet-4track-align.jpg" alt="Four tracks in Suno Studio at 94 BPM: Original Music Bed, Male Vocals, muted Female Music Bed, and Female Vocals" width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>2. Align both Cover stems using the cover music bed:</strong> Covers sometimes add extra intro bars, so <code>Shift+Click</code> the female music bed and female vocals together, zoom in at <code>94 BPM</code>, and line up the first sung lyric before deleting the cover’s music bed. <a href="evidence/duet-4track-align.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/duet-crossfade-comp.jpg" target="_blank" rel="noopener"><img src="evidence/duet-crossfade-comp.jpg" alt="Three-track comped duet in Suno Studio showing trimmed vocal clips and bottom-corner fade handle" width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>3. Comp lines and drag bottom-corner fades:</strong> With the cover music bed deleted, trim inactive vocal phrases and drag each clip’s bottom-corner <code>/</code> fade handle to eliminate clicks or let both singers overlap on transition words. <a href="evidence/duet-crossfade-comp.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<p>For true overlapping lines or stacked backing harmonies, Studio adds two extra moves in v6:</p>
+<ul>
+  <li><strong>Generate a second vocal track inside Studio:</strong> Rather than cramming overlapping lines into one generation, add a new vocal line inside Studio (it still reads the song’s Lyrics box) so two independent vocal stems can overlap cleanly. You can also separate alternating lines in the Lyrics box with <code>A:</code> and <code>B:</code> labels (plus cues like <code>[Voice A sings slowly, Voice B performs a repeating melodic phrase underneath]</code>).</li>
+  <li><strong>Recursive stem splitting for harmonies:</strong> If Suno glues harmonies together inside a backing vocal track, run stem separation a second or third time on the extracted vocal stem (splitting <code>Lead Vocal</code> and <code>Without Lead Vocal</code>) to peel individual voices apart.</li>
+</ul>
+
+<figure>
+  <a href="evidence/recursive-vocal-stems.jpg" target="_blank" rel="noopener"><img src="evidence/recursive-vocal-stems.jpg" alt="Suno Studio v6 showing an extracted vocal stem split again into Lead Vocal and Without Lead Vocal with Studio notification" width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Recursive vocal splitting in Suno v6:</strong> Splitting an already-separated vocal stem yields <code>Lead Vocal</code> and <code>Without Lead Vocal</code> tracks aligned to the source—remember to mute the parent track as Studio’s banner warns. <a href="evidence/recursive-vocal-stems.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<div class="prompt-card violet" style="margin:16px 0">
+  <div class="prompt-head">
+    <strong>Studio Second Vocal Track — Overlapping A: / B: Harmonies</strong>
+    <div class="prompt-meta">
+      <span>Studio · 2nd Vocal Track</span>
+      <span>Lyrics Box</span>
+    </div>
+  </div>
+  <pre>[Voice A sings slowly, Voice B performs a repeating melodic phrase underneath]
+
+A: Everything is moving so slowly
+B: (Round and round and round we go)
+
+A: Nothing ever stays where I left it
+B: (Round and round and round we go)</pre>
+  <div class="prompt-foot">
+    <p class="prompt-why">Separates slow lead phrasing from a repeating parenthesized counter-melody; add a second vocal track in Studio so overlapping voices stay on distinct stems.</p>
+    <button type="button" class="copy-btn">Copy lyrics</button>
+  </div>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Build a 3-track Studio duet from any solo song<span class="hint">10–15 minutes · Requires Suno Studio (Premier)</span></summary>
+  <div class="body">
+    <ol>
+      <li>Open a finished solo track in Suno Studio, turn on the bottom-bar <strong>Metronome</strong>, set clip tempo to <code>On Beat</code>, and check start, middle, and end against the click.</li>
+      <li>Select the clip, click <code>Extract Stems</code> → <code>Vocals + Instrumental</code>, insert both onto the timeline, and rename them (for example, <code>Music Bed Orig</code> and <code>Male Vocals Orig</code>).</li>
+      <li>Select the original full-mix clip, switch the right panel from <code>Track</code> to <code>Clip</code>, choose <code>Remix → Cover</code>, describe the opposite singer in <code>Styles</code> (for example, a smooth female lead vocal), set <code>Advanced Options → Vocal Gender</code>, and keep lyrics and sliders untouched.</li>
+      <li>Drag the best Cover onto the timeline, turn on the Metronome to verify it stays at the exact same BPM, extract <code>Vocals + Instrumental</code>, then delete both full-mix reference clips so 4 stem tracks remain.</li>
+      <li><code>Shift+Click</code> both Cover stems, zoom in, drag them together until the first sung phrase matches the original vocal, spot-check mid-song alignment, and delete the Cover’s music bed.</li>
+      <li>Trim inactive phrases on either vocal track, pull the bottom-corner <code>/</code> fade handles on every cut, and keep both unmuted where you want harmony or word overlaps.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Verify tempo lock and clean transitions<span class="hint">Do this before deleting the Cover’s music bed</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>No flamming on downbeats:</strong> With both music beds temporarily unmuted, drum hits should sound single and punchy, not doubled like an echo.</li>
+      <li><strong>No cut pops:</strong> Solo each vocal track and listen across every edit point; any click disappears once you drag the bottom-corner <code>/</code> handle slightly inward.</li>
+      <li><strong>Parent stem muted:</strong> If you ran recursive vocal splitting, verify the parent vocal track is muted so it does not double-stack volume.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Cover tempo drifted or added extra bars mid-song<span class="hint">Common Cover quirks and quick fixes</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Cover switched BPM (e.g., 94 to 102 BPM):</strong> Discard that take and drag in the second generated Cover or regenerate—manual time-stretching across a full vocal stem degrades tone.</li>
+      <li><strong>Extra intro or mid-song bars appeared:</strong> Align the intro with <code>Shift+Click</code>, then split both Cover stems at any later verse where phrasing slips and nudge the remaining section back onto the beat grid before deleting the Cover bed.</li>
+      <li><strong>Need falsetto or extra ad-libs:</strong> Pull in the second Cover take from the generations drawer, extract its vocal stem, and drop just those ad-lib phrases onto a spare vocal track.</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="voice-to-band">2. Turn your voice into a full band</h2>
+<p><strong>Takeaway: You can record beatboxing, humming, and mouth percussion onto separate Studio tracks and run instrument-targeted Covers to build an entire backing band from your own voice.</strong></p>
+<p>In Suno Studio, each raw vocal idea sits on its own track. Selecting a target instrument category (such as <code>Drums</code>, <code>Guitar</code>, <code>Bass</code>, or <code>Percussion</code>) plus a short descriptor converts your rhythm and pitch contour into that instrument, then places it onto the main arrangement with <code>Copy to Main</code>.</p>
+<p>If you only want to inject one hummed instrument layer into an existing song without opening Studio, v6 Simple mode also lets you record via <code>Add audio → record</code> and prompt where that instrument enters (for example, adding a hummed violin at <code>00:00</code>).</p>
+
+<figure>
+  <svg viewBox="0 0 860 255" role="img" aria-label="Voice-to-Full-Band Layering Stack mapping beatbox, sung riff, hum, mouth shaker, and lead vocal to Studio instrument Covers and a full mix">
+    <rect x="0" y="0" width="860" height="255" rx="10" fill="#0b1829" stroke="#2f4d70"/>
+    <text x="18" y="26" fill="#edf5ff" font-size="13" font-weight="700">Voice-to-Full-Band Layering Stack (Suno Studio)</text>
+    <text x="842" y="26" text-anchor="end" fill="#93b6e0" font-size="11.5">Mouth / Vocal Input → Instrument Cover → Main Track</text>
+
+    <!-- Row 1 -->
+    <rect x="18" y="42" width="185" height="32" rx="6" fill="#152b45" stroke="#4d87c9"/>
+    <text x="28" y="62" fill="#dceeff" font-size="12" font-weight="600">1. Beatbox drum groove</text>
+    <path d="M 207 58 L 245 58" stroke="#87bdff" stroke-width="2" marker-end="url(#arrow-v)"/>
+    <rect x="252" y="42" width="245" height="32" rx="6" fill="#183a36" stroke="#449c85"/>
+    <text x="262" y="62" fill="#cbf5e6" font-size="12">Target: <tspan font-weight="700">Drums</tspan> → Cover</text>
+    <path d="M 501 58 L 540 58" stroke="#6bd2b4" stroke-width="2"/>
+    <rect x="546" y="42" width="160" height="32" rx="6" fill="#233c2e" stroke="#6bd2b4"/>
+    <text x="556" y="62" fill="#d9fff1" font-size="12" font-weight="700">Drums Track</text>
+
+    <!-- Row 2 -->
+    <rect x="18" y="82" width="185" height="32" rx="6" fill="#152b45" stroke="#4d87c9"/>
+    <text x="28" y="102" fill="#dceeff" font-size="12" font-weight="600">2. Sung guitar riff</text>
+    <path d="M 207 98 L 245 98" stroke="#87bdff" stroke-width="2"/>
+    <rect x="252" y="82" width="245" height="32" rx="6" fill="#183a36" stroke="#449c85"/>
+    <text x="262" y="102" fill="#cbf5e6" font-size="12">Target: <tspan font-weight="700">Guitar</tspan> ("rhythm guitar")</text>
+    <path d="M 501 98 L 540 98" stroke="#6bd2b4" stroke-width="2"/>
+    <rect x="546" y="82" width="160" height="32" rx="6" fill="#233c2e" stroke="#6bd2b4"/>
+    <text x="556" y="102" fill="#d9fff1" font-size="12" font-weight="700">Guitar + Synth</text>
+
+    <!-- Row 3 -->
+    <rect x="18" y="122" width="185" height="32" rx="6" fill="#152b45" stroke="#4d87c9"/>
+    <text x="28" y="142" fill="#dceeff" font-size="12" font-weight="600">3. Hummed bassline</text>
+    <path d="M 207 138 L 245 138" stroke="#87bdff" stroke-width="2"/>
+    <rect x="252" y="122" width="245" height="32" rx="6" fill="#183a36" stroke="#449c85"/>
+    <text x="262" y="142" fill="#cbf5e6" font-size="12">Target: <tspan font-weight="700">Bass</tspan> → Cover</text>
+    <path d="M 501 138 L 540 138" stroke="#6bd2b4" stroke-width="2"/>
+    <rect x="546" y="122" width="160" height="32" rx="6" fill="#233c2e" stroke="#6bd2b4"/>
+    <text x="556" y="142" fill="#d9fff1" font-size="12" font-weight="700">Bass Track</text>
+
+    <!-- Row 4 -->
+    <rect x="18" y="162" width="185" height="32" rx="6" fill="#152b45" stroke="#4d87c9"/>
+    <text x="28" y="182" fill="#dceeff" font-size="12" font-weight="600">4. Mouth shaker rhythm</text>
+    <path d="M 207 178 L 245 178" stroke="#87bdff" stroke-width="2"/>
+    <rect x="252" y="162" width="245" height="32" rx="6" fill="#183a36" stroke="#449c85"/>
+    <text x="262" y="182" fill="#cbf5e6" font-size="12">Target: <tspan font-weight="700">Percussion</tspan> ("shaker")</text>
+    <path d="M 501 178 L 540 178" stroke="#6bd2b4" stroke-width="2"/>
+    <rect x="546" y="162" width="160" height="32" rx="6" fill="#233c2e" stroke="#6bd2b4"/>
+    <text x="556" y="182" fill="#d9fff1" font-size="12" font-weight="700">Percussion Track</text>
+
+    <!-- Row 5 -->
+    <rect x="18" y="202" width="185" height="32" rx="6" fill="#2e2447" stroke="#8b6bc4"/>
+    <text x="28" y="222" fill="#eadcff" font-size="12" font-weight="600">5. Sung lead vocal</text>
+    <path d="M 207 218 L 245 218" stroke="#c8a3eb" stroke-width="2"/>
+    <rect x="252" y="202" width="245" height="32" rx="6" fill="#2e2447" stroke="#8b6bc4"/>
+    <text x="262" y="222" fill="#eadcff" font-size="12">Keep dry or add Studio FX</text>
+    <path d="M 501 218 L 540 218" stroke="#c8a3eb" stroke-width="2"/>
+    <rect x="546" y="202" width="160" height="32" rx="6" fill="#2e2447" stroke="#c8a3eb"/>
+    <text x="556" y="222" fill="#eadcff" font-size="12" font-weight="700">Lead Vocal Track</text>
+
+    <!-- Full mix bracket -->
+    <path d="M 712 58 L 728 58 L 728 218 L 712 218" fill="none" stroke="#e6bd70" stroke-width="2"/>
+    <path d="M 728 138 L 748 138" stroke="#e6bd70" stroke-width="2"/>
+    <rect x="750" y="96" width="94" height="84" rx="8" fill="#3b2f18" stroke="#e6bd70" stroke-width="1.5"/>
+    <text x="797" y="134" text-anchor="middle" fill="#ffe6b5" font-size="13" font-weight="700">Full</text>
+    <text x="797" y="152" text-anchor="middle" fill="#ffe6b5" font-size="13" font-weight="700">Mix</text>
+    <defs>
+      <marker id="arrow-v" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#87bdff"/>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><strong>Voice-to-band stacking:</strong> Convert one mouth-made groove at a time with instrument-targeted Covers, send keepers to the main timeline via <code>Copy to Main</code>, and sing your lead vocal over the full mix.</figcaption>
+</figure>
+
+<div class="prompt-grid">
+  <div class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>Voice-to-Full-Band 4-Layer Studio Chain</strong>
+      <div class="prompt-meta">
+        <span>Studio · Instrument Cover</span>
+        <span>Copy to Main</span>
+      </div>
+    </div>
+    <pre>1. Beatbox groove     → Drums       → Cover → Copy to Main
+2. Sung guitar riff   → Guitar      → "rhythm guitar" → Copy to Main
+3. Hummed bassline    → Bass        → Cover → Copy to Main
+4. Mouth shaker       → Percussion  → "shaker" → Copy to Main
++ Optional chorus pad → Sung pad    → "Pulsing ambient synth"</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Builds a full backing band from mouth recordings one layer at a time; mute the raw guide clips once each Cover is copied to the main timeline.</p>
+      <button type="button" class="copy-btn">Copy chain</button>
+    </div>
+  </div>
+  <div class="prompt-card amber">
+    <div class="prompt-head">
+      <strong>Simple Mode Hummed Violin Overlay</strong>
+      <div class="prompt-meta">
+        <span>v6 Simple Mode</span>
+        <span>Add audio → record</span>
+      </div>
+    </div>
+    <pre>Use the melody from the recording as a violin to add to the very beginning of the song. Start violin at 00:00</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Injects a hummed melody as an opening violin layer at <code>00:00</code> over an attached song without opening Studio; re-roll or crossfade if the handoff cuts off early.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </div>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Build a 5-layer band or insert a quick hummed intro<span class="hint">Studio full-band stack vs. Simple mode single-layer add</span></summary>
+  <div class="body">
+    <ol>
+      <li><strong>In Suno Studio (multi-track band):</strong> Record a beatbox loop → pick <code>Drums</code> → click <code>Cover</code>. Then record a sung riff → pick <code>Guitar</code> and prompt <code>"rhythm guitar"</code> → <code>Cover</code> → <code>Copy to Main</code>. Repeat with a hummed <code>Bass</code>, an optional sung chorus pad (<code>"Pulsing ambient synth"</code>), and a mouth-shaker <code>Percussion</code> (<code>"shaker"</code>) before tracking your lead vocal.</li>
+      <li><strong>In v6 Simple mode (single hummed layer):</strong> Click <code>Add audio → record</code>, hum your melody, drag your existing song into the remix box, and prompt: <code>"Use the melody from the recording as a violin to add to the very beginning of the [Song Title] song. Start violin at 00:00"</code>.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Keep rhythm and phrasing locked across layers<span class="hint">Quick listening check after Copy to Main</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Build drums or click first:</strong> Laying down the beatbox-to-<code>Drums</code> layer first gives your bass hum and guitar riff a steady groove to lock onto.</li>
+      <li><strong>Mute raw mouth guides:</strong> After clicking <code>Copy to Main</code>, mute or remove the original beatbox/hum clips so mouth noises do not bleed behind the generated instruments.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Simple-mode hum-to-instrument stops abruptly<span class="hint">Fix sudden cutoffs in v6 Simple audio additions</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Abrupt ending at the transition:</strong> Simple-mode <code>Add audio</code> insertions can cut off suddenly right before the original song enters. Run another generation or feed the result into <code>Advanced → Cover</code> (or Studio crossfades) to smooth the handoff.</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="voices-personas">3. Lock a vocal identity with Voices &amp; Personas</h2>
+<p><strong>Takeaway: Save reusable vocal identities in Suno’s <code>Voices</code> library—from existing songs, a cappella recordings, or even non-vocal clips—so you do not have to re-describe a singer from scratch on every prompt.</strong></p>
+<p>Suno Pro and Premier accounts give you three native ways to carry a vocal sound or timbre forward across songs:</p>
+<ul>
+  <li><strong>Voices (from tracks, uploads, or speech):</strong> Save a singer’s vocal character directly from a Suno track or by uploading/recording an a cappella vocal. In Suno v6, you can even save non-vocal audio clips or <code>Suno speech</code> clips as a <code>Voice</code> asset for experimental textures.</li>
+  <li><strong>Personas &amp; signature track layering:</strong> Reuse a saved voice or Persona derived from an earlier signature track to bring its vocal processing and effect character into a new song. In v6, you can push <code>Audio Influence</code> up to <code>100%</code> without wrecking expressive custom voices.</li>
+  <li><strong>Custom Models (Beta · 100 credits):</strong> Upload at least 6 catalog tracks to train a personalized model (<code>Create Custom Model (Beta)</code> inside the model picker) when a single Voice reference is not consistent enough across genres.</li>
+</ul>
+
+<div class="caution">
+  <strong>Note on vocal timbre drift:</strong> Even with saved Voices and Personas, some singers report subtle timbre or tone drift across long melodies or wide pitch jumps. Test a chorus line first before committing to a full song, and see Section 4 if you need an exact clone of your own real voice.
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Save a signature vocal and test it in v6<span class="hint">Requires Suno Pro or Premier</span></summary>
+  <div class="body">
+    <ol>
+      <li>Pick a Suno track whose vocal tone and effects you want to keep—or record/upload a clean a cappella clip (or a <code>Suno speech</code> clip for experimental vocals).</li>
+      <li>Save it as a <code>Voice</code> asset in your library, then attach that Voice to a new generation in <code>Advanced</code> mode.</li>
+      <li>If you also want to reinforce phrasing from an existing song, run <code>Cover</code> with <code>Audio Influence</code> raised (v6 handles up to <code>100%</code> cleanly) and compare <code>v6</code> vs <code>v6 Wild</code> takes.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Confirm voice identity survives different arrangements<span class="hint">Before spending 100 credits on a Custom Model</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Test across two tempos:</strong> Try your saved <code>Voice</code> on both a stripped-back verse and a dense chorus; if tone shifts too far, move to a 6+ track <code>Custom Model</code> or use Cover with higher <code>Audio Influence</code>.</li>
+      <li><strong>Per-line delivery tags still work:</strong> You can pair a saved Voice with inline Lyric-box delivery cues such as <code>[Verse 1: autotuned vocoded sung-rap, smooth pitch glides]</code> to keep vocal FX consistent.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Pronunciation slips or tone drifts on specific words<span class="hint">Fix delivery inside Lyrics without changing Voice</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Mispronounced words or awkward stress:</strong> Spell problem words phonetically in the Lyrics box (for example, <code>"wund-uhs"</code> or <code>"sp-wing"</code>) to steer syllable length and accent without swapping your Voice.</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="voice-swap">4. Optional third-party fallback: swap in your real voice</h2>
+<div class="pills">
+  <span class="pill p-cost">Third-party tool · paid / separate service</span>
+  <span class="pill p-premier">Requires Suno Studio for re-import</span>
+</div>
+<p><strong>Takeaway: When you want your exact real singing voice on a Suno backing track—and Suno Personas drift too far—you can extract the lead vocal stem, swap its timbre in Controlla Voice, and drop the <code>.wav</code> back into Suno Studio.</strong></p>
+<p>This round-trip happens outside Suno using <strong>Controlla Voice</strong> (<code>voice.controlla.xyz</code>), a separate paid service. Use it only when native Suno Voices or live mic recording in Studio cannot match the tone you need.</p>
+
+<figure>
+  <a href="evidence/controlla-voice-swap.jpg" target="_blank" rel="noopener"><img src="evidence/controlla-voice-swap.jpg" alt="Controlla Voice Swap Voice interface showing Studio Models vs Instant Clone warning requiring at least 15 seconds of singing" width="1280" height="720" loading="lazy"></a>
+  <figcaption><strong>Controlla Voice Instant Clone setup:</strong> The interface contrasts <code>STUDIO MODELS (BEST QUALITY)</code> against <code>INSTANT CLONE (EXPERIMENTAL)</code>, warning you to <em>“Sing your favorite song for at least 15 seconds to create an instant voice clone (lower fidelity)”</em> (shown with a <code>0:29</code> recording) and to upload raw solo vocals without effects or harmonies. <a href="evidence/controlla-voice-swap.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/studio-vocal-reimport.jpg" target="_blank" rel="noopener"><img src="evidence/studio-vocal-reimport.jpg" alt="Suno Studio timeline showing original track and imported Controlla WAV vocal track aligned unmuted at bar 2" width="1280" height="720" loading="lazy"></a>
+  <figcaption><strong>Re-importing the swapped <code>.wav</code> into Suno Studio:</strong> The <code>INSTANT_VOCAL_..._CONTROLLA</code> stem sits on <code>New Track</code> directly beneath the original song, with both tracks unmuted and lined up at bar 2 without transposing the instrumental. <a href="evidence/studio-vocal-reimport.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<div class="caution">
+  <strong>Two catches to watch before using Controlla Voice:</strong>
+  <ul>
+    <li><strong>Avoid lossy MP3 double-encoding:</strong> Downloading the Suno vocal stem as an <code>.mp3</code>, processing it, and re-uploading a <code>.wav</code> bakes compression artifacts into the swapped vocal. Download <code>.wav</code> stems from Suno whenever your plan supports it.</li>
+    <li><strong>Check pitch, octave, and key after swapping:</strong> Swapping across vocal ranges (such as a female Suno stem onto a male voice) can shift perceived key or octave. Use Controlla’s <code>-12</code> to <code>+12</code> pitch selector—or mute the original vocal in Studio and use Studio’s <code>Transpose</code> control—if the swapped take clashes with the instrumental.</li>
+  </ul>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Round-trip vocal swap with Controlla Voice<span class="hint">External service + Suno Studio</span></summary>
+  <div class="body">
+    <ol>
+      <li>In Suno, click <code>Get Stems</code> on your target song and download the isolated lead vocal stem (prefer <code>.wav</code> over <code>.mp3</code> if available).</li>
+      <li>Upload that solo vocal file to <code>voice.controlla.xyz</code>, pick either a trained <code>Studio Model</code> or <code>Instant Clone</code>, and record more than 15 seconds of yourself singing the same melody so pitch contours match.</li>
+      <li>Select <code>Vocals Only</code>, run the swap, preview the pitch against the original melody, and download the output as a <code>.wav</code> file.</li>
+      <li>Open your original song in Suno Studio, click <code>+ Add Track</code> → <code>Audio Upload</code>, save the <code>.wav</code>, drag it onto the timeline aligned at bar 2 (or match the original vocal’s start transient), and mute the original lead vocal stem.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Solo vs. full-mix blend check in Studio<span class="hint">Verify key and timing before exporting</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Mute original lead vocals:</strong> Make sure you are listening to your swapped vocal over the instrumental stem alone—not stacked on top of the old AI lead vocal.</li>
+      <li><strong>Verify key alignment:</strong> Listen through the first chorus; if the swapped vocal sits an octave off or sounds out of key, re-run Controlla’s swap with a pitch offset or adjust <code>Transpose</code> in Studio.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Instant Clone sounds robotic or artifacts creep in<span class="hint">Quality and fidelity troubleshooting</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Low-fidelity clone output:</strong> <code>Instant Clone</code> is explicitly labeled experimental/lower fidelity. Switch to a trained <code>Studio Model</code> in Controlla, or record a cleaner 25–30 second guide closer to the stem’s pitch.</li>
+      <li><strong>Dry vs. wet mismatch:</strong> Suno stems often carry baked-in reverb that can confuse voice converters. In Studio 2.0, try right-clicking the stem for <code>Remove Effects</code> before exporting, then add fresh Studio reverb after re-import.</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Goal</th>
+        <th>Where to click / syntax</th>
+        <th>Key rule or catch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Reliable duet</td>
+        <td>Studio → <code>On Beat</code> → <code>Clip → Remix → Cover</code> → <code>Vocals + Instrumental</code></td>
+        <td><code>Shift+Click</code> both Cover stems to align bar-for-bar; delete Cover bed; add <code>/</code> crossfades.</td>
+      </tr>
+      <tr>
+        <td>Overlapping vocals</td>
+        <td>Studio → add 2nd vocal track (or <code>A:</code> / <code>B:</code> in Lyrics)</td>
+        <td>2nd Studio vocal still reads the Lyrics box; use recursive stem split to peel stacked harmonies.</td>
+      </tr>
+      <tr>
+        <td>Voice → full band</td>
+        <td>Studio → record beatbox / hum / riff → Cover target (<code>Drums</code>, <code>Guitar</code>, <code>Bass</code>, <code>Percussion</code>) → <code>Copy to Main</code></td>
+        <td>In v6 Simple mode, <code>Add audio → record</code> + <code>"Start violin at 00:00"</code> adds one quick melodic layer.</td>
+      </tr>
+      <tr>
+        <td>Lock vocal tone</td>
+        <td><code>Voices</code> (track, a cappella, or <code>Suno speech</code>) · <code>Personas</code> · <code>Custom Models</code> (100 credits)</td>
+        <td>v6 handles <code>Audio Influence</code> up to <code>100%</code>; Custom Models require 6+ catalog tracks.</td>
+      </tr>
+      <tr>
+        <td>Real-voice swap (3rd party)</td>
+        <td><code>Get Stems</code> → <code>voice.controlla.xyz</code> (<code>&gt;15s</code> clone) → <code>.wav</code> → Studio <code>Audio Upload</code></td>
+        <td>Paid separate service; prefer WAV over MP3 stems and double-check pitch/key on re-import.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<details id="sources">
+  <summary>Sources &amp; version notes</summary>
+  <ul>
+    <li><strong>Jamie Aplin</strong> — <a href="https://www.youtube.com/watch?v=iVoDgUvT_ro" target="_blank" rel="noopener">The Truth About Creating a Duet in Suno (And How to Do It Right).</a> (<code>19:51</code>, uploaded March 2026): Pre-v6 Suno Studio <code>1.2</code> (<code>v5</code>) demo of BPM lock (<code>02:45</code>), <code>Vocals + Instrumental</code> stems (<code>04:00</code>), opposite-gender Cover (<code>05:50</code>–<code>07:32</code>), <code>Shift+Click</code> 4-track alignment (<code>10:54</code>–<code>12:24</code>), and <code>/</code> crossfades (<code>12:33</code>–<code>16:24</code>); notes Suno support confirmed lyric tags do not guarantee duet call-and-response (<code>00:02</code>–<code>00:58</code>).</li>
+    <li><strong>ChillPanic</strong> — <a href="https://www.youtube.com/watch?v=cSyWC79HDmc" target="_blank" rel="noopener">How to *actually* Turn Pro on Suno Ai</a> (<code>09:33</code>, uploaded November 2026): Live test of stacked-synonym gender tags (<code>[female, woman, girl, lady]</code>, <code>[male, dude, guy, man, boy]</code>) and experimental tags failing unpredictably (<code>06:38</code>–<code>09:02</code>).</li>
+    <li><strong>Jeremiah The Stranger</strong> — <a href="https://www.youtube.com/watch?v=Cj1-tg6BNbE" target="_blank" rel="noopener">10 Things You Didn't Know You Could Do With Suno V6</a> (<code>06:21</code>, uploaded November 2026): Saving non-vocal clips and <code>Suno speech</code> as <code>Voices</code> (<code>00:15</code>), recursive vocal stem splitting (<code>01:28</code>–<code>01:55</code>), phonetic spellings (<code>01:55</code>), <code>A:</code>/<code>B:</code> lyric take separation (<code>02:25</code>–<code>03:00</code>), and generating a 2nd overlapping vocal track in Studio (<code>03:00</code>–<code>03:29</code>).</li>
+    <li><strong>Suno Music</strong> — <a href="https://www.youtube.com/watch?v=atx19QpBWr0" target="_blank" rel="noopener">I Turned My Voice Into a Full Band | Pop Edition #2 (ft. Audriix)</a> (<code>02:14</code>, uploaded March 2026): Pre-Studio 2.0 showcase of voice-to-band instrument Covers (<code>Drums</code>, <code>Guitar</code>, <code>Bass</code>, synth, <code>Percussion</code>) and <code>Copy to Main</code> (<code>00:01</code>–<code>01:14</code>).</li>
+    <li><strong>ChillPanic</strong> — <a href="https://www.youtube.com/watch?v=EUW5hReKw6w" target="_blank" rel="noopener">Suno V6 Changed EVERYTHING. Here’s What Works Now.</a> (<code>15:36</code>, uploaded October 2026): v6 Simple mode <code>Add audio → record</code> hum-to-violin at <code>00:00</code> (<code>04:55</code>–<code>06:21</code>) and v6 <code>Audio Influence = 100%</code> safety on custom voices (<code>13:01</code>–<code>15:36</code>).</li>
+    <li><strong>Suno Music</strong> — <a href="https://www.youtube.com/watch?v=rigDs4cuJvI" target="_blank" rel="noopener">Behind Dream Relic’s Viral Song: The Secret to his Creative Process</a> (<code>09:35</code>, uploaded November 2026): Per-line vocal FX tags (<code>06:57</code>), model picker showing <code>Create Custom Model (Beta) (100 Credits)</code> alongside <code>v6 Pro</code> (<code>07:35</code>), and layering saved voices from signature tracks (<code>08:19</code>).</li>
+    <li><strong>Suno Music</strong> — <a href="https://www.youtube.com/watch?v=Vfai49qhluA" target="_blank" rel="noopener">How to Use Suno: From Beginner to Pro Features Explained</a> (<code>16:48</code>, uploaded May 2026): Pre-v6 overview noting Pro/Premier gating for <code>Voices</code> (<code>02:15</code>) and 6+ catalog track requirement for <code>Custom Models</code> (<code>03:11</code>).</li>
+    <li><strong>AI MEGA VAULT</strong> — <a href="https://www.youtube.com/watch?v=1c8oyn6YWPQ" target="_blank" rel="noopener">Swap Suno Vocals for Your Real Voice! 100% Hack Tip</a> (<code>07:51</code>, uploaded February 2026): Pre-v6 external round-trip using <code>Get Stems</code> (<code>01:08</code>), Controlla Voice (<code>02:25</code>–<code>05:38</code>), and <code>.wav</code> Studio re-import (<code>05:38</code>–<code>07:25</code>).</li>
+  </ul>
+</details>
+
+<nav class="suite-footer" aria-label="Suite navigation">
+  <a href="../suno-v6-editing-and-studio/guide.html">← 3 · Editing &amp; Studio 2.0</a>
+  <a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI →</a>
+</nav>
+</main>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pre=btn.closest('.prompt-card')?.querySelector('pre');
+    if(!pre)return;
+    navigator.clipboard?.writeText(pre.innerText).then(()=>{
+      const orig=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>{btn.textContent=orig;},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=oiVnIoRoDV0",
+  "source_title": "How to Make a 3D Documentary Using Claude (Full Workflow) — Mr omi",
+  "caption_provenance": "Source-supplied captions recovered by CLI; not independent human listening",
+  "source_json_sha256": "f420ce1996bf41d34f7c397d9c70eeafa39c15c2f32cc95dca21ca814962996b",
+  "transcript_json_sha256": "51139bdefc4d8ba928efb0d6588df271530d3e9de62f8fcb27759f7c141fb32f",
+  "files": [
+    {
+      "path": "evidence/frame_00005405.jpg",
+      "source_seconds": 5.405,
+      "bytes": 280749,
+      "sha256": "3b9a778304c0a593d960d76d56ea47593bfb40c2f25022addecb3682fc69f051",
+      "role": "CLI-selected source frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/frame_00023422.jpg",
+      "source_seconds": 23.422,
+      "bytes": 201338,
+      "sha256": "c88e2eccca18ebedb4c8cea97b15519fbf8db4cdd05e0b8d99b7c28a0bfcae29",
+      "role": "CLI-selected source frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/frame_00027025.jpg",
+      "source_seconds": 27.025,
+      "bytes": 189968,
+      "sha256": "c4cbf06d2491f246e734e3a5a3d41ec4e924e6d9a3d272bb82b13cb86c855929",
+      "role": "CLI-selected source frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/frame_00318895.jpg",
+      "source_seconds": 318.895,
+      "bytes": 258820,
+      "sha256": "3e4c0db0bf3a325a64865e6d76194a90b34172642e4217d58aea021d2b340add",
+      "role": "CLI-selected source frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/frame_00463028.jpg",
+      "source_seconds": 463.028,
+      "bytes": 201542,
+      "sha256": "21ece802e709f99aa482dee06fc9d575e5a5d1e9aac62922c94dcbb1a0c65164",
+      "role": "CLI-selected source frame (ingest); visually inspected"
+    },
+    {
+      "path": "starter/evidence/brick.jpg",
+      "role": "our starter's output from the 2026-12-01 run, not source evidence"
+    }
+  ],
+  "excluded": "Frames at 6:38 and 6:56 (third-party reference thumbnail and its match) inspected but not retained.",
+  "recovery": "video-buddy --json ingest <source_url>; frames land in vb-workspace/notes/media/oiVnIoRoDV0/. Remote source may change.",
+  "creator_resources": [
+    "https://www.skool.com/mromi"
+  ],
+  "researched": {
+    "checked": "2026-12-01",
+    "items": [
+      "https://support.google.com/youtube/answer/1311392 (inauthentic content); https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/",
+      "https://polyhaven.com/license (CC0); https://github.com/Poly-Haven/Public-API; https://polyhaven.com/our-api (API terms conflict between pages)",
+      "https://help.sketchfab.com/en/articles/16152215-crediting-users-for-3d-model-downloads; https://sketchfab.com/developers/download-api/guidelines",
+      "https://elevenlabs.io/sound-effects-terms (free plan non-commercial, via search summary)",
+      "https://github.com/ahujasid/blender-mcp (GPL-3.0, unauthenticated socket; carried from the cartoon guide's 2026-12-01 check)"
+    ]
+  },
+  "runtime_results": {
+    "environment": "Linux, Blender 4.5.9 LTS, Eevee",
+    "executed": [
+      "curl api.polyhaven.com/assets?t=textures&c=brick -> 108 assets; /assets?t=models -> 522; /files/red_brick_03 lists Diffuse/nor_gl/Rough with 1k jpg URLs",
+      "blender -b -P starter/polyhaven_texture.py -- red_brick_03 out/brick.png -> 960x540 PNG, render ~2 s, three 1k maps downloaded"
+    ]
+  }
+}

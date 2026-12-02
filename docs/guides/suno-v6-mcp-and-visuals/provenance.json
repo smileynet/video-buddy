@@ -1,0 +1,87 @@
+{
+  "guide_slug": "suno-v6-mcp-and-visuals",
+  "title": "Suno MCP & Suno Visuals",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "video_id": "vdBHr4mlUss",
+      "url": "https://www.youtube.com/watch?v=vdBHr4mlUss",
+      "title": "Suno MCP Is Here! Create Music & Videos in ChatGPT",
+      "channel": "Suno Music",
+      "upload_date": "2026-11-18",
+      "duration_seconds": 492
+    },
+    {
+      "video_id": "Vfai49qhluA",
+      "url": "https://www.youtube.com/watch?v=Vfai49qhluA",
+      "title": "How to Use Suno: From Beginner to Pro Features Explained",
+      "channel": "Suno Music",
+      "upload_date": "2026-05-05",
+      "duration_seconds": 1008,
+      "version_note": "Filmed on v5.5 / v4.5-all; referenced only for web UI + Animate Cover Art workflow (08:24-09:50)"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/mcp-overview-cards.jpg",
+      "bytes": 204995,
+      "sha256": "bf0df61ad89a9bfcb15ceede9da6d5bbbbad0ab4541bfd594ac7910110929236",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "vdBHr4mlUss",
+      "timestamp": "1:13",
+      "role": "Suno MCP landing cards: Create conversationally, Upload your own audio, Remix anything, Use your Voice"
+    },
+    {
+      "path": "evidence/chatgpt-mcp-setup.jpg",
+      "bytes": 215231,
+      "sha256": "d07a82d6b14a71ef6dee0d6bc7212f0de3e135a5faeaeb87acf9aba8eb72eb62",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "vdBHr4mlUss",
+      "timestamp": "2:00",
+      "role": "ChatGPT Plugins -> Add custom MCP server dialog (Name: Suno, Connection: https://api.suno.com/mcp, Authentication: OAuth)"
+    },
+    {
+      "path": "evidence/chatgpt-suno-v6-songs.jpg",
+      "bytes": 204926,
+      "sha256": "0a4814524b85b2c52e1dc4ca24c24fee27bedae395111b4b5931bcd0f7656fe3",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "vdBHr4mlUss",
+      "timestamp": "2:40",
+      "role": "ChatGPT playback cards for Take 1 and Take 2 of The Long Way Home labeled Suno V6 Indie Rock"
+    },
+    {
+      "path": "evidence/visuals-shot-plan.jpg",
+      "bytes": 294569,
+      "sha256": "b7ded502934198dc0a2d9e69461bc0695bcbbda5684cf4add3557b18418b87f2",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "vdBHr4mlUss",
+      "timestamp": "5:05",
+      "role": "Suno Visuals two-shot Shot plan (0-10 seconds and 10-20 seconds) paused for user confirmation before rendering"
+    },
+    {
+      "path": "evidence/animate-cover-art.jpg",
+      "bytes": 208016,
+      "sha256": "3327adec8bd36b744286f989bd907c5ad2ff047fbb1624f542ba1f6e146a395e",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "Vfai49qhluA",
+      "timestamp": "8:26",
+      "role": "Suno web song page highlighting + Animate button on track cover art"
+    }
+  ],
+  "verification": {
+    "checked": "2026-12-01",
+    "executed": [
+      "Visual inspection of all 5 curated evidence JPEGs",
+      "SHA-256 and byte-size verification against evidence_manifest.json",
+      "HTML structure, anchor, link, and terminology check on guide.html"
+    ],
+    "not_executed": [
+      "Live Suno MCP OAuth connection or credit-spending Suno Visuals generation run"
+    ]
+  }
+}

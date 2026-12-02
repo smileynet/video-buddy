@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick AI add-ons that take the tedious first pass off your Blender work · Video Buddy guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:0}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:20px auto 50px}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;max-width:30ch;color:#edf5ff}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.4em;padding-top:14px;border-top:3px solid #6689bc;color:#edf5ff}
+h3{color:#edf5ff;margin-bottom:.3em}
+p,li{max-width:76ch}
+a{color:#87bdff}a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+.tag{color:#a7bed9;margin:0 0 8px}
+code{background:#0b192b;color:#c5e1ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:14px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:600;color:#bdd9ff}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+td,th{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #365575}
+th{color:#edf5ff}
+.rowsub{display:block;font-weight:400;font-size:.78rem;color:#a7bed9}
+.note{font-size:.85rem;color:#a8bdd7}
+table.tools td{min-width:14em}
+.lead{font-size:1.1rem;color:#d2e4ff}
+.box{border-radius:12px;padding:20px;margin:24px 0}
+.context{background:#13263e;border:1px solid #3c5a80;border-top:4px solid #8fa8d6}
+.overview{background:#162641;border:1px solid #405d86;border-top:4px solid #8eafff}
+.context h2,.overview h2{margin:0 0 12px;padding:0;border:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:#a7bed9;margin:0 0 4px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast div{background:#0f2036;border:1px solid #354e73;border-radius:10px;padding:12px}
+.contrast p{margin:.3em 0 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{padding:8px 11px;background:#20456b;border:1px solid #608bb6;border-radius:8px;font-weight:600;font-size:.9rem;color:#edf5ff}
+.flow span.side{background:#2b2f52;border-color:#7d7fc4}
+.flow b{color:#8fc5ff}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:12px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}.recovery>summary strong{color:#f0d398}
+.start{background:#1c3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:8px;padding:14px 16px}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:8px;padding:14px 16px}
+.caution strong:first-child{color:#f0d398}
+.caution ul{margin:.4em 0 0;padding-left:20px}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#a8bdd7}
+figure{margin:18px 0;padding:14px;background:#152d48;border:1px solid #41658a;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
+.label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.l-source{background:#24466e;color:#d6e8ff}.l-ours{background:#3d2f57;color:#eadcff}.l-docs{background:#4a3a1c;color:#f6e2b6}.l-tested{background:#174a3f;color:#c9f3e5}
+.fit{font-weight:700;white-space:nowrap}
+.fit-yes{color:#96e4ca}.fit-maybe{color:#f0d398}.fit-no{color:#ffb3a8}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px}.contrast{grid-template-columns:1fr}table{min-width:620px}}
+</style>
+</head>
+<body>
+<header>
+<p class="tag">Video guide · choosing tools</p>
+<nav aria-label="Guide shortcuts"><a href="#approach">The whole approach</a><a href="#geometry">Stages</a><a href="#choose">Choose your first add-on</a><a href="#keep-handy">Keep handy</a></nav>
+</header>
+<main>
+<h1>Pick AI add-ons that take the tedious first pass off your Blender work</h1>
+<p>Based on <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y">NewCgi’s <em>best Ai addons for blender</em></a> (13:59, published 18 November 2026). Prepared 1 December 2026 for a Blender user deciding which AI add-ons, if any, are worth buying and fitting into their work.</p>
+<p class="lead">You will learn the creator’s test for a worthwhile AI tool and the production stages where it applies: cleaning geometry, UV seams, background props, surfaces, depth and motion. You will also see what each featured add-on actually needs to run. You finish with one add-on, or one free alternative, chosen for your own bottleneck, plus a quick way to tell whether it earns its place.</p>
+
+<div class="caution"><strong>Read before you buy:</strong>
+<ul>
+<li>Every link in the video description carries the creator’s affiliate code (<code>?ref=311</code>). The links in this guide don’t.</li>
+<li>The video shows each add-on’s promotional footage. It does not compare quality, show failures or mention prices, operating systems or hardware.</li>
+<li>Prices below are from the Superhive Market pages on 1 December 2026, during a “Cyber Sale” that runs through 2 December. Expect them to rise after that.</li>
+<li>Several add-ons are Windows-only or Windows-tested, need an NVIDIA graphics card or call online services. Check the <a href="#choose">fit table</a> before buying.</li>
+<li>Of the featured add-ons, only Auto Unwrap 2 was installed and tested, in the optional UV trial, alongside Blender’s built-in methods and two free add-ons, UVgami and Mio3 UV.</li>
+</ul></div>
+
+<section class="box context" aria-labelledby="context-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="context-title">AI that works on your asset, not just AI that makes one</h2>
+<p>The video draws a line between “type a prompt, get an image” and tools that take over a slow, repetitive part of 3D production (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=1s">0:01</a>). We find it useful to split these further.</p>
+<div class="contrast">
+<div><strong>Assist tools</strong><p>Work on a model you already have: retopology, UV seams, texturing your own mesh. Your design stays yours, and you can check the output against what you started with.</p></div>
+<div><strong>Generators</strong><p>Make something new: a prop from a picture, a material from a prompt, an HDRI. Fast, but the output still needs cleaning up and judging, and that is why the video pairs them with assist tools.</p></div>
+</div>
+<details><summary>Compare where AI help for Blender can come from</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>What you get</th><th>Distinction to keep in mind</th></tr></thead>
+<tbody>
+<tr><td>Paid add-ons on Superhive Market (this video)</td><td>A one-click panel inside Blender</td><td>Store pages differ widely on local versus online processing, OS and GPU. Read each one.</td></tr>
+<tr><td>Blender’s built-in tools</td><td>Smart UV Project, Voxel and QuadriFlow remeshing, Displace modifier</td><td>Not AI, but free and already installed. Use them as your baseline before paying.</td></tr>
+<tr><td>Open models run yourself</td><td>TRELLIS, Depth Anything, FreeMoCap and similar</td><td>Free code, but each model has its own licence and hardware needs, and you bring the output into Blender yourself.</td></tr>
+<tr><td>Web generators</td><td>Image-to-3D and texture websites</td><td>The export, upload and import round trip the video calls annoying (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=541s">9:01</a>), plus credits and uploading your images.</td></tr>
+</tbody></table></div>
+<p>The assist/generator split and this table are our framing.</p>
+</details>
+</section>
+
+<section class="box overview" id="approach" aria-labelledby="approach-title">
+<h2 id="approach-title">The whole approach at a glance</h2>
+<p>The creator’s test is simple: <strong>an AI tool earns its place when it does about 30 minutes of repetitive work in about 30 seconds and you keep control of the result</strong> (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=42s">0:42</a>). It doesn’t have to be perfect. If it gets 90% of the UV seams right, fixing the rest is still a big saving (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=228s">3:48</a>).</p>
+<p>Applied to a production, that gives a pipeline: generate <strong>background props</strong> (not the hero object), <strong>clean the geometry</strong> they come with, <strong>unwrap</strong>, then <strong>texture and material</strong> them. Two side routes save modelling and animating altogether: <strong>depth maps</strong> for shots with only a small camera move, and <strong>video motion capture</strong> as a starting performance. Throughout, you still decide how things look, which result is good, and the camera, lighting and fixes (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=792s">13:12</a>).</p>
+<figure>
+<div class="flow" role="img" aria-label="Main pipeline: generate background props, clean geometry, unwrap UVs, texture and materials. Side routes: depth for 2.5D shots, and video to motion."><span>Generate props</span><b aria-hidden="true">→</b><span>Clean geometry</span><b aria-hidden="true">→</b><span>Unwrap UVs</span><b aria-hidden="true">→</b><span>Texture &amp; materials</span></div>
+<div class="flow" aria-hidden="true"><span class="side">Side route: depth → 2.5D shot</span><span class="side">Side route: video → motion</span></div>
+<figcaption><span class="label l-ours">Our diagram</span>The order the video builds at <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=310s">5:10</a> and <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=352s">5:52</a>. The video presents geometry clean-up first because AI generation creates the bad-geometry problem.</figcaption>
+</figure>
+<p class="start"><strong>Start here:</strong> name the one job in your Blender week that is slow, repetitive and easy to judge, such as UV seams or cleaning up meshes. Read only that stage below. Then try its free baseline on one real asset before buying anything.</p>
+</section>
+
+<h2 id="geometry">1 · Clean up generated or scanned geometry</h2>
+<p class="takeaway">A model that looks good can still be unusable. Generating geometry and generating production geometry are different jobs (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=147s">2:27</a>).</p>
+<p>Scans, sculpts and AI-generated meshes often come with millions of polygons and poor edge flow. That makes them hard to edit, rig, animate or unwrap (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=83s">1:23</a>). Retopology rebuilds the surface with clean, lighter geometry. The video likes Nitro Retopo for one feature: you can split a huge mesh into regions and process each one separately.</p>
+<figure>
+<img src="evidence/frame_00102818.jpg" alt="Blender viewport: a dense triangulated hand mesh with red patch boundaries drawn across the wrist and fingers. The Nitro Retopo panel at the top right lists Draw Cuts, Repair Mesh, Simplify Topology (highlighted), Local Density and Advanced Settings." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source</span><a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=102s">1:42</a>. Notice the red cut lines dividing the hand into patches. That is the split-into-regions feature. The panel shows the drawn-cuts workflow.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Add-on</th><th>What it does</th><th>Store page says (1 Dec 2026)</th></tr></thead>
+<tbody>
+<tr><td><a href="https://superhivemarket.com/products/nitro-retopo">Nitro Retopo</a> (Adriflex)</td><td>Draw patches on a dense mesh, repair, then retopologize</td><td>$16.25 on sale ($25). <strong>Blender 5.2–5.3 only.</strong> Win/Mac/Linux. The page doesn’t describe AI processing.</td></tr>
+<tr><td><a href="https://superhivemarket.com/products/smart-remesh">Smart Remesh 3</a> (Milad Kambari)</td><td>Quad remeshing for hard-surface and organic models</td><td>$11.05 ($17). Blender 4.2–5.2, Win/Mac/Linux. Organic mode uses the open-source Instant Meshes algorithm. Only named in the video.</td></tr>
+<tr><td><a href="https://superhivemarket.com/products/smart-segmention-">Smart Segmentation</a> (Milad Kambari)</td><td>Split a model into its natural parts, with merge and brush tools</td><td>$7.80 ($12). Blender 4.2–5.2, “Pure Python”. Only named in the video.</td></tr>
+</tbody></table></div>
+<p><strong>Note:</strong> the video calls these AI tools. None of the three store pages describes an AI model. The algorithm matters less than whether the result is clean on your meshes, so judge them by that.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> Blender’s free remeshers on one messy model first</summary><div class="body">
+<p class="origin">Our application guidance</p>
+<ol>
+<li>Duplicate a dense scan or generated model (<kbd>Shift</kbd>+<kbd>D</kbd>) so you keep the original.</li>
+<li>In Sculpt Mode, open <em>Remesh</em> in the header and try <strong>QuadriFlow Remesh</strong> with a target face count, such as 5,000 for a background prop.</li>
+<li>For a closed, watertight result instead, use <strong>Voxel Remesh</strong> with a voxel size that keeps the silhouette.</li>
+<li>Note how long it took you. That is the baseline a paid add-on has to beat.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> in Wireframe view, the result is mostly quads with even spacing, and the silhouette matches the original</summary><div class="body">
+<p>Toggle the original and the copy (<kbd>H</kbd> / <kbd>Alt</kbd>+<kbd>H</kbd>). Look at edges and thin parts such as fingers or handles. Then test what you actually need it for: add a Subdivision Surface modifier, or try a quick UV unwrap. A mesh that looks tidy but folds or pinches under subdivision has failed the check.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> QuadriFlow fails or loses detail → fix holes first (Voxel Remesh), then QuadriFlow, or split the mesh into parts</summary><div class="body">
+<p>QuadriFlow needs a manifold mesh, and a voxel remesh first usually gives it one. Splitting into regions is exactly the problem Nitro Retopo and Smart Segmentation target. If you are hand-separating parts every time, that is the signal one of them may be worth it. For hero characters that will be rigged, manual retopology is still the standard. These tools are meant for the props and background pieces the video has in mind.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=62s">1:02–2:47</a>.</p>
+
+<h2 id="uv">2 · Let AI place the first UV seams</h2>
+<p class="takeaway">UV unwrapping isn’t hard, just slow and repeated for every asset. Let a tool do the first pass and fix a few seams yourself (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=167s">2:47</a>).</p>
+<p>The manual loop is: inspect, choose seams, mark them, unwrap, look for stretching, fix it, then pack the islands. <a href="https://superhivemarket.com/products/auto-unwrap">Auto Unwrap 2</a> (Milad Kambari) proposes seams for organic, hard-surface and clothing models. It works across many objects and handles packing and UDIMs. The video calls it one of the clearest cases where AI makes sense in Blender.</p>
+<p><strong>Store page:</strong> $11.70 on sale ($18) for one seat, personal and commercial use; studio licence $55.25. Blender 4.1–5.2 in the details table, though a badge says 4.2+. Win/Mac/Linux. The page names the OptCuts engine for organic models and doesn’t say where the retrained model runs.</p>
+<p><span class="label l-tested">Tested here</span>In our <a href="#worked-example">trial</a> (35 setups on three stand-ins, plus 14 common test models; Blender 5.2.5, Linux), no single tool won every model.</p>
+<ul>
+<li><strong>Cloth (an open sheet):</strong> Blender’s free Minimum Stretch, with seams only at the border, gave one island. Mio3 Gridify or UniV Quadrify squared it. UVgami and Auto Unwrap’s Organic engine also did well.</li>
+<li><strong>Organic:</strong> free UVgami on <em>Less Stretch</em> was the most consistent, on the front for 8 of 8 organic test models with about 8 islands. Auto Unwrap was fine on the stand-in head, but at its defaults it was the worst of the methods on all 8 organic test models: distortion median 3.2, often one big island with uneven texture scale.</li>
+<li><strong>Hard surface:</strong> Auto Unwrap cut the crate into the fewest pieces. UVgami’s xatlas engine and Smart UV Project + Minimum Stretch were close behind and did as well or better on CAD test models.</li>
+</ul>
+<p>Auto Unwrap 2.1.1 runs locally on the CPU, taking 7–28 s per stand-in and up to 94 s on the composite. Its bundled engine is a GPL-3.0 build of OptCuts, shipped with source, derived from UVgami author Daniel Boxer’s engine. See <a href="trial/compare.html#which">which to use when</a>.</p>
+<details><summary>Tips from the author’s tutorial (Auto Unwrap 2, recorded in Blender 5.1)</summary>
+<ul>
+<li><strong>Pick the engine by shape:</strong> <em>Unwrap (Organic)</em> for characters and organic forms, <em>Smart UV (Hardsurface)</em> for mechanical parts, <em>Garment Seams</em> for clothing. The author notes Organic sometimes beats Hard Surface even on hard-ish models, and it did on our crate.</li>
+<li><strong>Retopologize first:</strong> dense meshes are very slow because every face is read. AI-generated meshes from Tripo or Meshy often have tiny loose parts that clutter the UV layout with islands (stage 1).</li>
+<li><strong>Parts matter only for Organic.</strong> Set a rough part count, keeping a character’s head in one part. In Smart UV, Parts = 1 lets the engine choose every cut.</li>
+<li><strong>Fix one island, then repack:</strong> <em>Pick Islands On Model</em>, choose <em>Less Stretch</em>, unwrap again, then select everything and <em>Pack Islands</em>, or the islands overlap.</li>
+<li><strong>Optimize Layout</strong> keeps texel density equal. If one huge piece shrinks everything else, turn it off or re-unwrap that piece with Less Stretch.</li>
+<li><strong>Many parts (cars, bikes, big skirts):</strong> raise the UDIM count, splitting by object or by balance.</li>
+<li><strong>Garment Seams can fail</strong> on AI-generated clothing with tiny parts. Use Organic instead.</li>
+</ul>
+<p class="source">From the author’s 29-minute tutorial supplied with the purchase. We transcribed it locally and checked key frames. The tutorial says the add-on was trained on over 340 models. We could not verify that.</p>
+</details>
+<details class="reading-block action"><summary><strong>Try:</strong> unwrap one asset with Smart UV Project, then count the seams you would move</summary><div class="body">
+<p class="origin">Our application guidance</p>
+<ol>
+<li>Edit Mode, select all, then <em>UV › Smart UV Project</em> (free, built in, angle-based, not AI).</li>
+<li>In Material Preview, assign a checker texture: Image Texture node › New › Generated type <em>UV Grid</em>.</li>
+<li>Count the seams in visible places and the areas where the checker stretches. That count, and the minutes spent fixing them, is your baseline.</li>
+</ol></div></details>
+<details id="uv-alternatives"><summary>Free and open alternatives to Auto Unwrap (researched 1 Dec 2026)</summary>
+<p class="origin">Researched starting points. UVgami, Blender’s Minimum Stretch, Mio3 UV and UniV were also run in the trial; the rest were not.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Places seams automatically?</th><th>Licence and cost</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/danielboxer/UVgami">UVgami</a> (Daniel Boxer)</td><td>Yes: organic and hard-surface modes, seam-avoid painting, batch</td><td>Add-on GPL-3.0, free on GitHub (v2.5.0, 21 Nov 2026). Its seam engines are separate, closed binaries downloaded from uvgami.com under the <em>UVgami Engine License</em>.</td><td><span class="label l-tested">Tested here</span>See the <a href="#worked-example">trial</a>. On its <em>Less Stretch</em> priority it was on the front for 8 of 8 organic test models, with about 8 islands (distortion median 1.04). The default <em>Balanced</em> priority distorts more (1.12) and bends flat faces. Its xatlas engine (about 8 s) gives low distortion at many islands and suits lightmaps. Its delivered gaps (0–1 px) are too small for baking, so re-pack. Run one job per Blender profile: another Blender loading a file on the same profile breaks a running job. Auto Unwrap’s bundled engine derives from this author’s OptCuts build. Closest match: one of its engines is <a href="https://github.com/liminchen/OptCuts">OptCuts</a>, the algorithm Auto Unwrap’s page cites. Linux, Windows and Apple Silicon; Blender 4.3+. The engine licence forbids running it from scripts or pipelines for commercial purposes without permission. Driving it by hand from its own panel is fine. Its PartUV AI engine is non-commercial (NVIDIA licence). A slower all-Python “Lite” build is on <a href="https://extensions.blender.org/add-ons/uvgami/">Blender Extensions</a> (Blender 5.1+).</td></tr>
+<tr><td><a href="https://extensions.blender.org/add-ons/zeeks-auto-uv-unwrap/">Zeeks Auto UV Unwrap</a></td><td>Yes, from sharp angles plus tube and cap cuts</td><td>GPL-3.0, free (Blender Extensions)</td><td>A simple angle rule rather than distortion optimisation. Best for props and hard-surface models. Blender 4.2+.</td></tr>
+<tr><td>Blender’s <strong>Minimum Stretch</strong> unwrap (SLIM, built in since 4.3)</td><td>No: it unwraps along seams you mark</td><td>GPL, built in</td><td><span class="label l-tested">Tested here</span>With no seams on an open sheet, it unwrapped the test cloth as one island. After Smart UV Project’s cuts at 80° it gave the lowest distortion of any free method and was on the organic front for 6 of 8 test models, at about 200 islands. Iterations matter on curved shapes (10 is Blender’s default; 30–100 helped). It can’t fix bad cuts. See the <a href="trial/compare.html">comparison</a>.</td></tr>
+<tr><td><a href="https://github.com/jpcy/xatlas">xatlas</a></td><td>Yes (charts)</td><td>MIT, free library; <code>pip install xatlas</code></td><td>Fast, but produces more islands. Best for baking and lightmaps. Needs an export/import round trip or a small script.</td></tr>
+<tr><td><a href="https://github.com/liminchen/OptCuts">OptCuts</a> (standalone)</td><td>Yes: balances seam length against distortion</td><td>MIT, free</td><td>Research code: build it from source, then run it on OBJ files one connected piece at a time. This is the fully free route to the same algorithm.</td></tr>
+<tr><td><a href="https://www.quelsolaar.com/ministry_of_flat/">Ministry of Flat</a></td><td>Yes</td><td>Freeware, commercial unwrapping allowed; not open source</td><td>Windows executables only. OBJ in, OBJ out.</td></tr>
+<tr><td><a href="https://extensions.blender.org/add-ons/mio3-uv/">Mio3 UV</a>, <a href="https://extensions.blender.org/add-ons/univ/">UniV</a></td><td>No (manual helpers: seams by angle, relax, straighten, pack, texel density)</td><td>GPL, free</td><td><span class="label l-tested">Tested here</span>Use them as finishing tools, not as unwrappers. Mio3 <em>Gridify</em> and UniV <em>Quadrify</em> both turned the one-island cloth into a square grid. Both act only on UV-selected corners, and otherwise report success while doing nothing. Mio3 <em>Unwrap Virtual Mirror</em> re-unwraps the half, so check its result: for a symmetric head, UVgami on one half plus a plain Mirror modifier did better. UniV needs Blender’s interface. Angle-based seams, Relax and Rectify-on-everything made results worse.</td></tr>
+</tbody></table></div>
+<h4>Open-source health (GitHub, 1 Dec 2026)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Repo</th><th>Role</th><th>Stars</th><th>Commits</th><th>Created</th><th>Last commit</th><th>Commits, last 90 days</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/danielboxer/UVgami">UVgami</a></td><td>Auto seams (add-on)</td><td>300</td><td>467</td><td>Jan 2023</td><td>23 Nov 2026</td><td>100+</td><td>Very active; essentially one author</td></tr>
+<tr><td><a href="https://github.com/liminchen/OptCuts">OptCuts</a></td><td>Auto seams (research)</td><td>332</td><td>24</td><td>Nov 2017</td><td>17 May 2024</td><td>0</td><td>Paper code; finished, not maintained</td></tr>
+<tr><td><a href="https://github.com/jpcy/xatlas">xatlas</a></td><td>Auto charts (library)</td><td>2,635</td><td>1,223</td><td>Jul 2018</td><td>25 Jul 2022</td><td>0</td><td>Widely used (Godot, Filament); dormant since 2022</td></tr>
+<tr><td><a href="https://github.com/mworchel/xatlas-python">xatlas-python</a></td><td>Python binding</td><td>214</td><td>112</td><td>Feb 2021</td><td>4 Jul 2025</td><td>0</td><td>Maintained binding</td></tr>
+<tr><td><a href="https://github.com/EricWang12/PartUV">PartUV</a></td><td>AI part-based seams</td><td>275</td><td>18</td><td>Sep 2025</td><td>19 Jul 2026</td><td>0</td><td>New research code</td></tr>
+<tr><td><a href="https://github.com/wjakob/instant-meshes">Instant Meshes</a></td><td>Retopology (stage 1)</td><td>6,318</td><td>46</td><td>Sep 2015</td><td>3 Nov 2019</td><td>0</td><td>Classic; unmaintained</td></tr>
+<tr><td><a href="https://github.com/Oxicid/UniV">UniV</a></td><td>Manual UV helpers</td><td>178</td><td>891</td><td>Apr 2024</td><td>30 Nov 2026</td><td>73</td><td>Very active; single author</td></tr>
+<tr><td><a href="https://github.com/mio3io/mio3_uv">Mio3 UV</a></td><td>Manual UV helpers</td><td>567</td><td>286</td><td>Oct 2024</td><td>3 Aug 2026</td><td>0</td><td>Active this year</td></tr>
+<tr><td><a href="https://github.com/ugulay/hardflow">Hardflow</a></td><td>Boolean-model unwrap</td><td>11</td><td>147</td><td>Jun 2026</td><td>18 Oct 2026</td><td>18</td><td>Very new, little uptake</td></tr>
+<tr><td><a href="https://github.com/mrven/Blender-Texel-Density-Checker">Texel Density Checker</a></td><td>Texel density</td><td>465</td><td>297</td><td>Jun 2019</td><td>6 Jul 2026</td><td>0</td><td>Long-lived; 10 contributors</td></tr>
+<tr><td><a href="https://github.com/nutti/Magic-UV">Magic UV</a></td><td>Manual UV helpers</td><td>649</td><td>395</td><td>Dec 2013</td><td>21 Mar 2023</td><td>0</td><td>Limited support</td></tr>
+<tr><td><a href="https://github.com/franMarz/TexTools-Blender">TexTools</a></td><td>Manual UV helpers</td><td>2,408</td><td>318</td><td>Jun 2019</td><td>2 Dec 2024</td><td>0</td><td>Popular, 17 contributors; quiet for 2 years</td></tr>
+<tr><td><a href="https://github.com/Radivarig/UvSquares">UV Squares</a></td><td>Grid straightening</td><td>2,138</td><td>151</td><td>Jun 2014</td><td>21 Nov 2025</td><td>0</td><td>Mature, small scope</td></tr>
+</tbody></table></div>
+<p>Commits are on the default branch. Stars measure attention, not quality: OptCuts has few commits because it is a finished paper implementation, and UVgami and UniV are active but each depends on one person. Zeeks Auto UV Unwrap links no public repository, and Ministry of Flat is closed source.</p>
+<p>Cheaper or other paid options with automatic seams on Superhive include <a href="https://superhivemarket.com/products/uv-autoflow-smart-uv-unwrap">UV Autoflow</a> ($6.49 on sale, GPL), <a href="https://superhivemarket.com/products/auto-uv-uwrap-and-pack">Auto UV Unwrap &amp; Pack 3</a> (from $9.75) and <a href="https://superhivemarket.com/products/unwrap-me">Unwrap Me</a> ($19.49, no macOS).</p>
+<p class="source"><span class="label l-docs">Docs</span>From each listing, repository and licence file, 1 December 2026. Operator names were read from the add-ons’ source code. UVgami 2.5.0 (OptCuts and xatlas engines) and Mio3 UV 1.5.1 and 2.2.0 were installed in an isolated profile and run in the trial, along with Blender’s built-in methods. The rest were not installed.</p>
+</details>
+<details class="reading-block check"><summary><strong>Check:</strong> checker squares stay square, and seams fall in hidden creases rather than across visible faces</summary><div class="body"><p>Compare an add-on against this baseline on the same three assets: one organic, one hard-surface, one cloth. The video’s own bar is about 90% of seams right (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=228s">3:48</a>). If you still redo most of them, the tool hasn’t earned its price for your kind of models.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> heavy stretching → lower the Smart UV angle limit, or retopologize first (stage 1)</summary><div class="body"><p>A messy triangle mesh unwraps badly with any tool. Clean geometry first and unwrap afterwards, which is why the video puts retopology before UVs.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=167s">2:47–4:08</a>.</p>
+
+<h2 id="props">3 · Generate background props, not your hero object</h2>
+<p class="takeaway">Image-to-3D pays off for the 20 chairs, bins and signs that fill a room, and only once you clean them up. Don’t expect a finished hero asset (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=310s">5:10</a>).</p>
+<figure>
+<img src="evidence/frame_00279078.jpg" alt="A grid of input images for Image to 3D: a rock golem bust, a four-view reptile creature bust, a man's head, a coffee machine, a fantasy sword and a cartoon tree creature. A '1M faces' label appears at the bottom." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source</span><a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=279s">4:39</a>. These are promotional reference images for Image to 3D, not results the creator generated. The “1M faces” label is a reminder that output arrives dense and needs stage 1.</figcaption>
+</figure>
+<p><a href="https://superhivemarket.com/products/imageto3d">Image to 3D</a> (Milad Kambari) runs open 3D generation models on your own graphics card. The video names TRELLIS, Hunyuan, UltraShape and TripoSR. Its main point is <strong>local generation</strong>: no upload, no waiting on a server, no credits per model (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=289s">4:49</a>).</p>
+<p><strong>Store page:</strong> $11.70 on sale ($18). Now labelled version 4 (the video shows “2”). Windows or Linux, <strong>NVIDIA RTX 20-series or newer with 8 GB VRAM and 16 GB RAM</strong>; AMD and Intel GPUs aren’t supported, and the Ultra quality setting needs 12 GB. Blender 4.2 or newer. Works offline once the models have downloaded.</p>
+<p><strong>Licences are per model, not per add-on.</strong> The add-on fetches each model from its maker, and each model has its own licence. In particular, <strong>Hunyuan3D’s licence excludes the EU, UK and South Korea</strong>, so don’t use the Hunyuan models there. See <a href="#alternatives">model licences</a> below.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> generate three props for one scene and take each through clean-up</summary><div class="body">
+<p class="origin">Our application guidance</p>
+<ol>
+<li>Choose three secondary props that will sit mid- or background, such as a bin, a crate and a sign.</li>
+<li>Generate each from a clean, front-facing image on a plain background.</li>
+<li>Run each through stage 1 (remesh or retopo), then stage 2 (unwrap). Time the whole chain, not just the generation.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> from the shot’s real camera distance, each prop reads correctly, and the full chain beat modelling it yourself</summary><div class="body"><p>Look through the scene camera, not a close-up orbit. Generators often invent the back and underside, which is fine if the camera never sees them. If you are fighting a prop’s shape, model it: it may be a hero object after all.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> mushy or broken shapes → use a cleaner input image (one object, plain background, three-quarter view) or switch model</summary><div class="body"><p>The add-on offers several generators because they suit different subjects. If you run out of VRAM, drop the quality preset. On an 8 GB card, Ultra isn’t available.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=248s">4:08–5:52</a>. Smart Remesh and Smart Segmentation are named as clean-up partners at 5:31.</p>
+
+<h2 id="surfaces">4 · Texture your own models and make scene-specific materials</h2>
+<p class="takeaway">AI texturing may be more useful than AI modelling, because the geometry stays yours (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=373s">6:13</a>). And a generated image is not a material until it has roughness, normal and displacement maps (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=478s">7:58</a>).</p>
+<p>The example is a building you modelled and like. You want dirt, paint variation and damage, not a redesign. Across hundreds of environment assets, even 20 minutes of texturing each adds up fast (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=415s">6:55</a>).</p>
+<figure>
+<img src="evidence/frame_00451142.jpg" alt="Blender with the AI Material Factory panel. The top reads 'Running Stable Diffusion WebUI… All components are successfully installed and running'. Settings include Model SSD-1B-A1111, Steps 30 and Enable Tiling checked, with a sci-fi panel texture shown as colour, height and normal map thumbnails and buttons for Generate Image and Generate PBR Maps. A sci-fi panel material is displaced on a plane in the viewport." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source</span><a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=451s">7:31</a>. The panel runs through a <strong>Stable Diffusion WebUI server</strong> (top line) and generates a tileable image, then <em>Generate PBR Maps</em> makes the extra maps. That second step is the image-versus-material difference.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Add-on (all by Pamir Bal / Blender Procedural)</th><th>What it does</th><th>Store page says (1 Dec 2026)</th></tr></thead>
+<tbody>
+<tr><td><a href="https://superhivemarket.com/products/auto-painter-ai">Auto Painter AI</a></td><td>AI texture painted onto your existing model, guided by depth and normal views</td><td>$12.35 ($19). Blender 4.0–5.3. Local through a Stable Diffusion WebUI (Automatic1111) you install separately, or online services “depending on your settings”. OS and GPU not stated.</td></tr>
+<tr><td><a href="https://superhivemarket.com/products/ai-material-factory">AI Material Factory</a></td><td>Prompt to tileable PBR material, upscaling up to 8K</td><td>$2.93 ($4.50). Blender 4.0–5.3. Page warns it “connects to online AI services and requires an active internet connection”. Local generation through Automatic1111 also offered.</td></tr>
+<tr><td><a href="https://superhivemarket.com/products/blenderailibrary">Blender AI Library Pro</a></td><td>All-in-one: text/image to 3D, images, PBR materials, HDRIs</td><td>$7.80 ($12). Online services. “Developed and tested on only Windows.”</td></tr>
+</tbody></table></div>
+<p>The video’s point about Blender AI Library is convenience: generating a prop, material or HDRI without leaving the scene (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=501s">8:21</a>). The store pages don’t say whether the online services cost extra or what happens to your prompts and images.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> make one scene-specific material and check it under light, not as a flat image</summary><div class="body">
+<p class="origin">Our application guidance</p>
+<ol>
+<li>Pick a surface your scene needs and your library lacks, such as “wet cracked asphalt with oil stains”.</li>
+<li>Generate a tileable colour image, then generate (or build) its normal, roughness and height maps.</li>
+<li>Apply it to a plane with a moving light or a rotating HDRI and look at the highlights and shadows.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> highlights break up where it should be rough and shadows fall in the cracks, and no seam shows when tiled 3×3</summary><div class="body"><p>A flat image with baked-in lighting fails this check: the shadows don’t move when the light does. Set the mapping scale to 3 to reveal tiling seams.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> “cannot connect” → the Stable Diffusion WebUI isn’t running, or you are offline and the tool needs online services</summary><div class="body"><p>The local route needs a separate Automatic1111 WebUI server running on your machine, and its address entered in the add-on. The video’s frame shows that server installed and running. If you want no internet dependency, check each page’s offline wording before buying. Free material libraries such as Poly Haven or ambientCG remain a quick fallback for common surfaces.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=352s">5:52–9:41</a>.</p>
+
+<h2 id="depth">5 · Use depth for 2.5D shots instead of modelling the scene</h2>
+<p class="takeaway">If the camera only moves a little, a depth map from a single image can give convincing parallax much faster than building the scene in 3D (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=665s">11:05</a>).</p>
+<p>Depth estimation guesses how far each pixel is from the camera. With that map you can displace a plane, separate foreground from background, or project a matte painting. That suits motion graphics, environment extensions and quick backgrounds (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=603s">10:03</a>). Video depth does the same per frame, so you can place 3D elements in footage or apply effects by distance.</p>
+<figure>
+<img src="evidence/frame_00673565.jpg" alt="Tree-bark photo displaced into 3D relief in Blender, with grass and trees behind. The TrueDepth panel on the right shows a depth_map photo file, a Create Mesh button, a Subdivision modifier and a TD_Displace_Depth modifier with Strength 0.3." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source</span><a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=673s">11:13</a>. Underneath, the result is a <strong>Subdivision modifier plus a Displace modifier</strong> driven by the depth map. You can build the same stack yourself once you have a depth image.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Add-on</th><th>What it does</th><th>Store page says (1 Dec 2026)</th></tr></thead>
+<tbody>
+<tr><td><a href="https://superhivemarket.com/products/autodepth-ai">AutoDepth AI</a> (Blender Procedural)</td><td>Image to depth to displaced mesh</td><td>$5.85 ($9). Version 2.0 runs “100% LOCAL and OFFLINE” with Depth Anything V2, but on <strong>Windows 10/11</strong>. macOS gets an older online version. Linux not stated. The page doesn’t say which model size is bundled. Only Depth Anything V2 Small allows commercial use.</td></tr>
+<tr><td><a href="https://superhivemarket.com/products/truedepth">TrueDepth</a> (Lewis Martin)</td><td>Image, video or HDRI to depth and geometry; 2.5D parallax; 3D print output</td><td>$16.25 ($25) individual; 3 and 10 seat tiers. Blender 3.1–5.3. Local, using Depth Anything 3. CPU on PC or Mac, GPU “PC only”. Linux not stated.</td></tr>
+<tr><td><a href="https://superhivemarket.com/products/video-depth-ai">Video Depth AI</a> (Blender Procedural)</td><td>Video to animated displaced geometry</td><td>$9.10 ($14). Blender 4.2–5.3. Local mode needs NVIDIA. The page says its cloud option “is not working properly right now”.</td></tr>
+</tbody></table></div>
+<details class="reading-block action"><summary><strong>Try:</strong> turn one photo into a short parallax move</summary><div class="body">
+<p class="origin">Our application guidance</p>
+<ol>
+<li>Pick a photo with clear foreground, middle ground and background.</li>
+<li>Get a depth map, either from an add-on or from a free model such as Depth Anything (see <a href="#alternatives">alternatives</a>).</li>
+<li>Add a subdivided plane, the photo as its material, and a Displace modifier using the depth image with texture coordinates set to UV. Start with a low Strength, around 0.3 as in the frame.</li>
+<li>Animate the camera a short distance sideways or forward over about 3 seconds.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> near objects slide past far ones, and no stretched “curtains” show at object edges</summary><div class="body"><p>Stretching at depth edges is the giveaway of 2.5D. If it shows, the camera move is too large for this technique. That is the limit the video points to: small moves only.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> edges smear → reduce the move or Strength, or cut the foreground subject onto its own plane</summary><div class="body"><p>Separating foreground and background onto two planes with a gap between them, and filling the background behind the subject, removes most edge stretch. If a move still needs to reveal hidden areas, you need real 3D, not 2.5D.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=581s">9:41–12:10</a>.</p>
+
+<h2 id="motion">6 · Start character animation from captured video</h2>
+<p class="takeaway">Markerless motion capture gives you a real performance to start from. You still fix the feet, timing and poses (<a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=730s">12:10</a>).</p>
+<p>Blocking body movement can take hours before you get to polishing. Recording a performance on an ordinary camera replaces the empty timeline with motion you can edit in Blender. The video suggests it for short films, game animation, previs, background characters and social clips.</p>
+<p><a href="https://superhivemarket.com/products/motiongen">MotionGen</a> (TAngraFX). <strong>Store page:</strong> tiers on sale at $0.65 Lite (3 s per video, personal testing only), $18.85 Pro (commercial, 30 s), $37.05 Gold (commercial, unlimited) and $162.50 Ultimate (10 seats). Fully local after a one-time online licence check. <strong>Windows only</strong> (“Linux and macOS are in active development, no timeline”). NVIDIA RTX 2080 or better with 8 GB VRAM, and 15 GB of disk. Retargets to Rigify, Unreal and Mixamo rigs. Blender 3.6–5.2.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> capture one 3-second action and retarget it to a test rig</summary><div class="body">
+<p class="origin">Our application guidance</p>
+<ol>
+<li>Film a single full-body action, such as a walk, wave or jump. Use a locked-off camera, the whole body in frame, even lighting and fitted clothes.</li>
+<li>Process it. The Lite tier is enough for a 3-second test, if you are on Windows.</li>
+<li>Retarget to a Rigify or Mixamo character and play it back at full speed.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> feet stay planted when they should, and the timing feels like the video</summary><div class="body"><p>Foot sliding and jitter are the usual faults, and the video expects them (“maybe the feet need fixing”). If cleaning up takes longer than blocking the action by hand, the clip or the tool isn’t suited to this motion.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> jittery limbs → reshoot with the full body visible and no occlusion, then smooth the curves in the Graph Editor</summary><div class="body"><p>Fast spins, crossed limbs and props hiding hands are hard for any markerless system. On Linux or macOS, MotionGen won’t run. See <a href="#alternatives">free alternatives</a>.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=x1qwuKq9c4Y&amp;t=730s">12:10–13:12</a>.</p>
+
+<h2 id="choose">Choose your first add-on</h2>
+<p class="takeaway">Rule tools out on hard constraints first, then compare on time saved for <em>your</em> assets. Price comes last: most of these cost less than an hour of your time.</p>
+<ol>
+<li><strong>Constraints that rule a tool out:</strong> your operating system, graphics card (NVIDIA only?), Blender version, whether your work may leave your machine (online services), and licence terms for commercial work.</li>
+<li><strong>Fit:</strong> does it target your slowest repetitive job, at the quality your shots need?</li>
+<li><strong>Cost:</strong> the price, plus set-up such as a separate Stable Diffusion server or model downloads, plus clean-up time after each run.</li>
+</ol>
+<p><strong>For your setup:</strong> this guide was prepared on Linux with Blender 4.5.9 LTS and an 8 GB NVIDIA RTX 3070. The table shows how each add-on’s store page fits that machine. Change the columns for your own.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Add-on</th><th>Sale price</th><th>Runs where</th><th>Fit: Linux, Blender 4.5, RTX 3070 8 GB</th></tr></thead>
+<tbody>
+<tr><td>Auto Unwrap 2</td><td>$11.70</td><td>Local, CPU (bundled engine)</td><td><span class="fit fit-yes">Tested</span>: runs on Linux with Blender 5.2.5. Its manifest lists 4.2+, but it was not tried on 4.5.</td></tr>
+<tr><td>Smart Remesh 3</td><td>$11.05</td><td>Not stated (Instant Meshes for organic)</td><td><span class="fit fit-yes">Fits</span>: 4.2–5.2, Linux listed</td></tr>
+<tr><td>Smart Segmentation</td><td>$7.80</td><td>Pure Python</td><td><span class="fit fit-yes">Likely fits</span>: 4.2–5.2; OS not stated</td></tr>
+<tr><td>Image to 3D</td><td>$11.70</td><td>Local, NVIDIA</td><td><span class="fit fit-yes">Fits at minimum spec</span>: 8 GB VRAM, Ultra needs 12 GB</td></tr>
+<tr><td>Nitro Retopo</td><td>$16.25</td><td>Not stated</td><td><span class="fit fit-maybe">Needs Blender 5.2+</span>: upgrade Blender first</td></tr>
+<tr><td>TrueDepth</td><td>$16.25</td><td>Local</td><td><span class="fit fit-maybe">Unconfirmed</span>: PC/Mac named, Linux not stated</td></tr>
+<tr><td>Video Depth AI</td><td>$9.10</td><td>Local (NVIDIA) or cloud (broken)</td><td><span class="fit fit-maybe">Unconfirmed</span>: OS not stated</td></tr>
+<tr><td>Auto Painter AI</td><td>$12.35</td><td>Local SD WebUI or online</td><td><span class="fit fit-maybe">Unconfirmed</span>: OS not stated, set-up described for Windows</td></tr>
+<tr><td>AI Material Factory</td><td>$2.93</td><td>Online; local SD WebUI option</td><td><span class="fit fit-maybe">Unconfirmed</span>: needs internet</td></tr>
+<tr><td>AutoDepth AI</td><td>$5.85</td><td>Local (v2, Windows)</td><td><span class="fit fit-no">Poor fit</span>: offline v2 is Windows-only</td></tr>
+<tr><td>Blender AI Library Pro</td><td>$7.80</td><td>Online</td><td><span class="fit fit-no">Poor fit</span>: tested on Windows only</td></tr>
+<tr><td>MotionGen</td><td>$0.65–$162.50</td><td>Local, NVIDIA</td><td><span class="fit fit-no">Ruled out</span>: Windows only</td></tr>
+</tbody></table></div>
+<p>“Fits” means the store page lists what this machine has. It doesn’t mean the add-on was tested here. Superhive Market lists a refund policy per product; read it before buying an “unconfirmed” one.</p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> a one-evening trial: three assets, free baseline vs add-on, timed</summary><div class="body">
+<p class="origin">Our application guidance</p>
+<ol>
+<li>Choose your bottleneck stage and three real assets from current work.</li>
+<li>Do them with the free baseline (built-in tool or open model) and write down the minutes, including fixes.</li>
+<li>Buy one add-on that fits your constraints, do the same three, and write down the minutes again.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the add-on’s total time, including fixes, is clearly shorter, and the result is one you would ship</summary><div class="body"><p>This is the video’s own test (30 minutes to 30 seconds, still in control), measured on your work instead of promotional footage. A large saving on one asset type and none on another is a useful answer too.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> no listed add-on fits your OS or GPU → use the free route for that stage below, or move that stage to a machine that fits</summary><div class="body"><p>For example, on Linux, MotionGen and AutoDepth v2 are out. FreeMoCap and a self-run Depth Anything cover the same jobs with more set-up.</p></div></details>
+
+<h3 id="alternatives">Free and open alternatives</h3>
+<p class="takeaway">Each paid stage has a free route. It usually costs more set-up, and for open models you must check the licence of the specific model size you use.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>Free route</th><th>Licence and limits</th><th>Hardware</th></tr></thead>
+<tbody>
+<tr><td>Clean geometry</td><td>Blender <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html">Voxel and QuadriFlow remesh</a> (built in); <a href="https://github.com/wjakob/instant-meshes">Instant Meshes</a> (standalone app, the algorithm Smart Remesh uses for organic models)</td><td>Blender is GPL. Instant Meshes is BSD-3, with no commercial limits. The manual says neither remesher is meant for final deforming character topology, and remeshing ignores modifiers and shape keys.</td><td>CPU</td></tr>
+<tr><td>UV seams</td><td>Blender <a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/uv.html">Smart UV Project</a> for hard surfaces; Minimum Stretch with border-only seams for open sheets; <a href="https://github.com/danielboxer/UVgami">UVgami</a> <em>Less Stretch</em> for organic models; Smart UV Project + Minimum Stretch where scripting must be commercial-safe (see <a href="trial/compare.html#which">which to use when</a>)</td><td>Blender is GPL. Smart UV Project is angle-based and suits mechanical objects. The UVgami add-on is GPL, but its engines have their own licence.</td><td>CPU</td></tr>
+<tr><td>Image to 3D</td><td><a href="https://github.com/VAST-AI-Research/TripoSR">TripoSR</a>; <a href="https://github.com/microsoft/TRELLIS">TRELLIS</a> / <a href="https://github.com/microsoft/TRELLIS.2">TRELLIS.2</a>; <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1">Hunyuan3D 2.1</a></td><td>TripoSR and TRELLIS are MIT; some TRELLIS dependencies have their own licences. <strong>Hunyuan3D’s licence “does not apply in the European Union, United Kingdom and South Korea”</strong>, and that covers its outputs too. It also requires a separate licence above 1 million monthly users.</td><td>TripoSR about 6 GB VRAM. The official repos say TRELLIS needs 16 GB and TRELLIS.2 needs 24 GB. Hunyuan3D 2.1 needs 10 GB for shape and 29 GB with texture.</td></tr>
+<tr><td>Depth</td><td><a href="https://github.com/DepthAnything/Depth-Anything-V2">Depth Anything V2</a>; <a href="https://github.com/DepthAnything/Video-Depth-Anything">Video Depth Anything</a>, then Blender’s Displace modifier</td><td><strong>Only the Small models are Apache-2.0. Base, Large and Giant are CC-BY-NC-4.0 (non-commercial).</strong></td><td>Video Small about 7 GB VRAM; Video Large about 24–27 GB</td></tr>
+<tr><td>Video to motion</td><td><a href="https://github.com/freemocap/freemocap">FreeMoCap</a> plus its <a href="https://github.com/freemocap/freemocap_blender_addon">Blender add-on</a></td><td>AGPL-3.0. The current release is an alpha (v2.0.0-alpha.26, 11 November 2026).</td><td>NVIDIA optional on Windows/Linux; CPU on macOS</td></tr>
+</tbody></table></div>
+<p><strong>For your setup:</strong> on an 8 GB card, TripoSR and the Small depth models are the realistic local options. Image to 3D’s store page lists 8 GB as its minimum. The official TRELLIS and Hunyuan3D repos list more, so expect only some of its models to run on 8 GB. That is our reading of the two pages; we didn’t test it. If you work in the EU or UK, leave out the Hunyuan models, in the add-on as well.</p>
+<p>Free, GPL-only add-ons are also listed on the official <a href="https://extensions.blender.org/about/">Blender Extensions platform</a>, which you can browse in Blender 4.2+ under <em>Preferences › Get Extensions</em>. Superhive Market is a separate paid marketplace.</p>
+<p class="source"><span class="label l-docs">Docs</span>Licences and VRAM figures from each project’s README or LICENSE, checked 1 December 2026. Blender manual quotes are from the manual’s source repository, because docs.blender.org refused automated fetches. Not installed or run here.</p>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>When you need…</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>The test for an AI tool</td><td>Does it do about 30 min of repetitive work in about 30 s, and do you still control the result? About 90% right is fine.</td></tr>
+<tr><td>Pipeline order</td><td>Generate props → retopo/remesh/segment → unwrap → texture &amp; PBR materials</td></tr>
+<tr><td>What not to generate</td><td>The hero object that fills the screen</td></tr>
+<tr><td>Image vs material</td><td>A material also needs normal, roughness and displacement maps; test it under a moving light</td></tr>
+<tr><td>When 2.5D is enough</td><td>Small camera moves that don’t reveal what’s behind objects</td></tr>
+<tr><td>Free remesh</td><td>Sculpt Mode › Remesh › QuadriFlow (after Voxel Remesh if it fails)</td></tr>
+<tr><td>Free unwrap baseline</td><td>Edit Mode › UV › Smart UV Project, then Seams from Islands, then Unwrap with Minimum Stretch; check with a UV Grid image</td></tr>
+<tr><td>Free auto-seam add-on</td><td><a href="https://github.com/danielboxer/UVgami">UVgami</a> (GPL add-on; engine licence limits scripted commercial use)</td></tr>
+<tr><td>DIY depth shot</td><td>Subdivided plane + Displace modifier (UV coordinates) with a depth image, Strength around 0.3</td></tr>
+<tr><td>Before buying</td><td>OS, NVIDIA, Blender version, online or local, model licence, then price (sale ends 2 Dec 2026)</td></tr>
+</tbody></table></div>
+
+<h2 id="worked-example">Optional: the UV unwrap trial</h2>
+<p><span class="label l-tested">Run</span>The <a href="trial/README.md">trial folder</a> scripts the stage 2 comparison. It unwraps three stand-in models (a subdivided head, a bevelled crate with holes, and a draped cloth) 35 ways. It adds a composite of all three, a two-layer lightmap check, and a breadth check on 14 common test models. It measures:</p>
+<ul>
+<li>distortion (symmetric Dirichlet, 95th percentile; 1 = none)</li>
+<li>seam length per √area</li>
+<li>folds, overlap and collapsed UVs</li>
+<li>coverage and gaps between islands in pixels</li>
+<li>time, as the median of five repeats</li>
+</ul>
+<p>It also renders checker views. Results are judged as fronts that trade seams against distortion, not single winners, and an adversarial critic reviewed them twice. Runs used Linux and Blender 5.2.5 on 1 December 2026.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>Best free, scriptable</th><th>UVgami (free; not for scripted commercial use)</th><th>Auto Unwrap 2 ($18)</th></tr></thead>
+<tbody>
+<tr><td>Head</td><td>Smart UV 80° + Minimum Stretch: 68 islands, distortion 1.010 (1.005 at 100 iterations)</td><td><strong><em>Less Stretch</em>: 5 islands, distortion 1.040, 52 s.</strong> On one half with a Mirror modifier: 6 islands, 1.047, 3.5 s</td><td>Organic: 10 islands, 1.083, 28 s</td></tr>
+<tr><td>Cloth</td><td><strong>Border only + Minimum Stretch: 1 island, 1.093, 93% coverage, 1 s.</strong> Add Mio3 Gridify or UniV Quadrify: 1.071, 99%</td><td>Balanced: 8 islands, 1.046</td><td>Organic: 9 islands, 1.066</td></tr>
+<tr><td>Crate</td><td>Smart UV + Minimum Stretch: 24 islands, 1.007</td><td>xatlas engine: 30 islands, 1.006, 85% coverage. <em>Less Stretch</em>: 16 islands, 1.017</td><td><strong>Organic: 12 islands, 1.002, 76% coverage</strong></td></tr>
+<tr><td>8 organic test models (median)</td><td>Smart UV 80° + Minimum Stretch: about 200 islands, 1.012; front 6/8</td><td><strong><em>Less Stretch</em>: 8 islands, 1.038; front 8/8 at the 2:1 bound</strong></td><td>13 islands, 3.23; front 0/8</td></tr>
+</tbody></table></div>
+<p><strong>See it side by side:</strong> <a href="trial/compare.html">the visual comparison page</a> has checker renders and UV layouts, every variant in a table, the breadth check and a <a href="trial/compare.html#which">which-to-use-when table</a>. All tables are in <a href="trial/results.md">results.md</a>. The strengths, weaknesses and combinations of each tool are <a href="#uv-tools">below</a>.</p>
+<div id="uv-tools">
+<h3 id="uv-tools-h">Strengths, weaknesses and combinations</h3>
+<p><span class="label l-tested">Tested here</span>From the stand-in models, the composite and the 14-model breadth check, after two adversarial reviews. Distortion is symmetric Dirichlet p95 (1 = none). Seams are seam length ÷ √area.</p>
+<div class="table-wrap"><table class="tools">
+<thead><tr><th scope="col">Tool or technique</th><th scope="col">Strengths</th><th scope="col">Weaknesses</th><th scope="col">Use it when</th></tr></thead>
+<tbody>
+<tr><th scope="row">Auto Unwrap 2<span class="rowsub">paid, $18</span></th><td>Fewest islands on the crate (12, distortion 1.002) and the best composite coverage (74%). GPL, so it can be scripted for commercial work.</td><td>At its defaults it was worst on all 8 organic test models: median distortion 3.23, often one island with strongly varying texture scale. Its unwrap runs only through the interface. Delivered gaps of 2–3 px are below the 4 px baking guidance.</td><td>Hard-surface models, with a checker render to confirm. For organic models, try its other engines and check the result.</td></tr>
+<tr><th scope="row">UVgami, OptCuts engine<span class="rowsub">free; licence restricts scripting</span></th><td><em>Less Stretch</em> was on the organic front for 8 of 8 test models at the 2:1 bound, with about 8 islands. It is the most consistent low-seam organic unwrapper tested, and it is very well maintained.</td><td>Not within the strict 1.025 bound (median 1.038). Balanced, the default, distorts more (1.119). Few large islands pack poorly (43% on the head), and its gaps of 0–1 px are too small to bake. Slow: 36–52 s on the head. A second Blender process on the same profile breaks a running job. <strong>Its engine licence forbids scripted commercial use.</strong></td><td>Hero organic models, run from its panel, then re-packed with gaps.</td></tr>
+<tr><th scope="row">UVgami, xatlas engine</th><td>Low distortion everywhere (CAD median 1.005, organic 1.018), 8 s on the head, densest crate pack (85%).</td><td>Many islands (median 82 on organic models). Returns its own mesh, with faces split. Gaps of 1 px. Hung when the mesh carried Smart UV + Minimum Stretch UVs. Same engine licence as UVgami.</td><td>Lightmaps and bakes, and hard-surface models where island count doesn’t matter.</td></tr>
+<tr><th scope="row">Smart UV Project<span class="rowsub">built in</span></th><td>Instant, with clean gaps (7–12 px). A good first cut.</td><td>Many islands on curved shapes (228 median on organic models). Folds on draped cloth. Distortion 1.05–1.28 on the stand-ins without a follow-up.</td><td>A first cut for Minimum Stretch, trim sheets, or a lightmap layer.</td></tr>
+<tr><th scope="row">Minimum Stretch<span class="rowsub">built in</span></th><td>On good cuts it gives the lowest distortion of any free method: Smart UV 80° + Minimum Stretch made the organic front at both bounds on 6 of 8 models. Iterations help on curved shapes (head 1.038 at 10, 1.005 at 100). Importance weights really enlarge the face (×1.23, ×1.50).</td><td>Can’t fix bad cuts: with sharp-edge seams on the head nothing changed from 1 to 100 iterations. Leaves the odd tiny fold.</td><td>After Smart UV Project’s cuts, or on its own for an open sheet.</td></tr>
+<tr><th scope="row">Seams from sharp edges<span class="rowsub">built in</span></th><td>Predictable.</td><td>Fails on smooth and bevelled shapes, with collapsed or folded islands and overlap.</td><td>Only low-poly models with real hard edges and no bevels.</td></tr>
+<tr><th scope="row">Mio3 UV<span class="rowsub">free, GPL</span></th><td>Gridify squares a quad sheet (cloth 1.071, no folds, 99%). Gridify + Orient World squares a crate for trim sheets. Runs headless.</td><td>Acts only on UV-selected corners and reports success otherwise. Virtual Mirror re-unwraps the half and needs checking. Rectify on every island and Relax made results worse. No commits in 90 days.</td><td>Finishing quad sheets and trim-sheet layouts.</td></tr>
+<tr><th scope="row">UniV<span class="rowsub">free, GPL</span></th><td>Quadrify matched Gridify on the cloth (1.071, 100%). Actively maintained.</td><td>Needs Blender’s interface (it won’t load in background mode). Quadrify was invalid on the crate (3% folded, 8% overlap).</td><td>The same as Mio3 Gridify, where a quad sheet needs squaring.</td></tr>
+</tbody></table></div>
+<p><strong>Combinations, all tested:</strong></p>
+<ol>
+<li><strong>Border only → Minimum Stretch → Gridify or Quadrify:</strong> quad sheets with straight patterns. 1 island, distortion 1.071.</li>
+<li><strong>Smart UV 80° → Minimum Stretch (30–100 iterations):</strong> scripted commercial organic work, and baked textures. Lowest distortion, about 70 islands on the head and 200 on scans.</li>
+<li><strong>UVgami on a half → plain Mirror modifier:</strong> symmetric models. 6 islands, distortion 1.047, 3.5 s, texture area halved.</li>
+<li><strong>Split by part:</strong> mixed assets. 30 islands at distortion 1.036 with even density across parts.</li>
+<li><strong>Texture layer + Smart UV or xatlas lightmap layer:</strong> lightmaps. No overlap, wide gaps, and both layers kept in glTF.</li>
+<li><strong>Smart UV → Gridify → Orient World:</strong> trim sheets.</li>
+<li><strong>UVgami → split the largest island → pack:</strong> head coverage 43% → 62%, but 5 → 32 islands. Only where texture space matters more than seams.</li>
+</ol>
+<p class="note"><strong>Avoid:</strong> Auto Unwrap’s defaults on organic models without checking; sharp-edge seams on bevels; Rectify or Relax on every island; UVgami Fewer Seams; Lightmap Pack on dense meshes; another Blender process on UVgami’s profile while it runs.</p>
+</div>
+<p><strong>What it shows:</strong></p>
+<ul>
+<li>Match the technique to the shape, and check on more than one model. The head stand-in made Auto Unwrap look fine on organic models, and 8 more organic models said otherwise.
+<ul>
+<li><strong>Open sheets:</strong> no add-on is needed.</li>
+<li><strong>Organic models:</strong> UVgami <em>Less Stretch</em> for few seams; Smart UV + Minimum Stretch when scripting must be commercial-safe and many islands are fine.</li>
+<li><strong>Hard surfaces:</strong> most tools do well.</li>
+</ul></li>
+<li>Seams from sharp edges fail on smooth or bevelled shapes.</li>
+<li>Add-ons deliver gaps of 0–3 px between islands. That is too small for baking, so re-pack with at least 4 px.</li>
+<li>Mio3 UV and UniV are finishing tools. Check that they acted: they report success on unselected UVs without doing anything.</li>
+</ul>
+<p><strong>Caveats:</strong></p>
+<ul>
+<li>Three stand-in models and 14 decimated test meshes narrow the choice, but they don’t settle it. No number judges whether a seam is hidden.</li>
+<li>Auto Unwrap can’t run in background mode, so the trial drives its interface on an off-screen display. Its other engines weren’t run on the test meshes.</li>
+<li>UVgami’s engine licence allows scripted use only for non-commercial work. For commercial work, run it from its panel.</li>
+<li>Run UVgami on a profile no other Blender process uses: another Blender loading a file there empties its part folders and breaks the running job.</li>
+</ul>
+<p><strong>Next action:</strong> from the trial folder, set <code>BLENDER_USER_RESOURCES</code> as its README shows. Then run <code>blender5 -b -P make_assets.py</code>, then <code>blender5 -b out/assets.blend -P uv_trial.py -- boundary_slim+gridify</code>, and open <code>out/b5/boundary_slim-gridify/checker_cloth.png</code>.</p>
+
+<details><summary>Sources and execution details</summary>
+<ul>
+<li><strong>Source:</strong> the transcript is the source-supplied captions recovered by the Video Buddy CLI (not a separate listening pass). Four CLI-captured frames, at 1:42, 4:39, 7:31 and 11:13, were inspected visually. Hashes are in <code>provenance.json</code>.</li>
+<li><strong>Not in the video:</strong> prices, licences, OS and GPU requirements, whether tools run locally or online, and any measured comparison. Smart Remesh and Smart Segmentation are only named in passing.</li>
+<li><strong>Researched:</strong> all twelve Superhive Market product pages, read 1 December 2026 during the Cyber Sale. Free alternatives come from official docs and repositories, cited in the alternatives table, and were also checked 1 December 2026.</li>
+<li><strong>Tested:</strong> only the optional UV trial, on three generated stand-in models, a composite and 14 common test models (decimated), with Linux, Blender 4.5.9 LTS and 5.2.5 LTS, 1 December 2026. It covered 35 setups on the stand-ins: Blender’s Smart UV Project, Minimum Stretch, Angle Based and Pack Islands in several configurations; UVgami 2.5.0 with OptCuts 1.25.1 and xatlas 0.2.8; Mio3 UV 1.5.1 and 2.2.0; UniV 4.0.0; and Auto Unwrap 2.1.1. Auto Unwrap and UniV ran through Blender’s interface on an off-screen display, and the rest ran headless. An adversarial critic reviewed the measures and conclusions twice. No other featured add-on and no AI model was run. The local Blender version and GPU were read from <code>blender --version</code> and <code>nvidia-smi</code> to fill the fit column. No reader has used the guide yet.</li>
+</ul>
+</details>
+</main>
+</body>
+</html>

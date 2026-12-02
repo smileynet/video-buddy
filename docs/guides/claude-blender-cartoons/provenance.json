@@ -1,0 +1,71 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=P-f3n2lZfkY",
+  "source_title": "I Make 3D Cartoons With Just Prompts (Claude Code + Blender) — Leverage Wolf",
+  "caption_provenance": "Source-supplied captions recovered by CLI; not independent human listening",
+  "source_json_sha256": "4302db44bfabb83310049ed61de19f80bfa337e7b321193aa6b81a185b88beb2",
+  "transcript_json_sha256": "e3df370cba883abcb0f75435b0fe9c4fc325405b7dbd8dad4522628a6c301dc5",
+  "files": [
+    {
+      "path": "evidence/frame_00012417.jpg",
+      "source_seconds": 12.417,
+      "bytes": 236989,
+      "sha256": "64bf8ec6ba438097d0d8766492c3034fe24cd33a460ea5d422119b1e60d0d935",
+      "role": "CLI-selected source frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/frame_00130917.jpg",
+      "source_seconds": 130.917,
+      "bytes": 190609,
+      "sha256": "3c049e5faa12a1548bc2d25a744026506d696ca301819fa6faaae89b68ec4194",
+      "role": "CLI-selected source frame (ingest); visually inspected"
+    },
+    {
+      "path": "evidence/frame_00185417.jpg",
+      "source_seconds": 185.417,
+      "bytes": 162958,
+      "sha256": "3603a66281b60a8f39ccef428d4124869fabdcf0acbf050b7e143bd4256e9f9c",
+      "role": "CLI-selected source frame (ingest); visually inspected"
+    },
+    {
+      "path": "starter/evidence/motion_sheet.jpg",
+      "role": "our starter's output from the 2026-12-01 run, not source evidence"
+    },
+    {
+      "path": "starter/evidence/turnaround_otis.jpg",
+      "role": "our starter's output from the 2026-12-01 run, not source evidence"
+    },
+    {
+      "path": "starter/evidence/render_strip.jpg",
+      "role": "our starter's output from the 2026-12-01 run, not source evidence"
+    }
+  ],
+  "recovery": "video-buddy --json ingest <source_url>; frames land in vb-workspace/notes/media/P-f3n2lZfkY/. Remote source may change.",
+  "creator_resources": [
+    "https://www.skool.com/ai-animation-skills-1645/about"
+  ],
+  "researched": {
+    "checked": "2026-12-01",
+    "items": [
+      "Blender CLI flags from local `blender --help`, Blender 4.5.9 LTS",
+      "faster-whisper 1.2.1 WhisperModel.transcribe has word_timestamps (signature inspection)",
+      "https://github.com/ahujasid/blender-mcp (now mcp-for-blender): install, GPL-3.0, unauthenticated socket warning",
+      "https://code.claude.com/docs/en/mcp: claude mcp add syntax"
+    ]
+  },
+  "runtime_results": {
+    "environment": "Linux, Blender 4.5.9 LTS, Workbench engine",
+    "executed": [
+      "blender -b -P still.py -o <scratch>/still_#### -f 1 -> 540x960 PNG in ~1 s",
+      "Guide Pillow measurement snippet on that still -> mean luma 111.5, p99 luma 144",
+      "starter/: turnaround, motion_sheet (6/6 checks ok, exit 0), measure (6 render mid-frames inside still range), render (241 frames 540x960 ~25 s, Eevee, RTX 3070), resume after deleting one frame (~2 s), first/last frame mean luma 190.6/191.0"
+    ],
+    "not_executed": [
+      "voice/captions/sound",
+      "motion blur",
+      "creator's skill or assets",
+      "MCP for Blender",
+      "other machines",
+      "reader usability"
+    ]
+  }
+}

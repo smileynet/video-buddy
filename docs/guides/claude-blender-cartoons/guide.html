@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a 3D cartoon short with Claude Code and Blender · Video Buddy guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}body{margin:0}
+header,main{max-width:940px;margin:auto;padding:24px}
+header{padding-bottom:0}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:20px auto 50px}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;max-width:28ch;color:#edf5ff}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.4em;padding-top:14px;border-top:3px solid #6689bc;color:#edf5ff}
+h3{color:#edf5ff;margin-bottom:.3em}
+p,li{max-width:76ch}
+a{color:#87bdff}a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+.tag{color:#a7bed9;margin:0 0 8px}
+code{background:#0b192b;color:#c5e1ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#0b192b;color:#c5e1ff;padding:14px 16px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:14px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:600;color:#bdd9ff}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #365575}
+th{color:#edf5ff}
+.lead{font-size:1.1rem;color:#d2e4ff}
+.box{border-radius:12px;padding:20px;margin:24px 0}
+.context{background:#13263e;border:1px solid #3c5a80;border-top:4px solid #8fa8d6}
+.overview{background:#162641;border:1px solid #405d86;border-top:4px solid #8eafff}
+.context h2,.overview h2{margin:0 0 12px;padding:0;border:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:#a7bed9;margin:0 0 4px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast div{background:#0f2036;border:1px solid #354e73;border-radius:10px;padding:12px}
+.contrast p{margin:.3em 0 0}
+.map{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#132038;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}.map li:nth-child(3){border-top-color:#c8a3eb}.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{padding:8px 11px;background:#20456b;border:1px solid #608bb6;border-radius:8px;font-weight:600;font-size:.9rem;color:#edf5ff}
+.flow span.gate{background:#163c39;border-color:#4fa58f}
+.flow b{color:#8fc5ff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:12px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol{margin:0;padding-left:22px}
+.reading-block .body li{margin:7px 0}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}.recovery>summary strong{color:#f0d398}
+.start{background:#1c3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:8px;padding:14px 16px}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:8px;padding:14px 16px}
+.caution strong:first-child{color:#f0d398}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#a8bdd7}
+figure{margin:18px 0;padding:14px;background:#152d48;border:1px solid #41658a;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
+.label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.l-source{background:#24466e;color:#d6e8ff}.l-ours{background:#3d2f57;color:#eadcff}.l-tested{background:#174a3f;color:#c9f3e5}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:560px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="tag">Video guide · method walkthrough</p>
+<nav aria-label="Guide shortcuts"><a href="#approach">The whole approach</a><a href="#step-1">The seven steps</a><a href="#your-setup">Your own setup</a><a href="#keep-handy">Keep handy</a><a href="../claude-blender-workflow/guide.html">Combined workflow guide</a></nav>
+</header>
+<main>
+<h1>Make a 3D cartoon short with Claude Code and Blender—seven steps, checked on stills</h1>
+<p>Based on <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY">Leverage Wolf’s <em>I Make 3D Cartoons With Just Prompts (Claude Code + Blender)</em></a> (7:37, published 30 November 2026). Prepared 1 December 2026 for someone who wants to make short story-driven cartoons without animation experience.</p>
+<p class="lead">You will learn the creator’s repeatable production method: which decisions come first, what each step must deliver, and how cheap stills catch problems before an expensive render. You can then plan a short of your own and start on it in Claude Code and Blender.</p>
+
+<p class="caution"><strong>Before you plan around this:</strong> the video shows results and checkpoints, not prompts or code. The creator’s skill, 50 characters and 30 worlds sit inside their <a href="https://www.skool.com/ai-animation-skills-1645/about">Skool community</a> (link from the video description; membership price and terms not checked here). Without it, you build your own cast and sets—the method still applies, but steps 3 and 4 become your largest piece of work.</p>
+
+<section class="box context" aria-labelledby="context-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="context-title">Code-driven animation with an AI assistant</h2>
+<p>Here Claude Code writes and runs Blender programs that build characters, sets and camera moves. That is different from asking an image or video generator for each shot.</p>
+<div class="contrast">
+<div><strong>Generated per shot</strong><p>Each clip is generated anew, so faces and props can drift between shots and a fix means re-generating.</p></div>
+<div><strong>Built from reusable code</strong><p>A character is a program. It looks the same in every shot, and one fix updates every drawing (<a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=164s">2:44</a>).</p></div>
+</div>
+<details><summary>Compare related approaches</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Approach</th><th>The job it serves</th><th>Important distinction</th></tr></thead>
+<tbody>
+<tr><td>Scripted Blender (Python)</td><td>Repeatable scenes, batch stills and renders</td><td>You own the code and assets; it takes more setup than prompting a generator</td></tr>
+<tr><td>Interactive Blender control through MCP</td><td>Ask Claude to change an open Blender scene</td><td>Convenient for exploring; harder to rerun unless the changes are saved as scripts</td></tr>
+<tr><td>Text-to-video generators</td><td>Fast single clips</td><td>Character consistency and exact control across 38 shots are the hard part</td></tr>
+<tr><td>Traditional 3D animation</td><td>Full manual control</td><td>The skills and hours the creator is avoiding</td></tr>
+</tbody></table></div>
+<p>This framing is ours. The video does not say how the ink characters are built inside Blender.</p>
+</details>
+</section>
+
+<section class="box overview" id="approach" aria-labelledby="approach-title">
+<h2 id="approach-title">The whole approach at a glance</h2>
+<p>Fix the <strong>recipe</strong> (a proven story type and a script where every second has a job), reuse <strong>assets that stay the same between shots</strong> (a code-drawn cast and ready-made sets), plan <strong>constant motion and acting</strong> in tables and sheets, then <strong>check every gate on stills</strong> before the one long overnight render. Your part is direction: short notes such as “Fix the gaps”, repeated over several rounds.</p>
+<figure>
+<div class="flow" role="img" aria-label="Idea, Script, Characters, World, Camera, Acting, then Voice and render. Stills are checked at characters, world, camera and acting."><span>1 Idea</span><b aria-hidden="true">→</b><span>2 Script</span><b aria-hidden="true">→</b><span class="gate">3 Characters</span><b aria-hidden="true">→</b><span class="gate">4 World</span><b aria-hidden="true">→</b><span class="gate">5 Camera</span><b aria-hidden="true">→</b><span class="gate">6 Acting</span><b aria-hidden="true">→</b><span>7 Voice &amp; render</span></div>
+<figcaption>Our diagram of the source’s seven steps. Green steps are checked on stills before the final render.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>Story (1–2)</strong>A known story type, scored ideas, a 60-second beat map.</li>
+<li><strong>Assets (3–4)</strong>A reused cast and sets, fixed over several rounds.</li>
+<li><strong>Motion (5–6)</strong>A camera that never stops and a table of who changes face on which word.</li>
+<li><strong>Delivery (7)</strong>One voice take, word-timed captions, one render.</li>
+</ul>
+<p>What the creator admits isn’t perfect: the payoff shots flash by in about a second, where strong shorts hold them for 2–4 seconds (<a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=394s">6:34</a>). The numbers here describe one 59-second short on the creator’s own computer, not a guarantee.</p>
+</section>
+
+<p class="start"><strong>Start here:</strong> write one sentence for a short of the type “the machine everyone laughs at beats the proud one”. Score it on the four idea questions in step 1. You need no software for this.</p>
+
+<h2 id="step-1">1. Choose the idea: copy the type of story, not the story</h2>
+<p class="lead"><strong>Take a story shape that already works, ask for three new ideas of that type, and pick the highest-scoring one.</strong></p>
+<p><span class="label l-source">Source</span>A viral short about a tractor beating a tank gave the type. Three candidates were scored out of 22; the wooden bomber scored 21: a real enemy, a machine you can feel, and daylight, where these shorts look best. Facts were checked, and anything that couldn’t be proved was marked <em>dramatized</em>.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Ask Claude for three ideas of one story type and score them on four questions.<span class="hint">Prompt and scoring</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>Name the type in one line, for example “an underestimated object beats a proud rival”.</li>
+<li>Ask Claude Code for three true-story ideas of that type, each with its central machine or object and its ending image.</li>
+<li>Score each one: Is it an object people know? Is someone laughing at the hero? Can you draw how it works? Is there one huge picture for the ending? The creator’s scale is out of 22, but the video doesn’t give the weights. A simple 0–2 per question is enough to compare ideas.</li>
+<li>Ask for sources for each key fact. Mark anything unsupported as dramatized.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> The winner has a mocker, a drawable mechanism and a single ending image.<span class="hint">What a good pick looks like</span></summary><div class="body"><ol><li>You can say the ending image in one phrase (the enemy grumbling about piano factories).</li><li>The mechanism can be shown, not only told (a lighter, unarmed plane outrunning fighters).</li><li>The setting suits the look you can render well; the creator prefers bright daylight.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Tighten the type, not the topic.<span class="hint">When every idea scores low</span></summary><div class="body"><ol><li>If no one is laughing at the hero, add a named rival or authority who mocks them.</li><li>If the mechanism is abstract, choose a physical object instead.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=33s">0:33—story type and three ideas</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=69s">1:09—the four scoring questions</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=78s">1:18—fact check</a>.</p>
+
+<h2 id="step-2">2. Write the script: every second has a job</h2>
+<p class="lead"><strong>60 seconds, about 215 words, and an open question for the viewer at every moment.</strong></p>
+<figure>
+<img src="evidence/frame_00130917.jpg" alt="Script timeline from 0 to 60 seconds: hook with 'He…', the mocker, STOP, twist with three numbered steps, the question, one comparison, then the end with 'insult back'; an arrow loops from the end back to the start." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>2:10. The beat map: a hook that opens on “He…”, a mocker and a STOP, three escalating steps, the question, one comparison, and the insult thrown back. Note the arrow from the end back to the start.</figcaption>
+</figure>
+<details class="reading-block"><summary><strong>Try:</strong> Fill the beat map for your idea, then run the open-question audit.<span class="hint">Beat order and audit prompt</span></summary><div class="body"><p class="origin">Beats from the source; prompt wording is ours</p><ol>
+<li>0–~11 s: open on the hero (“He…”) doing two things that look wrong; someone mocks him out loud.</li>
+<li>A setback (an authority says stop), then three steps, each bigger than the last.</li>
+<li>Just past halfway: the narrator asks the question the viewer has; one comparison answers it.</li>
+<li>Last line: throw the mockery back, ideally from the rival’s own mouth.</li>
+<li>Ask Claude to list, for each beat, what the viewer is waiting to find out and why they might swipe away. Rewrite any stretch with no open question.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Read aloud, it fits about 60 seconds, and every beat leaves a question open.<span class="hint">Timing and audit</span></summary><div class="body"><ol><li>About 215–220 words at roughly 220 words a minute is about one minute.</li><li>The audit table has no empty “waiting to find out” cell.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Cut explanation and keep one comparison.<span class="hint">When the script runs long or sags</span></summary><div class="body"><ol><li>If the middle sags, make the three steps escalate more clearly.</li><li>If it runs over, keep one comparison and remove the others. The creator’s answer was a single image: a runner dropping his backpack.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=91s">1:31—script structure</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=134s">2:14—open-question audit</a>. The creator approved the first draft as written: “when the recipe is fixed, the first draft is usually close.”</p>
+
+<h2 id="step-3">3. Cast the characters: reuse a code-drawn cast</h2>
+<p class="lead"><strong>Don’t invent a new cast for each short. Dress reusable characters for the story, then fix them over short review rounds.</strong></p>
+<figure>
+<img src="evidence/frame_00185417.jpg" alt="Two base characters restyled: Otis becomes the designer with a flat cap, round glasses and glue brush; Mortimer, in a top hat, becomes the air marshal with a peaked cap and swagger stick." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>3:05. The same body, face style and thick ink outline, dressed for a new role. Costume and props change; the character underneath stays the same.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>The skill picked 15 of the creator’s 50 characters and could add new ones in the same style. Fix rounds separated two identical cap shapes, enlarged props that were too small to read, and replaced a three-quarter back view that broke with a clean back view. After six rounds there were 586 action drawings.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Build one small character in code with four poses: talk, walk, turn, point.<span class="hint">Without the creator’s cast</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>Ask Claude Code for a Blender Python script that builds one character from simple shapes with a thick outline. Ask for named poses and mouth shapes.</li>
+<li>Render a turnaround sheet as stills: front, side, back, and each pose.</li>
+<li>Give short notes, as the creator does (“fix the gaps”, “these back views are very bad”), and rerun.</li>
+<li>Only add a second character when the first one survives a round with no notes.</li></ol>
+<p>The video doesn’t show how its ink look is made. Ask Claude to propose a method that you can review and rerun, and treat it as your own design choice.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Characters are distinct in silhouette, and props read at phone size.<span class="hint">Readability at a glance</span></summary><div class="body"><ol><li>Fill the stills with solid black: can you still tell every character apart?</li><li>View the sheet at phone size: are props and hats readable?</li><li>Check that no face parts stick out past the head in back or three-quarter views.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Drop the view or pose that keeps breaking.<span class="hint">What the creator did</span></summary><div class="body"><ol><li>The creator reverted to a clean back view instead of perfecting a three-quarter view. Pick a simpler pose and move on.</li><li>If two characters look alike, change one strong shape (a hat, a prop) rather than details.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=152s">2:32—reusable cast, no drift</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=193s">3:13—fix rounds</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=216s">3:36—586 drawings</a>.</p>
+
+<h2 id="step-4">4. Build the world: one checklist, measured stills</h2>
+<p class="lead"><strong>Give every location the same five ingredients, then judge stills against earlier shots you liked using measurements as well as your eye.</strong></p>
+<p><span class="label l-source">Source</span>The first stills had the sun in front of the camera, Wild-West shop fronts, a thin city, and planks running the wrong way (“it looked like a corn cob”). After ten rounds against a fixed checklist, the result was brick streets, English shop fronts, hedges, oaks, painted blue shadows, and grass over every edge.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Build one location to the five-item checklist and render three stills.<span class="hint">Checklist and measurement</span></summary><div class="body"><p class="origin">Checklist from the source; script is ours</p><ol>
+<li>Include: one hero prop, a few smaller things around it, a sign you can read, something far away for depth, and something that moves.</li>
+<li>Render stills from the planned camera positions.</li>
+<li>Measure brightness, colour and the brightest spots, and compare them with frames from a short you like. A minimal Pillow sketch:</li></ol>
+<pre>from PIL import Image, ImageStat
+im = Image.open("still_0001.png").convert("RGB")
+luma = im.convert("L")
+hist = luma.histogram()
+n, cum, p99 = sum(hist), 0, 0
+for value, count in enumerate(hist):
+    cum += count
+    if cum &gt;= 0.99 * n:
+        p99 = value
+        break
+print("mean RGB", [round(x, 1) for x in ImageStat.Stat(im).mean],
+      "mean luma", round(ImageStat.Stat(luma).mean[0], 1), "p99 luma", p99)</pre>
+<p>Run the same script on frames from your reference shorts to get the range a new still must land in. Then place stills side by side.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Every still lands inside your reference range and looks like it belongs next to it.<span class="hint">Numbers and a side-by-side</span></summary><div class="body"><ol><li>Mean brightness and the brightest-spot value fall between your reference minimum and maximum.</li><li>The light comes from behind or beside the camera, not into the lens.</li><li>Materials run the way the real object’s do (the plank direction, for example).</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Name the wrong real-world reference in your note.<span class="hint">Writing notes that work</span></summary><div class="body"><ol><li>The creator’s notes named the wrong look (“Wild West”, “corn cob”). Say what it looks like and what it should look like instead (“English brick shop fronts”).</li><li>If a city feels thin, add distant shapes for depth before adding detail up close.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=228s">3:48—ready-made sets</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=243s">4:03—failed first stills</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=255s">4:15—the checklist</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=272s">4:32—measured stills</a>.</p>
+
+<h2 id="step-5">5. Plan the camera: keep moving, review a motion sheet</h2>
+<p class="lead"><strong>A new picture about every 1.5 seconds, nearly all of them moves rather than cuts, all reviewed on a single sheet before any real render.</strong></p>
+<p><span class="label l-source">Source</span>38 camera setups in 59 seconds: 19 fly-through whips, 16 whip pans, one hard cut, and eight shots flying alongside the planes. The first frame is already moving, and the last shot lands back on the first so the short loops. The first motion sheet caught a drum blocking the lens, gunners hidden under a wing and the designer’s head cut off. All three were fixed on stills in minutes.</p>
+<details class="reading-block"><summary><strong>Try:</strong> List every camera move against the script, then render one still per move onto a single page.<span class="hint">Shot list and motion sheet</span></summary><div class="body"><p class="origin">Our application guidance</p><ol><li>Write a shot list with script line, start and end time, move type (whip, whip pan, fly-alongside, cut) and subject.</li><li>Ask Claude for a script that renders one still per shot (its middle frame) at low resolution and tiles them into a contact sheet with shot numbers.</li><li>Make sure the last shot ends on the first shot’s framing.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> On the sheet, nothing blocks the lens, every subject is visible and no head is cropped.<span class="hint">What to look for</span></summary><div class="body"><ol><li>Those are the three faults the creator’s first sheet found.</li><li>Each shot lasts about 1–2 seconds, apart from payoff shots. Give those 2–4 seconds, which is the creator’s own planned fix.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Fix framing on the still, not the render.<span class="hint">Keep fixes cheap</span></summary><div class="body"><ol><li>Move the camera or the prop and regenerate only that tile.</li><li>If a whip feels confusing, end it on the next shot’s subject.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=292s">4:52—38 setups, whips and the loop</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=317s">5:17—motion sheet</a>.</p>
+
+<h2 id="step-6">6. Direct the acting: an acting table, word by word</h2>
+<p class="lead"><strong>A character holding one drawing for a whole shot looks dead. Decide who changes what, and on which word.</strong></p>
+<p><span class="label l-source">Source</span>Mouths move on every word. The marshal has 10 faces and changes expression mid-sentence on his big line. The silent designer keeps gluing, which makes the marshal look louder, and something is always moving in the background: ground crew, a wind sock, birds, flags.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Write an acting table for your loudest line.<span class="hint">Table columns</span></summary><div class="body"><p class="origin">Columns from the source; layout is ours</p><div class="table-wrap"><table><thead><tr><th>Shot</th><th>Character</th><th>Face</th><th>Drawing / pose</th><th>On word</th></tr></thead><tbody><tr><td>12</td><td>Marshal</td><td>sneer → shout</td><td>point stick</td><td>“pianos”</td></tr><tr><td>12</td><td>Designer</td><td>calm</td><td>glue stroke (loop)</td><td>—</td></tr><tr><td>12</td><td>Background</td><td>—</td><td>wind sock, ground crew</td><td>continuous</td></tr></tbody></table></div><p>An illustrative row we wrote, not the creator’s table.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> No shot has a speaking character on one frozen face or an empty, still background.<span class="hint">Scan the table</span></summary><div class="body"><ol><li>Every spoken line has at least one face change.</li><li>Every shot has one background motion.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Use a silent contrast character.<span class="hint">Cheaper than more faces</span></summary><div class="body"><ol><li>A calm, looping action beside a loud character adds acting without new expressions.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=332s">5:32—acting and the acting table</a>.</p>
+
+<h2 id="step-7">7. Voice, sound and render: one take, word-timed captions, one overnight render</h2>
+<p class="lead"><strong>Because every gate was checked on stills, the long render is the last step, not another round of review.</strong></p>
+<p><span class="label l-source">Source</span>One take of the whole script, tightened to about 220 words a minute. Every word gets a timestamp so captions pop on as each word is said. A whoosh on every whip and a soft music bed under the voice. The render was 1,768 frames, about 11 hours overnight on the creator’s own computer, and nothing needed fixing afterwards.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Get word timestamps from your voice take, then render the frames from the command line.<span class="hint">Tools and commands</span></summary><div class="body"><p class="origin">Researched starting point</p><ol>
+<li>Word timings: <code>faster-whisper</code> supports <code>word_timestamps=True</code> in <code>WhisperModel.transcribe</code> (confirmed in version 1.2.1). Use the word start times to schedule captions and mouth changes.</li>
+<li>Render without the Blender window, as an overnight job. Put the output path before the frame flags, because Blender reads arguments in order:</li></ol>
+<pre>blender -b short.blend -P setup_shot.py -o //render/frame_#### -a</pre>
+<p><code>-b</code> runs in the background, <code>-P</code> runs a Python script, <code>-o</code> sets the output path and <code>-a</code> renders the frame range. Use <code>-f 120</code> to render a single check frame.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Captions land on their words, and a single test frame renders before you start the overnight job.<span class="hint">Last gate</span></summary><div class="body"><ol><li>Render one frame from each act with <code>-f</code> and compare it with your motion-sheet still.</li><li>Estimate the total time from that test frame: seconds per frame × frame count.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> If the estimate is too long, cut resolution or sampling for a draft render.<span class="hint">Render-time recovery</span></summary><div class="body"><ol><li>Render a low-resolution draft of the full short first, fix any problem it shows, then do the final render.</li><li>Render to numbered image frames rather than a video file, so an interrupted render can resume from the last frame.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=368s">6:08—voice and captions</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=380s">6:20—sound and render</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=394s">6:34—what isn’t perfect</a>.</p>
+
+<figure>
+<img src="evidence/frame_00012417.jpg" alt="Three finished shorts side by side: the designer character with a wooden plane, a snowy mountain village of chalets, and a battleship with a giant red bow in dry dock." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>0:12. Three of the creator’s shorts. Each has a different story, cast and world, made with the same seven steps (<a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=404s">6:44</a>).</figcaption>
+</figure>
+
+<h2 id="your-setup">For your setup: how to drive Blender from Claude Code</h2>
+<p><strong>Recommended starting point: Claude Code writing Blender Python scripts that you run from the command line.</strong> Scripts can be rerun, kept under version control and run in batches. That matches the creator’s points about fixing once and reviewing stills. Blender is free; Claude Code needs a Claude plan or API usage.</p>
+<p><span class="label l-tested">Tested</span>On this machine (Linux, Blender 4.5.9 LTS), <code>blender -b -P still.py -o …/still_#### -f 1</code> built a cube scene from a script and saved a 540×960 portrait still in about one second using the Workbench engine. The Pillow measurement above ran on that still. This checks the script-to-stills loop only: it is not a character, a cartoon look or a full short.</p>
+<p><strong>Cost and effort:</strong> the creator’s final render took about 11 hours of their own computer’s time. Your render time depends on resolution, render engine and hardware. Building a cast and sets without the creator’s library takes several review rounds per asset (the creator needed 6 rounds for characters and 10 for the world).</p>
+<details><summary>Alternative starting points</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Route</th><th>Fit</th><th>Setup and upkeep</th><th>Cost and constraints</th><th>Choose when</th></tr></thead>
+<tbody>
+<tr><td>Command-line scripts (recommended)</td><td>Repeatable stills, sheets and renders</td><td>Blender plus a project folder of scripts</td><td>Blender free; Claude usage; your own render time</td><td>You want the creator’s rerun-and-fix loop</td></tr>
+<tr><td><a href="https://github.com/ahujasid/blender-mcp">MCP for Blender</a> (community, formerly blender-mcp)</td><td>Asking Claude to change a live scene</td><td>A Blender add-on plus an MCP server, added with <code>claude mcp add</code> (<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP docs</a>)</td><td>GPL-3.0. Its page warns that the add-on’s socket server has no authentication, so anyone who can reach the port can run Python in Blender. Keep it on localhost.</td><td>Exploring looks before saving them as scripts</td></tr>
+<tr><td>The creator’s skill and assets</td><td>The 50 characters, 30 worlds and seven-step prompts shown in the video</td><td>Join the community</td><td>Price and licence not checked here; read the terms before publishing shorts made with them</td><td>You want the shown look without building a cast yourself</td></tr>
+</tbody></table></div>
+<p>Checked 1 December 2026. The MCP route was not installed or tested here.</p>
+</details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>When you need…</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>The four idea questions</td><td>A known object? Someone laughing at the hero? Can you draw how it works? One huge picture for the ending? (<a href="#step-1">step 1</a>)</td></tr>
+<tr><td>Script length</td><td>About 60 s, about 215 words, delivered at about 220 words a minute</td></tr>
+<tr><td>Beat order</td><td>“He…” hook → mocker by ~11 s → STOP → three bigger steps → the question → one comparison → insult thrown back</td></tr>
+<tr><td>World checklist</td><td>Hero prop, smaller things, a readable sign, something far away, something moving</td></tr>
+<tr><td>Camera pace</td><td>38 setups in 59 s; whips and whip pans rather than cuts; loop the end onto the start; hold payoff shots 2–4 s</td></tr>
+<tr><td>Acting table columns</td><td>Shot, character, face, drawing, on which word</td></tr>
+<tr><td>Render a test frame</td><td><code>blender -b file.blend -o //render/frame_#### -f 120</code></td></tr>
+<tr><td>Render the whole short</td><td><code>blender -b file.blend -o //render/frame_#### -a</code></td></tr>
+</tbody></table></div>
+
+<h2 id="worked-example">Optional: try the 10-second starter</h2>
+<p><span class="label l-ours">Our example</span>The <a href="starter/README.md">starter folder</a> is our small build of steps 3–7. It has two code-drawn characters, a street built to the five-item checklist, six shots joined by whips, a word-timed acting table, and scripts that check stills before rendering. It is not the creator’s skill or assets, and it has no voice, captions, sound or real story yet.</p>
+<p><strong>You need:</strong> Blender 4.2 or later and a terminal; nothing else to install. <strong>Effort:</strong> each command runs in seconds on a desktop GPU. <strong>Next action:</strong> from the starter folder, run <code>blender -b -P motion_sheet.py</code> and open <code>out/motion_sheet.png</code>.</p>
+<figure>
+<img src="starter/evidence/motion_sheet.jpg" alt="Six-panel motion sheet: a wide shot of the Plywood Works street; the marshal shouting with his mouth open; the wooden plane from above with its planks running along the body; Otis holding a glue brush; both characters under the sign; the wide shot again, matching the first panel." width="1116" height="1302" loading="lazy">
+<figcaption><span class="label l-tested">Tested</span>Final motion sheet from the starter, rendered 1 December 2026. All six shot checks pass, and the last shot matches the first so the short loops.</figcaption>
+</figure>
+<details><summary>What the starter’s own review rounds caught</summary>
+<p>Building it repeated the creator’s experience. The first sheets had ink lines too thin to read, arms that swung toward the camera in poses, a brush too small to read, a wing blocking the lens, glasses sticking out past the head in three-quarter view, and two cropped heads. One shot passed every automatic check while showing only a blank wall. Measuring helps, but you still need to look at the sheet.</p>
+<img src="starter/evidence/turnaround_otis.jpg" alt="Otis character sheet: front, three-quarter, side and back views, then talk, shout, point and walk poses, all with thick black outlines." width="1500" height="996" loading="lazy">
+</details>
+<p>The full 241-frame render took about 25 seconds at 540×960 on Linux with Blender 4.5.9 and an RTX 3070. Details and editing instructions are in the <a href="starter/README.md">starter README</a>.</p>
+
+<details><summary>Sources and execution details</summary>
+<ul>
+<li><strong>Source:</strong> the transcript comes from source-supplied captions recovered by the Video Buddy CLI (not a separate listening pass). Three frames, at 0:12, 2:10 and 3:05, were captured by the CLI and inspected visually. Details are in <code>provenance.json</code>.</li>
+<li><strong>Not in the video:</strong> prompts, code, the Blender technique behind the ink characters, the scoring weights, and the voice or text-to-speech tool.</li>
+<li><strong>Researched:</strong> Blender command-line flags were confirmed from the local <code>blender --help</code> (4.5.9). The <code>word_timestamps</code> parameter was confirmed in the installed faster-whisper 1.2.1. MCP for Blender install steps, licence and security warning come from its GitHub page; the <code>claude mcp add</code> syntax comes from the Claude Code docs. All checked 1 December 2026.</li>
+<li><strong>Tested:</strong> on this Linux machine, one headless Workbench still render and the Pillow measurement, then the optional starter end to end: turnarounds, motion-sheet checks, still measurement, the full render, resume and the loop match. See the starter README. Nobody has used the guide or starter to make their own short yet.</li>
+</ul>
+</details>
+</main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+{
+  "guide_slug": "suno-v6-editing-and-studio",
+  "title": "Editing & Suno Studio 2.0 Production",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "video_id": "GZHp3WFc9Ps",
+      "title": "Introducing Suno Studio 2.0",
+      "channel": "Suno Music",
+      "url": "https://www.youtube.com/watch?v=GZHp3WFc9Ps",
+      "published": "2026-08-13",
+      "duration_seconds": 1294,
+      "version_note": "Suno Studio 2.0 launch walkthrough"
+    },
+    {
+      "video_id": "Cj1-tg6BNbE",
+      "title": "10 Things You Didn't Know You Could Do With Suno V6",
+      "channel": "Jeremiah The Stranger",
+      "url": "https://www.youtube.com/watch?v=Cj1-tg6BNbE",
+      "published": "2026-11-09",
+      "duration_seconds": 381,
+      "version_note": "Checked Nov 2026: custom plugins on stems, recursive stem extraction, Studio export"
+    },
+    {
+      "video_id": "EUW5hReKw6w",
+      "title": "Suno V6 Changed EVERYTHING. Here’s What Works Now.",
+      "channel": "ChillPanic",
+      "url": "https://www.youtube.com/watch?v=EUW5hReKw6w",
+      "published": "2026-10-09",
+      "duration_seconds": 936,
+      "version_note": "Checked Oct 2026: v6 Simple Mode conversational remixing and intro trim"
+    },
+    {
+      "video_id": "DrRRvM4oc4w",
+      "title": "How to Use Suno AI Better than 99% of People",
+      "channel": "Isa does AI",
+      "url": "https://www.youtube.com/watch?v=DrRRvM4oc4w",
+      "published": "2026-03-17",
+      "duration_seconds": 923,
+      "version_note": "v5 Section Editor controls (Replace Lyrics, drag reorder, Ctrl+D, BPM)"
+    },
+    {
+      "video_id": "MI6vwl_ZHN8",
+      "title": "Suno AI Tutorial For Beginners (2026) – Everything You NEED TO KNOW!",
+      "channel": "Simon Crowe",
+      "url": "https://www.youtube.com/watch?v=MI6vwl_ZHN8",
+      "published": "2026-08-25",
+      "duration_seconds": 1219,
+      "version_note": "v5.5 walkthrough: Open in Editor before Studio preserves section labels; Studio Export"
+    },
+    {
+      "video_id": "rigDs4cuJvI",
+      "title": "Behind Dream Relic’s Viral Song: The Secret to his Creative Process",
+      "channel": "Suno Music",
+      "url": "https://www.youtube.com/watch?v=rigDs4cuJvI",
+      "published": "2026-11-25",
+      "duration_seconds": 575
+    }
+  ],
+  "files": [
+    {
+      "path": "guide.html",
+      "role": "Standalone HTML guide (3 · Editing & Studio 2.0)"
+    },
+    {
+      "path": "README.md",
+      "role": "Guide summary and retained file inventory"
+    },
+    {
+      "path": "evidence/studio-timeline-chat.jpg",
+      "bytes": 200599,
+      "sha256": "07bab4e6f2fb52903d4302d81398a3085f781292d22154598d2e2b85ce9b0259",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "GZHp3WFc9Ps",
+      "timestamp": "10:13",
+      "role": "Visually inspected frame: Studio 2.0 multitrack timeline with MIDI/audio tracks and docked Studio Chat"
+    },
+    {
+      "path": "evidence/advanced-split-modal.jpg",
+      "bytes": 123404,
+      "sha256": "8f45ebd3276f460fe5781344f457fa561abfad1d674744b11ece5efd4e159b41",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "GZHp3WFc9Ps",
+      "timestamp": "10:25",
+      "role": "Visually inspected frame: Extract Stems and MIDI modal with Advanced split New and Match project tempo"
+    },
+    {
+      "path": "evidence/studio-fx-sidechain.jpg",
+      "bytes": 230329,
+      "sha256": "5a6166f4f4b4382b4476751e52b3c1e55a9912d87d63ce691e2821a22f0486ac",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "GZHp3WFc9Ps",
+      "timestamp": "14:10",
+      "role": "Visually inspected frame: Device View (2) signal chain with Reverb, Delay, Distortion, Sidechain Compressor (Drums), and EQ"
+    },
+    {
+      "path": "evidence/custom-plugins-gallery.jpg",
+      "bytes": 109188,
+      "sha256": "87c28a5dbce5cdfcd4b7902eb520365e43f01b0105a9fe6874b99501daa59c18",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "Cj1-tg6BNbE",
+      "timestamp": "0:48",
+      "role": "Visually inspected frame: Add a track plugin -> MY PLUGINS gallery showing Static Bed Reducer, Proximity, Air Lift, Orbit Pan, Transient Rescuer"
+    },
+    {
+      "path": "evidence/rotor-glow-plugin.jpg",
+      "bytes": 183350,
+      "sha256": "7678b7318063cada8d424fa00920e59095b6b070870ea7b925b1cdbff3a2f896",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "GZHp3WFc9Ps",
+      "timestamp": "19:10",
+      "role": "Visually inspected frame: Custom Rotor Glow rotary speaker plugin UI with Speed, Depth, Warmth, Mix 83%, Slow/Fast switch"
+    }
+  ],
+  "runtime_results": {
+    "executed": [
+      "HTML tag-balance, duplicate-id, internal #anchor, and local evidence link verification on guide.html",
+      "SHA-256 and byte-length verification of all 5 evidence/*.jpg files against evidence_manifest.json",
+      "Visual inspection of all 5 evidence/*.jpg images"
+    ],
+    "not_executed": [
+      "Live Suno Studio 2.0 session or plugin generation",
+      "Fresh reader usability test"
+    ]
+  }
+}

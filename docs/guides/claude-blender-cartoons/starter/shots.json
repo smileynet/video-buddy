@@ -1,0 +1,185 @@
+{
+  "note": "Times in seconds. Gaps between shots become fast whips. The last shot ends on the first shot's framing so the short loops.",
+  "sun_rotation_deg": [
+    50,
+    0,
+    30
+  ],
+  "cast": {
+    "otis": [
+      1.2,
+      1.0,
+      0
+    ],
+    "mortimer": [
+      3.4,
+      0.2,
+      0
+    ]
+  },
+  "shots": [
+    {
+      "id": 1,
+      "move": "drift",
+      "subject": null,
+      "start": 0.0,
+      "end": 1.6,
+      "cam_from": [
+        -1,
+        -14,
+        5
+      ],
+      "look_from": [
+        0.8,
+        3,
+        1.5
+      ],
+      "cam_to": [
+        1,
+        -13,
+        4.6
+      ],
+      "look_to": [
+        0.8,
+        3,
+        1.5
+      ]
+    },
+    {
+      "id": 2,
+      "move": "whip in",
+      "subject": "mortimer",
+      "start": 1.8,
+      "end": 3.4,
+      "cam_from": [
+        3.6,
+        -3.4,
+        1.9
+      ],
+      "look_from": [
+        3.4,
+        0.2,
+        1.6
+      ],
+      "cam_to": [
+        3.2,
+        -3.1,
+        1.8
+      ],
+      "look_to": [
+        3.4,
+        0.2,
+        1.6
+      ]
+    },
+    {
+      "id": 3,
+      "move": "fly alongside",
+      "subject": null,
+      "start": 3.6,
+      "end": 5.0,
+      "cam_from": [
+        1.8,
+        -5.8,
+        3.4
+      ],
+      "look_from": [
+        -2.2,
+        1.2,
+        1.0
+      ],
+      "cam_to": [
+        -6.0,
+        -5.2,
+        3.0
+      ],
+      "look_to": [
+        -2.8,
+        1.2,
+        1.0
+      ]
+    },
+    {
+      "id": 4,
+      "move": "whip pan",
+      "subject": "otis",
+      "start": 5.2,
+      "end": 6.6,
+      "cam_from": [
+        1.3,
+        -2.8,
+        1.6
+      ],
+      "look_from": [
+        1.2,
+        1.0,
+        1.4
+      ],
+      "cam_to": [
+        1.5,
+        -2.6,
+        1.5
+      ],
+      "look_to": [
+        1.2,
+        1.0,
+        1.4
+      ]
+    },
+    {
+      "id": 5,
+      "move": "whip pan",
+      "subject": null,
+      "start": 6.8,
+      "end": 8.2,
+      "cam_from": [
+        0.5,
+        -7.5,
+        2.4
+      ],
+      "look_from": [
+        0.3,
+        3.6,
+        2.4
+      ],
+      "cam_to": [
+        3.6,
+        -6.5,
+        2.4
+      ],
+      "look_to": [
+        5.2,
+        2.8,
+        2.6
+      ],
+      "lens": 35
+    },
+    {
+      "id": 6,
+      "move": "pull back to loop",
+      "subject": null,
+      "start": 8.4,
+      "end": 10.0,
+      "cam_from": [
+        3,
+        -8,
+        3
+      ],
+      "look_from": [
+        0.8,
+        3,
+        1.5
+      ],
+      "cam_to": [
+        -1,
+        -14,
+        5
+      ],
+      "look_to": [
+        0.8,
+        3,
+        1.5
+      ]
+    }
+  ]
+}

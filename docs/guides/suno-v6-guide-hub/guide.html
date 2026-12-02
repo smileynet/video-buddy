@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suno v6 Mastery Map: Pick the Right Model, Mode &amp; Guide · Suno v6 Guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Suno v6 Practical Guide Suite</p>
+<ul class="suite-nav" aria-label="Suno v6 guide suite">
+  <li><a href="../suno-v6-guide-hub/guide.html" aria-current="page">Start · Mastery Map</a></li>
+  <li><a href="../suno-v6-prompting/guide.html">1 · Prompting &amp; Lyrics</a></li>
+  <li><a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a></li>
+  <li><a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0</a></li>
+  <li><a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals &amp; Duets</a></li>
+  <li><a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI</a></li>
+  <li><a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#what-changed">What changed in v6</a>
+  <a href="#plans-credits">Plans &amp; credit budget</a>
+  <a href="#workflow-guides">Choose your guide</a>
+  <a href="#starter-prompts">Starter prompts</a>
+  <a href="#sources">Sources &amp; version notes</a>
+</nav>
+</header>
+<main>
+
+<h1>Suno v6 Mastery Map: Pick the Right Model, Mode &amp; Guide</h1>
+<p class="lead">Suno v6 turns Simple mode into a conversational editor, splits creation across three v6 models, and changes how sliders behave—use this map to pick the right setup before spending credits.</p>
+
+<div class="pills">
+  <span class="pill p-v6">Suno v6 · Sept 2026</span>
+  <span class="pill p-pro">Pro · $10/mo</span>
+  <span class="pill p-premier">Premier · $30/mo (Studio 2.0)</span>
+  <span class="pill p-cost">Rule: Draft with Max Mode OFF</span>
+</div>
+
+<section class="box overview" aria-labelledby="glance-heading">
+  <h2 id="glance-heading">The whole approach at a glance</h2>
+  <p>Start in the lightest tool that fits what you brought—text idea, demo recording, or finished track—keep <code>Max Mode</code> off while exploring, and only pay extra credits to cover or split the takes you want to keep.</p>
+  <ul class="map">
+    <li><strong>1 · Match the model &amp; mode</strong>Pick <code>v6</code> for reliable polish, <code>v6-wild</code> for weird sparks, or <code>v6-mini</code> on Free, then match Simple, Advanced, Cover, or Studio to your goal.</li>
+    <li><strong>2 · Protect your credit budget</strong>Draft at 10 credits per 2-song pair with <code>Max Mode</code> off; enable <code>Max Mode</code> (2× credits) and Premier <code>Multi-Track</code> (50 credits) only on winners.</li>
+    <li><strong>3 · Jump to one guide</strong>Follow the flowchart or directory below straight to the workflow for your next 15-minute session.</li>
+  </ul>
+</section>
+
+<div class="start">
+  <strong>First action:</strong> Open <strong>Create</strong>, check the top-right model menu so it shows <code>v6</code> (or <code>v6-mini</code> on Free), leave <code>Max Mode</code> off, and trace what you are bringing in the flowchart below.
+</div>
+
+<h2 id="what-changed">1 · What changed in v6</h2>
+<p><strong>Suno v6 introduces three models (<code>v6</code>, <code>v6-wild</code>, <code>v6-mini</code>), upgrades Simple mode into a drag-and-drop conversational editor, and recalibrates sliders so high <code>Weirdness</code> and <code>Audio Influence</code> stay musical.</strong></p>
+<p>The model selector in the top right remembers your last choice across generations, so check it before you hit Create—especially because pre-v6 models are retired for new iterations while older library tracks stay playable. On the Create page, <code>Simple</code> now accepts <code>+</code> attachments and conversational remix requests (like changing one lyric or trimming an intro), while <code>Advanced</code> gives you separate <code>Styles</code>, <code>Lyrics</code>, <code>Exclude styles</code>, and slider controls.</p>
+<p>Two slider shifts trip up returning creators. First, the <code>Variety</code> slider rewrites your style tags under the hood; pull it to <code>0</code> (Off) whenever you are covering a demo or want strict tag control. Second, <code>Weirdness</code> and <code>Audio Influence</code> can both run up to <code>100%</code> in v6 without the harsh glitches common in v5.5.</p>
+
+<figure>
+  <svg viewBox="0 0 880 390" role="img" aria-labelledby="svg1-title svg1-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="svg1-title">Where Should I Start? Suno v6 Decision Flowchart</title>
+    <desc id="svg1-desc">Flowchart routing five starting situations—idea only, own demo, tweaking a Suno track, needing MIDI or DAW stems, or chat and video automation—to the matching Suno mode and suite guide.</desc>
+    <rect x="0" y="0" width="880" height="390" rx="12" fill="#0b1829"/>
+    <text x="24" y="34" fill="#edf5ff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">Where Should I Start?</text>
+    <text x="24" y="54" fill="#9fc0e6" font-size="12" font-family="system-ui,sans-serif">Trace what you are bringing on the left to pick the right mode and guide.</text>
+
+    <!-- Root Box -->
+    <rect x="24" y="155" width="165" height="82" rx="10" fill="#173558" stroke="#6aa6eb" stroke-width="2"/>
+    <text x="106" y="189" text-anchor="middle" fill="#edf5ff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">What are you</text>
+    <text x="106" y="209" text-anchor="middle" fill="#edf5ff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">bringing?</text>
+    <text x="106" y="227" text-anchor="middle" fill="#a8c9f0" font-size="11" font-family="system-ui,sans-serif">Pick one starting path</text>
+
+    <!-- Connector lines -->
+    <path d="M189 175 C225 175, 222 96, 260 96" fill="none" stroke="#5b84b8" stroke-width="2"/>
+    <path d="M189 186 C225 186, 222 162, 260 162" fill="none" stroke="#5b84b8" stroke-width="2"/>
+    <path d="M189 196 L260 228" fill="none" stroke="#5b84b8" stroke-width="2"/>
+    <path d="M189 206 C225 206, 222 294, 260 294" fill="none" stroke="#5b84b8" stroke-width="2"/>
+    <path d="M189 216 C225 216, 222 352, 260 352" fill="none" stroke="#5b84b8" stroke-width="2"/>
+
+    <!-- Row 1: Idea only -->
+    <rect x="260" y="70" width="218" height="52" rx="8" fill="#122742" stroke="#456d9c"/>
+    <text x="274" y="92" fill="#edf5ff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Idea only (text or image)</text>
+    <text x="274" y="110" fill="#b4cee8" font-size="11" font-family="system-ui,sans-serif">Start from lyrics, mood, or photo</text>
+    <line x1="478" y1="96" x2="504" y2="96" stroke="#7da4ff" stroke-width="2"/>
+    <rect x="504" y="70" width="222" height="52" rx="8" fill="#163052" stroke="#7da4ff"/>
+    <text x="518" y="92" fill="#dceeff" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Simple or Advanced</text>
+    <text x="518" y="110" fill="#b4cee8" font-size="10.8" font-family="system-ui,sans-serif">Simple (3k) + Styles (1k) + Lyrics</text>
+    <line x1="726" y1="96" x2="746" y2="96" stroke="#7da4ff" stroke-width="2"/>
+    <rect x="746" y="74" width="112" height="44" rx="8" fill="#244b78" stroke="#84b9ff"/>
+    <text x="802" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Guide 1</text>
+
+    <!-- Row 2: Own demo -->
+    <rect x="260" y="136" width="218" height="52" rx="8" fill="#122742" stroke="#456d9c"/>
+    <text x="274" y="158" fill="#edf5ff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Own demo or voice memo</text>
+    <text x="274" y="176" fill="#b4cee8" font-size="11" font-family="system-ui,sans-serif">Keep your melody intact</text>
+    <line x1="478" y1="162" x2="504" y2="162" stroke="#69cfbe" stroke-width="2"/>
+    <rect x="504" y="136" width="222" height="52" rx="8" fill="#123134" stroke="#449c85"/>
+    <text x="518" y="158" fill="#cbf5e6" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Cover + Variety = 0</text>
+    <text x="518" y="176" fill="#b2ded4" font-size="10.8" font-family="system-ui,sans-serif">Pick v6 manually + Max Mode ON</text>
+    <line x1="726" y1="162" x2="746" y2="162" stroke="#69cfbe" stroke-width="2"/>
+    <rect x="746" y="140" width="112" height="44" rx="8" fill="#174a3f" stroke="#449c85"/>
+    <text x="802" y="166" text-anchor="middle" fill="#cbf5e6" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Guide 2</text>
+
+    <!-- Row 3: Tweak a Suno track -->
+    <rect x="260" y="202" width="218" height="52" rx="8" fill="#122742" stroke="#456d9c"/>
+    <text x="274" y="224" fill="#edf5ff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Tweak a Suno track</text>
+    <text x="274" y="242" fill="#b4cee8" font-size="11" font-family="system-ui,sans-serif">Fix lyrics, sections, or voices</text>
+    <line x1="478" y1="228" x2="504" y2="228" stroke="#c8a3eb" stroke-width="2"/>
+    <rect x="504" y="202" width="222" height="52" rx="8" fill="#231f3b" stroke="#8b6bc4"/>
+    <text x="518" y="224" fill="#eadcff" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Simple Edit · Editor · Studio</text>
+    <text x="518" y="242" fill="#cfbfea" font-size="10.8" font-family="system-ui,sans-serif">Or Voice / Duet stem workflows</text>
+    <line x1="726" y1="228" x2="746" y2="228" stroke="#c8a3eb" stroke-width="2"/>
+    <rect x="746" y="206" width="112" height="44" rx="8" fill="#34264f" stroke="#8b6bc4"/>
+    <text x="802" y="232" text-anchor="middle" fill="#eadcff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Guides 3 &amp; 4</text>
+
+    <!-- Row 4: DAW / MIDI -->
+    <rect x="260" y="268" width="218" height="52" rx="8" fill="#122742" stroke="#456d9c"/>
+    <text x="274" y="290" fill="#edf5ff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Want MIDI or DAW stems</text>
+    <text x="274" y="308" fill="#b4cee8" font-size="11" font-family="system-ui,sans-serif">Re-voice notes in Ableton/DAW</text>
+    <line x1="478" y1="294" x2="504" y2="294" stroke="#e6bd70" stroke-width="2"/>
+    <rect x="504" y="268" width="222" height="52" rx="8" fill="#2d2417" stroke="#b38840"/>
+    <text x="518" y="290" fill="#ffe6b5" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Sounds + Multi-Track</text>
+    <text x="518" y="308" fill="#e6cfa3" font-size="10.8" font-family="system-ui,sans-serif">50 cr Premier split → Get MIDI</text>
+    <line x1="726" y1="294" x2="746" y2="294" stroke="#e6bd70" stroke-width="2"/>
+    <rect x="746" y="272" width="112" height="44" rx="8" fill="#473517" stroke="#b38840"/>
+    <text x="802" y="298" text-anchor="middle" fill="#ffe6b5" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Guide 5</text>
+
+    <!-- Row 5: Chat / Video -->
+    <rect x="260" y="330" width="218" height="46" rx="8" fill="#122742" stroke="#456d9c"/>
+    <text x="274" y="350" fill="#edf5ff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Chat or video automation</text>
+    <text x="274" y="366" fill="#b4cee8" font-size="11" font-family="system-ui,sans-serif">Create from ChatGPT / Claude</text>
+    <line x1="478" y1="352" x2="504" y2="352" stroke="#87bdff" stroke-width="2"/>
+    <rect x="504" y="330" width="222" height="46" rx="8" fill="#163052" stroke="#5b84b8"/>
+    <text x="518" y="350" fill="#dceeff" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Suno MCP + Visuals</text>
+    <text x="518" y="366" fill="#b4cee8" font-size="10.8" font-family="system-ui,sans-serif">api.suno.com/mcp &amp; shot plans</text>
+    <line x1="726" y1="352" x2="746" y2="352" stroke="#87bdff" stroke-width="2"/>
+    <rect x="746" y="331" width="112" height="44" rx="8" fill="#1c3656" stroke="#87bdff"/>
+    <text x="802" y="357" text-anchor="middle" fill="#dceeff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Guide 6</text>
+  </svg>
+  <figcaption><strong>Decision path:</strong> Match what you are starting with on the left to the right Suno mode before clicking Create, so Simple Mode or an unchecked slider does not rewrite your idea.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/v6-model-picker.jpg">
+    <img src="evidence/v6-model-picker.jpg" width="1920" height="1080" loading="lazy" alt="Suno Create view with the top-right model dropdown expanded showing custom models above v6 Pro, v6-wild Pro, and v6-mini.">
+  </a>
+  <figcaption><strong>What to notice — Persistent model picker:</strong> Top right shows <code>v6 Pro</code> (reliable, refined), <code>v6-wild Pro</code> (experimental sparks), and <code>v6-mini</code> (free efficient version), with your saved <code>MY MODELS</code> listed above. Your last selection stays active across sessions.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/simple-multimodal-menu.jpg">
+    <img src="evidence/simple-multimodal-menu.jpg" width="1920" height="1080" loading="lazy" alt="Suno Simple mode with the bottom-left plus button open, listing Lyrics, Styles, Playlist, Image, Video, Audio, and Voice.">
+  </a>
+  <figcaption><strong>What to notice — Simple mode <code>+</code> attachments:</strong> Clicking the bottom-left <code>+</code> inside Simple mode lets you attach <code>Lyrics</code>, <code>Styles</code>, <code>Playlist</code>, <code>Image</code>, <code>Video</code>, <code>Audio</code>, or a saved <code>Voice</code> alongside conversational instructions.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/simple-create-view.jpg">
+    <img src="evidence/simple-create-view.jpg" width="1920" height="1080" loading="lazy" alt="Suno Create workspace showing Songs, Speech, and Sounds tabs at top, Simple and Advanced toggles, quick Audio/Voice/Image buttons, and the live lyrics panel on the right.">
+  </a>
+  <figcaption><strong>What to notice — Create workspace layout:</strong> Top tabs switch between <code>Songs</code>, <code>Speech</code>, and <code>Sounds</code>; the row below toggles <code>Simple</code> vs. <code>Advanced</code>, shows your credit counter, and surfaces quick <code>+ Audio</code>, <code>+ Voice</code>, and <code>+ Image</code> chips above the prompt box.</figcaption>
+</figure>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Open Create, verify your active model, and inspect the <code>+</code> menu.<span class="hint">Takes 1 minute · No credits spent until you click Create</span></summary>
+  <div class="body">
+    <ol>
+      <li>Click <strong>Create</strong> in the left sidebar and open the top-right model dropdown.</li>
+      <li>Select <code>v6</code> (Pro/Premier) or <code>v6-mini</code> (Free); avoid leaving <code>v6-wild</code> selected by accident when covering a demo.</li>
+      <li>Click the <code>+</code> icon in <code>Simple</code>, then switch to <code>Advanced</code> to see where <code>Styles</code>, <code>Lyrics</code>, and sliders sit.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Confirm clean starting defaults before generating.<span class="hint">Prevents accidental tag rewriting and 2× credit burn</span></summary>
+  <div class="body">
+    <ul>
+      <li>Model dropdown shows <code>v6</code> (or <code>v6-mini</code> on Free).</li>
+      <li><code>Variety</code> is set to <code>0</code> / <code>Off</code> unless you deliberately want Suno to alter your style prompt.</li>
+      <li><code>Max Mode</code> is <code>Off</code> while drafting rough ideas.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Simple mode rewrote your melody or picked the wrong workflow.<span class="hint">Switch out of auto-routing</span></summary>
+  <div class="body">
+    <p><code>Simple</code> can auto-select between Cover, Remix, and Extend when you feed it audio. Switch to <code>Advanced</code>, choose <strong>Cover</strong> explicitly, select <code>v6</code> (not <code>v6-wild</code>), and pull <code>Variety</code> to <code>0</code>.</p>
+  </div>
+</details>
+
+<h2 id="plans-credits">2 · Pick your plan &amp; credit budget</h2>
+<p><strong>Choose your tier for the tools and commercial rights you need, then draft with <code>Max Mode</code> off and turn <code>Max Mode</code> on only when covering your keepers.</strong></p>
+<p>Standard <code>v6</code> generations cost <code>10 credits</code> per 2-song pair, while <code>Max Mode</code> doubles the cost (<code>2×</code> credits) to maximize consistency across long tracks and covers. Tracks generated on Free carry non-commercial terms only; commercial rights apply to tracks generated while subscribed to a paid plan.</p>
+<p>Keep two Premier-only gates in mind before designing a workflow around them: <strong>Suno Studio 2.0</strong> (with <code>Advanced Split</code>, built-in sidechain FX, and custom DSP plugins) requires Premier, and running <code>Multi-Track</code> stem separation inside Studio costs <code>50 credits</code> per clip.</p>
+
+<figure>
+  <svg viewBox="0 0 880 260" role="img" aria-labelledby="svg2-title svg2-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="svg2-title">Credit Spend &amp; Model Ladder</title>
+    <desc id="svg2-desc">Five-step ladder comparing v6-mini (Free), v6 standard (10 credits per 2 songs), v6-wild (creative sparks), Max Mode (2x credits), and Studio Multi-Track (50 credits, Premier).</desc>
+    <rect x="0" y="0" width="880" height="260" rx="12" fill="#0b1829"/>
+    <text x="24" y="34" fill="#edf5ff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">Credit Spend &amp; Model Ladder</text>
+    <text x="24" y="54" fill="#9fc0e6" font-size="12" font-family="system-ui,sans-serif">Draft on the left steps; spend extra credits only on keepers to the right.</text>
+
+    <!-- Step 1 -->
+    <rect x="24" y="84" width="154" height="148" rx="10" fill="#132944" stroke="#4f79ab"/>
+    <text x="36" y="109" fill="#dceeff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">v6-mini</text>
+    <text x="36" y="128" fill="#9fc0e6" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Free · 50 cr/day</text>
+    <text x="36" y="154" fill="#c7dcf5" font-size="11.5" font-family="system-ui,sans-serif">Efficient v6 preview.</text>
+    <text x="36" y="172" fill="#c7dcf5" font-size="11.5" font-family="system-ui,sans-serif">Great for prompt drills.</text>
+    <text x="36" y="212" fill="#f0d398" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Non-commercial only</text>
+
+    <!-- Step 2 -->
+    <rect x="193" y="84" width="154" height="148" rx="10" fill="#133336" stroke="#449c85"/>
+    <text x="205" y="109" fill="#cbf5e6" font-size="14" font-weight="700" font-family="system-ui,sans-serif">v6 (Standard)</text>
+    <text x="205" y="128" fill="#8ee3cb" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">10 cr / 2 songs</text>
+    <text x="205" y="154" fill="#c7ebe1" font-size="11.5" font-family="system-ui,sans-serif">Flagship Pro/Premier.</text>
+    <text x="205" y="172" fill="#c7ebe1" font-size="11.5" font-family="system-ui,sans-serif">Best daily draft horse.</text>
+    <text x="205" y="212" fill="#96e4ca" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Default starting pick</text>
+
+    <!-- Step 3 -->
+    <rect x="362" y="84" width="154" height="148" rx="10" fill="#173357" stroke="#7da4ff"/>
+    <text x="374" y="109" fill="#dceeff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">v6-wild</text>
+    <text x="374" y="128" fill="#a5c4ff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Pro / Premier</text>
+    <text x="374" y="154" fill="#c7dcf5" font-size="11.5" font-family="system-ui,sans-serif">Experimental sparks;</text>
+    <text x="374" y="172" fill="#c7dcf5" font-size="11.5" font-family="system-ui,sans-serif">rougher mix fidelity.</text>
+    <text x="374" y="212" fill="#a5c4ff" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Polish via v6 Cover</text>
+
+    <!-- Step 4 -->
+    <rect x="531" y="84" width="154" height="148" rx="10" fill="#2f2516" stroke="#e6bd70"/>
+    <text x="543" y="109" fill="#ffe6b5" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Max Mode</text>
+    <text x="543" y="128" fill="#f2d699" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">2× credits / gen</text>
+    <text x="543" y="154" fill="#f0dec0" font-size="11.5" font-family="system-ui,sans-serif">Tracks &gt;2 min, style</text>
+    <text x="543" y="172" fill="#f0dec0" font-size="11.5" font-family="system-ui,sans-serif">lock, faithful Covers.</text>
+    <text x="543" y="212" fill="#f2d699" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Use on keepers only</text>
+
+    <!-- Step 5 -->
+    <rect x="700" y="84" width="156" height="148" rx="10" fill="#291f40" stroke="#9d7ce0"/>
+    <text x="712" y="109" fill="#eadcff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Multi-Track</text>
+    <text x="712" y="128" fill="#cbaef5" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">50 cr · Premier</text>
+    <text x="712" y="154" fill="#ddd0f5" font-size="11.5" font-family="system-ui,sans-serif">Splits full stems in</text>
+    <text x="712" y="172" fill="#ddd0f5" font-size="11.5" font-family="system-ui,sans-serif">Studio 2.0 for DAWs.</text>
+    <text x="712" y="212" fill="#cbaef5" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Final stem / MIDI step</text>
+  </svg>
+  <figcaption><strong>Credit ladder:</strong> Keep exploration inexpensive in <code>v6</code> or <code>v6-wild</code> with <code>Max Mode</code> off, then escalate to <code>Max Mode</code> covers or Premier <code>Multi-Track</code> only for songs worth finishing.</figcaption>
+</figure>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Plan</th>
+        <th>Price</th>
+        <th>Credits &amp; Downloads</th>
+        <th>Key Unlocks &amp; Rights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Free</strong></td>
+        <td>$0</td>
+        <td>50 daily credits</td>
+        <td><code>v6-mini</code> access; non-commercial use only</td>
+      </tr>
+      <tr>
+        <td><strong>Pro</strong></td>
+        <td>$10/mo</td>
+        <td>2,500 credits/mo · 20 downloads</td>
+        <td><code>v6</code> &amp; <code>v6-wild</code>, Voices, Legacy Editor, basic stems; commercial rights on tracks made while subscribed</td>
+      </tr>
+      <tr>
+        <td><strong>Premier</strong></td>
+        <td>$30/mo</td>
+        <td>10,000 credits/mo · 60 downloads</td>
+        <td>Everything in Pro + <strong>Studio 2.0</strong>, <code>Advanced Split</code>, custom DSP plugins, DAW MIDI export, commercial rights</td>
+      </tr>
+      <tr>
+        <td><strong>Platinum</strong></td>
+        <td>$120/mo</td>
+        <td>High-volume tier</td>
+        <td>Built for heavy daily iteration, large catalogs, and commercial release pipelines</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Apply the two-pass Max Mode cover rule to save half your drafting credits.<span class="hint">Standard draft → Max Mode Cover polish</span></summary>
+  <div class="body">
+    <ol>
+      <li>Generate your drafts in <code>v6</code> (or <code>v6-wild</code>) with <code>Max Mode</code> <strong>off</strong> (10 credits per 2 songs).</li>
+      <li>When one take nails the melody or vibe, open <code>Advanced</code> → <code>Cover</code> on that track and turn <code>Max Mode</code> <strong>on</strong>.</li>
+      <li>Clear the <code>Styles</code> box if you only want a cleaner version of the exact track, and set <code>Weirdness = 0</code>, <code>Style Influence = 100</code>, <code>Audio Influence = 100</code>.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Verify your commercial rights and tier before releasing a track.<span class="hint">Matches subscription status at generation time</span></summary>
+  <div class="body">
+    <ul>
+      <li>Tracks generated while on a paid plan (Pro, Premier, or Platinum) carry commercial rights; tracks generated on Free remain non-commercial.</li>
+      <li>Remember that connecting an assistant via Suno MCP draws from your exact same Suno plan credits—MCP adds no separate credit pool.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Burning through credits or hitting the monthly download cap.<span class="hint">Tighten iteration habits before upgrading</span></summary>
+  <div class="body">
+    <p>Switch <code>Max Mode</code> off during prompt testing, shorten rough demos before running <code>Multi-Track</code> (50 credits), and avoid spending <code>Max Mode</code> on unverified prompts. On Premier, opening a finished track inside Suno Studio and exporting from Studio can also provide a usable audio export when standard song downloads are exhausted.</p>
+  </div>
+</details>
+
+<h2 id="workflow-guides">3 · Choose your workflow guide</h2>
+<p><strong>Pick the one guide below that matches your current job, or scan the quick-lookup table to find where a specific button lives.</strong></p>
+
+<div class="cards">
+  <div class="card">
+    <h3><a href="../suno-v6-prompting/guide.html">1 · Prompting &amp; Lyrics</a></h3>
+    <p><strong>Use this when:</strong> You are starting from text, mood, or images and want v6 to stop sounding generic or mispronouncing lyrics.</p>
+    <p><strong>Outcome:</strong> Clean 4-box prompting, zero substring traps, and bracketed lyrics with natural breathing and pronunciation.</p>
+  </div>
+  <div class="card">
+    <h3><a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a></h3>
+    <p><strong>Use this when:</strong> You are uploading your own demo, polishing a <code>v6-wild</code> spark, extending an ending, or sampling a 4-second riff.</p>
+    <p><strong>Outcome:</strong> Calibrated <code>Weirdness</code>, <code>Style Influence</code>, <code>Audio Influence</code>, and <code>Variety = 0</code> covers that keep your melody.</p>
+  </div>
+  <div class="card">
+    <h3><a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0</a></h3>
+    <p><strong>Use this when:</strong> You want to fix a single lyric, shorten an intro, split dry stems, sidechain drums, or build custom DSP plugins.</p>
+    <p><strong>Outcome:</strong> Surgical repairs in Simple mode, Pro Editor, or Premier Studio 2.0 without regenerating from scratch.</p>
+  </div>
+  <div class="card">
+    <h3><a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals, Duets &amp; Audio</a></h3>
+    <p><strong>Use this when:</strong> You want a reusable Voice persona, stacked harmony separation, alternating duet singers, or clean vocal swaps.</p>
+    <p><strong>Outcome:</strong> Consistent vocal identity across tracks and separated multi-voice parts without lyric collisions.</p>
+  </div>
+  <div class="card">
+    <h3><a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI</a></h3>
+    <p><strong>Use this when:</strong> You want to turn Suno <code>Sounds</code> ideas into editable <code>.mid</code> notes inside Ableton or another external DAW.</p>
+    <p><strong>Outcome:</strong> Tempo-corrected MIDI clips (fixing Suno's half-time BPM quirk) driving your own virtual instruments.</p>
+  </div>
+  <div class="card">
+    <h3><a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals</a></h3>
+    <p><strong>Use this when:</strong> You want to generate and edit Suno tracks inside ChatGPT/Claude or plan shot-by-shot cover animations and videos.</p>
+    <p><strong>Outcome:</strong> Connected <code>api.suno.com/mcp</code> workflow plus reference-first <code>Suno Visuals</code> storyboards.</p>
+  </div>
+</div>
+
+<h2 id="starter-prompts">Starter prompts to try right now</h2>
+<p><strong>Copy one of these worked prompts into <strong>Create</strong> with <code>Max Mode</code> off to hear how each Suno v6 mode responds.</strong></p>
+
+<div class="prompt-grid">
+  <article class="prompt-card">
+    <div class="prompt-head">
+      <strong>Simple Mode Story Song</strong>
+      <div class="prompt-meta"><span>v6</span><span>Simple</span><span>Max Mode OFF</span></div>
+    </div>
+    <pre>Warm indie-rock driving song at 116 BPM about leaving a small town at dawn, jangly electric guitars, steady brushed snare building into punchy live drums on the chorus, earnest close-miked male vocal, warm analog tape feel</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Natural sentences work cleanly inside <code>Simple</code> for fast 10-credit idea tests.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+
+  <article class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>Advanced Mode Full Recipe</strong>
+      <div class="prompt-meta"><span>v6</span><span>Styles + Lyrics + Exclude</span><span>Variety 0</span></div>
+    </div>
+    <pre>Styles:
+dreamy synth pop, ethereal female vocals, lush atmospheric pads, shimmering synths, nostalgic 80s vibe, 110 BPM
+
+Lyrics:
+[Verse 1 | soft breathy vocal, gentle synth pads]
+Neon puddles on the avenue,
+Chasing midnight till the sky turns blue,
+
+[Chorus | soaring vocals, full retro drums]
+Hold the signal till the morning breaks,
+Every streetlight knows the path we take,
+
+Exclude styles:
+guitars, heavy autotune, EDM drop</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Separates sound ingredients, breath-paced commas, and banned instruments with <code>Variety</code> off.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+
+  <article class="prompt-card violet" style="grid-column:1/-1">
+    <div class="prompt-head">
+      <strong>Simple Mode Conversational Edit</strong>
+      <div class="prompt-meta"><span>v6</span><span>drop here to remix</span></div>
+    </div>
+    <pre>Change the chorus line "I've been angry all my life" to "I've been running out of time", and shorten the intro so the song starts at the 00:20 mark.</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Drag a generated track into <code>Simple</code> to swap a lyric or trim a long intro while keeping the rest of the take intact.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+</div>
+
+<h3>Quick button &amp; workflow lookup</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Keep handy · If you want to…</th>
+        <th>Where to go in Suno</th>
+        <th>Guide</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Write prompts without triggering unwanted instruments</td>
+        <td><code>Simple</code> + <code>Advanced</code> (<code>Styles</code> / <code>Exclude styles</code>)</td>
+        <td><a href="../suno-v6-prompting/guide.html">1 · Prompting &amp; Lyrics</a></td>
+      </tr>
+      <tr>
+        <td>Cover your own voice memo without changing the tune</td>
+        <td><code>Audio Upload</code> → <code>Cover</code> + <code>Variety = 0</code> + <code>Max Mode</code></td>
+        <td><a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a></td>
+      </tr>
+      <tr>
+        <td>Fix one chorus line or trim a slow 20-second intro</td>
+        <td>Drag track into <code>Simple</code> (<code>drop here to remix</code>)</td>
+        <td><a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0</a></td>
+      </tr>
+      <tr>
+        <td>Build a clean two-singer duet or peel stacked harmonies</td>
+        <td><code>Voices</code> + recursive stem split / Studio vocal lane</td>
+        <td><a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals &amp; Duets</a></td>
+      </tr>
+      <tr>
+        <td>Export clean chord MIDI to play on your own synths</td>
+        <td><code>Sounds</code> → <code>Open in Studio</code> → <code>Multi-Track</code> → <code>Get MIDI</code></td>
+        <td><a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI</a></td>
+      </tr>
+      <tr>
+        <td>Generate songs from ChatGPT or animate album art</td>
+        <td><code>api.suno.com/mcp</code> or track cover → <code>Animate</code></td>
+        <td><a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Pick one workflow card and follow only its first two sections.<span class="hint">Focused practice beats tutorial binging</span></summary>
+  <div class="body">
+    <p>Plan roughly four minutes of hands-on experimenting in Suno for every one minute spent reading or watching tutorials—generate a few test takes, listen closely to what changed, and adjust one slider or cue at a time.</p>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Verify your plan supports the guide you picked.<span class="hint">Avoid hitting an unexpected paywall mid-project</span></summary>
+  <div class="body">
+    <ul>
+      <li>Guides 1 and 2 work on Pro (and most prompting/slider basics apply to Free <code>v6-mini</code>).</li>
+      <li>Studio 2.0, <code>Advanced Split</code>, custom DSP plugins, and <code>Multi-Track</code> MIDI extraction in Guides 3–5 require Premier.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Torn between Simple Remix, Legacy Editor, and Studio 2.0.<span class="hint">Use the smallest tool that solves the edit</span></summary>
+  <div class="body">
+    <p>Use <code>Simple</code> for single-line lyric swaps, intro trims, or quick hummed-instrument overlays; use Pro's <code>Editor</code> to reorder or swap whole song sections; open Premier <code>Studio 2.0</code> only when you need track-by-track stems, sidechain FX, or MIDI.</p>
+  </div>
+</details>
+
+<details id="sources">
+  <summary>Sources &amp; version notes</summary>
+  <p><strong>Version baseline:</strong> Suno v6 (<code>v6</code>, <code>v6-wild</code>, <code>v6-mini</code>) launched September 9, 2026; Suno Studio 2.0 launched August 2026. Pre-v6 videos below remain accurate for UI layout concepts (<code>Animate</code>, <code>Extend</code>, <code>Voices</code>), while v6-specific slider and Simple-mode rules follow the Sept–Nov 2026 sources.</p>
+  <p><strong>Plan pricing note:</strong> Free ($0 / 50 daily credits), Pro ($10/mo / 2,500 credits / 20 downloads), Premier ($30/mo / 10,000 credits / 60 downloads), and Platinum ($120/mo) limits reflect rates checked <code>2026-12-01</code> and may change on Suno's pricing page.</p>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=8OspaWz6NAo">Suno AI Tutorial 2026 (For Complete Beginners) (Suno V6 Update)</a> — ChillPanic (2026-09-24). Covers v6 model picker (<code>0:14</code>), Simple <code>+</code> attachments (<code>1:54</code>), and Advanced UI.</li>
+    <li><a href="https://www.youtube.com/watch?v=EUW5hReKw6w">Suno V6 Changed EVERYTHING. Here’s What Works Now.</a> — ChillPanic (2026-10-09). Covers Simple conversational remixing (<code>1:03</code>–<code>6:21</code>), <code>Max Mode</code> cover credit rule (<code>12:12</code>–<code>13:01</code>), and v6 recalibrated sliders (<code>13:01</code>–<code>15:36</code>).</li>
+    <li><a href="https://www.youtube.com/watch?v=iWW9VbhfDxc">Suno V6 Changed Your Melody? Variety, Max Mode and Cover, Explained</a> — Rartlett (2026-10-06). Summarizes official v6 docs: persistent picker, <code>Variety = 0</code> rule, 10-credit standard cost, and commercial-rights policy.</li>
+    <li><a href="https://www.youtube.com/watch?v=Cj1-tg6BNbE">10 Things You Didn't Know You Could Do With Suno V6</a> — Jeremiah The Stranger (2026-11-09). Covers Studio export behavior and simultaneous Simple + Advanced workflows.</li>
+    <li><a href="https://www.youtube.com/watch?v=jHcgp-wG8QI">How to Turn Suno Samples into MIDI for Your Own DAW Instruments</a> — Cam Dean (2026-10-15). Documents Premier requirement for Studio and 50-credit <code>Multi-Track</code> stem cost (<code>6:45</code>–<code>7:17</code>).</li>
+    <li><a href="https://www.youtube.com/watch?v=Vfai49qhluA">How to Use Suno: From Beginner to Pro Features Explained</a> — Suno Music (2026-05-05, v5.5 era). Full navigation, <code>Animate</code>, and remix-tab overview.</li>
+    <li><a href="https://www.youtube.com/watch?v=MI6vwl_ZHN8">Suno AI Tutorial For Beginners (2026) – Everything You NEED TO KNOW!</a> — Simon Crowe (2026-08-25, v5.5 era). Plan and Voices baseline.</li>
+    <li><a href="https://www.youtube.com/watch?v=vdBHr4mlUss">Suno MCP Is Here! Create Music &amp; Videos in ChatGPT</a> — Suno Music (2026-11-18). Confirms MCP uses existing Suno plan credits (<code>0:58</code>–<code>1:27</code>).</li>
+    <li><a href="https://www.youtube.com/watch?v=cSyWC79HDmc">How to *actually* Turn Pro on Suno Ai</a> — ChillPanic (2026-11-19). 4× hands-on practice rule (<code>2:53</code>).</li>
+  </ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide navigation">
+  <span></span>
+  <a href="../suno-v6-prompting/guide.html">Next: 1 · Prompting &amp; Lyrics →</a>
+</nav>
+
+</main>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pre=btn.closest('.prompt-card')?.querySelector('pre');
+    if(!pre)return;
+    navigator.clipboard?.writeText(pre.innerText).then(()=>{
+      const orig=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>{btn.textContent=orig;},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>

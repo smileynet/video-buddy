@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sliders, Melody Preservation &amp; Remixing in Suno v6 · Suno v6 Guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.03rem;color:#edf5ff;margin:.4em 0 .9em}
+.img-link{display:block}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Suno v6 Practical Guide Suite</p>
+<ul class="suite-nav" aria-label="Suno v6 guide suite">
+  <li><a href="../suno-v6-guide-hub/guide.html">Start · Mastery Map</a></li>
+  <li><a href="../suno-v6-prompting/guide.html">1 · Prompting &amp; Lyrics</a></li>
+  <li><a href="../suno-v6-sliders-and-covers/guide.html" aria-current="page">2 · Sliders &amp; Covers</a></li>
+  <li><a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0</a></li>
+  <li><a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals &amp; Duets</a></li>
+  <li><a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI</a></li>
+  <li><a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#sliders">1 · How v6 sliders work</a>
+  <a href="#melody-lock">2 · Keep your melody</a>
+  <a href="#max-mode">3 · Draft cheap, polish with Max Mode</a>
+  <a href="#creative-escapes">4 · Wild, Samples &amp; Remaster</a>
+  <a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Sliders, Melody Preservation &amp; Remixing in Suno v6</h1>
+<p class="lead">Keep your original demo melody intact, avoid wasting 2x credits on rough drafts, and branch winners cleanly with Cover, Sample, Extend, and Remaster.</p>
+<div class="pills">
+  <span class="pill p-v6">Suno v6 &amp; v6-wild</span>
+  <span class="pill p-pro">Pro / Premier for v6 &amp; Covers</span>
+  <span class="pill p-cost">Max Mode = 2x credits</span>
+</div>
+
+<section class="box overview" aria-labelledby="overview-title">
+  <h2 id="overview-title">What changes in v6 sliders and remixes</h2>
+  <p>In Suno v6, the sliders no longer behave like v5.5. <code>Variety</code> rewrites your style tags behind the scenes, <code>Weirdness</code> stays musical all the way to 100%, and <code>Max Mode</code> doubles your credit cost per generation.</p>
+  <ul class="map">
+    <li><strong>1 · Sliders</strong><code>Variety = 0</code> keeps tag control; <code>Weirdness</code> goes to 100% cleanly.</li>
+    <li><strong>2 · Melody Lock</strong>Use manual <code>v6</code> + <code>Cover</code> + <code>Max Mode</code> to hold a demo tune.</li>
+    <li><strong>3 · Credit Safety</strong>Draft with <code>Max Mode OFF</code>; spend 2x credits only on keepers.</li>
+    <li><strong>4 · Remix Branches</strong>Pick <code>Remaster</code>, <code>Cover</code>, <code>Sample</code>, or <code>Extend</code> on purpose.</li>
+  </ul>
+  <p class="start"><strong>Start here:</strong> before uploading a voice memo or covering a favorite draft, pull <code>Variety</code> all the way to <code>0</code> (<code>Off</code>) and switch out of Simple Mode so Suno stops rewriting your prompt.</p>
+</section>
+
+<h2 id="sliders">1 · How v6 sliders really work</h2>
+<p class="takeaway"><strong>Set <code>Variety = 0</code> whenever you want strict control over your style tags, and treat <code>Audio Influence</code> and <code>Style Influence</code> as a two-way tug-of-war.</strong></p>
+<p>In v6, the <code>Variety</code> slider actively updates and rewrites your style prompt under the hood. Pulling <code>Variety</code> to <code>0</code> (<code>Off</code>) locks your tags so Suno stops altering them—though note that <code>Personalize</code> (<code>My Taste</code>, which nudges songs toward your account history) stays disabled until you turn <code>Variety</code> back up.</p>
+<p>The other three sliders have shifted since v5.5. <code>Weirdness</code> sits at <code>50%</code> for normal results and can now be pushed to <code>100%</code> without the broken audio glitches that plagued older models. When you attach an audio upload or Cover a track, <code>Audio Influence</code> appears and pulls directly against <code>Style Influence</code>—raising <code>Audio Influence</code> hugs your recording (now safe up to <code>100%</code> without flattening custom voices), while raising <code>Style Influence</code> pushes toward your written <code>Styles</code> box.</p>
+
+<figure>
+  <svg viewBox="0 0 880 340" role="img" aria-label="Three Suno v6 visual slider recipes: A. Keep My Demo Melody, B. Draft Cheap and Bold, and C. Polish a Winner.">
+    <rect x="0" y="0" width="880" height="340" rx="12" fill="#0d1b2e"/>
+    <text x="24" y="34" fill="#edf5ff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">3 Suno v6 Slider Recipes (Exact Settings)</text>
+    <text x="24" y="54" fill="#9fc0e6" font-size="12" font-family="system-ui,sans-serif">Match the recipe to your stage: lock a demo, explore cheap, or polish a keeper.</text>
+
+    <!-- Card A -->
+    <rect x="20" y="72" width="268" height="248" rx="10" fill="#132640" stroke="#4d87c9" stroke-width="1.5"/>
+    <rect x="20" y="72" width="268" height="36" rx="10" fill="#173d66"/>
+    <text x="34" y="95" fill="#dceeff" font-size="13.5" font-weight="700" font-family="system-ui,sans-serif">A · Keep My Demo Melody</text>
+    <text x="34" y="128" fill="#cfe2fb" font-size="12" font-family="system-ui,sans-serif">Model: <tspan fill="#ffffff" font-weight="700">v6</tspan>  |  Mode: <tspan fill="#ffffff" font-weight="700">Manual Cover</tspan></text>
+    <text x="34" y="154" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Variety</text>
+    <text x="236" y="154" fill="#96e4ca" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">0 (Off)</text>
+    <rect x="34" y="162" width="240" height="8" rx="4" fill="#091422"/>
+    <circle cx="38" cy="166" r="6" fill="#6bd2b4"/>
+    <text x="34" y="192" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Weirdness</text>
+    <text x="206" y="192" fill="#dceeff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">0–50% (1 knob)</text>
+    <rect x="34" y="200" width="240" height="8" rx="4" fill="#091422"/>
+    <rect x="34" y="200" width="90" height="8" rx="4" fill="#5b84b8"/>
+    <circle cx="124" cy="204" r="6" fill="#87bdff"/>
+    <text x="34" y="230" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Audio / Style</text>
+    <text x="274" y="230" text-anchor="end" fill="#dceeff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">70–100%</text>
+    <rect x="34" y="238" width="240" height="8" rx="4" fill="#091422"/>
+    <rect x="34" y="238" width="190" height="8" rx="4" fill="#5b84b8"/>
+    <circle cx="224" cy="242" r="6" fill="#87bdff"/>
+    <rect x="34" y="266" width="240" height="36" rx="7" fill="#174a3f" stroke="#449c85"/>
+    <text x="48" y="289" fill="#cbf5e6" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Max Mode: ON (hold demo tune)</text>
+
+    <!-- Card B -->
+    <rect x="306" y="72" width="268" height="248" rx="10" fill="#132640" stroke="#b38840" stroke-width="1.5"/>
+    <rect x="306" y="72" width="268" height="36" rx="10" fill="#473517"/>
+    <text x="320" y="95" fill="#ffe6b5" font-size="13.5" font-weight="700" font-family="system-ui,sans-serif">B · Draft Cheap &amp; Bold</text>
+    <text x="320" y="128" fill="#cfe2fb" font-size="12" font-family="system-ui,sans-serif">Model: <tspan fill="#ffffff" font-weight="700">v6-wild</tspan>  |  Cost: <tspan fill="#ffe6b5" font-weight="700">10 cr / 2</tspan></text>
+    <text x="320" y="154" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Variety</text>
+    <text x="522" y="154" fill="#96e4ca" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">0 (Off)</text>
+    <rect x="320" y="162" width="240" height="8" rx="4" fill="#091422"/>
+    <circle cx="324" cy="166" r="6" fill="#6bd2b4"/>
+    <text x="320" y="192" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Weirdness</text>
+    <text x="506" y="192" fill="#f0d398" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">60–100%</text>
+    <rect x="320" y="200" width="240" height="8" rx="4" fill="#091422"/>
+    <rect x="320" y="200" width="205" height="8" rx="4" fill="#b38840"/>
+    <circle cx="525" cy="204" r="6" fill="#e6bd70"/>
+    <text x="320" y="230" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Style Influence</text>
+    <text x="514" y="230" fill="#dceeff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">50–75%</text>
+    <rect x="320" y="238" width="240" height="8" rx="4" fill="#091422"/>
+    <rect x="320" y="238" width="150" height="8" rx="4" fill="#5b84b8"/>
+    <circle cx="470" cy="242" r="6" fill="#87bdff"/>
+    <rect x="320" y="266" width="240" height="36" rx="7" fill="#30281c" stroke="#655638"/>
+    <text x="334" y="289" fill="#f2d699" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Max Mode: OFF (save 2x credits)</text>
+
+    <!-- Card C -->
+    <rect x="592" y="72" width="268" height="248" rx="10" fill="#132640" stroke="#8b6bc4" stroke-width="1.5"/>
+    <rect x="592" y="72" width="268" height="36" rx="10" fill="#34264f"/>
+    <text x="606" y="95" fill="#eadcff" font-size="13.5" font-weight="700" font-family="system-ui,sans-serif">C · Polish a Winner</text>
+    <text x="606" y="128" fill="#cfe2fb" font-size="12" font-family="system-ui,sans-serif">Model: <tspan fill="#ffffff" font-weight="700">v6 Cover</tspan>  |  Styles: <tspan fill="#96e4ca" font-weight="700">Cleared</tspan></text>
+    <text x="606" y="154" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Variety &amp; Weirdness</text>
+    <text x="794" y="154" fill="#96e4ca" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Both 0%</text>
+    <rect x="606" y="162" width="240" height="8" rx="4" fill="#091422"/>
+    <circle cx="610" cy="166" r="6" fill="#6bd2b4"/>
+    <text x="606" y="192" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Style Influence</text>
+    <text x="808" y="192" fill="#eadcff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">100%</text>
+    <rect x="606" y="200" width="240" height="8" rx="4" fill="#091422"/>
+    <rect x="606" y="200" width="236" height="8" rx="4" fill="#8b6bc4"/>
+    <circle cx="842" cy="204" r="6" fill="#c8a3eb"/>
+    <text x="606" y="230" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">Audio Influence</text>
+    <text x="808" y="230" fill="#eadcff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">100%</text>
+    <rect x="606" y="238" width="240" height="8" rx="4" fill="#091422"/>
+    <rect x="606" y="238" width="236" height="8" rx="4" fill="#8b6bc4"/>
+    <circle cx="842" cy="242" r="6" fill="#c8a3eb"/>
+    <rect x="606" y="266" width="240" height="36" rx="7" fill="#34264f" stroke="#8b6bc4"/>
+    <text x="620" y="289" fill="#eadcff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Max Mode: ON (2x cr · final polish)</text>
+  </svg>
+  <figcaption><strong>Three slider presets for v6.</strong> Keep <code>Variety</code> at <code>0</code> across all three so your style tags stay intact; only turn <code>Max Mode</code> on when locking a demo melody or polishing a keeper.</figcaption>
+</figure>
+
+<figure>
+  <a class="img-link" href="evidence/variety-personalize-rule.jpg"><img src="evidence/variety-personalize-rule.jpg" alt="Suno v6 Advanced sliders panel showing Max Mode On, Weirdness 50%, Style Influence 50%, Variety Off, and the tooltip reading Turn up Variety to use Personalize over the My Taste toggle." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Variety and Personalize are linked in v6.</strong> Setting <code>Variety</code> to <code>Off</code> locks your style prompt, which also disables <code>Personalize (My Taste)</code> as shown by the tooltip. <a href="evidence/variety-personalize-rule.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<details class="reading-block"><summary><strong>Try:</strong> test <code>Weirdness = 100%</code> vs <code>50%</code> with <code>Variety</code> off<span class="hint">See how v6 stays musical at max Weirdness while honoring your prompt</span></summary><div class="body">
+<ol>
+  <li>Switch Create to <strong>Advanced</strong> and confirm the model picker at the top right says <code>v6</code>.</li>
+  <li>Enter a clear style prompt, pull <strong>Variety</strong> all the way left to <code>0</code> (<code>Off</code>), and set <strong>Style Influence</strong> to <code>75%</code>.</li>
+  <li>Generate once with <strong>Weirdness</strong> at <code>50%</code>, then duplicate the prompt and generate once at <code>100%</code> to hear the extra harmonic and rhythmic surprises.</li>
+</ol></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> your generated track matches your written <code>Styles</code> tags without drifting toward unrelated genres<span class="hint">Confirms neither Variety nor My Taste is silently overriding your tags</span></summary><div class="body">
+<p>If <code>Variety</code> is <code>Off</code>, the <code>My Taste</code> toggle shows a blocked icon on hover. If you want faster feedback while dialing in a new genre, temporarily push <code>Style Influence</code> to <code>100%</code> so every mistake in your prompt shows up clearly.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> every song still sounds the same across different prompts → check <code>My Taste</code> in account settings<span class="hint">Account-level taste history can keep pulling generations toward past likes</span></summary><div class="body">
+<p>Open your account settings and disable <code>My Taste</code> unless you are deliberately building a consistent AI artist persona. If a Cover ignores your new style tags, lower <code>Audio Influence</code> slightly and raise <code>Style Influence</code>—they trade off directly.</p></div></details>
+
+<h2 id="melody-lock">2 · Keep your original melody intact</h2>
+<p class="takeaway"><strong>To stop Suno v6 from rewriting a demo’s melody, pick <code>v6</code> manually, choose <code>Cover</code> yourself, pull <code>Variety</code> to <code>0</code>, and turn <code>Max Mode</code> on.</strong></p>
+<p>When songwriters upload a voice memo or guitar riff in Simple Mode and get a brand-new melody back, two quiet defaults are usually to blame: Simple Mode guesses which remix tool to run, and a non-zero <code>Variety</code> slider alters your style tags before generation. Both trade fidelity for surprise.</p>
+<p>Following the seven-step lock below keeps your melody and lyrics anchored while changing the arrangement around them. Keep in mind that Suno screens uploaded audio for unauthorized material, and downloads made on a paid plan carry commercial rights while free-tier tracks remain non-commercial.</p>
+
+<div class="contrast">
+  <div class="bad">
+    <strong>Why v6 changes your melody</strong>
+    <p><strong>Simple Mode</strong> auto-selects between Cover, Remix, and Extend behind the scenes, while <strong>Variety &gt; 0</strong> rewrites your style tags under the hood. Using <code>v6-wild</code> adds extra melodic detours on top.</p>
+  </div>
+  <div class="good">
+    <strong>Exact 7-step melody lock</strong>
+    <p><strong>1.</strong> Pick <code>v6</code> (not <code>v6-wild</code>). <strong>2.</strong> Click <code>Audio Upload</code>. <strong>3.</strong> Manually pick <code>Cover</code>. <strong>4.</strong> Write your style prompt. <strong>5.</strong> Pull <code>Variety</code> to <code>0</code>. <strong>6.</strong> Switch <code>Max Mode</code> ON. <strong>7.</strong> A/B listen and change one knob at a time.</p>
+  </div>
+</div>
+
+<div class="prompt-grid" aria-label="Worked melody-lock Cover prompts">
+  <article class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>1 · Lock a Voice-Memo Melody</strong>
+      <div class="prompt-meta">
+        <span>v6</span>
+        <span>Manual Cover</span>
+        <span>Variety 0 · Audio 85% · Max Mode ON</span>
+      </div>
+    </div>
+    <pre>Styles: Warm indie-folk band, fingerpicked acoustic guitar, upright bass, brushed snare, subtle Hammond organ pad, intimate close-mic male vocal, natural room warmth</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Keeps an acoustic or hummed demo’s exact intervals and phrasing while arranging a full band around it.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+
+  <article class="prompt-card">
+    <div class="prompt-head">
+      <strong>2 · Genre-Flip Cover</strong>
+      <div class="prompt-meta">
+        <span>v6</span>
+        <span>Manual Cover</span>
+        <span>Variety 0 · Audio 60% · Style 80%</span>
+      </div>
+    </div>
+    <pre>Styles: Intimate felt-piano indie ballad, delicate upright piano, soft cello sustain, breathy close-mic vocal, sparse ambient room
+Exclude styles: distorted guitar, driving drums, pop, heavy rock</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Pulls Audio Influence to 60% and Style to 80% so a rock or emo song flips to felt piano without losing its hook.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block"><summary><strong>Try:</strong> run the 7-step melody lock on a short demo<span class="hint">Takes one Audio Upload and two minutes to A/B against your original</span></summary><div class="body">
+<ol>
+  <li>Click the model dropdown at the top right of the Create form and choose <strong><code>v6</code></strong> (note that this dropdown remembers your last pick across sessions).</li>
+  <li>Click <strong><code>+ Audio</code></strong> next to Create to upload your voice memo or select an existing song from your library.</li>
+  <li>In the audio card dropdown, choose <strong><code>Cover</code></strong> manually instead of leaving Simple Mode to guess.</li>
+  <li>Write your target genre and instrumentation in <strong><code>Styles</code></strong>, then set <strong><code>Variety</code></strong> to <code>0</code> (<code>Off</code>).</li>
+  <li>Turn <strong><code>Max Mode</code></strong> <strong>On</strong> and click Create.</li>
+</ol></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> sing along to the Cover alongside your original memo—phrases land on the same beats and intervals<span class="hint">The melodic core should match even if the voice and instruments changed</span></summary><div class="body">
+<p>Start with <code>Audio Influence</code> around <code>70–80%</code> if you want Suno to fill out a hummed demo into a full band, or push it higher if any chorus notes drift.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> melody still wanders → adjust only one knob per test<span class="hint">Changing two sliders at once hides which control caused the drift</span></summary><div class="body">
+<p>Leave <code>Max Mode</code> On and <code>Variety</code> at <code>0</code>, then raise <code>Audio Influence</code> or lower <code>Weirdness</code> in one pass before changing your <code>Styles</code> text. If you actually want a cleaner mix with the <em>same</em> singer and genre instead of a new arrangement, cancel Cover and run <strong><code>Remaster (Subtle)</code></strong>.</p></div></details>
+
+<h2 id="max-mode">3 · Draft cheap, polish with Max Mode</h2>
+<p class="takeaway"><strong>Leave <code>Max Mode</code> OFF while sketching so you pay 10 credits per pair instead of 2x, then polish keepers with a blank-<code>Styles</code> <code>Max Mode</code> Cover.</strong></p>
+<p><code>Max Mode</code> allocates extra compute to keep vocals, tone, and arrangement consistent across a full track—especially helpful for songs over two minutes, faithful covers, and style transfers. Because it costs <strong>2x credits per song</strong>, leaving it on during early brainstorming burns through a Pro allowance twice as fast.</p>
+<p>The credit-saving workflow flips the order: draft quickly with <code>Max Mode</code> <strong>Off</strong> until you hit a melody or groove worth finishing. Then send only that winner to <code>Cover</code> in <code>v6</code> with <code>Max Mode</code> <strong>On</strong>, <strong>clear the <code>Styles</code> box completely</strong>, and set <code>Variety = 0</code>, <code>Weirdness = 0</code>, <code>Style Influence = 100</code>, and <code>Audio Influence = 100</code> so v6 upgrades consistency without inventing a new genre.</p>
+
+<figure>
+  <a class="img-link" href="evidence/max-mode-sliders.jpg"><img src="evidence/max-mode-sliders.jpg" alt="Suno v6 Create panel showing the Max Mode hover tooltip reading Uses more compute to maximize consistency throughout the song. Costs 2x credits per song, with Max Mode set to Off, Weirdness at 50%, Style Influence at 75%, and Variety Off." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Max Mode doubles the credit price per song.</strong> Hovering the info icon confirms the <code>2x credits per song</code> cost—keep it <code>Off</code> for rough drafts and reserve it for finishing keepers. <a href="evidence/max-mode-sliders.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<article class="prompt-card violet" style="margin:16px 0">
+  <div class="prompt-head">
+    <strong>3 · Credit-Saving Max Mode Final Polish</strong>
+    <div class="prompt-meta">
+      <span>v6 · Cover</span>
+      <span>Styles CLEARED</span>
+      <span>Variety 0 · Weirdness 0</span>
+      <span>Style / Audio 100%</span>
+      <span>Max Mode ON</span>
+    </div>
+  </div>
+  <pre>Source track: [Winning draft made with Max Mode OFF]
+Mode: Cover (Model: v6)
+Styles: [Leave completely blank]
+Sliders: Variety 0 · Weirdness 0 · Style Influence 100% · Audio Influence 100%
+Max Mode: ON (2x credits)</pre>
+  <div class="prompt-foot">
+    <p class="prompt-why">Clearing Styles stops extra tags from pulling the arrangement sideways while Max Mode locks vocal consistency end to end.</p>
+    <button type="button" class="copy-btn">Copy recipe</button>
+  </div>
+</article>
+
+<details class="reading-block"><summary><strong>Try:</strong> run the two-pass Draft-then-Polish workflow<span class="hint">Get 2x more rough takes before spending Max Mode credits</span></summary><div class="body">
+<ol>
+  <li>Generate 2–4 pairs of drafts with <strong><code>Max Mode</code> Off</strong> until you hear a chorus and arrangement you want to keep.</li>
+  <li>Send that winner to <strong><code>Cover</code></strong> in standard <strong><code>v6</code></strong>.</li>
+  <li>Delete everything in the <strong><code>Styles</code></strong> box so no extra genre tags pull the track sideways.</li>
+  <li>Set <code>Variety = 0</code>, <code>Weirdness = 0</code>, <code>Style Influence = 100%</code>, <code>Audio Influence = 100%</code>, and switch <strong><code>Max Mode</code> On</strong>.</li>
+</ol></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> the polished Cover sounds noticeably steadier through the second half without changing the hook<span class="hint">Vocal timbre and drum punch should stay locked from intro to outro</span></summary><div class="body">
+<p>Compare the 0:30 mark and the 2:00 mark back-to-back. If the draft already falls apart in the first 30 seconds, skip polishing it and roll another cheap draft instead.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the polished Cover feels too sterile or still misses a vocal line → nudge <code>Audio Influence</code> to <code>80%</code> or fix only the weak section<span class="hint">You don't need to re-roll the entire track if only one line slipped</span></summary><div class="body">
+<p>If clearing <code>Styles</code> strips too much energy, paste back just the core genre tags with <code>Audio Influence</code> at <code>80%</code>. For a single bad lyric or sluggish intro on a keeper, take it into Simple Mode remix chat or the Section Editor (covered in Guide 3).</p></div></details>
+
+<h2 id="creative-escapes">4 · Creative escapes: V6 Wild, 4s Samples, Mashups &amp; Remaster</h2>
+<p class="takeaway"><strong>When standard v6 sounds too safe, branch out intentionally: mine wild ideas in <code>v6-wild</code>, flip 4-second clips with <code>Sample</code>, fuse two tracks in Simple Mode, or clean a mix with <code>Remaster</code>.</strong></p>
+<p>Standard <code>v6</code> is built for reliable polish, which can feel predictable when you want fresh melodic shapes or unusual textures. Running the same prompt in <code>v6-wild</code>—even with <code>Weirdness</code> cranked to <code>100%</code>—often surfaces a striking riff underneath rough edges; covering that wild take in standard <code>v6</code> (<code>Weirdness = 0</code>, <code>Audio Influence = 80%</code>) rescues the idea with clean production.</p>
+<p>For sharper left turns, use the other three remix branches intentionally: choose <strong><code>Sample this song</code></strong> (from the track’s <code>...</code> menu → <code>Remix</code>) to clip a 4-second snippet out of a strange track and rebuild it in a new genre; drag two contrasting songs into Simple Mode and prompt <code>"combine these songs together"</code> for a mashup; use <strong><code>Extend</code></strong> to drag the <code>KEEP</code> / <code>RECREATE</code> boundary and continue from a chosen timestamp; or pick <strong><code>Remaster (Subtle)</code></strong> when you only want mix cleanup.</p>
+
+<figure>
+  <svg viewBox="0 0 880 250" role="img" aria-label="4-Way Remix Branch Diagram showing Remaster Subtle, Cover, Sample, and Extend.">
+    <rect x="0" y="0" width="880" height="250" rx="12" fill="#0d1b2e"/>
+    <text x="24" y="34" fill="#edf5ff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">4-Way Remix Branch Diagram: Pick the Right Tool for the Change</text>
+
+    <!-- Source node -->
+    <rect x="24" y="96" width="142" height="72" rx="10" fill="#1b3154" stroke="#84b9ff" stroke-width="1.5"/>
+    <text x="95" y="128" text-anchor="middle" fill="#edf5ff" font-size="13.5" font-weight="700" font-family="system-ui,sans-serif">Your Track</text>
+    <text x="95" y="148" text-anchor="middle" fill="#b8cee6" font-size="11.5" font-family="system-ui,sans-serif">v6, v6-wild, or demo</text>
+
+    <!-- Connectors -->
+    <path d="M166 114 L232 68 M166 126 L232 114 M166 138 L232 162 M166 150 L232 210" stroke="#5b84b8" stroke-width="2" fill="none"/>
+
+    <!-- Branch 1: Remaster -->
+    <rect x="234" y="48" width="622" height="40" rx="8" fill="#132640" stroke="#4d87c9"/>
+    <text x="250" y="73" fill="#87bdff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Remaster (Subtle)</text>
+    <text x="415" y="73" fill="#dce9fa" font-size="12.5" font-family="system-ui,sans-serif">Clean mix &amp; clarity only — keeps the same genre, melody, and singer.</text>
+
+    <!-- Branch 2: Cover -->
+    <rect x="234" y="96" width="622" height="40" rx="8" fill="#112e2d" stroke="#449c85"/>
+    <text x="250" y="121" fill="#96e4ca" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Cover</text>
+    <text x="415" y="121" fill="#dce9fa" font-size="12.5" font-family="system-ui,sans-serif">New genre, band, or vocalist over your existing melody &amp; lyrics.</text>
+
+    <!-- Branch 3: Sample -->
+    <rect x="234" y="144" width="622" height="40" rx="8" fill="#231d38" stroke="#8b6bc4"/>
+    <text x="250" y="169" fill="#eadcff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Sample</text>
+    <text x="415" y="169" fill="#dce9fa" font-size="12.5" font-family="system-ui,sans-serif">Clip a ~4s riff or intro hook and flip it into a brand-new song.</text>
+
+    <!-- Branch 4: Extend -->
+    <rect x="234" y="192" width="622" height="40" rx="8" fill="#30281c" stroke="#b38840"/>
+    <text x="250" y="217" fill="#f2d699" font-size="13" font-weight="700" font-family="system-ui,sans-serif">Extend</text>
+    <text x="415" y="217" fill="#dce9fa" font-size="12.5" font-family="system-ui,sans-serif">Keep everything before the KEEP marker and write a fresh continuation.</text>
+  </svg>
+  <figcaption><strong>Choose the smallest branch that fits.</strong> Remaster fixes audio quality, Cover swaps style or voice, Sample harvests a short hook, and Extend rewrites from a timestamp onward.</figcaption>
+</figure>
+
+<figure>
+  <a class="img-link" href="evidence/v6-wild-to-v6-cover.jpg"><img src="evidence/v6-wild-to-v6-cover.jpg" alt="Suno Advanced Cover interface showing a Come Alive track from V6-WILD loaded in the Cover audio box while standard V6 COVER outputs appear in the workspace list on the right." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Rescuing a wild draft in standard v6.</strong> The two lower tracks in the right-hand list are <code>V6-WILD</code> experiments; feeding the winner into <code>Advanced → Cover</code> with <code>v6</code> produces the cleaner <code>V6 COVER</code> versions above them. <a href="evidence/v6-wild-to-v6-cover.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<figure>
+  <a class="img-link" href="evidence/sample-selection.jpg"><img src="evidence/sample-selection.jpg" alt="Suno Sample mode waveform selector with a pink highlight bar isolating the opening seconds of Come Alive and a Selection range box." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Isolating a short clip with Sample.</strong> Drag the pink waveform handles (<code>... → Remix → Sample this song</code>) to grab just a 4-second hook, then write a contrasting genre prompt to flip it. <a href="evidence/sample-selection.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<figure>
+  <a class="img-link" href="evidence/extend-keep-recreate.jpg"><img src="evidence/extend-keep-recreate.jpg" alt="Suno Extend timeline showing the pink KEEP region ending at 03:08.0 and the grey RECREATE region after it, captured on the v5.5 interface." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Controlling the cut point in Extend (v5.5 UI shown).</strong> Everything inside the pink <code>KEEP</code> bar stays untouched; Suno regenerates from the <code>Extend from</code> timestamp onward. <a href="evidence/extend-keep-recreate.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<div class="prompt-grid" aria-label="Worked creative escape prompts">
+  <article class="prompt-card amber">
+    <div class="prompt-head">
+      <strong>4 · V6 Wild Spark → V6 Polish (Two-Pass)</strong>
+      <div class="prompt-meta">
+        <span>Pass 1: v6-wild · Weirdness 90%</span>
+        <span>Pass 2: v6 Cover · Weirdness 0% · Audio 80%</span>
+      </div>
+    </div>
+    <pre>Pass 1 (v6-wild · Weirdness 90% · Variety 0 · Max Mode OFF):
+Dariacore, Breakcore adjacent, 195 BPM, giddy absurd energy, hardstyle kick pitched down one octave on drop impact, breakbeat chops, supersaw chord burst, FM bass sub drop
+
+Pass 2 (v6 Cover · Weirdness 0% · Audio Influence 80% · Variety 0):
+Tight electronic hyperpop, punchy kick and crisp snare, bright stereo supersaws, clean balanced mix</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Mine surprising chord turns and drops cheaply in v6-wild, then cover the keeper in standard v6 to clean up the mix.</p>
+      <button type="button" class="copy-btn">Copy prompts</button>
+    </div>
+  </article>
+
+  <article class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>5 · 4-Second Sample Flip + Simple Mashup</strong>
+      <div class="prompt-meta">
+        <span>Sample (~4s) → v6</span>
+        <span>Simple Mode Mashup</span>
+      </div>
+    </div>
+    <pre>4s Sample Flip (... → Remix → Sample this song · Model: v6):
+Clip: 00:00–00:04 intro hook from an offbeat track
+Styles: Dark Atlanta trap, pitched-down chopped sample loop, booming 808 sub bass, crisp hi-hat rolls, sparse snare
+
+Two-Song Mashup (Simple Mode · drop two tracks in):
+combine these songs together to make one dope song</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Sample chops a 4-second motif into a fresh trap beat, while Simple Mode blends two contrasting full songs in one line.</p>
+      <button type="button" class="copy-btn">Copy prompts</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block"><summary><strong>Try:</strong> flip a 4-second <code>v6-wild</code> clip into a new genre with <code>Sample</code><span class="hint">Great way to break out of generic-sounding default grooves</span></summary><div class="body">
+<ol>
+  <li>Switch the model picker to <strong><code>v6-wild</code></strong> and generate an odd or contrasting style (such as a quirky acoustic or kids-song intro) with <strong><code>Weirdness</code></strong> at <code>80–100%</code>.</li>
+  <li>On a track with a catchy opening hook, open <strong><code>... → Remix → Sample this song</code></strong>.</li>
+  <li>Drag the pink waveform handles to select roughly 4 seconds, switch the model back to <strong><code>v6</code></strong>, enter your target genre (such as trap or synthwave), and click Create.</li>
+</ol></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> the new generation reuses the sampled motif as an integrated hook rather than pasting a dry loop on top<span class="hint">You should hear the snippet pitched or chopped to fit the new beat</span></summary><div class="body">
+<p>If you want a straight two-track blend instead of a 4-second chop, drag both finished songs into Simple Mode’s <code>drop here to remix</code> area and prompt <code>"combine these songs together to make one song"</code>.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> <code>v6-wild</code> output sounds chaotic → mine it with <code>Cover</code> at <code>Weirdness = 0</code><span class="hint">Wild takes often hide a coherent chord progression underneath noisy effects</span></summary><div class="body">
+<p>Switch back to standard <code>v6</code>, choose <code>Cover</code>, set <code>Weirdness = 0</code> and <code>Audio Influence = 80%</code>, and let v6 rebuild the track cleanly around the underlying melody.</p></div></details>
+
+<section class="box overview" id="keep-handy" aria-labelledby="handy-title">
+  <h2 id="handy-title">Keep handy · Sliders &amp; Remix cheat sheet</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Goal</th><th>Model &amp; Tool</th><th>Slider settings</th><th>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Lock demo melody</strong></td><td><code>v6</code> → <code>Audio Upload</code> → manual <code>Cover</code></td><td><code>Variety = 0</code>, <code>Max Mode = ON</code>, adjust 1 knob at a time</td><td>Simple Mode auto-picks tools; <code>Variety &gt; 0</code> rewrites tags</td></tr>
+      <tr><td><strong>Explore cheap ideas</strong></td><td><code>v6</code> or <code>v6-wild</code></td><td><code>Max Mode = OFF</code>, <code>Variety = 0</code>, <code>Weirdness = 60–100%</code></td><td>Leaving <code>Max Mode ON</code> doubles credit spend on throwaway drafts</td></tr>
+      <tr><td><strong>Polish a keeper</strong></td><td><code>v6</code> → <code>Cover</code></td><td>Clear <code>Styles</code>, <code>Variety = 0</code>, <code>Weirdness = 0</code>, <code>Style/Audio = 100</code>, <code>Max Mode = ON</code></td><td>Extra tags left in <code>Styles</code> can pull the track off-melody</td></tr>
+      <tr><td><strong>Rescue a wild take</strong></td><td><code>v6-wild</code> draft → <code>v6 Cover</code></td><td><code>Weirdness = 0</code>, <code>Audio Influence = 80%</code></td><td>Remember to switch the persistent model picker back to <code>v6</code></td></tr>
+      <tr><td><strong>Flip a 4s hook</strong></td><td><code>... → Remix → Sample</code></td><td>Clip ~4s on waveform, pair with contrasting <code>Styles</code></td><td>Selecting too long a clip locks in the original arrangement</td></tr>
+      <tr><td><strong>Clean mix only</strong></td><td><code>Remaster (Subtle)</code></td><td>No style rewrite needed</td><td>Use <code>Cover</code> instead if you want a new genre or vocalist</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<details><summary>Sources &amp; version notes</summary>
+<ul>
+  <li><strong>Version timeline:</strong> v6 slider behavior, <code>Variety = 0</code> / <code>My Taste</code> linkage, <code>Max Mode</code> 2x credit cost, <code>v6-wild</code> → <code>v6</code> Cover rescue, and <code>Sample</code> workflows reflect Suno v6 walkthroughs checked September–November 2026. The <code>Extend</code> <code>KEEP</code>/<code>RECREATE</code> screenshot (<code>extend-keep-recreate.jpg</code>) comes from Suno’s May 2026 v5.5 platform tour; the same timeline split concept applies in v6. (Studio 2.0 walkthroughs in Guide 3 reflect August 2026 Studio 2.0 at launch, while custom plugins and v6 workflows were checked in November 2026.)</li>
+  <li><a href="https://www.youtube.com/watch?v=iWW9VbhfDxc">Rartlett — <em>Suno V6 Changed Your Melody? Variety, Max Mode and Cover, Explained</em></a> (Oct 6, 2026, 7:02): official v6 docs synthesis, 7-step melody lock, <code>Variety = 0</code> rule, <code>Remaster (Subtle)</code> vs <code>Cover</code>.</li>
+  <li><a href="https://www.youtube.com/watch?v=EUW5hReKw6w">ChillPanic — <em>Suno V6 Changed EVERYTHING. Here’s What Works Now.</em></a> (Oct 9, 2026, 15:36): credit-saving <code>Max Mode</code> workflow, blank-<code>Styles</code> Cover polish, <code>v6-wild</code> → <code>v6</code> Cover, 4-second <code>Sample</code> flipping, two-song mashups, and <code>Weirdness = 100%</code> / <code>Audio Influence = 100%</code> testing.</li>
+  <li><a href="https://www.youtube.com/watch?v=8OspaWz6NAo">ChillPanic — <em>Suno AI Tutorial 2026 (For Complete Beginners) (Suno V6 Update)</em></a> (Sep 24, 2026, 7:02): <code>Variety</code> / <code>Personalize (My Taste)</code> tooltip and <code>v6</code> / <code>v6-wild</code> / <code>v6-mini</code> model selector.</li>
+  <li><a href="https://www.youtube.com/watch?v=Vfai49qhluA">Suno Music — <em>How to Use Suno: From Beginner to Pro Features Explained</em></a> (May 5, 2026, 16:48): <code>Audio Influence</code> vs <code>Style Influence</code> tradeoff and <code>Extend</code> <code>KEEP</code>/<code>RECREATE</code> waveform.</li>
+  <li><a href="https://www.youtube.com/watch?v=Cj1-tg6BNbE">Jeremiah The Stranger — <em>10 Things You Didn't Know You Could Do With Suno V6</em></a> (Nov 9, 2026, 6:21): mining <code>v6-wild</code> at max <code>Weirdness</code>.</li>
+  <li><a href="https://www.youtube.com/watch?v=rigDs4cuJvI">Suno Music — <em>Behind Dream Relic’s Viral Song: The Secret to his Creative Process</em></a> (Nov 25, 2026, 9:35): <code>v6</code> vs <code>v6-wild</code> A/B passes and Cover vocal-gender swaps.</li>
+  <li><a href="https://www.youtube.com/watch?v=DrRRvM4oc4w">Isa does AI — <em>How to Use Suno AI Better than 99% of People</em></a> (Mar 17, 2026, 15:23): hummed-melody Cover setup at <code>Audio Influence 70</code> (v5 baseline).</li>
+</ul>
+</details>
+
+<footer class="suite-footer">
+  <a href="../suno-v6-prompting/guide.html">← 1 · Prompting &amp; Lyrics</a>
+  <a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0 →</a>
+</footer>
+</main>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pre=btn.closest('.prompt-card')?.querySelector('pre');
+    if(!pre)return;
+    navigator.clipboard?.writeText(pre.innerText).then(()=>{
+      const orig=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>{btn.textContent=orig;},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>

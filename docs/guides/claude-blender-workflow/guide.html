@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code + Blender video workflow: choose and combine routes · Video Buddy guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}body{margin:0}
+header,main{max-width:940px;margin:auto;padding:24px}
+header{padding-bottom:0}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:20px auto 50px}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;max-width:28ch;color:#edf5ff}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.4em;padding-top:14px;border-top:3px solid #6689bc;color:#edf5ff}
+h3{color:#edf5ff;margin-bottom:.3em}
+p,li{max-width:76ch}
+a{color:#87bdff}a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+.tag{color:#a7bed9;margin:0 0 8px}
+code{background:#0b192b;color:#c5e1ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#0b192b;color:#c5e1ff;padding:14px 16px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:14px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:600;color:#bdd9ff}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #365575}
+th{color:#edf5ff}
+.lead{font-size:1.1rem;color:#d2e4ff}
+.box{border-radius:12px;padding:20px;margin:24px 0}
+.context{background:#13263e;border:1px solid #3c5a80;border-top:4px solid #8fa8d6}
+.overview{background:#162641;border:1px solid #405d86;border-top:4px solid #8eafff}
+.context h2,.overview h2{margin:0 0 12px;padding:0;border:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:#a7bed9;margin:0 0 4px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast div{background:#0f2036;border:1px solid #354e73;border-radius:10px;padding:12px}
+.contrast p{margin:.3em 0 0}
+.map{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#132038;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}.map li:nth-child(3){border-top-color:#c8a3eb}.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{padding:8px 11px;background:#20456b;border:1px solid #608bb6;border-radius:8px;font-weight:600;font-size:.9rem;color:#edf5ff}
+.flow span.gate{background:#163c39;border-color:#4fa58f}
+.flow b{color:#8fc5ff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:12px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol{margin:0;padding-left:22px}
+.reading-block .body li{margin:7px 0}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}.recovery>summary strong{color:#f0d398}
+.start{background:#1c3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:8px;padding:14px 16px}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:8px;padding:14px 16px}
+.caution strong:first-child{color:#f0d398}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#a8bdd7}
+figure{margin:18px 0;padding:14px;background:#152d48;border:1px solid #41658a;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
+.label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.l-source{background:#24466e;color:#d6e8ff}.l-ours{background:#3d2f57;color:#eadcff}.l-tested{background:#174a3f;color:#c9f3e5}.l-partial{background:#5a4314;color:#ffe7b3}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:560px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="tag">Combined workflow guide · two videos and a tested spike</p>
+<nav aria-label="Guide shortcuts"><a href="#approach">The whole approach</a><a href="#choose">Choose a route</a><a href="#combine">Combine routes</a><a href="#stage-1">The seven stages</a><a href="#keep-handy">Keep handy</a></nav>
+</header>
+<main>
+<h1>Make animated video with Claude Code and Blender: pick the route, then combine the pieces</h1>
+<p>This guide combines <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY">Leverage Wolf’s <em>I Make 3D Cartoons With Just Prompts</em></a> (short character cartoons) and <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0">Mr omi’s <em>How to Make a 3D Documentary Using Claude</em></a> (long data documentaries). It adds what we found by testing both approaches on a real series. Prepared 1 December 2026.</p>
+<p class="lead">Both creators make Claude Code write Blender programs instead of asking a generator for finished shots. They differ in what they hand-build, what they download and what they freeze into templates. This guide shows the stages both routes share, how to choose between them, and how to mix them. The mix covers using your existing 2D character art inside a real 3D room.</p>
+
+<p class="caution"><strong>Read first:</strong> neither video shows its prompts or code, and both creators sell their method through a paid Skool community (prices not checked here). Steps marked <span class="label l-ours">Our guidance</span> or <span class="label l-tested">Tested</span> come from our own spikes, run on one Linux machine (Blender 4.5.9, Eevee, RTX 3070). They are not the creators’ procedures.</p>
+
+<section class="box context" aria-labelledby="context-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="context-title">Production by program, not by prompt-per-shot</h2>
+<p>Both creators treat Claude as a programmer and layout artist. Scenes, characters, camera moves and charts are programs you rerun, so a fix lands everywhere at once and shots stay consistent.</p>
+<div class="contrast">
+<div><strong>What Claude does well</strong><p>Placing objects, laying out shots, writing code and holding a recipe (documentary <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=285s">4:45</a>; cartoon <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=152s">2:32</a>).</p></div>
+<div><strong>What it does badly</strong><p>Modelling and texturing. The documentary creator’s rule: don’t model characters yourself, and use downloaded models and Poly Haven textures (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=316s">5:16</a>).</p></div>
+</div>
+<p>The two videos resolve that weakness differently. The cartoon creator owns a library of simple code-drawn characters and sets. The documentary creator downloads quality assets and keeps code for layout, charts and camera. A third answer, if you already have drawn characters, is to stand them inside a 3D room as flat cards (stage 3).</p>
+</section>
+
+<section class="box overview" id="approach" aria-labelledby="approach-title">
+<h2 id="approach-title">The whole approach at a glance</h2>
+<p>Work from <strong>references to a plan</strong>, build or fetch the <strong>pieces</strong>, freeze the <strong>look into templates and data</strong>, judge everything on <strong>stills</strong>, then add <strong>event-named sound</strong> and render once. Stages 1–3 are where the routes differ; stages 4–7 are the same for both.</p>
+<figure>
+<div class="flow" role="img" aria-label="Stages: 1 format, 2 references and plan, 3 cast and set, 4 templates, 5 stills gate, 6 sound, 7 render and publish"><span>1 Format</span><b aria-hidden="true">→</b><span>2 References &amp; plan</span><b aria-hidden="true">→</b><span>3 Cast &amp; set</span><b aria-hidden="true">→</b><span class="gate">4 Templates</span><b aria-hidden="true">→</b><span class="gate">5 Stills gate</span><b aria-hidden="true">→</b><span>6 Sound</span><b aria-hidden="true">→</b><span>7 Render &amp; publish</span></div>
+<figcaption>Our synthesis of both videos. Green stages are where consistency is won: frozen templates, and checks on stills before the long render.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>Decide (1)</strong>The format: short story, long explainer or series episode.</li>
+<li><strong>Prepare (2–3)</strong>A 2D plan with real dimensions, and a cast and set from code, downloads or drawn cards.</li>
+<li><strong>Lock (4–5)</strong>Templates driven by data, plus sheets, boards and measured stills.</li>
+<li><strong>Deliver (6–7)</strong>Sound on named events, one render, then the thumbnail and publishing checks.</li>
+</ul>
+</section>
+
+<p class="start"><strong>Start here:</strong> answer three questions about your next video. Do recurring characters carry it, and is their art already drawn? Does data carry it? Must the camera move through the space? The route table below turns those answers into a starting route. The two creators’ lengths (a short cartoon, long documentaries) are examples, not cut-offs.</p>
+
+<h2 id="choose">Choose a route</h2>
+<p class="lead"><strong>Pick by what carries the video: characters, data, or an existing drawn cast.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Route</th><th>Best for</th><th>Characters</th><th>Sets and props</th><th>What gets frozen</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td><strong>A · Code-drawn cartoon</strong> (<a href="../claude-blender-cartoons/guide.html">cartoon guide</a>)</td><td>Shorts carried by one story and a recurring cast</td><td>Built in code from simple shapes, so they never drift; 586 action drawings in one short (<a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=216s">3:36</a>)</td><td>Built in code to a five-item checklist</td><td>Story type, beat map, cast, set kit</td><td>A simple look; sets take about 10 review rounds</td></tr>
+<tr><td><strong>B · Assembled documentary</strong> (<a href="../claude-3d-documentary/guide.html">documentary guide</a>)</td><td>Long explainers carried by data and narration</td><td>Downloaded, never modelled by Claude</td><td>Downloaded models, Poly Haven textures, stock footage</td><td>Chart templates: Claude only fills in numbers (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=179s">2:59</a>)</td><td>Licences per asset; YouTube’s “inauthentic content” rule for template pipelines</td></tr>
+<tr><td><strong>C · Drawn cast in a 3D room</strong> <span class="label l-partial">Partly tested</span></td><td>A series that already has locked 2D character art</td><td>Your existing sprites, standing as cards in the room</td><td>A real-scale 3D room from a blueprint, dressed with downloads where they fit</td><td>Scene data generated from your production sheets</td><td>Untested in motion. In stills, cards look right at 14° off their facing and flat by 27°</td></tr>
+</tbody></table></div>
+<details><summary>Why route C exists, and what it cost to test</summary>
+<p>We tested the combination on a series whose cold open is a 2D composite: a painted living room plus character sprites. The 2D pipeline had a known weakness: every close-up re-crops one plate, so there is no real parallax and nothing can walk “into” the room. Rebuilding the room in 3D from the series’ own blueprint and standing the existing sprites in it kept the drawn look and gave a set that can’t drift, with Dad’s walk to the console placed on real furniture spots (almost entirely sideways, so depth isn’t tested yet). It hasn’t yet shown the payoff: the 40-second render frames every shot as a crop of one fixed camera, exactly as the 2D pipeline does, so it has no parallax. A moving-camera test is still to run. The whole intro rendered in about 6 minutes on an RTX 3070. See stage 3 for the evidence and its limits.</p>
+</details>
+
+<h2 id="combine">Combine routes</h2>
+<p class="lead"><strong>The routes share stages 4–7, so you can mix pieces freely. These combinations held up in testing or follow directly from the sources.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Combination</th><th>Use when</th><th>How</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Documentary charts + cartoon host</td><td>An explainer that needs a recurring narrator character</td><td>Route B for charts and 3D data shots; route A’s code-drawn character for host shots; one shared sound map</td><td><span class="label l-ours">Our guidance</span> not built</td></tr>
+<tr><td>Drawn cast + real-scale 3D room</td><td>You already own character art</td><td>Route C: 2D plan, real dimensions, sprite cards, generated scene data</td><td><span class="label l-partial">Partly tested</span> full 40 s intro, fixed-camera framing only</td></tr>
+<tr><td>Code-built hero props + downloaded dressing</td><td>The free library misses your era or style</td><td>Download pieces that pass the style brief and a size tolerance, judged separately; code-build or commission the rest</td><td><span class="label l-tested">Tested</span> chair and credenza passed on style, failed on size; only the sofa passed on size, and it failed on style</td></tr>
+<tr><td>Templates for anything repeated</td><td>Every route</td><td>Charts (B), shot recipes and acting tables (A), scene data generated from production sheets (C)</td><td><span class="label l-tested">Tested</span> byte-identical frames (shipping cast and dressing, 50% size, 30 sampled frames)</td></tr>
+</tbody></table></div>
+
+<h2 id="stage-1">1. Choose the format and the story</h2>
+<p class="lead"><strong>The format decides how much of the rest you build: a 60-second story needs a tight recipe; a long explainer needs sourced data and an original angle.</strong></p>
+<p><span class="label l-source">Source</span>The cartoon creator copies a proven story <em>type</em> and scores candidate ideas (a known object, someone mocking the hero, a mechanism you can draw, a big ending picture; <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=69s">1:09</a>). The documentary creator picks a topic for a long video and cites data on screen (UN World Population Prospects 2024), arguing long-form pays better (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=55s">0:55</a>, a claim not checked here).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Write one sentence for the format and one for what makes this episode different from the last.<span class="hint">Why the second sentence matters</span></summary><div class="body"><p class="origin">Researched</p><ol><li>YouTube doesn’t monetize “inauthentic” content: mass-produced or template videos without original insight (<a href="https://support.google.com/youtube/answer/1311392">YouTube channel monetization policies</a>, checked 1 December 2026).</li><li>A template pipeline therefore needs real research, an original angle and visible variety between episodes. Write the difference down before building.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> The idea scores well on the cartoon questions, or the data has a named, citable source.<span class="hint">Format-specific checks</span></summary><div class="body"><ol><li>Short story: one mocker, one drawable mechanism, one ending image.</li><li>Explainer: every chart has its source line on screen.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Pick the format your existing assets already support.<span class="hint">Use what you have</span></summary><div class="body"><ol><li>Already have drawn characters? Start from route C. Have a dataset? Start from route B.</li></ol></div></details>
+
+<h2 id="stage-2">2. Plan from references before building anything</h2>
+<p class="lead"><strong>Lay the space out in 2D with researched real dimensions. Size characters from their sheets and from real anatomy. Fit the camera to the shot you need.</strong></p>
+<figure>
+<img src="evidence/blueprint_plan.jpg" alt="Top-down plan of a 5.2 by 4.2 metre living room on a half-metre grid: sofa, floor lamp, side table, rotated lounge chair, two bookcases, a media cabinet with a 27-inch CRT, a rug, actor spots, and camera view cones including a fitted camera far behind the open fourth wall." width="640" height="904" loading="lazy">
+<figcaption><span class="label l-tested">Tested</span>Our plan drawing for the series’ living room: blueprint positions, real object sizes, camera cones. The fitted camera (red) sits beyond the open fourth wall.</figcaption>
+</figure>
+<p><span class="label l-ours">Our guidance</span>Neither video shows this step, but it fixed most of the errors in our first, eyeballed attempt.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Keep one plan file with each object’s position, real size, source and any deviation from the blueprint, and draw it.<span class="hint">What goes in the plan</span></summary><div class="body"><ol>
+<li>Positions from your floor plan; sizes from cited sources: manufacturer manuals, retailer listings, collection records. For a character, use spec height, landmarks measured from the drawn sheet, and real-animal ratios.</li>
+<li>Draw a top-down plan with camera cones and a wall elevation from the file. Look at it before building in 3D.</li>
+<li>Fit the wide camera to the reference frame’s pixel anchors, and report the error in pixels.</li><li>Keep the room at true scale. Where a prop must read bigger, add a <em>named cheat</em> to the plan: object, factor, neighbours it moves, and reason. Our series chose this rule and set its hero CRT at 1.8× by eye, from 1.0–1.8 on its dressed TV model; a wider sweep to 2.2 came later (screen 96 → 185 px at 1.8×, against the rig file’s 278 px; other canon files say 288 and 300 px, so settle the target first).</li><li>A factor only holds for the model you measured it on: our dressed TV’s screen is about three-quarters the width of the code-built one, so the same 1.8× gives a different screen. Record the target size and re-solve the factor when the model changes.</li><li>Scale a cheated prop about its back-bottom edge so it grows into the room, not through the wall, and keep the outline weight constant. Work out neighbour moves from the scaled prop’s real top, and check clearances in the build. Anchoring at the back fixed our wall clash but left the bigger set overhanging a shallow cabinet: invisible from the front, obvious in any camera move.</li><li>Follow-up spikes settled it: solved against a 288 px screen target, a code-built 90s TV needs 2.207×. Scaling only its face (a “slim tube”, depth kept real) keeps it on its cabinet with no overhang, which an automated clearance check confirms. Fitting the camera to nine rigid set points failed (44 px RMS, and the cast misplaced by 99–624 px): a painted plate need not be one perspective, so fit the camera to where the characters stand and accept set mismatch.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Every number has a source or a recorded deviation, and the camera fit error is known.<span class="hint">What our run found</span></summary><div class="body"><p class="origin">Tested</p><ol>
+<li>Research corrected the blueprint: the 27" CRT was drawn 1.22 m wide, but a real 1999 Sony KV-27S46 is 0.66 m (crtdatabase lists 660 × 597 × 508 mm). The bookcases were 57% too deep.</li>
+<li>The blueprint’s camera couldn’t reproduce the illustrated plate: at least 208 px RMS with the camera kept inside the room and its tilt held to 30°. A free fit landed 3 m beyond the fourth wall with a 42.7° lens at 29 px RMS, but five anchors for six unknowns barely pins it down. Leaving one anchor out swung the lens between 33° and 59° and missed the held-out anchor by 29–96 px. Use eight or more rigid anchors (rug, cabinet and shelf corners, not actor marks or cheated props), keep the camera physically possible, and quote the held-out error.</li>
+<li>Character references disagreed with each other: specs said 5.5 heads, the drawn sheet measured about 6.1. Choose one, and say why.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> No floor plan? Measure a reference frame instead.<span class="hint">Recovering without a blueprint</span></summary><div class="body"><ol><li>Mark furniture and actor spots on a reference image, assume real sizes from sources, and solve the camera from those anchors.</li></ol></div></details>
+
+<h2 id="stage-3">3. Cast and set: build, download, or stand drawn cards in 3D</h2>
+<p class="lead"><strong>Choose per piece, not per project.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Option</th><th>From</th><th>Strength</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><td>Code-drawn characters and sets</td><td>Cartoon video</td><td>Never drift; one fix updates every drawing</td><td>A simple primitive look. In our test, characters needed reference checks for eyes, shoulders, tails and poses.</td></tr>
+<tr><td>Downloaded models and textures</td><td>Documentary video</td><td>Instant quality, and free under CC0 from Poly Haven</td><td>Style and size fit vary; see below</td></tr>
+<tr><td>Drawn sprites as cards in a 3D room</td><td>Our test</td><td>Keeps hand-drawn character quality in a real set</td><td>Stills: fine at 14° off the card’s facing, flat by 27°. Untested in motion</td></tr>
+</tbody></table></div>
+<figure>
+<img src="evidence/s2_assets.jpg" alt="Four panels: the series' illustrated plate; the room built from coloured primitives; the same room dressed with downloaded models in their own materials; and the dressed room converted to cel shading. Downloaded pieces include a mid-century lounge chair, a fluted credenza, a 1970s television, weathered white shelves and a Victorian sofa." width="1280" height="728" loading="lazy">
+<figcaption><span class="label l-tested">Tested</span>Top left: the illustrated plate. Top right: primitives. Bottom: CC0 assets in their own materials (left) and converted to cel shading (right). Each took about 0.6 s as one warm 1280×720 still; the full 40 s sprite render, at fewer samples, averaged about 0.29 s per frame, encoding included.</figcaption>
+</figure>
+<figure>
+<img src="evidence/s1_sprite_cards.jpg" alt="Left: the current 2D video frame with the raccoon dad reading in his chair, the opossum and the bunny on the rug. Right: the same sprites standing as cards in the 3D room at the same moment." width="1280" height="366" loading="lazy">
+<figcaption><span class="label l-tested">Tested</span>The series’ own sprites as cards in the real-scale room, frame 87, rendered before the review fixes (the CRT here is uncheated). Poses, walks and hops come from the existing cue sheet, and mouth and blink art from its face-rig file. Mouth timing still follows loudness, not the phoneme timing the 2D pipeline uses.</figcaption>
+</figure>
+<details class="reading-block"><summary><strong>Try:</strong> For each piece, decide build, download or card, and log every downloaded asset’s licence.<span class="hint">Asset rules that held up</span></summary><div class="body"><ol>
+<li>Fit downloads to the plan’s real width uniformly, then report the depth and height mismatch. Our cabinet came out 40% too low and the chair 32% too tall.</li>
+<li>Stack by fitted tops, so a TV rests on whatever is actually under it, not a planned height.</li>
+<li>Tint downloaded textures toward your palette. Cool grey plaster drained the warm room until it was tinted.</li>
+<li>Keep an <code>assets.csv</code> with source, author, licence and credit. Poly Haven is CC0 (<a href="https://polyhaven.com/license">licence</a>). Sketchfab models each carry their own licence: check every one, and credit CC BY models (<a href="https://help.sketchfab.com/en/articles/16152215-crediting-users-for-3d-model-downloads">crediting guide</a>). Keep NC and ND assets out of monetized work, and treat SA as a decision, not a default.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Cards stay close to their facing, and each download passes size and style separately.<span class="hint">Where the card limit is</span></summary><div class="body"><figure><img src="evidence/s1_card_angles.jpg" alt="Four renders of the same moment with the camera trucked 0, 1.5, 3 and 4.5 metres sideways; the character cards look natural at 0 and about 14 degrees, visibly flatter at about 27 degrees and thin at about 37 degrees." width="1280" height="735" loading="lazy"><figcaption><span class="label l-tested">Tested</span>Fine at 0° and about 14°, flatter at about 27°, obvious at about 37°. Four stills, judged by eye; the angles are to one shared target, so each character’s own angle differs by a few degrees.</figcaption></figure></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Turn cards to face each new camera, or cut instead of moving.<span class="hint">Card and asset recovery</span></summary><div class="body"><ol><li>For a big camera move, cut to a new angle and turn the cards to face it; our thumbnail test did this.</li><li>When no free model fits, make a code-built placeholder at true size and flag it for commissioning.</li></ol></div></details>
+
+<h2 id="stage-4">4. Freeze the look into templates and data</h2>
+<p class="lead"><strong>Once something looks right, turn it into a script plus data, so new episodes change numbers rather than code.</strong></p>
+<p><span class="label l-source">Source</span>The documentary creator rewrites each finished chart look as a Python template, after which Claude only fills in numbers. That keeps the look consistent and uses fewer tokens (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=179s">2:59</a>). The cartoon creator fixes the recipe so “the first draft is usually close” (<a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=134s">2:14</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Generate the scene data from your production sheets instead of copying it by hand.<span class="hint">What we generated</span></summary><div class="body"><p class="origin">Tested</p><ol><li>One adapter read the timing sheet, composition and cue sheet, and produced 8 shots, 33 cues and 5 screen changes. The hand-copied version had invented blink frames.</li><li>Carry the whole contract, not just timing: the review found mouths drawn from the wrong art until the adapter read the face-rig file, and two cues colliding on one frame until precedence was stated. Where the canon looks wrong, record a named override with its evidence rather than fixing it silently.</li><li>Values hard-coded in older scripts, such as per-sprite heights, are a second source of truth. Move them into data.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> The same data gives identical frames, and one changed cue changes only its frames.<span class="hint">How to make it pass</span></summary><div class="body"><ol><li>Hash the frames across two runs. Blender writes the render date and time into each PNG, so turn that metadata off, or compare pixels instead.</li><li>Test the configuration you will ship, in separate processes, and compare decoded pixels as well as hashes. Our rerun of the sprite cast in the dressed room, in separate Blender processes at 50% size, gave 30 of 30 sampled frames byte-identical, and moving one cue changed only the frames inside its window. (A first run in one process on a different configuration reported one frame off by 1/255; it kept no record, so that number can’t be checked.)</li><li>Write the result to a file and fail the run when a check fails, so the claim can be re-checked later.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Template the most repeated element first: one chart type, or one shot type.<span class="hint">Start small</span></summary><div class="body"><ol><li>A single chart template is the documentary guide’s recommended first build.</li></ol></div></details>
+
+<h2 id="stage-5">5. Judge everything on stills before the long render</h2>
+<p class="lead"><strong>Cheap stills catch what an overnight render would waste.</strong></p>
+<p><span class="label l-source">Source</span>The cartoon creator gates the turnarounds, the location checklist, measured stills and a one-page motion sheet, so “nothing was left to fix” after an 11-hour render (<a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=317s">5:17</a>, <a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=380s">6:20</a>). The documentary creator trained framing and lighting by hand (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=197s">3:17</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Build four sheets: character beside reference, every pose used, a shot board beside the reference video, and measured brightness.<span class="hint">Sheets that found real problems</span></summary><div class="body"><p class="origin">Tested</p><ol><li>The character sheet found eyes too small to read, square shoulders and a dotted tail.</li><li>The pose sheet found a cross-legged pose sinking through the floor and a crouch that read as standing.</li><li>The board found sprite cards stacked three deep: a visibility key that also applied to earlier frames.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Automatic checks pass, and you’ve looked at every sheet.<span class="hint">Why both</span></summary><div class="body"><ol><li>In our first starter build, a shot passed every automatic check while showing only a blank wall. Measuring helps; looking still decides.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Name the wrong real-world thing in your note (“Wild West shop fronts”, “corn cob”).<span class="hint">Notes that work</span></summary><div class="body"><ol><li>Short, concrete notes worked for the cartoon creator over 6–10 rounds.</li></ol></div></details>
+
+<h2 id="stage-6">6. Sound: name effects after events, one stem each</h2>
+<p class="lead"><strong>Events in the timing data place the sounds; you still edit by hand.</strong></p>
+<p><span class="label l-source">Source</span>The documentary creator names effects after the events they mark, puts each on its own track and edits every sound by hand (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=219s">3:39</a>). The cartoon creator adds a whoosh per camera whip, a soft music bed and per-word captions (<a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=368s">6:08</a>).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Generate stems from named events, then mix to −16 LUFS.<span class="hint">What our run built</span></summary><div class="body"><p class="origin">Tested</p><ol><li>Built from the timing sheet’s named cues: a cartridge click on frame 529.5, a CRT degauss on 543, page flips on two manual taps, and room tone stepped down by a −6 dB gain under every voice window (the resulting depth isn’t measured yet).</li><li>Before loudness normalisation the mix measured −16.3 LUFS against the current video’s −16.2 over the same 40 s, still without its music, which lives in another project and is reported missing rather than skipped silently.</li><li>A 0.25 s voice offset that lived only in the old renderer first put the voice early. Keep every offset in the timing sheet, and check sync by cross-correlating the voice stem with the reference over the whole span, not just its start: our stem matched for 17 s, but the old renderer re-paced later lines from separate files.</li><li>Hosted voices and effects need a commercial-use plan (ElevenLabs’ free plan doesn’t allow it; <a href="https://elevenlabs.io/">ElevenLabs</a>).</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Every event lands on its frame, and the duck is audible under speech.<span class="hint">Measure it</span></summary><div class="body"><ol><li>Compare event times with the cue frames, and measure room-tone level inside and outside the voice windows.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Start with three events: a hit, a transition and the room tone.<span class="hint">Minimum set</span></summary><div class="body"><ol><li>Add more after a listening pass.</li></ol></div></details>
+
+<h2 id="stage-7">7. Render once, then the thumbnail and publishing checks</h2>
+<p class="lead"><strong>Render to numbered frames so a stopped render resumes, and check the thumbnail and licences before publishing.</strong></p>
+<p><span class="label l-source">Source</span>The cartoon creator rendered 1,768 frames in about 11 hours (<a href="https://www.youtube.com/watch?v=P-f3n2lZfkY&amp;t=380s">6:20</a>). The documentary creator calls the thumbnail “70%” of a video and matches a reference layout in 3D (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=341s">5:41</a>, a claim, not checked).</p>
+<details class="reading-block"><summary><strong>Try:</strong> Render one test frame per act and estimate total time before the full run.<span class="hint">Render notes</span></summary><div class="body"><p class="origin">Tested</p><ol><li>Our simple Eevee scenes rendered in about 0.3–0.6 s per 1280×720 frame on an RTX 3070. Heavier scenes and Cycles will be far slower.</li><li>Skip frames that already exist on disk, so an interrupted render resumes, but name the frame folder after a hash of every input and setting, so a changed input can never reuse stale frames.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> The thumbnail reads at phone size, uses a reference only for layout, and every asset has a ledger row.<span class="hint">What the 3D thumbnail test showed</span></summary><div class="body"><p class="origin">Tested</p><ol><li>A 3D thumbnail of a true-scale room lost clearly to the series’ 2D builder, which cheats the hero prop large, dresses densely and puts art on the cartridge. Thumbnails reward deliberate cheats. The test changed framing, screen content and dressing at once, so it shows that the 2D builder wins, not why.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Keep a 2D thumbnail builder, even for a 3D video.<span class="hint">When to switch</span></summary><div class="body"><ol><li>Switch to 3D thumbnails only once your hero-prop cheats and set dressing are in place.</li></ol></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>When you need…</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>Which route</td><td>Recurring cast in shorts: A. Data-led long-form: B. Existing drawn cast: C. Mix pieces in stages 3–7.</td></tr>
+<tr><td>Claude’s strengths</td><td>Layout, shot planning, code and holding a recipe. Not modelling or texturing.</td></tr>
+<tr><td>Plan rule</td><td>Position from the blueprint, size from a cited source, every deviation written down. True scale, with props bigger only through named cheats.</td></tr>
+<tr><td>Download fit</td><td>Uniform scale to the real width; check depth and height against a tolerance you set (we started at ±15%, a guess) and judge style separately; stack by fitted tops; tint to your palette.</td></tr>
+<tr><td>Card limit</td><td>Stills fine at 14°, flat by 27°; test in motion before relying on camera moves, and turn the cards or cut for bigger ones.</td></tr>
+<tr><td>Determinism</td><td>Same data gives the same pixels in the shipping configuration, across processes; strip PNG date/time metadata before hashing; keep the result file.</td></tr>
+<tr><td>Sound</td><td>One stem per named event; room tone −6 dB under speech; mix to −16 LUFS.</td></tr>
+<tr><td>Licences</td><td>CC0 is free to use; CC BY needs credit; never NC or ND in monetized work; voice tools need a commercial plan.</td></tr>
+<tr><td>Evidence</td><td>Every number comes from a script that prints or saves it, with the settings named; fits quote their held-out error; visual choices say so.</td></tr>
+<tr><td>Review</td><td>Have independent reviewers attack the numbers, then send them back to check the fixes: our first fix for a wall clash created a hidden overhang.</td></tr>
+<tr><td>Monetization</td><td>Original research and angle, visible variety between episodes (<a href="https://support.google.com/youtube/answer/1311392">YouTube policy</a>).</td></tr>
+</tbody></table></div>
+
+<details><summary>Sources and execution details</summary>
+<ul>
+<li><strong>Sources:</strong> the two videos (captions recovered by the Video Buddy CLI, plus selected frames) and their guides: <a href="../claude-blender-cartoons/guide.html">cartoon guide</a>, <a href="../claude-3d-documentary/guide.html">documentary guide</a>. Neither creator shows prompts or code.</li>
+<li><strong>Researched:</strong> YouTube’s monetization policy, and the Poly Haven, Sketchfab and ElevenLabs terms, all as cited in the documentary guide and checked 1 December 2026. Real object dimensions are cited in the test project’s <code>references/objects.yaml</code>; I checked the CRT entry against crtdatabase.</li>
+<li><strong>Tested:</strong> seven spikes on one series’ cold open: scale cheats, camera fit, generated scene data and determinism, downloaded assets, sprite cards, event sound, and a 3D thumbnail. All ran on Linux with Blender 4.5.9, Eevee and an RTX 3070. The results and scripts are in that project’s <code>spikes/blender-living-room/FINDINGS.md</code>. Three independent reviewers (a Claude critic agent, Codex and Antigravity) then challenged every number; their corrections are in this guide and in that project’s <code>spikes/blender-living-room/REVIEW.md</code>.</li>
+<li><strong>Not tested:</strong> camera moves or depth walks with sprite cards, phoneme lip-sync in 3D, route A at full length, route B’s chart templates, Cycles rendering, any other machine, or how a reader actually uses this guide.</li>
+</ul>
+</details>
+</main>
+</body>
+</html>

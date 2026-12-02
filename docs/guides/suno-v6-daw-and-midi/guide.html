@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suno-to-DAW: Sounds, Stems, MIDI &amp; Reproduction · Suno v6 Guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Suno v6 Practical Guide Suite</p>
+<ul class="suite-nav" aria-label="Suno v6 guide suite">
+  <li><a href="../suno-v6-guide-hub/guide.html">Start · Mastery Map</a></li>
+  <li><a href="../suno-v6-prompting/guide.html">1 · Prompting &amp; Lyrics</a></li>
+  <li><a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a></li>
+  <li><a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0</a></li>
+  <li><a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals &amp; Duets</a></li>
+  <li><a href="../suno-v6-daw-and-midi/guide.html" aria-current="page">5 · DAW &amp; MIDI</a></li>
+  <li><a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#sounds">1. Generate in Sounds</a>
+  <a href="#stems-midi">2. Stems &amp; Get MIDI</a>
+  <a href="#halftime-fix">3. Half-time BPM fix</a>
+  <a href="#replace-in-daw">4. Full DAW replacement</a>
+  <a href="#keep-handy">Keep handy</a>
+  <a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+<h1>Suno-to-DAW: Sounds, Stems, MIDI &amp; Reproduction</h1>
+<p class="lead">Use Suno v6 as an idea engine for your own DAW instruments—or as a rapid demo sketchpad—without getting stuck with baked-in reverb, muddy stems, or rigid AI arrangements.</p>
+<div class="pills">
+  <span class="pill p-v6">Suno v6 Sounds</span>
+  <span class="pill p-premier">Premier: Open in Studio</span>
+  <span class="pill p-cost">Multi-Track stems: 50 credits</span>
+</div>
+
+<div class="box overview">
+  <h2>The Suno-to-DAW path in four steps</h2>
+  <p>Pick how far you want to take a Suno idea out of the browser: dry note data for your own synths, resampled textures, or a full live re-tracking.</p>
+  <ul class="map" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <li><strong>1. Targeted Sounds</strong>Generate ~21s ideas in <code>Create → Sounds</code> with explicit BPM, chord voicings, and Key.</li>
+    <li><strong>2. Stems &amp; Get MIDI</strong>Open in Studio (<code>Multi-Track</code>, 50 credits), solo clean melodic parts, and export <code>.mid</code>.</li>
+    <li><strong>3. Half-time BPM fix</strong>Decline tempo overwrite and stretch <code>x2</code> in your DAW when Studio mislabels double-time tracks.</li>
+    <li><strong>4. Full replacement</strong>Use Suno strictly as a songwriter demo or texture source when you need custom swing or zero AI artifacts.</li>
+  </ul>
+</div>
+
+<h2 id="sounds">1. Generate targeted snippets in Sounds</h2>
+<p><strong>Takeaway: Start in <code>Create → Sounds</code> with <code>V6</code>, explicit BPM, chord naming, and the <code>Key</code> picker so you generate compact ~21-second musical building blocks built for MIDI extraction.</strong></p>
+<p>Exporting <strong>MIDI</strong> (digital note data storing pitch, timing, and note length—with zero baked-in audio sound) lets you drop Suno’s chords and melodies onto any clean virtual instrument (VST) in your DAW. Because <code>Sounds</code> outputs focused 20–30 second snippets rather than 4-minute full mixes, it keeps chord ideas tight and cheap to audition.</p>
+
+<figure>
+  <svg viewBox="0 0 860 238" role="img" aria-label="Pipeline from Create Sounds to Studio Multi-Track, Get MIDI, and dry DAW virtual instruments">
+    <rect x="0" y="0" width="860" height="238" rx="10" fill="#0b1829" stroke="#2f4d70"/>
+    <text x="18" y="26" fill="#edf5ff" font-size="13" font-weight="700">Sounds → Multi-Track → Get MIDI → DAW Pipeline</text>
+
+    <!-- Step 1 -->
+    <rect x="18" y="46" width="184" height="96" rx="8" fill="#142b45" stroke="#4d87c9" stroke-width="1.5"/>
+    <text x="30" y="69" fill="#87bdff" font-size="11.5" font-weight="700">STEP 1</text>
+    <text x="30" y="88" fill="#edf5ff" font-size="13" font-weight="700">Create → Sounds</text>
+    <text x="30" y="108" fill="#cfe2fb" font-size="11.5">V6 · One Shot / Loop</text>
+    <text x="30" y="126" fill="#cfe2fb" font-size="11.5">Manual BPM + Key picker</text>
+    <path d="M 205 94 L 228 94" stroke="#87bdff" stroke-width="2" marker-end="url(#arrow-m)"/>
+
+    <!-- Step 2 -->
+    <rect x="234" y="46" width="192" height="96" rx="8" fill="#231c38" stroke="#8b6bc4" stroke-width="1.5"/>
+    <text x="246" y="69" fill="#c8a3eb" font-size="11.5" font-weight="700">STEP 2</text>
+    <text x="246" y="88" fill="#edf5ff" font-size="13" font-weight="700">Studio → Multi-Track</text>
+    <text x="246" y="108" fill="#eadcff" font-size="11.5">Premier plan · 50 credits</text>
+    <text x="246" y="126" fill="#eadcff" font-size="11.5">Splits into isolated stems</text>
+    <path d="M 429 94 L 452 94" stroke="#87bdff" stroke-width="2" marker-end="url(#arrow-m)"/>
+
+    <!-- Step 3 -->
+    <rect x="458" y="46" width="184" height="96" rx="8" fill="#13332e" stroke="#449c85" stroke-width="1.5"/>
+    <text x="470" y="69" fill="#6bd2b4" font-size="11.5" font-weight="700">STEP 3</text>
+    <text x="470" y="88" fill="#edf5ff" font-size="13" font-weight="700">Solo Stem → Get MIDI</text>
+    <text x="470" y="108" fill="#cbf5e6" font-size="11.5">Solo Keyboard / Synth</text>
+    <text x="470" y="126" fill="#cbf5e6" font-size="11.5">Right-click clip → Get MIDI</text>
+    <path d="M 645 94 L 668 94" stroke="#87bdff" stroke-width="2" marker-end="url(#arrow-m)"/>
+
+    <!-- Step 4 -->
+    <rect x="674" y="46" width="168" height="96" rx="8" fill="#322818" stroke="#e6bd70" stroke-width="1.5"/>
+    <text x="686" y="69" fill="#ffe6b5" font-size="11.5" font-weight="700">STEP 4</text>
+    <text x="686" y="88" fill="#edf5ff" font-size="13" font-weight="700">Dry DAW VSTs</text>
+    <text x="686" y="108" fill="#f7dfb0" font-size="11.5">Drag .mid onto synth,</text>
+    <text x="686" y="126" fill="#f7dfb0" font-size="11.5">keys, bell, or guitar VST</text>
+
+    <!-- Bottom explanation bar -->
+    <rect x="18" y="156" width="824" height="66" rx="8" fill="#11243b" stroke="#355275"/>
+    <text x="32" y="177" fill="#96e4ca" font-size="12" font-weight="700">Why MIDI beats raw audio stems</text>
+    <text x="32" y="195" fill="#dce9fa" font-size="11.5">Audio stems still carry baked-in reverb, sidechain pumping, and mix bleed.</text>
+    <text x="32" y="212" fill="#b8cee6" font-size="11.5">Exporting <tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#c9e3ff">.mid</tspan> keeps the harmony and rhythm completely dry so you can swap sounds, chop notes, and mix from scratch.</text>
+
+    <defs>
+      <marker id="arrow-m" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#87bdff"/>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><strong>End-to-end Suno-to-MIDI workflow:</strong> Keep the musical notes and throw away AI mix artifacts by converting clean melodic stems into <code>.mid</code> files for your DAW instruments.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/sounds-bpm-key.jpg" target="_blank" rel="noopener"><img src="evidence/sounds-bpm-key.jpg" alt="Suno v6 Create Sounds interface showing chord prompt, BPM 160, and the piano Key picker" width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Targeted <code>Sounds</code> setup:</strong> Under <code>Create → Sounds</code> (<code>V6</code>), pair a specific chord/texture prompt with manual <code>BPM</code> (<code>160</code>) and the piano-style <code>Key</code> picker (choose root note + <code>Major</code> / <code>Minor</code> → <code>Apply</code>). <a href="evidence/sounds-bpm-key.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<p>Inside <code>Advanced Options</code>, watch two quirks before you click Create:</p>
+<ul>
+  <li><strong><code>One Shot</code> vs. <code>Loop</code>:</strong> Do not assume <code>Loop</code> guarantees a seamless 8-bar loop—<code>Sounds</code> loops frequently stop short of a full bar boundary, so treat both modes as raw ~21-second material you will slice or loop in your DAW.</li>
+  <li><strong><code>BPM</code> and <code>Key</code> picker:</strong> Put your target tempo and chord voicing both in the prompt text (for example, <code>"160 BPM vaporwave orchestra hit with trailing warm synth pad, G sharp minor seven add nine chord, warm saturated cassette tape production sound"</code>) and in the <code>BPM</code> / <code>Key</code> controls. Key accuracy is not guaranteed, though any missed root notes are trivial to transpose once in MIDI.</li>
+</ul>
+
+<div class="prompt-grid">
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <strong>Vaporwave Chord Stab &amp; Synth Pad</strong>
+      <div class="prompt-meta">
+        <span>Create → Sounds</span>
+        <span>v6 · BPM 160 · G# Minor</span>
+      </div>
+    </div>
+    <pre>160 BPM, vaporwave orchestra hit with trailing warm synth pad, G# m7 (add 9) chord, warm saturated cassette-tape production sound</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Pairs tempo, hit-plus-pad instrumentation, explicit jazz voicing, and tape texture so <code>Sounds</code> outputs a ~21s harmonic block ready for <code>Multi-Track</code> MIDI extraction.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </div>
+  <div class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>Dry Felt Upright Piano Chords (Pop / House)</strong>
+      <div class="prompt-meta">
+        <span>Create → Sounds · One Shot</span>
+        <span>v6 · BPM 124 · F Minor</span>
+      </div>
+    </div>
+    <pre>124 BPM, warm felt upright piano playing soulful 4-bar chord progression in F minor, dry studio room, no drums</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Asking for a dry studio room with no drums keeps the <code>Keyboard</code> stem clean for <code>Get MIDI</code>, reducing ghost notes and cymbal bleed.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </div>
+  <div class="prompt-card violet" style="grid-column:1/-1">
+    <div class="prompt-head">
+      <strong>Clean Analog Synth Arpeggio</strong>
+      <div class="prompt-meta">
+        <span>Create → Sounds · One Shot</span>
+        <span>v6 · BPM 118 · D Minor</span>
+      </div>
+    </div>
+    <pre>118 BPM, crisp analog poly-synth 16th-note arpeggio in D minor, tight pluck envelope, dry mix, no bass or drums</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Short pluck decay and explicit instrument isolation help Suno’s pitch tracker separate fast 16th-note steps cleanly when exporting <code>.mid</code>.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </div>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Generate two A/B chord snippets in Sounds<span class="hint">5 minutes · Standard v6 credits</span></summary>
+  <div class="body">
+    <ol>
+      <li>Click <code>Create</code> in the left sidebar and switch the top tab from <code>Song</code> to <code>Sounds</code> (verify <code>V6</code> is selected; <code>V6 Wild</code> and <code>V6 Mini</code> also appear in the dropdown).</li>
+      <li>Write a 4-part prompt: <strong>BPM + Instrument + Exact Chord/Harmony + Production Texture</strong> (e.g., <code>"160 BPM vaporwave orchestra hit with trailing warm synth pad, G sharp minor seven add nine chord, warm saturated cassette tape production sound"</code>).</li>
+      <li>Expand <code>Advanced Options</code>, choose <code>One Shot</code> or <code>Loop</code>, enter your numeric <code>BPM</code>, open <code>Key</code> to select root + <code>Major</code>/<code>Minor</code> → <code>Apply</code>, and click <code>Create</code> to audition the ~21s takes.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Pick a snippet worth spending 50 stem credits on<span class="hint">Screen takes before opening Studio</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Clear melodic/chord separation:</strong> Choose a take where the chords or lead synth sit cleanly in the mix rather than buried under distorted noise.</li>
+      <li><strong>Harmonic interest over mix polish:</strong> Ignore rough tape hiss or heavy reverb—those vanish as soon as you extract MIDI and swap in your own DAW synth.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Generated Key feels off or Loop cuts off early<span class="hint">Quick fixes before moving to Studio</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong><code>Loop</code> ends short of 8 bars:</strong> Keep the riff anyway; once converted to <code>.mid</code>, you can duplicate or trim the MIDI clip to exact 4-bar or 8-bar boundaries in your DAW.</li>
+      <li><strong>Wrong key center:</strong> Do not burn extra credits trying to force a strict key—select all MIDI notes later and transpose up or down by semitones.</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="stems-midi">2. Extract stems and MIDI in Studio</h2>
+<p><strong>Takeaway: Open your chosen snippet in Suno Studio using <code>Multi-Track</code> (Premier plan · 50 credits), solo clean melodic stems like <code>Keyboard</code> or <code>Synth</code>, and right-click the clip header to run <code>Get MIDI</code>.</strong></p>
+<p>Splitting the snippet into <strong>stems</strong> (individual instrument tracks separated out of the full audio) keeps drums and FX from muddying the note transcription. Even if the full mix has heavy reverb or <strong>sidechain</strong> pumping (volume ducking triggered by kick/snare hits), soloing a cleaner melodic stem gives Suno’s audio-to-MIDI transcriber a clearer read.</p>
+
+<figure>
+  <a href="evidence/open-in-studio-multitrack.jpg" target="_blank" rel="noopener"><img src="evidence/open-in-studio-multitrack.jpg" alt="Open in Studio modal comparing Single-track full mix vs Multi-track existing stems" width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Choose <code>Multi-Track</code> when opening in Studio:</strong> Click <code>... → Edit → Open in Studio</code> and pick <code>Multi-track (Use existing stems)</code> (Premier plan · 50 credits) so every instrument lands on its own soloable lane. <a href="evidence/open-in-studio-multitrack.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/studio-stems-81bpm.jpg" target="_blank" rel="noopener"><img src="evidence/studio-stems-81bpm.jpg" alt="Suno Studio multi-track stems view showing Woodwinds, Brass soloed, FX, Synth, Strings, Percussion, Keyboard, and 81 BPM in top transport" width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Inspect stems and check the transport BPM:</strong> Solo (<code>S</code>) stems such as <code>Keyboard</code> or <code>Synth</code> to pick the cleanest harmonic guide—and notice the top-right transport bar flagging <code>81 BPM</code> even though the track was prompted at <code>160 BPM</code>. <a href="evidence/studio-stems-81bpm.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<p>Once a stem sounds clean on its own, left-click its clip header bar to select it, then right-click the header and pick <code>Get MIDI</code> (near the bottom of the menu). Suno displays <em>“getting MIDI transcribing the selection, this may take a few minutes”</em> and downloads a standard <code>.mid</code> file.</p>
+<p>If you decide to keep mixing inside Suno Studio 2.0 instead of exporting to an external DAW, you can also right-click a stem and click <code>Remove Effects</code> to strip baked-in reverb before adding Studio’s own compressor, sidechain, or EQ chain.</p>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Solo a stem and download its <code>.mid</code> file<span class="hint">Premier plan · 50 credits for Multi-Track split</span></summary>
+  <div class="body">
+    <ol>
+      <li>Click the <code>...</code> menu on your chosen <code>Sounds</code> clip → <code>Edit → Open in Studio</code> → choose <code>Multi-track</code> (50 credits).</li>
+      <li>Click the <code>S</code> (Solo) button down the track list—starting with <code>Keyboard</code> and <code>Synth</code>—to find the stem with the cleanest chords or lead melody.</li>
+      <li>Left-click the clip’s colored header bar to select it, right-click that header, click <code>Get MIDI</code>, and wait for the <code>.mid</code> download.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Confirm the source stem isn’t cluttered before transcribing<span class="hint">Avoid noisy MIDI chords</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Listen soloed first:</strong> If a <code>Keyboard</code> stem contains leftover snare bleed or shimmer reverb tails, audition <code>Synth</code> or <code>Strings</code> too—pick whichever track holds the cleanest pitch center.</li>
+      <li><strong>Note the Studio BPM header:</strong> Check the top-right BPM readout (for example, <code>81 BPM</code> on a <code>160 BPM</code> clip) so you know right away if your DAW import will need a <code>x2</code> stretch.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Transcribed MIDI has extra ghost notes or missing chords<span class="hint">Clean up polyphonic audio-to-MIDI artifacts</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Try a different stem lane:</strong> Dense mixes confuse pitch detection; exporting MIDI from both <code>Keyboard</code> and <code>Synth</code> and merging the best bars in your DAW often yields cleaner chords than either alone.</li>
+      <li><strong>Use <code>Advanced Split</code> in Studio 2.0:</strong> If auto-split lumps instruments together, open <code>Get Stems → Advanced Split</code> and name the exact instrument before running <code>Get MIDI</code>.</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="halftime-fix">3. Fix half-time BPM imports in your DAW</h2>
+<p><strong>Takeaway: Suno Studio frequently tags fast tracks at half-time (such as <code>81 BPM</code> for a <code>160 BPM</code> clip), so decline DAW tempo overwrites on import and stretch the MIDI clip <code>x2</code>.</strong></p>
+<p><strong>Half-time</strong> detection happens when a tempo tracker reads every second beat instead of every beat—turning a 160 BPM track into ~80–81 BPM. When you drag that <code>.mid</code> file into a 160 BPM DAW project, the notes arrive packed into half the bars and play twice as fast until you double the clip’s time scale.</p>
+
+<figure>
+  <svg viewBox="0 0 860 245" role="img" aria-label="Half-Time BPM Bug and x2 Fix showing 160 BPM prompt tagged as 81 BPM, 2x too fast import, and Pitch and Time x2 stretch">
+    <rect x="0" y="0" width="860" height="245" rx="10" fill="#0b1829" stroke="#2f4d70"/>
+    <text x="18" y="26" fill="#edf5ff" font-size="13" font-weight="700">The Half-Time BPM Bug &amp; x2 Fix</text>
+
+    <!-- Panel A -->
+    <rect x="18" y="44" width="256" height="144" rx="8" fill="#142b45" stroke="#4d87c9"/>
+    <text x="32" y="67" fill="#87bdff" font-size="11.5" font-weight="700">1. TEMPO MISMATCH IN STUDIO</text>
+    <rect x="32" y="80" width="228" height="36" rx="6" fill="#0e1e33" stroke="#3c5f87"/>
+    <text x="44" y="103" fill="#dceeff" font-size="12">Prompted in Sounds: <tspan fill="#96e4ca" font-weight="700">160 BPM</tspan></text>
+    <rect x="32" y="126" width="228" height="44" rx="6" fill="#30281c" stroke="#e6bd70"/>
+    <text x="44" y="145" fill="#ffe6b5" font-size="12">Studio header tags: <tspan font-weight="700">81 BPM</tspan></text>
+    <text x="44" y="162" fill="#e6bd70" font-size="11">(Half-time metadata baked into .mid)</text>
+    <path d="M 278 116 L 298 116" stroke="#87bdff" stroke-width="2" marker-end="url(#arrow-h)"/>
+
+    <!-- Panel B -->
+    <rect x="302" y="44" width="256" height="144" rx="8" fill="#2c221a" stroke="#e6bd70"/>
+    <text x="316" y="67" fill="#f0d398" font-size="11.5" font-weight="700">2. IMPORTED INTO 160 BPM DAW</text>
+    <text x="316" y="88" fill="#ffe6b5" font-size="11.5" font-weight="600">Decline tempo overwrite!</text>
+    <!-- Compressed MIDI bar -->
+    <rect x="316" y="100" width="110" height="34" rx="5" fill="#3d5c82" stroke="#87bdff"/>
+    <rect x="426" y="100" width="118" height="34" rx="5" fill="#0e1e33" stroke="#355275" stroke-dasharray="4 3"/>
+    <text x="324" y="121" fill="#edf5ff" font-size="11" font-weight="700">2x too fast</text>
+    <text x="444" y="121" fill="#93b6e0" font-size="10.5">(2nd half empty)</text>
+    <text x="316" y="156" fill="#f7dfb0" font-size="11.5">Notes cram into half the bars,</text>
+    <text x="316" y="173" fill="#f7dfb0" font-size="11.5">rushing twice as fast as the groove.</text>
+    <path d="M 562 116 L 582 116" stroke="#6bd2b4" stroke-width="2" marker-end="url(#arrow-h)"/>
+
+    <!-- Panel C -->
+    <rect x="586" y="44" width="256" height="144" rx="8" fill="#12312c" stroke="#449c85"/>
+    <text x="600" y="67" fill="#96e4ca" font-size="11.5" font-weight="700">3. APPLY x2 + EXTEND CLIP</text>
+    <!-- Stretched MIDI bar -->
+    <rect x="600" y="84" width="228" height="34" rx="5" fill="#1e5c45" stroke="#6bd2b4" stroke-width="1.5"/>
+    <text x="612" y="105" fill="#d9fff1" font-size="11.5" font-weight="700">Full phrase restored (160 BPM) →</text>
+    <text x="600" y="139" fill="#cbf5e6" font-size="11.5">1. Ableton: <tspan font-weight="700">Pitch &amp; Time → x2</tspan></text>
+    <text x="600" y="157" fill="#cbf5e6" font-size="11.5">2. Drag right clip edge out to reveal</text>
+    <text x="614" y="173" fill="#cbf5e6" font-size="11.5">the second half of the phrase</text>
+
+    <!-- Other DAWs bar -->
+    <rect x="18" y="200" width="824" height="32" rx="6" fill="#11243b" stroke="#355275"/>
+    <text x="32" y="220" fill="#cfe2fb" font-size="11"><tspan fill="#edf5ff" font-weight="700">Other DAWs:</tspan> In Logic Pro, Reaper, or FL Studio, use your piano roll’s <tspan fill="#96e4ca">Double-Time / Scale ×2</tspan> tool—or Alt/Option-drag the clip edge to 2× length.</text>
+
+    <defs>
+      <marker id="arrow-h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#87bdff"/>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><strong>Fixing half-time MIDI exports:</strong> Whenever Studio reads a fast clip at half speed (like <code>81 BPM</code> instead of <code>160 BPM</code>), reject the DAW’s tempo-import prompt, hit <code>x2</code> stretch, and drag the right boundary to uncover the rest of the clip.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/studio-to-ableton-midi.jpg" target="_blank" rel="noopener"><img src="evidence/studio-to-ableton-midi.jpg" alt="Side-by-side Suno Studio at 81 BPM with Keyboard soloed and Ableton Live 12 at 160 BPM with imported MIDI clip on Warm Saw Keys" width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Suno Studio (<code>81 BPM</code>) into Ableton Live 12 (<code>160.00</code> BPM):</strong> Dragging the <code>.mid</code> from Chrome straight onto a <code>Warm Saw Keys</code> instrument track places the unstretched notes into half the bar span until you click <code>x2</code> in <code>Pitch and Time</code> and pull the right clip edge out. <a href="evidence/studio-to-ableton-midi.jpg" target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Re-voice and time-correct a Suno <code>.mid</code> clip in your DAW<span class="hint">Ableton Live 12 steps + equivalents for other DAWs</span></summary>
+  <div class="body">
+    <ol>
+      <li>Set your DAW project tempo first (for example, <code>160.00 BPM</code>), then drag the downloaded <code>.mid</code> file onto an instrument track loaded with a clean synth, keys, bell, or nylon guitar patch.</li>
+      <li>When your DAW asks whether to import tempo and time-signature data from the MIDI file, click <strong>No / Decline</strong> so your session stays at <code>160 BPM</code>.</li>
+      <li>Audition the clip. If it plays at double speed (or looks half as long as expected):
+        <ul>
+          <li><strong>Ableton Live 12:</strong> Double-click the clip → open the <strong>Pitch and Time</strong> tab → click <code>x2</code>, then drag the top-right clip edge right to expose the full phrase.</li>
+          <li><strong>Other DAWs (Logic Pro, Reaper, FL Studio, Studio One):</strong> Select all notes inside the piano roll and apply <strong>Double Speed / Scale ×2</strong>, or Option/Alt-drag the clip’s right edge out to twice its bar width.</li>
+        </ul>
+      </li>
+      <li>Delete stray bass/percussion ghost notes, quantize or chop rhythms, and layer across multiple DAW instruments.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Confirm groove alignment before chopping notes<span class="hint">Catch subtle tempo drift like 81 BPM vs 80 BPM</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Downbeats land on bar lines:</strong> Notice that half of <code>160</code> is <code>80</code>, while Studio tagged <code>81 BPM</code>. After stretching <code>x2</code>, check bar 5 and bar 8 against your DAW metronome—you may need a quick quantize or grid snap to lock the tail end.</li>
+      <li><strong>Session tempo untouched:</strong> Verify your DAW’s master tempo readout still shows <code>160.00</code> rather than <code>81.00</code>.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Second half of the MIDI clip disappeared after clicking <code>x2</code><span class="hint">Clip loop boundary hid the stretched notes</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Drag the top-right clip edge right:</strong> Clicking <code>x2</code> doubles the note spacing inside the clip without automatically widening the clip’s playback window. Pull the right boundary outward until all stretched notes appear.</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="replace-in-daw">4. Know when to replace AI audio 100%</h2>
+<p><strong>Takeaway: Do not waste time trying to “remaster” a flawed Suno mix when you need custom swing, structural overrides, or release-grade fidelity—use Suno as your songwriting demo or texture source and rebuild every part in your DAW.</strong></p>
+<p>At a certain point, polishing AI-rendered audio hits a ceiling that EQ and compression cannot fix. Decide upfront which of three levels of Suno-to-DAW integration fits your track:</p>
+
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <div class="card">
+    <h3>1. Stay in Suno Studio</h3>
+    <p><strong>Best for:</strong> Fast demos, lyric swaps, vocal comping, and quick arrangement sketches.</p>
+    <p>Use Studio 2.0’s <code>Remove Effects</code>, built-in compressor/sidechain, and EQ automation when the Suno stems already groove cleanly.</p>
+  </div>
+  <div class="card">
+    <h3>2. Export MIDI to DAW</h3>
+    <p><strong>Best for:</strong> Keeping Suno’s chords or melodies while using your own clean VST instruments.</p>
+    <p>Drop dry <code>.mid</code> notes onto your synth, keys, or guitar plugins to eliminate baked-in reverb and mix bleed.</p>
+  </div>
+  <div class="card">
+    <h3>3. Replace 100% in DAW</h3>
+    <p><strong>Best for:</strong> Commercial releases, live-band sessions, swing overrides, and zero AI artifacts.</p>
+    <p>Treat Suno solely as a demo sketchpad or high-weirdness texture generator, then replace every drum, bass, guitar, key, and vocal track.</p>
+  </div>
+</div>
+
+<p>Two studio-tested patterns show how working producers get the best out of Suno without shipping raw AI audio:</p>
+<ul>
+  <li><strong>Songwriter demo → full re-tracking:</strong> Record a rough voice-and-guitar phone memo, upload it to Suno, and run <code>Cover</code> across a few style passes until collaborators can point to a clear direction (<em>“more of this, less of that”</em>). Import that Suno track into your DAW strictly as a scratch guide—or track real guitars, drums, synth patches, and live vocals against it—then mute and delete all Suno audio before final mixdown. This unlocks arrangement edits impossible in a Remaster, such as switching the groove to a 16th-note swing, stripping guitars and synths out of a final chorus, or replacing a repetitive AI guitar hook.</li>
+  <li><strong>High-weirdness texture resampling:</strong> Prompt for experimental textures (such as granular synths and vocal chop pads) with the <code>Weirdness</code> control pushed up, pull the audio into your DAW, and chop small sonic fragments to tuck underneath live musicians and real lead vocals.</li>
+</ul>
+
+<div class="prompt-card amber" style="margin:16px 0">
+  <div class="prompt-head">
+    <strong>High-Weirdness Texture for DAW Resampling</strong>
+    <div class="prompt-meta">
+      <span>v6 Wild</span>
+      <span>Weirdness 85%</span>
+    </div>
+  </div>
+  <pre>Granular synths and chopped vocal pads, dreamy tape flutter, ambient, no drums</pre>
+  <div class="prompt-foot">
+    <p class="prompt-why">Pushing <code>Weirdness</code> high on <code>v6 Wild</code> generates unpredictable ambient collages; drag the audio into your DAW and chop 1–2 bar slices underneath live instruments.</p>
+    <button type="button" class="copy-btn">Copy prompt</button>
+  </div>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Use a Suno Cover strictly as a DAW scratch reference<span class="hint">Safe hybrid workflow for live players or DAW producers</span></summary>
+  <div class="body">
+    <ol>
+      <li>Record a rough voice + acoustic/electric guitar memo on your phone, upload it to Suno, and generate 2–3 <code>Cover</code> ideas to explore genre and instrumentation (for example, testing a slower atmospheric groove or a bachata feel).</li>
+      <li>Drop the best Suno demo onto Track 1 of your DAW as a muted/low-level reference guide while you track real guitars (comping short phrases), program clean drums/synths, or chop small resampled high-weirdness textures underneath.</li>
+      <li>Record real lead vocals last, then delete Track 1 so zero AI audio remains in the release master.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Decide whether to polish stems or re-track from scratch<span class="hint">Quick go/no-go test before spending mixing hours</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Do you need groove or section rewrites?</strong> If you want to shift to a 16th-note swing, drop instruments out of the final chorus, or fix harsh metallic cymbals across the full mix, skip stem polishing and re-track in your DAW.</li>
+      <li><strong>Does a single fragment carry the magic?</strong> Chop just that 1–2 bar texture or extract its MIDI chords rather than fighting the whole Suno render.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Remaster sounds muffled or metallic despite heavy DAW EQ<span class="hint">Recognize the AI audio ceiling early</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Stop trying to master through artifacts:</strong> Heavy saturation, phasey high frequencies, and baked-in room reverb across Suno stems often worsen under mastering limiters. Extract <code>.mid</code> chords for the harmony, sample only clean percussive hits, and re-record the remaining layers dry.</li>
+    </ul>
+  </div>
+</details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Exact path / control</th>
+        <th>Watch out for</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Generate DAW fodder</td>
+        <td><code>Create → Sounds</code> (<code>V6</code>) → prompt + <code>BPM</code> + <code>Key</code></td>
+        <td><code>Loop</code> often stops short of 8 bars; slice or loop in your DAW.</td>
+      </tr>
+      <tr>
+        <td>Split stems for MIDI</td>
+        <td><code>... → Edit → Open in Studio → Multi-Track</code></td>
+        <td>Requires <strong>Premier</strong> plan and costs <strong>50 credits</strong> per split.</td>
+      </tr>
+      <tr>
+        <td>Export MIDI notes</td>
+        <td>Solo (<code>S</code>) <code>Keyboard</code> or <code>Synth</code> → click header → right-click → <code>Get MIDI</code></td>
+        <td>Solo stems first so drum/FX bleed doesn’t clutter the transcription.</td>
+      </tr>
+      <tr>
+        <td>Fix half-time <code>.mid</code></td>
+        <td>Decline tempo import → Ableton <code>Pitch and Time → x2</code> → drag clip right</td>
+        <td>Check top-right Studio BPM (e.g., <code>81 BPM</code> on <code>160 BPM</code> clips) before dragging.</td>
+      </tr>
+      <tr>
+        <td>Full DAW replacement</td>
+        <td>Upload draft → <code>Cover</code> as scratch guide (or resample high-<code>Weirdness</code> pads)</td>
+        <td>Delete all Suno scratch tracks once real drums, synths, and vocals are tracked.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<details id="sources">
+  <summary>Sources &amp; version notes</summary>
+  <ul>
+    <li><strong>Cam Dean</strong> — <a href="https://www.youtube.com/watch?v=jHcgp-wG8QI" target="_blank" rel="noopener">How to Turn Suno Samples into MIDI for Your Own DAW Instruments</a> (<code>17:30</code>, uploaded October 2026): Full Suno v6 walkthrough covering <code>Create → Sounds</code> with <code>One Shot</code>/<code>Loop</code>, <code>BPM</code>, and <code>Key</code> picker (<code>01:44</code>–<code>05:08</code>), <code>Open in Studio → Multi-Track</code> on Premier for 50 credits (<code>06:45</code>–<code>07:17</code>), soloing stems and <code>Get MIDI</code> (<code>07:44</code>–<code>08:15</code>, <code>12:38</code>), and fixing the <code>81 BPM</code> half-time export in Ableton Live 12 via <code>Pitch and Time → x2</code> (<code>08:36</code>–<code>11:15</code>, <code>13:44</code>).</li>
+    <li><strong>Suno Music</strong> — <a href="https://www.youtube.com/watch?v=GZHp3WFc9Ps" target="_blank" rel="noopener">Introducing Suno Studio 2.0</a> (<code>21:34</code>, uploaded August 2026): Studio 2.0 walkthrough covering <code>Get Stems → Advanced Split</code> (<code>09:54</code>–<code>10:39</code>) and right-click <code>Remove Effects</code> for recovering dry stems before Studio FX/sidechain processing (<code>11:03</code>–<code>15:30</code>).</li>
+    <li><strong>Modernist Mixing</strong> — <a href="https://www.youtube.com/watch?v=UTrn5Wnnuxw" target="_blank" rel="noopener">Taking the AI Out: Reproducing a Suno Track</a> (<code>22:32</code>, uploaded February 2026): Pre-v6 DAW reproduction case study turning an iPhone voice-and-guitar Suno <code>Cover</code> demo into a fully re-tracked DAW production with 16th-note swing, chorus arrangement changes, and zero remaining AI audio (<code>00:29</code>–<code>18:14</code>).</li>
+    <li><strong>Suno Music</strong> — <a href="https://www.youtube.com/watch?v=JXvo9kdOudY" target="_blank" rel="noopener">Making a track at the APME Student Writing Camp in Miami | In The Cut</a> (<code>04:30</code>, uploaded December 2026): Using rough-draft Studio variations as live-band arrangement references (<code>00:09</code>–<code>01:56</code>) and resampling high-<code>Weirdness</code> granular synth and vocal chop textures in a DAW (<code>02:18</code>–<code>03:51</code>).</li>
+  </ul>
+</details>
+
+<nav class="suite-footer" aria-label="Suite navigation">
+  <a href="../suno-v6-vocals-duets-and-audio/guide.html">← 4 · Vocals &amp; Duets</a>
+  <a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals →</a>
+</nav>
+</main>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pre=btn.closest('.prompt-card')?.querySelector('pre');
+    if(!pre)return;
+    navigator.clipboard?.writeText(pre.innerText).then(()=>{
+      const orig=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>{btn.textContent=orig;},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>

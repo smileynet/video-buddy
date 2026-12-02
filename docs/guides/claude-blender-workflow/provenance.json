@@ -1,0 +1,54 @@
+{
+ "sources": [
+  {
+   "url": "https://www.youtube.com/watch?v=P-f3n2lZfkY",
+   "guide": "../claude-blender-cartoons/"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=oiVnIoRoDV0",
+   "guide": "../claude-3d-documentary/"
+  }
+ ],
+ "researched": {
+  "checked": "2026-12-01",
+  "links": [
+   "https://support.google.com/youtube/answer/1311392",
+   "https://polyhaven.com/license",
+   "https://help.sketchfab.com/en/articles/16152215-crediting-users-for-3d-model-downloads",
+   "https://elevenlabs.io/"
+  ],
+  "dimensions": "dad-tell-me-a-story spikes/blender-living-room/references/objects.yaml (CRT verified at crtdatabase.com)"
+ },
+ "tested": {
+  "environment": "Linux, Blender 4.5.9 LTS, Eevee, RTX 3070 (monolith), 2026-12-01",
+  "results": "dad-tell-me-a-story spikes/blender-living-room/FINDINGS.md (S1-S7)",
+  "guide_checks": "anchors and local files resolve; renders at 1280 px and 390 px in headless Chromium",
+  "review": "dad-tell-me-a-story spikes/blender-living-room/REVIEW.md (rounds 1-2, 2026-12-01: Claude critic agent, Codex, Antigravity)"
+ },
+ "files": [
+  {
+   "path": "evidence/blueprint_plan.jpg",
+   "bytes": 79493,
+   "sha256": "8af351441e5a2a6761ccb160eb40d7c9787e0d482b04ca8775e2a75594807d3b",
+   "role": "spike output (dad-tell-me-a-story/build/blender-living-room-spike), not source evidence"
+  },
+  {
+   "path": "evidence/s1_card_angles.jpg",
+   "bytes": 147342,
+   "sha256": "0206faecf69f5146d7b73497489013da3d44a56b1e19a177dd393a2a563107c9",
+   "role": "spike output (dad-tell-me-a-story/build/blender-living-room-spike), not source evidence"
+  },
+  {
+   "path": "evidence/s1_sprite_cards.jpg",
+   "bytes": 106931,
+   "sha256": "784a681ef64026a9fe414cbe6ad7c79888a1b6586ed4fd8e1bbeec7c4c702eba",
+   "role": "spike output (dad-tell-me-a-story/build/blender-living-room-spike), not source evidence"
+  },
+  {
+   "path": "evidence/s2_assets.jpg",
+   "bytes": 196618,
+   "sha256": "007618571448c2fe60f67161d69eb224546fffd8b7d2f14cbd3a46e5a5554da4",
+   "role": "spike output (dad-tell-me-a-story/build/blender-living-room-spike), not source evidence"
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a long-form 3D data documentary with Claude and Blender · Video Buddy guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}body{margin:0}
+header,main{max-width:940px;margin:auto;padding:24px}
+header{padding-bottom:0}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:20px auto 50px}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;max-width:28ch;color:#edf5ff}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.4em;padding-top:14px;border-top:3px solid #6689bc;color:#edf5ff}
+h3{color:#edf5ff;margin-bottom:.3em}
+p,li{max-width:76ch}
+a{color:#87bdff}a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+.tag{color:#a7bed9;margin:0 0 8px}
+code{background:#0b192b;color:#c5e1ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#0b192b;color:#c5e1ff;padding:14px 16px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:14px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:600;color:#bdd9ff}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #365575}
+th{color:#edf5ff}
+.lead{font-size:1.1rem;color:#d2e4ff}
+.box{border-radius:12px;padding:20px;margin:24px 0}
+.context{background:#13263e;border:1px solid #3c5a80;border-top:4px solid #8fa8d6}
+.overview{background:#162641;border:1px solid #405d86;border-top:4px solid #8eafff}
+.context h2,.overview h2{margin:0 0 12px;padding:0;border:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:#a7bed9;margin:0 0 4px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast div{background:#0f2036;border:1px solid #354e73;border-radius:10px;padding:12px}
+.contrast p{margin:.3em 0 0}
+.map{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#132038;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}.map li:nth-child(3){border-top-color:#c8a3eb}.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{padding:8px 11px;background:#20456b;border:1px solid #608bb6;border-radius:8px;font-weight:600;font-size:.9rem;color:#edf5ff}
+.flow span.gate{background:#163c39;border-color:#4fa58f}
+.flow b{color:#8fc5ff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:12px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol{margin:0;padding-left:22px}
+.reading-block .body li{margin:7px 0}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}.recovery>summary strong{color:#f0d398}
+.start{background:#1c3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:8px;padding:14px 16px}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:8px;padding:14px 16px}
+.caution strong:first-child{color:#f0d398}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#a8bdd7}
+figure{margin:18px 0;padding:14px;background:#152d48;border:1px solid #41658a;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
+.label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.l-source{background:#24466e;color:#d6e8ff}.l-ours{background:#3d2f57;color:#eadcff}.l-tested{background:#174a3f;color:#c9f3e5}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:560px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="tag">Video guide · pipeline explained</p>
+<nav aria-label="Guide shortcuts"><a href="#approach">The whole approach</a><a href="#kit">What you need</a><a href="#templates">Chart templates</a><a href="#rules">3D rules</a><a href="#sound">Sound</a><a href="#thumbnail">Thumbnail</a><a href="#your-setup">Your own setup</a><a href="#keep-handy">Keep handy</a><a href="../claude-blender-workflow/guide.html">Combined workflow guide</a></nav>
+</header>
+<main>
+<h1>Make a long-form 3D data documentary with Claude and Blender: how the pipeline fits together</h1>
+<p>Based on <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0">Mr omi’s <em>How to Make a 3D Documentary Using Claude (Full Workflow)</em></a> (12:01, published 30 November 2026). Prepared 1 December 2026 for someone who wants to make data-driven explainer videos (population, history, science) with 3D scenes and animated charts, and to understand what it takes before committing to it.</p>
+<p class="lead">You will learn the creator’s pipeline: which jobs Claude does well, which ones it must be stopped from doing, and how the finished looks are frozen into reusable scripts. You can then decide whether to buy the creator’s kit or build your own, and you can take the first steps without any purchase.</p>
+
+<p class="caution"><strong>Before you plan around this:</strong> the video explains the approach and shows results. It does not show prompts, code or the thumbnail method. The documentary skill, the chart and scene templates and the thumbnail skill are sold in the creator’s <a href="https://www.skool.com/mromi">Skool community</a> (link from the video description; price and terms not checked here). Without them, expect to build your own templates over many rounds of review; the creator calls that the biggest, most complicated project they have worked on (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=145s">2:25</a>).</p>
+
+<section class="box context" aria-labelledby="context-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="context-title">An assembled 3D explainer, not a generated video</h2>
+<p>Nothing here comes from a text-to-video generator. Claude writes and runs scripts that place downloaded 3D models in Blender, fill chart templates with real numbers and lay out a sound timeline. The final look comes from assets and templates you control.</p>
+<div class="contrast">
+<div><strong>Generated video</strong><p>Fast to start. Each clip is new, so styles drift between shots, numbers on screen are unreliable and fixes mean regenerating.</p></div>
+<div><strong>Assembled pipeline</strong><p>Slow to build, quick to reuse. Charts render the same way every time, figures come from cited data and a fix in a template improves every later video.</p></div>
+</div>
+<details><summary>Compare related approaches</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Approach</th><th>The job it serves</th><th>Important distinction</th></tr></thead>
+<tbody>
+<tr><td>This pipeline: Blender scenes and chart templates driven by Claude</td><td>Long, data-heavy explainers with a consistent house style</td><td>Most effort goes into the templates and rules, before the first video</td></tr>
+<tr><td>Code-drawn cartoon shorts (<a href="../claude-blender-cartoons/guide.html">our earlier guide</a>)</td><td>60-second story shorts with a stylised cast</td><td>Characters are built in code; here, characters are downloaded models</td></tr>
+<tr><td>Browser 3D (three.js)</td><td>Interactive and web visuals</td><td>What Claude reaches for by default; the creator says it falls short of documentary quality (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=268s">4:28</a>)</td></tr>
+<tr><td>Text-to-video generators</td><td>Single atmospheric clips</td><td>Hard to keep accurate numbers and consistent style across a 10-minute video</td></tr>
+</tbody></table></div>
+<p>This comparison is our framing, not the creator’s.</p>
+</details>
+</section>
+
+<section class="box overview" id="approach" aria-labelledby="approach-title">
+<h2 id="approach-title">The whole approach at a glance</h2>
+<p>Use Claude for what it is good at, which is <strong>placing things, laying out shots and writing code</strong>. Keep it away from what it does badly, <strong>modelling and texturing</strong>, by giving it hard rules: download high-quality models, use <a href="https://polyhaven.com/">Poly Haven</a> textures and never build a character from scratch. Train each look by naming exactly what is missing (“the wobble when a chart pops in”, “motion blur”), iterate by hand until it is right, then <strong>freeze it into a Python template</strong> so Claude only supplies the numbers. Sound effects and the thumbnail get the same treatment: worked out by hand once, then reused.</p>
+<figure>
+<div class="flow" role="img" aria-label="Topic and sourced script, then a shot list typed as real footage, 2D chart, 3D scene or 3D with data, then templates and Blender scenes, then voiceover, then a sound-effects timeline, then the edit and render, then the thumbnail."><span>Topic &amp; sourced script</span><b aria-hidden="true">→</b><span>Shot list: REAL · 2D · 3D · 3D+DATA</span><b aria-hidden="true">→</b><span class="gate">Chart templates &amp; Blender scenes</span><b aria-hidden="true">→</b><span>Voiceover</span><b aria-hidden="true">→</b><span class="gate">Sound-effects timeline</span><b aria-hidden="true">→</b><span>Edit &amp; render</span><b aria-hidden="true">→</b><span class="gate">Thumbnail</span></div>
+<figcaption>Our diagram of the pipeline the video describes. Green steps are where the creator’s trained templates and rules do the work. The order is our reading; the video does not give a step list.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>Charts (2D)</strong>Name every missing detail, iterate, then freeze the look into a script that takes numbers.</li>
+<li><strong>Scenes (3D)</strong>Blender, not three.js. Downloaded models, CC0 textures, Claude only places and lights.</li>
+<li><strong>Sound</strong>Effects mapped to on-screen events on a timeline, then edited by hand.</li>
+<li><strong>Packaging</strong>A thumbnail matched to a strong reference; the method is not shown.</li>
+</ul>
+<p>The creator’s demonstration is a documentary of almost three minutes, made from one topic in one go, that took about 1.15% of their weekly limit on an Ultra plan and about 2.5 hours to make and render (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=640s">10:40</a>). That ran on the creator’s finished, paid kit; a home-built pipeline starts much slower.</p>
+</section>
+
+<p class="start"><strong>Start here:</strong> pick a topic you could explain with five numbers. For each number, write the figure, a primary source and the kind of shot that would show it: real footage, a 2D chart, a 3D scene, or a 3D scene with a data overlay. You need no software for this.</p>
+
+<h2 id="why-long-form">1. Why long-form, and what the payout depends on</h2>
+<p class="lead"><strong>The creator’s case: shorts are crowded and pay little; long-form English videos of eight minutes or more pay far more per view.</strong></p>
+<p><span class="label l-source">Source</span>The creator quotes about 5–30 cents per thousand views for shorts against $5–9 (sometimes $20) for long-form English videos of eight minutes or more on a good topic. These are the creator’s figures, not checked here; actual rates vary with audience country, topic and advertiser demand.</p>
+<p class="caution"><strong>For your setup:</strong> YouTube’s Partner Program does not pay for “inauthentic” content: videos that look template-made with little variation, or mass-produced without the creator’s own insight (<a href="https://support.google.com/youtube/answer/1311392?hl=en">YouTube monetization policies</a>; clarified in July 2025 and again in July 2026, <a href="https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/">TechCrunch report</a>). A templated pipeline is exactly what that wording describes, so the payout argument only holds if each video brings real research, a point of view and visible variation. Checked 1 December 2026; read the current policy before you rely on revenue.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Write one sentence saying what your video tells viewers that a chart alone would not.<span class="hint">Your original angle</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>The demo’s angle: fewer births and longer lives are not a failure, they are “what happens when families choose their size and people live long enough to grow old” (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=621s">10:21</a>).</li>
+<li>Write your own equivalent: a claim, a surprise or a comparison that someone could disagree with.</li>
+<li>Keep it next to your five numbers. It is what makes the video yours rather than a template run.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Two videos made with your pipeline would differ in more than their numbers.<span class="hint">The variation test</span></summary><div class="body"><ol><li>Different argument, different shot mix and different scenes, not only new data in the same charts.</li><li>Your voice or script carries commentary, not only narration of figures.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Start from a question your audience asks, not from a dataset.<span class="hint">Finding the angle</span></summary><div class="body"><ol><li>The demo ends on a question to the viewer (“Would you want to live to 120?”) backed by a survey figure. A question like that gives the numbers a purpose.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=29s">0:29—what a 3D documentary is</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=55s">0:55—why long-form</a>.</p>
+
+<h2 id="kit">2. What you need</h2>
+<p class="lead"><strong>Claude, a capable computer, a voice, Blender with downloaded models, and sound effects.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Need</th><th>In the video</th><th>Cost and constraints (checked 1 December 2026)</th></tr></thead>
+<tbody>
+<tr><td>Claude</td><td>Desktop app recommended, terminal also fine; Pro, Max or Ultra plan depending on volume</td><td>Paid plan. The demo used about 1.15% of a weekly Ultra limit for three minutes of video, with the creator’s templates doing most of the work.</td></tr>
+<tr><td>Computer</td><td>Windows or Mac; on Windows a good NVIDIA graphics card speeds up rendering</td><td>Render time depends on the card, resolution and render engine</td></tr>
+<tr><td>Voiceover</td><td>Your own recording, <a href="https://elevenlabs.io/">ElevenLabs</a>, Google’s AI voices or any other tool. Audacity, ElevenLabs and Gemini text-to-speech pages appear on screen (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=131s">2:11</a>).</td><td>Your own voice is free and counts as personal commentary. Hosted voices are paid for commercial use.</td></tr>
+<tr><td>3D</td><td>Blender plus characters and props, “free on Sketchfab and other sites”</td><td>Blender is free. On <a href="https://sketchfab.com/">Sketchfab</a>, free downloads carry Creative Commons licences: most require credit, and NC versions forbid commercial use (<a href="https://help.sketchfab.com/en/articles/16152215-crediting-users-for-3d-model-downloads">Sketchfab crediting guide</a>). <a href="https://polyhaven.com/license">Poly Haven</a> assets are CC0.</td></tr>
+<tr><td>Sound effects</td><td>ElevenLabs or found online</td><td>ElevenLabs’ free plan has no commercial licence; paid plans do (<a href="https://elevenlabs.io/sound-effects-terms">sound effects terms</a>). Found sounds have their own licences.</td></tr>
+</tbody></table></div>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=102s">1:42—what you need</a>.</p>
+
+<h2 id="templates">3. Train each chart look in exact terms, then freeze it into a template</h2>
+<p class="lead"><strong>Claude skips small details unless you name them. Once a look is right, move it into a Python script so Claude only puts in the numbers.</strong></p>
+<figure>
+<img src="evidence/frame_00005405.jpg" alt="Grid of fourteen shots from the creator's documentaries: a fertility-rate bubble chart, a stacked area chart of babies born from 1950 to 2019, a world map of life expectancy, red and blue figure groups comparing Africa and Europe, an isometric crowd of tiny figures, and photoreal 3D rooms with white figures at a dinner table." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>0:05. The range of shot types: flat 2D charts (fertility bubbles, babies-born area chart), data shown with 3D figures (Africa vs Europe, a crowd where each figure stands for many people), and photoreal 3D rooms with plain white characters.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>The creator analysed every type of chart and page the reference channels use. Claude kept missing small things such as “the little wobble when a chart pops in” and motion blur, so each one had to be named with its exact term and requested again “until it’s perfect”. The finished looks were then rebuilt as Python scripts: “ready-made templates” that come out “pixel perfect every single time” and use few tokens, because “it just puts in the numbers”.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Build one chart type, then ask Claude to turn it into a script that reads its data from a file.<span class="hint">From iteration to template</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>Pick one chart from a channel you admire, for example a bar race or a stacked area chart. Write down what happens frame by frame: how bars enter, how labels appear, how the camera moves.</li>
+<li>Ask Claude Code to render it as frames or a short clip from sample data. Review it and name each gap precisely: “bars should overshoot by about 5% then settle (ease-out-back)”, “add motion blur on entry”, “stagger each bar by 3 frames”.</li>
+<li>When it looks right, ask Claude to rewrite it as a script with one input (a JSON or CSV of labels, values and the source line) and fixed styling: fonts, colours, timings.</li>
+<li>Keep the script and its sample data in a folder per chart type. From now on, a new video only needs a new data file.</li></ol>
+<p>The video does not say which library renders the charts. Any code-driven renderer that outputs frames works; Blender itself, matplotlib animations and browser-based tools such as Remotion are common choices. Pick the one Claude handles reliably on your machine.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> The same data renders identical frames twice, and new data changes only the numbers.<span class="hint">Is it really a template?</span></summary><div class="body"><ol><li>Run the script twice with the same file and compare a frame from each run; they should match.</li><li>Run it with different data; styling, timing and layout should stay the same.</li><li>The source line is printed on the chart. The creator’s charts cite their data, for example “UN DESA, Population Division (2024), World Population Prospects 2024, medium scenario” (frame at 0:23).</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Name the effect, not the feeling.<span class="hint">When Claude keeps missing it</span></summary><div class="body"><ol><li>“Make it feel more professional” gets nothing. “Overshoot then settle”, “motion blur”, “staggered entry”, “labels count up from zero” get specific changes.</li><li>Show a frame from the reference and say which single element differs, one at a time.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=145s">2:25—training on 2D charts</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=179s">2:59—re-engineered into Python templates</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=197s">3:17—cinematic framing and lighting</a>.</p>
+
+<h2 id="rules">4. Play to Claude’s strengths: hard rules for 3D</h2>
+<p class="lead"><strong>Claude is good at placing, layout and code, and poor at modelling and texturing. Rules keep it on the first list.</strong></p>
+<figure>
+<img src="evidence/frame_00318895.jpg" alt="Side-by-side comparison. Left: a blocky low-poly farmer with a pitchfork in front of a flat-coloured house with a red roof and simple cone trees. Right: a photoreal derelict wooden cabin with a broken shingle roof, tall grass, fog and a blue barrel." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>5:18. Left: what Claude makes when it models things itself (“anyone can tell it’s AI”). Right: a scene built from downloaded models and real textures in Blender.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>By default Claude builds this kind of visual in three.js, which is fast and good for web games but “not even close” to production quality, so use Blender. Even in Blender, self-made models look fake. The creator’s rules are: <strong>don’t make a 3D character yourself; use Poly Haven for textures; use a high-quality model you can download.</strong> Their scripts let Claude search the internet for the best model it can find, download it and use it automatically. Cinematic framing and lighting were trained separately, over hours of manual iteration.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Put the three rules in your project instructions, then run our tested texture script.<span class="hint">Rules file and a working download</span></summary><div class="body"><p class="origin">Rules from the source; wording and script are ours</p><ol>
+<li>Add the rules to your project’s <code>CLAUDE.md</code> (or a skill): never model characters or hero props from primitives; texture surfaces from Poly Haven; import downloaded high-quality models; record every asset’s source and licence in <code>assets.csv</code>.</li>
+<li>Run the <a href="starter/polyhaven_texture.py">starter script</a>. It asks the Poly Haven API for a texture’s files, downloads the 1K colour, normal and roughness maps and wires them into a Blender material:</li></ol>
+<pre>blender -b -P polyhaven_texture.py -- red_brick_03 out/brick.png</pre>
+<p>Swap <code>red_brick_03</code> for any texture name from <a href="https://polyhaven.com/textures">polyhaven.com/textures</a>.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> No character in the shot was built by Claude, and every asset has a licence on record.<span class="hint">Review a still</span></summary><div class="body"><ol><li>Render a still and look for boxy primitives standing in for people, furniture or vehicles.</li><li>Surfaces show real texture detail (brick, wood grain, wear), not flat colour.</li><li><code>assets.csv</code> lists the source page, author and licence for each model. Sketchfab’s CC BY models need credit in your video description; CC BY-NC models cannot go in a monetized video.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Swap the asset before tweaking the lighting.<span class="hint">When it still looks like AI</span></summary><div class="body"><ol><li>A low-quality model can’t be lit into realism. Replace it with a better download first.</li><li>Notice the creator’s style: characters are plain white or single-colour figures in realistic rooms (frames at 0:05 and 0:23). One flat colour per group hides missing detail and doubles as a data colour.</li><li>If the Poly Haven request fails, open the texture’s page on polyhaven.com and download the maps by hand.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=268s">4:28—three.js versus Blender</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=285s">4:45—strengths and weaknesses</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=316s">5:16—Poly Haven and downloaded models</a>.</p>
+<details><summary>Model sources: licences and automated downloads</summary>
+<ul>
+<li><strong>Poly Haven:</strong> textures, HDRIs and models, all CC0 (<a href="https://polyhaven.com/license">licence</a>). It has a public API (<a href="https://github.com/Poly-Haven/Public-API">GitHub</a>); Poly Haven’s own pages disagree on whether commercial use of the API itself needs a licence, so read the current API terms before you automate it inside a paid product. The assets themselves are free for any use.</li>
+<li><strong>Sketchfab:</strong> many models, under mixed licences. Downloading through its API needs a signed-in account, and apps must show the model’s licence, author and link (<a href="https://sketchfab.com/developers/download-api/guidelines">Download API guidelines</a>).</li>
+<li><strong>Your own character:</strong> the creator mentions turning yourself into a 3D character with Tripo, an image-to-3D service (<a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=676s">11:16</a>). Not checked here.</li>
+</ul>
+<p>Checked 1 December 2026.</p>
+</details>
+
+<h2 id="sound">5. Sound effects: map them to events, then edit by hand</h2>
+<p class="lead"><strong>Every on-screen event gets a matching sound on its own track, and a person listens through and fixes every one.</strong></p>
+<figure>
+<img src="evidence/frame_00027025.jpg" alt="Video editor timeline of a 2 minute 45 second documentary: a green voice track and a purple music track across the full length, an orange row of short clips labelled data, clock, pop, ticks, marks and picks, a blue row of ticks clips, pink ambience clips, and the video thumbnails underneath." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>0:27. The demo’s timeline: voice and music run underneath; short effects named by event type (data, pop, ticks, marks, picks, clock) sit on separate rows, with ambience on its own track.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>The creator can’t describe what is wrong with a sound the way they can with a picture, and Google’s AI “can listen to audio, but it can’t do that much”. So they exported the visuals into CapCut, had Claude add ElevenLabs sound effects and rebuild them, then edited every sound by hand. “It was painful and it took forever.” The result became part of the reusable kit.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Make a small library of five effects, one per event type, and place them against one chart.<span class="hint">Event types and placement</span></summary><div class="body"><p class="origin">Event names from the source frame; the rest is ours</p><ol>
+<li>List your chart events: a chart appears (<em>pop</em>), a number counts up (<em>ticks</em>), a data point lands (<em>data</em>), a marker or label appears (<em>marks</em>), a scene changes (<em>whoosh</em>), and room tone (<em>ambience</em>).</li>
+<li>Generate or find one short sound per event. Keep the files and their licence notes together.</li>
+<li>Have your chart template write out the frame number of each event. Ask Claude to turn that list into timeline placements for your editor, or to mix them directly with ffmpeg.</li>
+<li>Listen with the picture and adjust volume and timing by hand.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Effects land on the frame where the event happens and sit under the voice.<span class="hint">Listen-through</span></summary><div class="body"><ol><li>Watch with sound at normal volume: no effect masks a word of narration.</li><li>Repeated events (many points landing) don’t become a wall of identical clicks; vary or thin them out.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Cut effects before adding more.<span class="hint">When it sounds busy</span></summary><div class="body"><ol><li>Keep effects for events the viewer should notice; let the music carry the rest.</li><li>Lower all effects together first, then raise the few that matter.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=219s">3:39—sound effects</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=245s">4:05—what building the scripts takes</a>.</p>
+
+<h2 id="thumbnail">6. The thumbnail: match a proven layout</h2>
+<p class="lead"><strong>The creator treats the thumbnail as most of the result and builds it in 3D from a reference, rather than generating an image.</strong></p>
+<p><span class="label l-source">Source</span>“I’d say 70% of your video is your thumbnail.” Images from general image generators are easy to spot, the creator says. Their thumbnail skill takes one reference: a professionally made thumbnail of a red hooded figure beside an ATM spilling cash, with red and white text tags reading HACKER and ATM. The instruction was only “I want this exact thumbnail”, and the result was a close 3D match, “not the exact same thumbnail, but it’s close”. The method is not shown.</p>
+<p class="caution"><strong>For your setup:</strong> copying another channel’s thumbnail closely can infringe their copyright and confuse viewers. Use a reference for its <em>layout</em> (one bold subject, one object, two short labels, a plain lit background) and make the content your own. This caution is ours.</p>
+<details class="reading-block"><summary><strong>Try:</strong> Describe the layout of a thumbnail you admire, then build your own version as a Blender still.<span class="hint">Layout, not copy</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
+<li>Write the layout as a list: subject and pose, the object it relates to, camera angle, background, number of words and their colours.</li>
+<li>Ask Claude to stage your own subject and object in Blender with those rules and the same asset rules as section 4, and render a 1280×720 still.</li>
+<li>Add the text labels last, in an image editor or as a template, so they stay sharp.</li></ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> At phone size the subject, object and labels read in under a second.<span class="hint">The squint test</span></summary><div class="body"><ol><li>Shrink to about 320 pixels wide. You can still name the story in three words.</li><li>No more than two short labels.</li></ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Remove things until one idea is left.<span class="hint">Busy thumbnails</span></summary><div class="body"><ol><li>The reference uses a grey background, one red figure and one prop. Strip yours back to the same count.</li></ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=341s">5:41—why the thumbnail matters</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=366s">6:06—reference in, close match out</a>.</p>
+
+<h2 id="one-shot">7. What a finished run produces</h2>
+<p class="lead"><strong>With the full kit, one topic becomes a sourced script, a typed shot list and rendered shots without further prompting.</strong></p>
+<figure>
+<img src="evidence/frame_00463028.jpg" alt="Render progress board titled rendering 18 shots. Each tile has a green tick, a number and a type: 01 REAL crowd footage, 02 3D grid of figures labelled 8.2 billion people, 03 3D dinner table, 04 REAL white cots, 05 2D area chart of babies born per year by region, 08 2D median age by country, 09 2D ranked list of median ages, 10 3D plus data Japan comparison, 11 3D desk scene, then real footage of older people at a party and more charts." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>7:43. The demo’s 18 shots, each typed <strong>REAL</strong> (stock footage), <strong>2D</strong> (chart template), <strong>3D</strong> (Blender scene) or <strong>3D + DATA</strong> (scene with an overlay). The video never mentions the real footage, but the board shows that the mix includes it.</figcaption>
+</figure>
+<p><span class="label l-source">Source</span>The demo, on ageing populations, runs almost three minutes, cites UN population data on screen and took about 1.15% of a weekly Ultra limit and about 2.5 hours to make and render. Setup of the paid kit is “tell Claude, walk me through the setup”. The kit is delivered as a connector so you can add your own direction: colour theme, logo, style and your own main character. A member’s 4 million views in 48 hours is the creator’s claim and is not checked here.</p>
+<figure>
+<img src="evidence/frame_00023422.jpg" alt="Still from the demo: a playground with blue child figures on swings and a slide, beside red adult figures on park benches next to the words Aged 65+, under the headline Late 2070s: people aged 65+ outnumber children under 18. A source line at the bottom cites UN DESA World Population Prospects 2024, medium scenario." width="1920" height="1080" loading="lazy">
+<figcaption><span class="label l-source">Source frame</span>0:23. A 3D + DATA shot: the figure colours carry the comparison, the headline states the claim and the source line cites UN DESA, World Population Prospects 2024.</figcaption>
+</figure>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=435s">7:15—the skill</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=465s">7:45—the one-shot documentary</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=640s">10:40—cost and time</a>, <a href="https://www.youtube.com/watch?v=oiVnIoRoDV0&amp;t=660s">11:00—customising</a>.</p>
+
+<h2 id="your-setup">For your setup: buy the kit or build your own</h2>
+<p><strong>Recommended starting point: build one chart template and one Blender scene yourself with Claude Code before buying anything.</strong> Two small pieces show you whether the scripted approach suits you and what your hardware can render, and they are reusable whichever route you choose. Blender and Poly Haven are free; Claude Code needs a paid Claude plan.</p>
+<p><span class="label l-tested">Tested</span>On this machine (Linux, Blender 4.5.9 LTS, Eevee), the starter script downloaded the 1K maps for <code>red_brick_03</code> from the Poly Haven API and rendered a 960×540 textured still in about 2 seconds (below). This tests one texture download and render, not a full scene, a chart template or a documentary.</p>
+<figure>
+<img src="starter/evidence/brick.jpg" alt="Rendered plane covered in red brick texture with grey mortar, seen at an angle under sunlight against a black background." width="960" height="540" loading="lazy">
+<figcaption><span class="label l-tested">Tested</span>Output of <code>starter/polyhaven_texture.py</code>, 1 December 2026. Our example, not source evidence.</figcaption>
+</figure>
+<p><strong>Cost and effort:</strong> building your own templates is the slow part; the creator describes hours of manual iteration per look. Rendering time depends on your graphics card. Hosted voices and sound effects need a paid plan for commercial use.</p>
+<details><summary>Alternative starting points</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Route</th><th>Fit</th><th>Setup and upkeep</th><th>Cost and constraints</th><th>Choose when</th></tr></thead>
+<tbody>
+<tr><td>Build your own with Claude Code and Blender scripts (recommended start)</td><td>Your own house style, full control</td><td>Many review rounds per chart type and scene type</td><td>Claude plan; free Blender and Poly Haven; your time</td><td>You want to own the pipeline or a look unlike the creator’s</td></tr>
+<tr><td>The creator’s Skool course</td><td>The exact look in the video, with templates and the thumbnail skill</td><td>“Walk me through the setup”, per the creator</td><td>Membership price and licence terms not checked here; read them before publishing monetized videos</td><td>You want the demonstrated result quickly and accept a shared look</td></tr>
+<tr><td>Claude controlling a live Blender scene through MCP (<a href="https://github.com/ahujasid/blender-mcp">MCP for Blender</a>)</td><td>Exploring a scene interactively</td><td>Blender add-on plus an MCP server</td><td>Free, GPL-3.0. Its socket server has no authentication; keep it on localhost.</td><td>You are still finding the look and will save it as a script later</td></tr>
+<tr><td>Your own voice instead of hosted text-to-speech</td><td>Narration with your personality</td><td>A microphone and Audacity</td><td>Free; also supports the “original commentary” the YouTube policy asks for</td><td>You plan to monetize and want the strongest claim to original content</td></tr>
+</tbody></table></div>
+<p>Checked 1 December 2026. Only the Poly Haven texture script was run here.</p>
+</details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>When you need…</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>The three 3D rules</td><td>Don’t model characters yourself; Poly Haven for textures; download high-quality models (<a href="#rules">section 4</a>)</td></tr>
+<tr><td>Shot types</td><td>REAL footage · 2D chart · 3D scene · 3D + DATA overlay</td></tr>
+<tr><td>Words for chart details</td><td>Overshoot then settle (pop-in wobble), motion blur, staggered entry, count-up labels</td></tr>
+<tr><td>Sound-effect events</td><td>pop, ticks, data, marks, whoosh, ambience; voice and music underneath</td></tr>
+<tr><td>Is it a template?</td><td>Same data gives identical frames; new data changes only the numbers</td></tr>
+<tr><td>Licences</td><td>Poly Haven CC0; Sketchfab CC BY needs credit, CC BY-NC not for monetized videos; ElevenLabs free plan is non-commercial</td></tr>
+<tr><td>Monetization risk</td><td>YouTube doesn’t pay for template-made, mass-produced videos without original insight</td></tr>
+<tr><td>Apply a Poly Haven texture</td><td><code>blender -b -P polyhaven_texture.py -- &lt;texture_name&gt; out/still.png</code></td></tr>
+</tbody></table></div>
+
+<h2 id="worked-example">Optional: the texture starter</h2>
+<p><span class="label l-ours">Our example</span><a href="starter/polyhaven_texture.py">starter/polyhaven_texture.py</a> is a single Blender script for section 4: it fetches a Poly Haven texture set and renders it on a plane. It is a building block, not a scene or a documentary. <strong>You need:</strong> Blender 4.2 or later and an internet connection. <strong>Next action:</strong> run it with a texture you might use, then ask Claude Code to apply the same function to the walls of a downloaded building model.</p>
+<p>For the wider loop of scripting Blender from Claude Code (stills, contact sheets, overnight renders), see <a href="../claude-blender-cartoons/guide.html#your-setup">our cartoon-shorts guide</a>.</p>
+
+<details><summary>Sources and execution details</summary>
+<ul>
+<li><strong>Source:</strong> the transcript comes from source-supplied captions recovered by the Video Buddy CLI (not a separate listening pass). Five frames (0:05, 0:23, 0:27, 5:18, 7:43) were captured by the CLI and inspected visually; hashes are in <code>provenance.json</code>. The thumbnail frames were inspected but not kept, because they reproduce another channel’s thumbnail.</li>
+<li><strong>Not in the video:</strong> prompts, code, the chart-rendering library, the thumbnail method, the model-download scripts and where the real footage comes from.</li>
+<li><strong>Researched (1 December 2026):</strong> YouTube monetization policy page and TechCrunch’s July 2026 report; Poly Haven licence, API repository and API pages; Sketchfab crediting guide and Download API guidelines; ElevenLabs sound-effects terms and plan notes; MCP for Blender repository.</li>
+<li><strong>Tested:</strong> on Linux with Blender 4.5.9 LTS, the starter script’s API request, download of three 1K maps and a 960×540 Eevee render. Nobody has used this guide to make a documentary yet.</li>
+</ul>
+</details>
+</main>
+</body>
+</html>

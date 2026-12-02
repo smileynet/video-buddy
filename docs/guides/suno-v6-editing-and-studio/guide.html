@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editing &amp; Suno Studio 2.0 Production · Suno v6 Guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+kbd{display:inline-block;padding:2px 7px;border-radius:5px;background:#193252;border:1px solid #4d78ad;color:#edf5ff;font:600 .85em ui-monospace,SFMono-Regular,Menlo,monospace}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.03rem;color:#edf5ff;margin:.4em 0 .9em}
+.img-link{display:block}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Suno v6 Practical Guide Suite</p>
+<ul class="suite-nav" aria-label="Suno v6 guide suite">
+  <li><a href="../suno-v6-guide-hub/guide.html">Start · Mastery Map</a></li>
+  <li><a href="../suno-v6-prompting/guide.html">1 · Prompting &amp; Lyrics</a></li>
+  <li><a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a></li>
+  <li><a href="../suno-v6-editing-and-studio/guide.html" aria-current="page">3 · Editing &amp; Studio 2.0</a></li>
+  <li><a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals &amp; Duets</a></li>
+  <li><a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI</a></li>
+  <li><a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#simple-fixes">1 · Simple Mode fixes</a>
+  <a href="#section-editor">2 · Section Editor</a>
+  <a href="#studio-daw">3 · Studio 2.0 DAW</a>
+  <a href="#custom-plugins">4 · Custom plugins &amp; cleanup</a>
+  <a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Editing &amp; Suno Studio 2.0 Production</h1>
+<p class="lead">Fix one bad lyric or slow intro right in Simple Mode, rearrange full sections in Editor, and finish tracks inside Studio 2.0 with MIDI, dry stems, sidechain FX, and custom AI plugins.</p>
+<div class="pills">
+  <span class="pill p-v6">Simple Mode Chat (Free/Pro)</span>
+  <span class="pill p-pro">Section Editor (Pro)</span>
+  <span class="pill p-premier">Suno Studio 2.0 (Premier)</span>
+</div>
+
+<section class="box overview" aria-labelledby="overview-title">
+  <h2 id="overview-title">Pick the lightest editor that solves your problem</h2>
+  <p>You don’t need a full multi-track mixer just to rewrite one line. Suno gives you three clear editing levels—start at the top of the ladder and only step into Studio 2.0 when you want instrument-level control.</p>
+  <ul class="map">
+    <li><strong>1 · Simple Chat</strong>Fix one lyric line or trim a slow intro by typing what you want.</li>
+    <li><strong>2 · Section Editor</strong>Swap whole Verse/Chorus blocks, reorder sections, or nudge BPM.</li>
+    <li><strong>3 · Studio 2.0 DAW</strong>Edit MIDI, record live takes, split clean stems, and sidechain FX.</li>
+    <li><strong>4 · Custom Plugins</strong>Build your own effects in Studio Chat and clean single stems.</li>
+  </ul>
+  <p class="start"><strong>Start here:</strong> ask yourself whether you are fixing a <em>line</em> (Simple Mode), a <em>song structure</em> (Section Editor), or an <em>individual instrument</em> (Studio 2.0).</p>
+</section>
+
+<h2 id="simple-fixes">1 · Quick fixes without leaving Simple Mode</h2>
+<p class="takeaway"><strong>In Suno v6, Simple Mode doubles as a conversational remix editor: drag a track onto <code>drop here to remix</code> to swap a lyric line or trim a slow intro without touching a timeline.</strong></p>
+<p>When a song is 95% right except for one clunky chorus line, quoting the old text and new text in Simple Mode keeps the original vocal delivery remarkably close. You can also trim an overly long opening with a plain timestamp instruction such as <code>"Shorten the intro of this so that the song starts at the 20 second mark."</code></p>
+<p>You can even tap <code>+ → Audio</code> to record a quick hummed melody and ask Simple Mode to weave it in as a violin at <code>00:00</code>. Just treat conversational audio inserts as sketches—if an added instrument stops abruptly, step down to Editor or Studio for a seamless splice.</p>
+
+<figure>
+  <svg viewBox="0 0 880 265" role="img" aria-label="The 3-Level Edit Ladder: Level 1 Simple Mode Chat (Free/Pro), Level 2 Section Editor (Pro), and Level 3 Suno Studio 2.0 (Premier).">
+    <rect x="0" y="0" width="880" height="265" rx="12" fill="#0d1b2e"/>
+    <text x="24" y="34" fill="#edf5ff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">The 3-Level Edit Ladder: Match the Tool to the Fix</text>
+
+    <!-- Level 1 -->
+    <rect x="24" y="54" width="832" height="58" rx="9" fill="#132b47" stroke="#4d87c9" stroke-width="1.5"/>
+    <rect x="36" y="66" width="118" height="34" rx="6" fill="#173d66"/>
+    <text x="95" y="88" text-anchor="middle" fill="#dceeff" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Level 1 · Free / Pro</text>
+    <text x="174" y="80" fill="#edf5ff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Simple Mode Chat (drop here to remix)</text>
+    <text x="174" y="100" fill="#b8cee6" font-size="12.5" font-family="system-ui,sans-serif">Swap 1 lyric line while keeping delivery, or trim a slow intro to an exact second mark.</text>
+
+    <!-- Level 2 -->
+    <rect x="24" y="124" width="832" height="58" rx="9" fill="#112e2d" stroke="#449c85" stroke-width="1.5"/>
+    <rect x="36" y="136" width="118" height="34" rx="6" fill="#174a3f"/>
+    <text x="95" y="158" text-anchor="middle" fill="#cbf5e6" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Level 2 · Pro</text>
+    <text x="174" y="150" fill="#edf5ff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Section Editor (Open in Editor)</text>
+    <text x="174" y="170" fill="#b8cee6" font-size="12.5" font-family="system-ui,sans-serif">Preserves Verse/Chorus blocks, runs Replace Lyrics (2 alternates), reorders/duplicates (Ctrl+D), tweaks BPM.</text>
+
+    <!-- Level 3 -->
+    <rect x="24" y="194" width="832" height="58" rx="9" fill="#231d38" stroke="#8b6bc4" stroke-width="1.5"/>
+    <rect x="36" y="206" width="118" height="34" rx="6" fill="#34264f"/>
+    <text x="95" y="228" text-anchor="middle" fill="#eadcff" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Level 3 · Premier</text>
+    <text x="174" y="220" fill="#edf5ff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Suno Studio 2.0 (Multitrack DAW)</text>
+    <text x="174" y="240" fill="#b8cee6" font-size="12.5" font-family="system-ui,sans-serif">Piano Roll MIDI, live recording + latency calibration, dry stems, sidechain FX, and custom AI plugins.</text>
+  </svg>
+  <figcaption><strong>Start at Level 1 and step down only as needed.</strong> Most lyric typos and long intros take one sentence in Simple Mode; structural rearranging belongs in Section Editor; multitrack mixing belongs in Studio 2.0.</figcaption>
+</figure>
+
+<div class="prompt-grid" aria-label="Worked Simple Mode edit prompts">
+  <article class="prompt-card">
+    <div class="prompt-head">
+      <strong>1 · Simple Mode Lyric Swap</strong>
+      <div class="prompt-meta">
+        <span>Simple Mode</span>
+        <span>drop here to remix</span>
+        <span>Free / Pro</span>
+      </div>
+    </div>
+    <pre>Change the chorus lines, "I've been angry all my life, I just never had a name for it", to, "I've been chasing every spark, I just never knew the price of it"</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Quoting exact old and new lines with matching syllable count preserves the singer’s melody and vocal pocket.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+
+  <article class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>2 · Simple Mode Timestamped Intro Trim</strong>
+      <div class="prompt-meta">
+        <span>Simple Mode</span>
+        <span>drop here to remix</span>
+        <span>Free / Pro</span>
+      </div>
+    </div>
+    <pre>Shorten the intro of this so that the song starts at the 20 second mark.</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Cuts a sluggish opening straight to the hook by giving Simple Mode an exact second mark.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block"><summary><strong>Try:</strong> swap one chorus line or cut a slow intro in Simple Mode<span class="hint">Fastest edit loop in v6 when you like everything else in the song</span></summary><div class="body">
+<ol>
+  <li>Switch Create to <strong>Simple</strong> and drag your track from the workspace onto the <strong><code>drop here to remix</code></strong> prompt box.</li>
+  <li>For a lyric fix, type: <code>Change the chorus lines, "old line here", to, "new line here"</code>.</li>
+  <li>For a slow start, type: <code>Shorten the intro of this so that the song starts at the 20 second mark.</code></li>
+</ol></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> the new lyric lands on the same melody and pocket without altering later verses<span class="hint">Listen across the edit boundary to be sure the phrasing flows naturally</span></summary><div class="body">
+<p>If your replacement phrase has roughly the same syllable count as the original line, the vocalist’s cadence usually locks right in.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Simple Mode rewrites too much of the song or cuts an inserted melody abruptly → move to Section Editor<span class="hint">Isolate the edit to a single Verse or Chorus block instead of the full mix</span></summary><div class="body">
+<p>Open the track’s <code>...</code> menu and choose <code>Edit → Open in Editor</code> so changes are confined to the section you click.</p></div></details>
+
+<h2 id="section-editor">2 · Section edits in Editor</h2>
+<p class="takeaway"><strong>Always open a track in <code>Open in Editor</code> (Pro plan) before jumping into Studio if you want Suno to keep your Verse, Pre-Chorus, and Chorus section labels intact.</strong></p>
+<p>When you open a song via <code>... → Remix/Edit → Open in Editor</code>, Suno displays labeled structural blocks along the timeline—a step that does not automatically populate if you launch straight into Studio. Click any section block (such as <code>Verse 2</code>) and run <strong><code>Replace Lyrics</code></strong> to audition two alternate takes of just that section without re-rolling the rest of the track.</p>
+<p>Editor also handles big structural rearrangements cleanly: drag a <code>Chorus</code> earlier above <code>Verse 1</code> for an immediate hook, select the ending <code>Chorus</code> and press <kbd>Ctrl</kbd>+<kbd>D</kbd> to duplicate it for a longer outro, or nudge the song’s tempo down or up (for example, <code>-5</code> BPM) to tighten the groove.</p>
+
+<details class="reading-block"><summary><strong>Try:</strong> replace one verse and duplicate your final chorus in Editor<span class="hint">Pro plan workflow for structural fixes without multitrack complexity</span></summary><div class="body">
+<ol>
+  <li>Click <strong><code>... → Remix/Edit → Open in Editor</code></strong> on a finished song so the section blocks appear.</li>
+  <li>Click a section like <code>Verse 2</code>, pick <strong><code>Replace Lyrics</code></strong>, type your revised lines, and audition both generated alternates.</li>
+  <li>Select the final <code>Chorus</code> block and press <strong><kbd>Ctrl</kbd>+<kbd>D</kbd></strong> to extend the ending, or drag a section earlier in the timeline.</li>
+</ol></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> the patched section matches the vocal tone and energy of the bars right before and after it<span class="hint">Listen 4 seconds before and 4 seconds after the seam</span></summary><div class="body">
+<p>When you click through from Editor into Studio (<code>Edit in Studio</code>), you can also inspect individual clips on the right and click <code>Copy to main path</code> after auditioning alternates.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> you hear a slight timbre shift at a section seam or want to replace only the drums or guitar → open the song in Studio 2.0<span class="hint">Single-instrument fixes need separated tracks rather than full-mix section swaps</span></summary><div class="body">
+<p>Use Studio 2.0’s <code>Advanced Split</code> to pull out just the offending instrument or vocal track while leaving the rest of the arrangement untouched.</p></div></details>
+
+<h2 id="studio-daw">3 · Studio 2.0 DAW: MIDI, live recording &amp; clean stems</h2>
+<p class="takeaway"><strong>Studio 2.0 (Premier plan) pairs a multitrack timeline with AI generation: write exact parts in the Piano Roll or record live with Latency Calibration, then extract dry stems and shape them with sidechain FX.</strong></p>
+<p>Inside Suno Studio 2.0—Suno’s multitrack <strong>DAW</strong> (digital audio workstation, where separate vocal and instrument tracks play together on a timeline)—press <kbd>Enter</kbd> to open <strong>Studio Chat</strong> and <kbd>1</kbd> to dock it on the left. You can tell Chat to clean up track names, generate an 8-bar drum loop or 70s electric bassline, or select any note clip in the <strong>Piano Roll</strong> (<kbd>Shift</kbd>+<kbd>Tab</kbd>, playable via laptop <strong>Musical Typing</strong> or a MIDI controller) and prompt <code>"turn this into a rhythm electric guitar part"</code>.</p>
+<p>For live vocals or guitar, run <strong>Latency Calibration</strong> (an automatic click test that measures and corrects audio delay so your performance lands right on the beat) and turn on the <strong>1-bar count-in</strong> before recording—then ask Studio Chat to cover your take in-place into a new lead vocal. When working with generated songs, run <code>Get Stems → Advanced Split</code> to pull out <strong>stems</strong> (isolated single-instrument tracks such as just the lead vocal or drums) with <code>Match project tempo</code> on, then right-click the stem and choose <strong><code>Remove Effects</code></strong> to recover a <strong>dry signal</strong> (raw audio stripped of baked-in room reverb and delay). Press <kbd>2</kbd> for <strong>Device View</strong> to stack effects and enable <strong>sidechain compression</strong> (automatically ducking one track’s volume, such as synths, every time the drums hit so the beat punches through), and press <kbd>3</kbd> for <strong>EQ automation</strong> sweeps.</p>
+
+<figure>
+  <svg viewBox="0 0 880 180" role="img" aria-label="Clean Stem Signal Chain: Advanced Split to Remove Effects (dry signal) to Device View [2] FX to Sidechain Compressor to EQ Automation [3] to Custom Plugins on Stems.">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6bd2b4"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="880" height="180" rx="12" fill="#0d1b2e"/>
+    <text x="22" y="32" fill="#edf5ff" font-size="15.5" font-weight="700" font-family="system-ui,sans-serif">Clean Stem Signal Chain in Studio 2.0</text>
+    <text x="22" y="50" fill="#9fc0e6" font-size="12" font-family="system-ui,sans-serif">Strip baked-in room reverb before stacking your own compression, EQ, or custom AI cleanup.</text>
+
+    <!-- 6 chain boxes -->
+    <rect x="20" y="72" width="124" height="78" rx="8" fill="#132b47" stroke="#4d87c9"/>
+    <text x="82" y="98" text-anchor="middle" fill="#87bdff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">1. Advanced Split</text>
+    <text x="82" y="117" text-anchor="middle" fill="#cfe2fb" font-size="11" font-family="system-ui,sans-serif">Isolate target</text>
+    <text x="82" y="132" text-anchor="middle" fill="#cfe2fb" font-size="11" font-family="system-ui,sans-serif">stem &amp; Insert</text>
+
+    <path d="M144 111 L161 111" stroke="#6bd2b4" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="164" y="72" width="124" height="78" rx="8" fill="#112e2d" stroke="#449c85"/>
+    <text x="226" y="98" text-anchor="middle" fill="#96e4ca" font-size="12" font-weight="700" font-family="system-ui,sans-serif">2. Remove Effects</text>
+    <text x="226" y="117" text-anchor="middle" fill="#cbf5e6" font-size="11" font-family="system-ui,sans-serif">Strip baked reverb</text>
+    <text x="226" y="132" text-anchor="middle" fill="#cbf5e6" font-size="11" font-family="system-ui,sans-serif">→ dry signal</text>
+
+    <path d="M288 111 L305 111" stroke="#6bd2b4" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="308" y="72" width="124" height="78" rx="8" fill="#132b47" stroke="#4d87c9"/>
+    <text x="370" y="98" text-anchor="middle" fill="#87bdff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">3. Device View [2]</text>
+    <text x="370" y="117" text-anchor="middle" fill="#cfe2fb" font-size="11" font-family="system-ui,sans-serif">Reverb, Delay,</text>
+    <text x="370" y="132" text-anchor="middle" fill="#cfe2fb" font-size="11" font-family="system-ui,sans-serif">Distortion FX</text>
+
+    <path d="M432 111 L449 111" stroke="#6bd2b4" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="452" y="72" width="124" height="78" rx="8" fill="#231d38" stroke="#8b6bc4"/>
+    <text x="514" y="98" text-anchor="middle" fill="#eadcff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">4. Sidechain</text>
+    <text x="514" y="117" text-anchor="middle" fill="#d8c3f5" font-size="11" font-family="system-ui,sans-serif">Compressor keyed</text>
+    <text x="514" y="132" text-anchor="middle" fill="#d8c3f5" font-size="11" font-family="system-ui,sans-serif">to Drums track</text>
+
+    <path d="M576 111 L593 111" stroke="#6bd2b4" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="596" y="72" width="124" height="78" rx="8" fill="#132b47" stroke="#4d87c9"/>
+    <text x="658" y="98" text-anchor="middle" fill="#87bdff" font-size="12" font-weight="700" font-family="system-ui,sans-serif">5. Automation [3]</text>
+    <text x="658" y="117" text-anchor="middle" fill="#cfe2fb" font-size="11" font-family="system-ui,sans-serif">Draw EQ sweeps</text>
+    <text x="658" y="132" text-anchor="middle" fill="#cfe2fb" font-size="11" font-family="system-ui,sans-serif">&amp; take lanes</text>
+
+    <path d="M720 111 L737 111" stroke="#6bd2b4" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="740" y="72" width="120" height="78" rx="8" fill="#30281c" stroke="#b38840"/>
+    <text x="800" y="98" text-anchor="middle" fill="#f2d699" font-size="12" font-weight="700" font-family="system-ui,sans-serif">6. My Plugins</text>
+    <text x="800" y="117" text-anchor="middle" fill="#ffe6b5" font-size="11" font-family="system-ui,sans-serif">Custom FX &amp; cleanup</text>
+    <text x="800" y="132" text-anchor="middle" fill="#ffe6b5" font-size="11" font-family="system-ui,sans-serif">on single stems</text>
+  </svg>
+  <figcaption><strong>Order matters in Studio 2.0.</strong> Running <code>Remove Effects</code> right after <code>Advanced Split</code> stops your new delay, compression, and EQ from fighting baked-in room reverb.</figcaption>
+</figure>
+
+<h3>Studio Keyboard Shortcut Strip</h3>
+<div class="cards" aria-label="Studio 2.0 keyboard shortcuts">
+  <div class="card"><h3><kbd>Enter</kbd> / <kbd>Esc</kbd></h3><p>Open or close <strong>Studio Chat</strong> right over your selected clip or track.</p></div>
+  <div class="card"><h3><kbd>1</kbd></h3><p>Dock <strong>Studio Chat</strong> on the left to keep your full prompt history visible.</p></div>
+  <div class="card"><h3><kbd>2</kbd></h3><p>Toggle <strong>Device View</strong> at the bottom to edit your track’s FX signal chain.</p></div>
+  <div class="card"><h3><kbd>3</kbd></h3><p>Open <strong>Automation &amp; Take Lanes</strong> for EQ sweeps and parameter curves.</p></div>
+  <div class="card"><h3><kbd>4</kbd></h3><p>Toggle the right-hand <strong>Library</strong> panel to drag in songs or samples.</p></div>
+  <div class="card"><h3><kbd>Shift</kbd>+<kbd>Tab</kbd></h3><p>Open the <strong>Piano Roll</strong> to draw or fix individual MIDI notes and chords.</p></div>
+</div>
+
+<figure>
+  <a class="img-link" href="evidence/studio-timeline-chat.jpg"><img src="evidence/studio-timeline-chat.jpg" alt="Suno Studio 2.0 multitrack timeline showing MIDI, Electric guitar, Vocals, Bass, Drums, and Chords tracks with Studio Chat open at the bottom targeting Audio Track." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Multitrack timeline plus project-aware Studio Chat.</strong> Because Chat sees the selected clip (<code>Audio Track</code>), you can ask for an 8-bar drum loop or track rename in plain English. <a href="evidence/studio-timeline-chat.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<div class="prompt-grid" aria-label="Worked Studio Chat arrangement and clip prompts">
+  <article class="prompt-card violet">
+    <div class="prompt-head">
+      <strong>3 · Studio Chat Arrangement &amp; Track Cleanup</strong>
+      <div class="prompt-meta">
+        <span>Studio 2.0</span>
+        <span>Premier</span>
+        <span>Studio Chat [Enter]</span>
+      </div>
+    </div>
+    <pre>Rename all my tracks to something that makes more sense.
+
+Add a bassline here. Should be 70s inspired and electric bass.</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">First clean up generic track names project-wide, then select an empty bar range to generate a fitting 70s bassline.</p>
+      <button type="button" class="copy-btn">Copy prompts</button>
+    </div>
+  </article>
+
+  <article class="prompt-card">
+    <div class="prompt-head">
+      <strong>4 · Studio Chat MIDI-to-Audio &amp; Vocal Cover</strong>
+      <div class="prompt-meta">
+        <span>Studio 2.0</span>
+        <span>Premier</span>
+        <span>Selected Clip</span>
+      </div>
+    </div>
+    <pre>Turn this into a rhythm electric guitar part
+
+Keep the lyrics the same, cover this into a new lead vocal performance</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Use the first on a Piano Roll MIDI chord clip, or the second on a recorded vocal take to re-voice it in-place.</p>
+      <button type="button" class="copy-btn">Copy prompts</button>
+    </div>
+  </article>
+</div>
+
+<figure>
+  <a class="img-link" href="evidence/advanced-split-modal.jpg"><img src="evidence/advanced-split-modal.jpg" alt="Extract Stems and MIDI modal in Studio 2.0 showing Auto split, Split from mix, and Advanced split New selected with Match project tempo toggled on and Lead Vocal queued for Insert." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Targeting one instrument with Advanced Split.</strong> Pick <code>Advanced split</code>, search for a specific stem such as <code>Lead Vocal</code> with <code>Match project tempo</code> on, and click <code>Insert</code> to place it on the timeline. <a href="evidence/advanced-split-modal.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<figure>
+  <a class="img-link" href="evidence/studio-fx-sidechain.jpg"><img src="evidence/studio-fx-sidechain.jpg" alt="Studio 2.0 Device View showing Wavetable synth plus Reverb, Delay, Distortion, Compressor with Sidechain set to Drums Post-fader, and EQ along the bottom chain." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Device View (<code>2</code>) signal chain with sidechain compression.</strong> Here a Wavetable synth flows through <code>Reverb → Delay → Distortion → Compressor</code> (sidechained to <code>Drums</code>) → <code>EQ</code>. <a href="evidence/studio-fx-sidechain.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<details class="reading-block"><summary><strong>Try:</strong> extract one dry stem and sidechain a synth to your drums<span class="hint">Cleanest way to clear mud between drums, chords, and vocals</span></summary><div class="body">
+<ol>
+  <li>Open your track in Studio 2.0, click <strong><code>Get Stems → Advanced Split</code></strong>, extract a target stem (such as <code>Lead Vocal</code>), and click <strong><code>Insert</code></strong>.</li>
+  <li>Right-click the new stem clip and select <strong><code>Remove Effects</code></strong> to strip baked-in reverb down to a dry signal.</li>
+  <li>Select a synth or chord track, press <strong><kbd>2</kbd></strong> for Device View, add a <strong><code>Compressor</code></strong>, set <strong><code>Sidechain</code></strong> to your <code>Drums</code> track, and lower <code>Thresh</code> until the synth ducks cleanly on each kick hit.</li>
+</ol></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> muting the source track leaves your extracted stems playing in sync without double-echo<span class="hint">Studio alerts you when extracted stems are stacked over the original clip</span></summary><div class="body">
+<p>When you split a track onto new lanes, mute the original source clip so both don’t play together. With <code>Remove Effects</code> applied, your new reverb and delay should sit cleanly without metallic ringing.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> a live recorded vocal or in-place vocal cover drifts slightly off the beat → re-run Latency Calibration or nudge the clip<span class="hint">In-place AI vocal covers can occasionally slip timing by a fraction of a beat</span></summary><div class="body">
+<p>Open the <code>Latency</code> menu and run the click calibration test before re-recording, or drag the generated clip slightly on the timeline. Keep in mind that Studio 1.0 projects show a compatibility prompt on load so you can pick 1.0 or 2.0.</p></div></details>
+
+<h2 id="custom-plugins">4 · Custom AI plugins &amp; stem-level cleanup</h2>
+<p class="takeaway"><strong>Prompt Studio Chat to build custom effects like <code>Rotor Glow</code> or <code>Static Bed Reducer</code>, and always apply cleanup plugins to isolated stems rather than the whole mix.</strong></p>
+<p>Beyond Suno’s seven built-in Studio effects, you can prompt Studio Chat to build a reusable DSP plugin from plain language—for example, <code>"Make me a new plugin that does a tremolo effect. I want it to be like those old organ rotary cabinets. I should be able to control the speed and the depth."</code> Studio proposes a build plan, adds musical extras like <code>Warmth</code> and <code>Mix</code>, and saves the result (such as <code>Rotor Glow</code>) into <code>My Plugins</code>.</p>
+<p>Treat custom plugins as an experimental power tool: some builds nail the character on the first try while others need a prompt tweak. When building cleanup tools like a <code>Static Bed Reducer</code> (to soften sharp high-frequency sizzle) or <code>Transient Rescuer</code>, drop them onto an <strong>extracted stem</strong>—never across the master mix, where noise reduction dulls clean cymbals and transients. As a bonus tip, if your standard track downloads ever run low, opening a song in Studio and running <strong><code>Export</code></strong> delivers a clean mixdown file.</p>
+
+<figure>
+  <a class="img-link" href="evidence/custom-plugins-gallery.jpg"><img src="evidence/custom-plugins-gallery.jpg" alt="Suno Studio Add a track plugin modal under MY PLUGINS showing Create new plugin beside Air Lift, Orbit Pan, Proximity, Static Bed Reducer, and Transient Rescuer." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Your saved custom DSP tools live in <code>MY PLUGINS</code>.</strong> Utility builders like <code>Static Bed Reducer</code> and <code>Transient Rescuer</code> belong on individual extracted stems, not the master bus. <a href="evidence/custom-plugins-gallery.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<figure>
+  <a class="img-link" href="evidence/rotor-glow-plugin.jpg"><img src="evidence/rotor-glow-plugin.jpg" alt="Suno Studio 2.0 showing the Studio Chat build plan on the left and the custom Rotor Glow plugin UI in Device View with Speed, Depth, Warmth, Mix at 83%, and Slow/Fast toggle." width="1920" height="1080" loading="lazy"></a>
+  <figcaption><strong>Prompted to built in minutes: <code>Rotor Glow</code>.</strong> Studio Chat drafted the dual-rotor tremolo build plan on the left and rendered interactive knobs (<code>Speed</code>, <code>Depth</code>, <code>Warmth</code>, <code>Mix</code>, and <code>Slow/Fast</code>) in Device View. <a href="evidence/rotor-glow-plugin.jpg">Open full-size frame</a>.</figcaption>
+</figure>
+
+<div class="prompt-grid" aria-label="Worked custom AI plugin prompts">
+  <article class="prompt-card amber">
+    <div class="prompt-head">
+      <strong>5a · Rotor Glow (Rotary Organ Tremolo)</strong>
+      <div class="prompt-meta">
+        <span>Studio Chat</span>
+        <span>MY PLUGINS</span>
+        <span>Premier</span>
+      </div>
+    </div>
+    <pre>Make me a new plugin that does a tremolo effect. I want it to be like those old organ rotary cabinets. I should be able to control the speed and the depth.</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Gives Studio Chat one classic hardware reference and two core knobs; it adds Warmth, Mix, and Slow/Fast automatically.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+
+  <article class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>5b · Static Bed Reducer (Stem Hiss Softener)</strong>
+      <div class="prompt-meta">
+        <span>Studio Chat</span>
+        <span>Single Stem Only</span>
+        <span>Premier</span>
+      </div>
+    </div>
+    <pre>Make me a conservative multiband static bed reducer for an extracted vocal stem. Soften sharp high-frequency hiss without dulling vocal clarity, with controls for Reduction (up to 7 dB), Sense, Smooth, and Protect.</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Apply only to an extracted vocal stem—never the master bus—so high-end cymbals and transients stay crisp.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block"><summary><strong>Try:</strong> build a custom plugin in Studio Chat and drop it onto a single stem<span class="hint">Start with one clear physical analogy and 2–3 named controls</span></summary><div class="body">
+<ol>
+  <li>Select a single stem track (keys, guitar, or lead vocal) and press <strong><kbd>Enter</kbd></strong> to open Studio Chat.</li>
+  <li>Describe the sound effect and the knobs you want (for instance, a rotary speaker tremolo with <code>Speed</code> and <code>Depth</code>, or a gentle high-frequency static reducer with <code>Reduction</code> and <code>Smooth</code>).</li>
+  <li>Read the proposed build plan, click <strong><code>Build it</code></strong>, wait for the plugin to appear in <code>MY PLUGINS</code>, and insert it in Device View (<kbd>2</kbd>).</li>
+</ol></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> the effect fixes or colors only the target stem while the rest of the mix stays bright and punchy<span class="hint">Toggle the plugin bypass dot on and off while looping a busy chorus</span></summary><div class="body">
+<p>Verify that <code>Mix</code> isn’t stuck at 100% if you only want subtle warmth, and confirm no other tracks are routed through the cleanup plugin.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> a custom plugin misses the mark or adds artifacts → click <code>Change something</code> or bypass it on the stem<span class="hint">Prompt-built DSP plugins are experimental and sometimes need a second pass</span></summary><div class="body">
+<p>Because custom plugins render simple knob panels and vary in reliability, ask Studio Chat to revise a parameter range or swap back to the seven built-in effects (<code>Reverb</code>, <code>Delay</code>, <code>Distortion</code>, <code>Compressor</code>, <code>EQ</code>) if a build misbehaves. For stuck vocal harmonies, you can also run stem extraction recursively 2–3 times on a vocal stem to peel apart stacked layers (covered in Guide 4).</p></div></details>
+
+<section class="box overview" id="keep-handy" aria-labelledby="handy-title">
+  <h2 id="handy-title">Keep handy · Editing &amp; Studio 2.0 quick map</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>What you need to fix</th><th>Best tool &amp; plan</th><th>Key action / shortcut</th><th>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1 lyric line or slow intro</strong></td><td>Simple Mode Chat (Free / Pro)</td><td>Drag to <code>drop here to remix</code>; quote old → new line or give timestamp</td><td>Hummed audio inserts can cut off abruptly</td></tr>
+      <tr><td><strong>Whole Verse / Chorus order</strong></td><td>Section Editor (Pro)</td><td><code>Open in Editor</code> → <code>Replace Lyrics</code> (2 takes), drag, <kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Open Editor <em>before</em> Studio so section labels stay visible</td></tr>
+      <tr><td><strong>Exact chords &amp; live takes</strong></td><td>Studio 2.0 DAW (Premier)</td><td><kbd>Shift</kbd>+<kbd>Tab</kbd> Piano Roll; <code>Latency Calibration</code> + 1-bar count-in</td><td>Check timing after an in-place AI vocal cover</td></tr>
+      <tr><td><strong>Baked reverb on a stem</strong></td><td>Studio 2.0 (Premier)</td><td><code>Advanced Split</code> → right-click clip → <code>Remove Effects</code></td><td>Mute the original full-mix clip so it doesn’t double up</td></tr>
+      <tr><td><strong>Muddy synth / drum clash</strong></td><td>Studio Device View (Premier)</td><td><kbd>2</kbd> → <code>Compressor</code> → <code>Sidechain: Drums</code>; <kbd>3</kbd> for EQ automation</td><td>Don’t over-squash threshold unless you want heavy pumping</td></tr>
+      <tr><td><strong>Custom FX or stem sizzle</strong></td><td>Studio Chat <code>MY PLUGINS</code> (Premier)</td><td>Prompt controls → <code>Build it</code> → apply to <em>one stem</em></td><td>Never run static cleanup across the master mix; Export unlocks file</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<details><summary>Sources &amp; version notes</summary>
+<ul>
+  <li><strong>Version timeline:</strong> Studio 2.0 launch walkthroughs (<code>Introducing Suno Studio 2.0</code>, August 13, 2026) reflect Studio 2.0 at launch—including Studio Chat, Piano Roll, Latency Calibration, <code>Advanced Split</code>, <code>Remove Effects</code>, the 7 built-in effects, sidechain compression, automation lanes, and <code>Rotor Glow</code>. Custom plugin galleries (<code>Static Bed Reducer</code>, <code>Air Lift</code>, <code>Orbit Pan</code>), recursive stem cleanup, and v6 Simple Mode conversational editing workflows were checked in October–November 2026. Section Editor tips reflect March–August 2026 walkthroughs.</li>
+  <li><a href="https://www.youtube.com/watch?v=GZHp3WFc9Ps">Suno Music — <em>Introducing Suno Studio 2.0</em></a> (Aug 13, 2026, 21:34): Studio Chat, keyboard shortcuts (<kbd>Enter</kbd>/<kbd>Esc</kbd>, <kbd>1</kbd>–<kbd>4</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>), Piano Roll &amp; Musical Typing, Latency Calibration, <code>Advanced Split</code>, <code>Remove Effects</code>, sidechain compression, automation, and <code>Rotor Glow</code>.</li>
+  <li><a href="https://www.youtube.com/watch?v=Cj1-tg6BNbE">Jeremiah The Stranger — <em>10 Things You Didn't Know You Could Do With Suno V6</em></a> (Nov 9, 2026, 6:21): custom Studio plugins (<code>Static Bed Reducer</code> on stems rather than the full mix), recursive stem extraction, and Studio Export download workflow.</li>
+  <li><a href="https://www.youtube.com/watch?v=EUW5hReKw6w">ChillPanic — <em>Suno V6 Changed EVERYTHING. Here’s What Works Now.</em></a> (Oct 9, 2026, 15:36): Simple Mode <code>drop here to remix</code> lyric swap, 20-second intro trim, and hummed melody insert.</li>
+  <li><a href="https://www.youtube.com/watch?v=DrRRvM4oc4w">Isa does AI — <em>How to Use Suno AI Better than 99% of People</em></a> (Mar 17, 2026, 15:23): Section Editor <code>Replace Lyrics</code> (2 alternates), drag reordering, <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate, and tempo tweak.</li>
+  <li><a href="https://www.youtube.com/watch?v=MI6vwl_ZHN8">Simon Crowe — <em>Suno AI Tutorial For Beginners (2026)</em></a> (Aug 25, 2026, 20:19): why opening <code>Open in Editor</code> first preserves Verse/Chorus boundaries before entering Studio, plus Studio Export to MP3/WAV.</li>
+  <li><a href="https://www.youtube.com/watch?v=rigDs4cuJvI">Suno Music — <em>Behind Dream Relic’s Viral Song: The Secret to his Creative Process</em></a> (Nov 25, 2026, 9:35): prompted MIDI tracks and mixing compressors/EQ/reverb inside Suno Studio.</li>
+</ul>
+</details>
+
+<footer class="suite-footer">
+  <a href="../suno-v6-sliders-and-covers/guide.html">← 2 · Sliders &amp; Covers</a>
+  <a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals &amp; Duets →</a>
+</footer>
+</main>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pre=btn.closest('.prompt-card')?.querySelector('pre');
+    if(!pre)return;
+    navigator.clipboard?.writeText(pre.innerText).then(()=>{
+      const orig=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>{btn.textContent=orig;},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "guide_id": "suno-v6-guide-hub",
+  "title": "Suno v6 Mastery Map: Pick the Right Model, Mode & Guide",
+  "checked": "2026-12-01",
+  "files": [
+    {
+      "path": "evidence/v6-model-picker.jpg",
+      "bytes": 157630,
+      "sha256": "6731cabdbdf4def2277cdb66372c86d38698df2b3fec2c3be14fa75d7d2819a8",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "8OspaWz6NAo",
+      "source_url": "https://www.youtube.com/watch?v=8OspaWz6NAo",
+      "timestamp": "0:14",
+      "role": "Inspected UI evidence showing persistent model dropdown (v6 Pro, v6-wild Pro, v6-mini)"
+    },
+    {
+      "path": "evidence/simple-multimodal-menu.jpg",
+      "bytes": 151029,
+      "sha256": "468c3689586f087330517373a78228d02148cf5aa8e4b01e0c2b3a68b519aea7",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "8OspaWz6NAo",
+      "source_url": "https://www.youtube.com/watch?v=8OspaWz6NAo",
+      "timestamp": "1:54",
+      "role": "Inspected UI evidence showing Simple mode + attachment menu (Lyrics, Styles, Playlist, Image, Video, Audio, Voice)"
+    },
+    {
+      "path": "evidence/simple-create-view.jpg",
+      "bytes": 196623,
+      "sha256": "dd6ae6d0aae3d9d02481016070f4d9d62d3a0924788d93c49313e6655a3ce6ca",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "EUW5hReKw6w",
+      "source_url": "https://www.youtube.com/watch?v=EUW5hReKw6w",
+      "timestamp": "1:03",
+      "role": "Inspected UI evidence showing Songs/Speech/Sounds tabs, Simple/Advanced toggle, and Create workspace layout"
+    }
+  ],
+  "sources": [
+    {
+      "video_id": "8OspaWz6NAo",
+      "title": "Suno AI Tutorial 2026 (For Complete Beginners) (Suno V6 Update)",
+      "channel": "ChillPanic",
+      "url": "https://www.youtube.com/watch?v=8OspaWz6NAo",
+      "upload_date": "20260924"
+    },
+    {
+      "video_id": "EUW5hReKw6w",
+      "title": "Suno V6 Changed EVERYTHING. Here’s What Works Now.",
+      "channel": "ChillPanic",
+      "url": "https://www.youtube.com/watch?v=EUW5hReKw6w",
+      "upload_date": "20261009"
+    },
+    {
+      "video_id": "iWW9VbhfDxc",
+      "title": "Suno V6 Changed Your Melody? Variety, Max Mode and Cover, Explained",
+      "channel": "Rartlett",
+      "url": "https://www.youtube.com/watch?v=iWW9VbhfDxc",
+      "upload_date": "20261006"
+    },
+    {
+      "video_id": "Cj1-tg6BNbE",
+      "title": "10 Things You Didn't Know You Could Do With Suno V6",
+      "channel": "Jeremiah The Stranger",
+      "url": "https://www.youtube.com/watch?v=Cj1-tg6BNbE",
+      "upload_date": "20261109"
+    },
+    {
+      "video_id": "jHcgp-wG8QI",
+      "title": "How to Turn Suno Samples into MIDI for Your Own DAW Instruments",
+      "channel": "Cam Dean",
+      "url": "https://www.youtube.com/watch?v=jHcgp-wG8QI",
+      "upload_date": "20261015"
+    },
+    {
+      "video_id": "Vfai49qhluA",
+      "title": "How to Use Suno: From Beginner to Pro Features Explained",
+      "channel": "Suno Music",
+      "url": "https://www.youtube.com/watch?v=Vfai49qhluA",
+      "upload_date": "20260505",
+      "note": "Pre-v6 (v5.5) platform tour"
+    },
+    {
+      "video_id": "MI6vwl_ZHN8",
+      "title": "Suno AI Tutorial For Beginners (2026) – Everything You NEED TO KNOW!",
+      "channel": "Simon Crowe",
+      "url": "https://www.youtube.com/watch?v=MI6vwl_ZHN8",
+      "upload_date": "20260825",
+      "note": "Pre-v6 (v5.5) overview"
+    },
+    {
+      "video_id": "vdBHr4mlUss",
+      "title": "Suno MCP Is Here! Create Music & Videos in ChatGPT",
+      "channel": "Suno Music",
+      "url": "https://www.youtube.com/watch?v=vdBHr4mlUss",
+      "upload_date": "20261118"
+    },
+    {
+      "video_id": "cSyWC79HDmc",
+      "title": "How to *actually* Turn Pro on Suno Ai",
+      "channel": "ChillPanic",
+      "url": "https://www.youtube.com/watch?v=cSyWC79HDmc",
+      "upload_date": "20261119"
+    }
+  ],
+  "researched_notes": {
+    "checked": "2026-12-01",
+    "plans": "Free ($0, 50 daily credits, non-commercial), Pro ($10/mo, 2,500 credits, 20 downloads, commercial rights on tracks made while subscribed), Premier ($30/mo, 10,000 credits, 60 downloads, Studio 2.0 & Advanced Split), Platinum ($120/mo)"
+  }
+}

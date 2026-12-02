@@ -1,0 +1,92 @@
+{
+  "guide": "suno-v6-daw-and-midi",
+  "title": "Suno-to-DAW: Sounds, Stems, MIDI & Reproduction",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "video_id": "jHcgp-wG8QI",
+      "title": "How to Turn Suno Samples into MIDI for Your Own DAW Instruments",
+      "channel": "Cam Dean",
+      "url": "https://www.youtube.com/watch?v=jHcgp-wG8QI",
+      "upload_date": "2026-10-15"
+    },
+    {
+      "video_id": "GZHp3WFc9Ps",
+      "title": "Introducing Suno Studio 2.0",
+      "channel": "Suno Music",
+      "url": "https://www.youtube.com/watch?v=GZHp3WFc9Ps",
+      "upload_date": "2026-08-13",
+      "version_note": "Pre-v6 Suno Studio 2.0 launch walkthrough"
+    },
+    {
+      "video_id": "UTrn5Wnnuxw",
+      "title": "Taking the AI Out: Reproducing a Suno Track",
+      "channel": "Modernist Mixing",
+      "url": "https://www.youtube.com/watch?v=UTrn5Wnnuxw",
+      "upload_date": "2026-02-12",
+      "version_note": "Pre-v6 DAW reproduction case study"
+    },
+    {
+      "video_id": "JXvo9kdOudY",
+      "title": "Making a track at the APME Student Writing Camp in Miami | In The Cut",
+      "channel": "Suno Music",
+      "url": "https://www.youtube.com/watch?v=JXvo9kdOudY",
+      "upload_date": "2026-12-01",
+      "version_note": "Suno Studio hybrid live-band & resampling workflow"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/sounds-bpm-key.jpg",
+      "bytes": 271005,
+      "sha256": "a34f58c92a608c8156944526c74b8971f9575d223bb70d7bef71d58d12e52ebb",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "jHcgp-wG8QI",
+      "timestamp": "4:50",
+      "role": "Create -> Sounds (V6) UI showing chord/texture prompt, BPM 160, and Key piano/scale picker; visually inspected"
+    },
+    {
+      "path": "evidence/open-in-studio-multitrack.jpg",
+      "bytes": 218049,
+      "sha256": "b13f7bfb4b7ba5390384d65453d004dfbe92693d25277d49201435bf10e80f6d",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "jHcgp-wG8QI",
+      "timestamp": "7:17",
+      "role": "Open in Studio modal contrasting Single-track full mix vs Multi-track existing stems; visually inspected"
+    },
+    {
+      "path": "evidence/studio-stems-81bpm.jpg",
+      "bytes": 245404,
+      "sha256": "37d574cb7b289d823d2294ad2a19f6598bcbab8b3ff948f8e03759ad7049672f",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "jHcgp-wG8QI",
+      "timestamp": "7:39",
+      "role": "Suno Studio multi-track stems view with Brass soloed and top-right transport displaying half-time 81 BPM; visually inspected"
+    },
+    {
+      "path": "evidence/studio-to-ableton-midi.jpg",
+      "bytes": 276270,
+      "sha256": "661de507f26069f6824ab00e265a1415e23af711f9234bafdba03aa6e9fa705f",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "jHcgp-wG8QI",
+      "timestamp": "10:32",
+      "role": "Side-by-side Suno Studio (81 BPM, Keyboard soloed) and Ableton Live 12 (160 BPM) showing imported MIDI clip on Warm Saw Keys; visually inspected"
+    }
+  ],
+  "verification": {
+    "checked": "2026-12-01",
+    "executed": [
+      "SHA-256 and byte-size verification against all 4 evidence/*.jpg assets",
+      "Visual inspection of all 4 evidence/*.jpg frames"
+    ],
+    "not_executed": [
+      "Live Suno Sounds generation or 50-credit Multi-Track stem split",
+      "Live Ableton Live / DAW MIDI import test",
+      "Reader usability test"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "guide_slug": "suno-v6-sliders-and-covers",
+  "title": "Sliders, Melody Preservation & Remixing in Suno v6",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "video_id": "iWW9VbhfDxc",
+      "title": "Suno V6 Changed Your Melody? Variety, Max Mode and Cover, Explained",
+      "channel": "Rartlett",
+      "url": "https://www.youtube.com/watch?v=iWW9VbhfDxc",
+      "published": "2026-10-06",
+      "duration_seconds": 422
+    },
+    {
+      "video_id": "EUW5hReKw6w",
+      "title": "Suno V6 Changed EVERYTHING. Here’s What Works Now.",
+      "channel": "ChillPanic",
+      "url": "https://www.youtube.com/watch?v=EUW5hReKw6w",
+      "published": "2026-10-09",
+      "duration_seconds": 936
+    },
+    {
+      "video_id": "8OspaWz6NAo",
+      "title": "Suno AI Tutorial 2026 (For Complete Beginners) (Suno V6 Update)",
+      "channel": "ChillPanic",
+      "url": "https://www.youtube.com/watch?v=8OspaWz6NAo",
+      "published": "2026-09-24",
+      "duration_seconds": 422
+    },
+    {
+      "video_id": "Vfai49qhluA",
+      "title": "How to Use Suno: From Beginner to Pro Features Explained",
+      "channel": "Suno Music",
+      "url": "https://www.youtube.com/watch?v=Vfai49qhluA",
+      "published": "2026-05-05",
+      "duration_seconds": 1008,
+      "version_note": "v5.5 UI tour; used for Extend KEEP/RECREATE frame and Audio vs Style Influence tradeoff"
+    },
+    {
+      "video_id": "Cj1-tg6BNbE",
+      "title": "10 Things You Didn't Know You Could Do With Suno V6",
+      "channel": "Jeremiah The Stranger",
+      "url": "https://www.youtube.com/watch?v=Cj1-tg6BNbE",
+      "published": "2026-11-09",
+      "duration_seconds": 381
+    },
+    {
+      "video_id": "rigDs4cuJvI",
+      "title": "Behind Dream Relic’s Viral Song: The Secret to his Creative Process",
+      "channel": "Suno Music",
+      "url": "https://www.youtube.com/watch?v=rigDs4cuJvI",
+      "published": "2026-11-25",
+      "duration_seconds": 575
+    },
+    {
+      "video_id": "DrRRvM4oc4w",
+      "title": "How to Use Suno AI Better than 99% of People",
+      "channel": "Isa does AI",
+      "url": "https://www.youtube.com/watch?v=DrRRvM4oc4w",
+      "published": "2026-03-17",
+      "duration_seconds": 923,
+      "version_note": "v5 baseline; hummed-melody Cover at Audio Influence 70"
+    }
+  ],
+  "files": [
+    {
+      "path": "guide.html",
+      "role": "Standalone HTML guide (2 · Sliders & Covers)"
+    },
+    {
+      "path": "README.md",
+      "role": "Guide summary and retained file inventory"
+    },
+    {
+      "path": "evidence/max-mode-sliders.jpg",
+      "bytes": 189796,
+      "sha256": "f5d4b01f1e3c641d1fa40cdb8c54fe6896f871bc200fdee7de807220dc42f480",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "EUW5hReKw6w",
+      "timestamp": "12:35",
+      "role": "Visually inspected frame: Max Mode 2x credits tooltip, Weirdness 50%, Style Influence 75%, Variety Off"
+    },
+    {
+      "path": "evidence/variety-personalize-rule.jpg",
+      "bytes": 164335,
+      "sha256": "8573c43ad5c7a5d3edec410c4a2531f93ce7b206f84d271334c7fcc2d3317971",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "8OspaWz6NAo",
+      "timestamp": "4:55",
+      "role": "Visually inspected frame: Variety Off with tooltip 'Turn up Variety to use Personalize' on My Taste"
+    },
+    {
+      "path": "evidence/v6-wild-to-v6-cover.jpg",
+      "bytes": 178053,
+      "sha256": "38ffda98fdf4e9206fa3e668ce6c2621e4bd8dad05782cc5d6001100c1220b22",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "EUW5hReKw6w",
+      "timestamp": "10:57",
+      "role": "Visually inspected frame: Advanced Cover rescuing V6-WILD tracks into V6 COVER outputs"
+    },
+    {
+      "path": "evidence/sample-selection.jpg",
+      "bytes": 168950,
+      "sha256": "1a555dad0a843f86ce8a233ccb0a3cc6eceaac0eea0528863d570efb2bac3999",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "EUW5hReKw6w",
+      "timestamp": "11:44",
+      "role": "Visually inspected frame: Sample waveform clip selection bar"
+    },
+    {
+      "path": "evidence/extend-keep-recreate.jpg",
+      "bytes": 167828,
+      "sha256": "f9f6149b257a2240f6e643e4aa53a4d4ee6ab3b8955bdfe5c2660fb8fe6bf04b",
+      "width": 1920,
+      "height": 1080,
+      "source_video": "Vfai49qhluA",
+      "timestamp": "13:33",
+      "role": "Visually inspected frame (v5.5 UI): Extend timeline KEEP vs RECREATE slider at 03:08.0"
+    }
+  ],
+  "runtime_results": {
+    "executed": [
+      "HTML tag-balance, duplicate-id, internal #anchor, and local evidence link verification on guide.html",
+      "SHA-256 and byte-length verification of all 5 evidence/*.jpg files against evidence_manifest.json",
+      "Visual inspection of all 5 evidence/*.jpg images"
+    ],
+    "not_executed": [
+      "Live Suno web UI audio generation or credit spending",
+      "Fresh reader usability test"
+    ]
+  }
+}

@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompting &amp; Lyrics Craft in Suno v6 · Suno v6 Guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Suno v6 Practical Guide Suite</p>
+<ul class="suite-nav" aria-label="Suno v6 guide suite">
+  <li><a href="../suno-v6-guide-hub/guide.html">Start · Mastery Map</a></li>
+  <li><a href="../suno-v6-prompting/guide.html" aria-current="page">1 · Prompting &amp; Lyrics</a></li>
+  <li><a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a></li>
+  <li><a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0</a></li>
+  <li><a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals &amp; Duets</a></li>
+  <li><a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI</a></li>
+  <li><a href="../suno-v6-mcp-and-visuals/guide.html">6 · MCP &amp; Visuals</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#four-boxes">1 · Give each box the right job</a>
+  <a href="#beat-generic">2 · Beat v6's generic default</a>
+  <a href="#format-lyrics">3 · Format lyrics for delivery</a>
+  <a href="#what-fails">4 · What still fails</a>
+  <a href="#sources">Sources &amp; version notes</a>
+</nav>
+</header>
+<main>
+
+<h1>Prompting &amp; Lyrics Craft in Suno v6</h1>
+<p class="lead">Suno v6 reads your <code>Simple</code> box, <code>Styles</code> box, <code>Lyrics</code> box, and <code>Exclude styles</code> box very differently—giving each box its proper job stops accidental instruments, generic pop polish, and rushed vocals.</p>
+
+<div class="pills">
+  <span class="pill p-v6">Simple · 3,000 chars</span>
+  <span class="pill p-pro">Styles · 1,000 chars</span>
+  <span class="pill p-premier">[Section | cue] + A:/B:</span>
+  <span class="pill p-cost">Exclude styles</span>
+</div>
+
+<section class="box overview" aria-labelledby="glance-heading">
+  <h2 id="glance-heading">The whole approach at a glance</h2>
+  <p>Separate emotional intent from sound ingredients, describe specific instruments and studio mix cues instead of artists or vague genres, and format lyrics with line breaks, commas, bracketed stage directions, and phonetic spellings.</p>
+  <ul class="map">
+    <li><strong>1 · Split the four boxes</strong>Keep full sentences and story in <code>Simple</code>, concrete sound cues in <code>Styles</code>, stage directions in <code>Lyrics</code>, and bans in <code>Exclude styles</code>.</li>
+    <li><strong>2 · Replace generic tags</strong>Beat v6's polished default with BPM, drum punch, synth/guitar details, and single-song reference recipes.</li>
+    <li><strong>3 · Direct the singer</strong>Add trailing commas for breaths, <code>[Section | cue]</code> headers, phonetic spellings, and <code>A:</code>/<code>B:</code> take splits—while avoiding known dead tags.</li>
+  </ul>
+</section>
+
+<div class="start">
+  <strong>First action:</strong> Open <strong>Create → Advanced</strong>, write concrete instruments, groove, and vocal tone at the top of <code>Styles</code> (under 1,000 characters), put any unwanted instrument in <code>Exclude styles</code>, and break every sung phrase onto its own line inside <code>Lyrics</code>.
+</div>
+
+<h2 id="four-boxes">1 · Give each box the right job</h2>
+<p><strong>Put emotional intent and full sentences in <code>Simple</code>, concrete sound ingredients in <code>Styles</code>, sung words plus bracketed stage directions in <code>Lyrics</code>, and unwanted instruments in <code>Exclude styles</code>.</strong></p>
+<p>Suno's <code>Styles</code> box relies on word-piece matching rather than full-sentence grammar. Writing poetic prose like <code>"harmonically misremembered"</code> inside <code>Styles</code> can repeatedly inject a literal harmonica, and writing <code>"no guitars"</code> inside <code>Styles</code> latches onto the word <code>"guitars"</code> and puts them in your mix.</p>
+<p>You can use <code>Simple</code> (3,000 characters) and <code>Advanced</code> (<code>Styles</code> 1,000 characters) on the same song. Put abstract ideas, metaphors, and overall song behavior in <code>Simple</code>—for instance, asking whether the arrangement can behave like a meteor—while putting exact instruments, tempo, and vocal texture in <code>Styles</code> with your highest-priority cues near the top.</p>
+
+<figure>
+  <svg viewBox="0 0 880 300" role="img" aria-labelledby="svg-boxes-title svg-boxes-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="svg-boxes-title">Anatomy of Suno's 4 Input Boxes</title>
+    <desc id="svg-boxes-desc">Four-panel diagram defining the role and character budget of Simple (3,000 chars), Styles (1,000 chars), Lyrics, and Exclude styles.</desc>
+    <rect x="0" y="0" width="880" height="300" rx="12" fill="#0b1829"/>
+    <text x="24" y="34" fill="#edf5ff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">Anatomy of Suno's 4 Input Boxes</text>
+    <text x="24" y="54" fill="#9fc0e6" font-size="12" font-family="system-ui,sans-serif">Use Simple and Advanced together when you want both story intent and surgical sound cues.</text>
+
+    <!-- Box 1: Simple -->
+    <rect x="24" y="76" width="406" height="96" rx="10" fill="#132944" stroke="#7da4ff" stroke-width="1.5"/>
+    <text x="40" y="102" fill="#dceeff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Simple</text>
+    <text x="320" y="102" fill="#9fc0e6" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">3,000 chars</text>
+    <text x="40" y="125" fill="#c7dcf5" font-size="12.5" font-family="system-ui,sans-serif">Mood, intent, full sentences, story, or + uploads.</text>
+    <text x="40" y="148" fill="#9fc0e6" font-size="11.5" font-family="ui-monospace,monospace">"Can the song behave like a meteor?"</text>
+
+    <!-- Box 2: Styles -->
+    <rect x="450" y="76" width="406" height="96" rx="10" fill="#133336" stroke="#69cfbe" stroke-width="1.5"/>
+    <text x="466" y="102" fill="#cbf5e6" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Styles (Advanced)</text>
+    <text x="746" y="102" fill="#8ee3cb" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">1,000 chars</text>
+    <text x="466" y="125" fill="#c7ebe1" font-size="12.5" font-family="system-ui,sans-serif">Genre, BPM, instruments, mix &amp; vocal texture.</text>
+    <text x="466" y="148" fill="#8ee3cb" font-size="11.5" font-family="ui-monospace,monospace">Top lines carry strongest weight · No "no X"</text>
+
+    <!-- Box 3: Lyrics -->
+    <rect x="24" y="186" width="406" height="94" rx="10" fill="#231f3b" stroke="#c8a3eb" stroke-width="1.5"/>
+    <text x="40" y="212" fill="#eadcff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Lyrics</text>
+    <text x="292" y="212" fill="#cfbfea" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">+ Lyricist bar</text>
+    <text x="40" y="235" fill="#ddd0f5" font-size="12.5" font-family="system-ui,sans-serif">Sung words + [bracketed stage directions].</text>
+    <text x="40" y="258" fill="#cfbfea" font-size="11.5" font-family="ui-monospace,monospace">[Verse 1 | gritty vocal, dry] + paced lines</text>
+
+    <!-- Box 4: Exclude styles -->
+    <rect x="450" y="186" width="406" height="94" rx="10" fill="#2f2516" stroke="#e6bd70" stroke-width="1.5"/>
+    <text x="466" y="212" fill="#ffe6b5" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Exclude styles (More Options)</text>
+    <text x="466" y="235" fill="#f0dec0" font-size="12.5" font-family="system-ui,sans-serif">List unwanted elements by name—never inside Styles.</text>
+    <text x="466" y="258" fill="#f2d699" font-size="11.5" font-family="ui-monospace,monospace">guitars, pop, EDM drops, heavy autotune</text>
+  </svg>
+  <figcaption><strong>Box separation:</strong> Keep natural-language goals in <code>Simple</code>, concrete audio recipes in <code>Styles</code>, delivery cues in <code>Lyrics</code>, and exclusions in <code>Exclude styles</code>.</figcaption>
+</figure>
+
+<figure>
+  <svg viewBox="0 0 880 270" role="img" aria-labelledby="svg-trap-title svg-trap-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="svg-trap-title">The Substring Trap &amp; Priority Stack</title>
+    <desc id="svg-trap-desc">Diagram contrasting word-piece traps in Styles ("harmonically" triggering harmonica and "no guitars" triggering guitars) with clean wording, Exclude styles, and top-of-box priority.</desc>
+    <rect x="0" y="0" width="880" height="270" rx="12" fill="#0b1829"/>
+    <text x="24" y="34" fill="#edf5ff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">The Substring Trap &amp; Priority Stack</text>
+    <text x="24" y="54" fill="#9fc0e6" font-size="12" font-family="system-ui,sans-serif">The Styles box reacts to word pieces rather than grammar—put critical cues at the top and strip risky words.</text>
+
+    <!-- Left Trap 1 -->
+    <rect x="24" y="74" width="390" height="58" rx="8" fill="#302418" stroke="#e6bd70"/>
+    <text x="38" y="97" fill="#f2d699" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">TRAP · "harmonically misremembered" in Styles</text>
+    <text x="38" y="118" fill="#f0dec0" font-size="12" font-family="system-ui,sans-serif">Word-piece match reads "harmonic..." → adds harmonica</text>
+    <line x1="414" y1="103" x2="454" y2="103" stroke="#6bd2b4" stroke-width="2"/>
+    <rect x="454" y="74" width="402" height="58" rx="8" fill="#112e2d" stroke="#6bd2b4"/>
+    <text x="468" y="97" fill="#96e4ca" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">FIX · Use plain wording or move to Simple</text>
+    <text x="468" y="118" fill="#c7ebe1" font-size="12" font-family="system-ui,sans-serif">Write "unstable chords" in Styles or full sentence in Simple</text>
+
+    <!-- Left Trap 2 -->
+    <rect x="24" y="144" width="390" height="58" rx="8" fill="#302418" stroke="#e6bd70"/>
+    <text x="38" y="167" fill="#f2d699" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">TRAP · "no guitars" in Styles</text>
+    <text x="38" y="188" fill="#f0dec0" font-size="12" font-family="system-ui,sans-serif">Matcher ignores "no" and latches onto "guitars"</text>
+    <line x1="414" y1="173" x2="454" y2="173" stroke="#6bd2b4" stroke-width="2"/>
+    <rect x="454" y="144" width="402" height="58" rx="8" fill="#112e2d" stroke="#6bd2b4"/>
+    <text x="468" y="167" fill="#96e4ca" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">FIX · Move "guitars" to Exclude styles</text>
+    <text x="468" y="188" fill="#c7ebe1" font-size="12" font-family="system-ui,sans-serif">Note: Exclude styles reduces odds, though still hit-or-miss</text>
+
+    <!-- Priority footer bar -->
+    <rect x="24" y="214" width="832" height="40" rx="8" fill="#152a43" stroke="#5b84b8"/>
+    <text x="40" y="239" fill="#dceeff" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">Priority stack (creator-tested pattern):</text>
+    <text x="315" y="239" fill="#b8cee6" font-size="12.5" font-family="system-ui,sans-serif">Words at the TOP of Styles tend to outweigh descriptors at the bottom.</text>
+  </svg>
+  <figcaption><strong>Word-piece matching:</strong> Treat <code>Styles</code> like an ingredient list with your primary genre and lead instruments first, and keep negations out of it.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/harmonically-trap.jpg">
+    <img src="evidence/harmonically-trap.jpg" width="1920" height="1080" loading="lazy" alt="Suno Advanced Styles box at 976 out of 1000 characters containing the phrase harmonically misremembered alongside detailed instrument and mix cues.">
+  </a>
+  <figcaption><strong>What to notice — The "harmonically" trap:</strong> Near the middle of this 976/1000-character <code>Styles</code> box, the poetic phrase <code>"harmonically misremembered"</code> caused Suno to insert a harmonica repeatedly because <code>Styles</code> parses isolated word pieces rather than sentence intent.</figcaption>
+</figure>
+
+<div class="prompt-grid">
+  <article class="prompt-card" style="grid-column:1/-1">
+    <div class="prompt-head">
+      <strong>Dual-Box Recipe · Atmospheric Art Pop / Meteor Arc</strong>
+      <div class="prompt-meta"><span>Simple + Styles + Exclude</span><span>v6</span><span>Variety 0</span></div>
+    </div>
+    <pre>Simple:
+Can the song behave like a meteor? Expansive void into a fiery atmospheric descent, then burn out into quiet static.
+
+Styles:
+Alternative, Electronic, Art Pop, deep gliding synth bass, brushed snare, Rhodes, Wurlitzer, warm analog synths, intimate syncopated male vocals, unstable chords, tape warble, abrupt silence
+
+Exclude styles:
+harmonica, bright pop, acoustic guitar</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Keeps full-sentence arc behavior in <code>Simple</code>, concrete instruments (without substring traps like <code>"harmonically"</code>) in <code>Styles</code>, and bans in <code>Exclude styles</code>.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Combine a Simple behavior prompt with a top-loaded Styles recipe.<span class="hint">Works best when chasing unusual song shapes</span></summary>
+  <div class="body">
+    <ol>
+      <li>In <code>Simple</code>, write one plain sentence describing the song's arc or metaphor (e.g., <code>"Make the arrangement feel like a quiet room slowly filling with static"</code>).</li>
+      <li>Switch to <code>Advanced</code>, put your primary genre, BPM, and lead instruments at the very top of <code>Styles</code>, and list unwanted genres or instruments in <code>Exclude styles</code>.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Audit your Styles box before clicking Create.<span class="hint">10-second scan catches most unwanted instruments</span></summary>
+  <div class="body">
+    <ul>
+      <li>No negative phrasing (<code>"no drums"</code>, <code>"without synth"</code>) inside <code>Styles</code>—those belong in <code>Exclude styles</code>.</li>
+      <li>No poetic adverbs containing instrument names (<code>"harmonically"</code>, <code>"orchestral"</code>, <code>"organically"</code>) unless you want those instruments.</li>
+      <li>Most important genre, vocal, and instrument cues sit in the first two lines.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> An unwanted instrument or pop sound keeps sneaking in.<span class="hint">Exclude styles helps, but wording matters too</span></summary>
+  <div class="body">
+    <p>Add the stray element (like <code>pop</code> or <code>harmonica</code>) to <code>Exclude styles</code>, remove any overlapping mood words from <code>Styles</code>, and raise <code>Style Influence</code> to <code>75%</code> while keeping <code>Variety</code> at <code>0</code> so Suno stops inventing extra tags.</p>
+  </div>
+</details>
+
+<h2 id="beat-generic">2 · Beat v6's generic default</h2>
+<p><strong>Replace bare genre labels and blocked artist names with concrete production cues, studio mix details, and a single-song reference recipe.</strong></p>
+<p>Left with only a short label like <code>"emo"</code> or <code>"pop"</code>, Suno v6 often gravitates toward a safe, radio-polished sound. Packing <code>Styles</code> with exact drum, bass, synth, and vocal textures overrides that default—for example, specifying <code>195 BPM</code>, <code>hardstyle kick pitched down one octave on drop impact</code>, <code>breakbeat chops</code>, and <code>FM bass growl</code>.</p>
+<p>Typing a band or artist name triggers Suno's moderation block (<code>"Your tags contain artist names"</code>). Instead, pick <strong>one specific anchor song</strong> rather than an entire discography, describe its era, instruments, harmonies, and studio chain, or use Suno's <strong>Magic Wand</strong> / <strong>Mood-to-Musical-Language</strong> expansion and one-word Simple tests to learn terms Suno responds to (like <code>"motorik"</code> for a driving 4/4 pulse).</p>
+
+<div class="contrast">
+  <div class="bad">
+    <strong>Before · Vague genre tag</strong>
+    <p><code>"Dariacore"</code> or <code>"pop song with a catchy melody, upbeat"</code></p>
+    <p>Leaves tempo, kick weight, vocal slicing, and mix grit wide open—v6 fills the gaps with generic polish.</p>
+  </div>
+  <div class="good">
+    <strong>After · Concrete production cues</strong>
+    <p><code>"Dariacore, Breakcore adjacent, 195 BPM, hardstyle kick pitched down one octave on drop impact, breakbeat chops, supersaw chord burst hard cuts, FM bass growl, formant shifted vox"</code></p>
+    <p>Every phrase names an audible studio move v6 can render directly.</p>
+  </div>
+</div>
+
+<div class="contrast">
+  <div class="bad">
+    <strong>Before · Artist name (blocked or vague)</strong>
+    <p><code>"Make an early Beatles style pop rock song"</code></p>
+    <p>Blocked by Suno's artist-name filter—and referencing a whole career mixes incompatible eras.</p>
+  </div>
+  <div class="good">
+    <strong>After · Single-song anchor framework</strong>
+    <p>Model one track (e.g., <em>"I Want to Hold Your Hand"</em>): <code>"Upbeat early 1960s British pop rock... jangly electric rhythm guitars with crisp downstrokes, melodic forward-moving bassline, tight thirds vocal harmonies, warm analog tone, close-miked vocals, mostly mono forward balance."</code></p>
+    <p>Captures the era, groove, and studio balance without cloning a specific singer's voice.</p>
+  </div>
+</div>
+
+<figure>
+  <a href="evidence/dariacore-prompt.jpg">
+    <img src="evidence/dariacore-prompt.jpg" width="1920" height="1080" loading="lazy" alt="Suno Create box filled with specific Dariacore production descriptors including 195 BPM, hardstyle kick pitched down one octave, breakbeat chops, supersaw chord burst, and formant shifted vox.">
+  </a>
+  <figcaption><strong>What to notice — Production-cue density:</strong> Instead of stopping at <code>"Dariacore"</code>, the creator stacks exact BPM, drum transient, synth, and vocal-chop language so v6 cannot fall back to a bland default.</figcaption>
+</figure>
+
+<div class="prompt-grid">
+  <article class="prompt-card teal" style="grid-column:1/-1">
+    <div class="prompt-head">
+      <strong>Production-Detail Prompt · 195 BPM Dariacore / Hyperflip</strong>
+      <div class="prompt-meta"><span>Styles</span><span>v6</span><span>Beating generic polish</span></div>
+    </div>
+    <pre>Dariacore, Breakcore adjacent, exhilarating, unpredictable, 195 BPM, giddy absurd energy, maximum density, hardstyle kick pitched down one octave on drop impact, breakbeat chops, snare rush fills rapid, skitter hats micro edited sixteenth grid, supersaw chord burst hard cuts, FM bass growl sub drop, beat repeat stutter chops, glitch percussion white noise bursts, jersey club kick pattern sixteenth offset, bitcrushed percussion artifacts, chopped R&amp;B hook fragments single syllable slices, formant shifted vox, pitched swings extreme, autotuned hook double speed repeat, hard panned vocal cuts</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Every phrase names a concrete drum, synth, or vocal-edit move so v6 cannot smooth the arrangement into generic pop.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+
+  <article class="prompt-card">
+    <div class="prompt-head">
+      <strong>Single-Song Anchor A · Early-1960s British Pop-Rock</strong>
+      <div class="prompt-meta"><span>Styles (~900 chars)</span><span>No artist names</span></div>
+    </div>
+    <pre>An upbeat early 1960s British pop rock anthem defined by bright melodies, emotional immediacy, and tight vocal harmony. Built around jangly electric rhythm guitars with crisp downstrokes supported by a melodic forward-moving bassline and a steady mid-tempo drum groove with a strong danceable backbeat. The arrangement is polished but still energetic balancing pop accessibility with live band feel. Male lead vocals are earnest, joyful, and emotionally open, delivered with a youthful conviction and clarity. Signature stacked vocal harmonies play a central role featuring tight thirds and unison lines that intertwine seamlessly within the lead. Songwriting emphasizes catchy hooks, repetition, and simple romantic expression. Production reflects early British studio techniques, warm analog tone, restrained compression, close-miked vocals, limited effects, and a mostly mono forward balance that keeps the song punchy, intimate, and irresistibly uplifting.</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Models one anchor song's era, harmonies, and studio chain inside the 1,000-char limit without triggering the artist-name filter.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+
+  <article class="prompt-card violet">
+    <div class="prompt-head">
+      <strong>Single-Song Anchor B · Nostalgic 80s Dream Synth-Pop</strong>
+      <div class="prompt-meta"><span>Styles + Auto-lyrics</span><span>Style Influence 75%</span></div>
+    </div>
+    <pre>Styles:
+dreamy synth pop with ethereal female vocals, lush atmospheric pads, shimmering guitars, and a nostalgic 80s vibe
+
+Auto-lyrics theme:
+a song about chasing dreams under city lights and feeling alive in the moment
+
+Sliders:
+Weirdness 50% · Style Influence 75% · Variety Off</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Pairs a concise era-and-timbre <code>Styles</code> line with an <code>Auto</code> lyric seed and 75% <code>Style Influence</code> so details stick.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Run the 3-step Mood-to-Musical-Language &amp; Magic Wand feedback loop.<span class="hint">Turns plain feelings into repeatable studio terms</span></summary>
+  <div class="body">
+    <ol>
+      <li>Start with a plain mood or scene (e.g., <code>"driving late at night"</code> or <code>"emo"</code>) and click Suno's <code>Magic Wand</code> / prompt expansion to see what production words it writes.</li>
+      <li>Generate a pair of drafts and listen for standout effects (a dry snare, vocoded glide, or motorik pulse).</li>
+      <li>Extract the exact studio terms behind the part you liked and feed those concrete words back into your next <code>Styles</code> prompt.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Verify your Styles prompt covers four concrete layers.<span class="hint">Era/genre · Rhythm · Vocal · Mix space</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Genre &amp; tempo:</strong> Clear subgenre plus BPM or groove feel.</li>
+      <li><strong>Rhythm &amp; instruments:</strong> How the drums, bass, and lead instruments actually play (e.g., <code>crisp downstrokes</code>, <code>brushed snare</code>).</li>
+      <li><strong>Vocal character:</strong> Delivery and harmony style (<code>tight thirds</code>, <code>close-miked</code>, <code>raspy</code>).</li>
+      <li><strong>Studio finish:</strong> Space and tone (<code>warm analog</code>, <code>mostly mono</code>, <code>dry</code>, or <code>bitcrushed</code>).</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Hit the artist-name block or getting only 1 keeper out of 5.<span class="hint">Normal hit rates and quick unblocks</span></summary>
+  <div class="body">
+    <p>Remove every band, singer, or producer name (and sound-alike hints) and describe one specific reference song's era and recording setup instead—using an outside assistant to draft the 1,000-character studio description works well. Expect a ~20–24% keeper rate even with strong prompts, so generate short test runs before committing <code>Max Mode</code> credits.</p>
+  </div>
+</details>
+
+<h2 id="format-lyrics">3 · Format lyrics for real vocal delivery</h2>
+<p><strong>Control breathing with line breaks and trailing commas, steer timbre with <code>[Section | cue]</code> brackets, fix pronunciation with phonetic spelling, and split two vocal takes with <code>A:</code>/<code>B:</code> labels.</strong></p>
+<p>Inside the <code>Lyrics</code> box, plain text is sung and anything inside square brackets (<code>[Chorus]</code>) acts as a stage direction—often called a metatag—for arrangement or vocal delivery. Running multiple clauses onto one long line makes the singer rush without pausing; putting each phrase on its own line with a trailing comma gives the melody room to breathe.</p>
+<p>Both pipe (<code>[Verse 1 | gritty raspy male vocal, close mic, dry]</code>) and colon (<code>[Verse 1: autotuned vocoded sung-rap, smooth pitch glides]</code>) bracket headers steer delivery cleanly, and mid-verse cues like <code>[Echo: the next line cuts off mid-phrase, reverse delay]</code> shape transitions. When Suno mispronounces a word, spell it how it sounds (<code>"kwee-chuhs"</code> for <em>creatures</em>); when you want two distinct takes trading off, label lines <code>A:</code> and <code>B: (...)</code>; and use the bottom <code>+ Lyricist</code> bar to tighten weak lines quickly.</p>
+
+<figure>
+  <svg viewBox="0 0 880 310" role="img" aria-labelledby="svg-lyrics-title svg-lyrics-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="svg-lyrics-title">Lyrics Pacing &amp; Performance Strip</title>
+    <desc id="svg-lyrics-desc">Four-panel strip illustrating line-break breathing with commas, bracketed pipe/colon section cues, A/B vocal take separation, and phonetic word spelling.</desc>
+    <rect x="0" y="0" width="880" height="310" rx="12" fill="#0b1829"/>
+    <text x="24" y="34" fill="#edf5ff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">Lyrics Pacing &amp; Performance Strip</text>
+    <text x="24" y="54" fill="#9fc0e6" font-size="12" font-family="system-ui,sans-serif">Four formatting levers inside the Lyrics box that immediately change how Suno sings.</text>
+
+    <!-- Card 1: Pacing -->
+    <rect x="24" y="74" width="406" height="102" rx="8" fill="#132944" stroke="#5b84b8"/>
+    <text x="38" y="97" fill="#dceeff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">1 · Line breaks + trailing commas</text>
+    <text x="38" y="118" fill="#f0d398" font-size="11.5" font-family="ui-monospace,monospace">× "give me energy, I'm ready, I need fire"</text>
+    <text x="38" y="140" fill="#96e4ca" font-size="11.5" font-family="ui-monospace,monospace">✓ Give me that energy,</text>
+    <text x="38" y="158" fill="#96e4ca" font-size="11.5" font-family="ui-monospace,monospace">  I'm ready to go,</text>
+
+    <!-- Card 2: Section headers -->
+    <rect x="450" y="74" width="406" height="102" rx="8" fill="#133336" stroke="#449c85"/>
+    <text x="464" y="97" fill="#cbf5e6" font-size="13" font-weight="700" font-family="system-ui,sans-serif">2 · Bracketed [Section | vocal tone]</text>
+    <text x="464" y="120" fill="#c7ebe1" font-size="11.5" font-family="ui-monospace,monospace">[Intro | single distorted guitar, no vocals]</text>
+    <text x="464" y="140" fill="#c7ebe1" font-size="11.5" font-family="ui-monospace,monospace">[Verse 1 | gritty raspy vocal, close mic]</text>
+    <text x="464" y="160" fill="#8ee3cb" font-size="11.5" font-family="ui-monospace,monospace">[Echo: cuts off mid-phrase, reverse delay]</text>
+
+    <!-- Card 3: A/B takes -->
+    <rect x="24" y="190" width="406" height="102" rx="8" fill="#231f3b" stroke="#8b6bc4"/>
+    <text x="38" y="213" fill="#eadcff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">3 · A: / B: two-take separation</text>
+    <text x="38" y="236" fill="#cfbfea" font-size="11.5" font-family="ui-monospace,monospace">[Voice A sings slowly, Voice B underneath]</text>
+    <text x="38" y="256" fill="#ddd0f5" font-size="11.5" font-family="ui-monospace,monospace">A: Everything is moving so slowly</text>
+    <text x="38" y="274" fill="#ddd0f5" font-size="11.5" font-family="ui-monospace,monospace">B: (Round and round and round we go)</text>
+
+    <!-- Card 4: Phonetics -->
+    <rect x="450" y="190" width="406" height="102" rx="8" fill="#2f2516" stroke="#b38840"/>
+    <text x="464" y="213" fill="#ffe6b5" font-size="13" font-weight="700" font-family="system-ui,sans-serif">4 · Phonetic spelling for tricky words</text>
+    <text x="464" y="236" fill="#f0dec0" font-size="11.5" font-family="ui-monospace,monospace">"wonders of the creatures" →</text>
+    <text x="464" y="256" fill="#96e4ca" font-size="11.5" font-family="ui-monospace,monospace">"The wund-uhs of the kwee-chuhs,"</text>
+    <text x="464" y="274" fill="#96e4ca" font-size="11.5" font-family="ui-monospace,monospace">"And the mah-vuls uh kwee-a-shun,"</text>
+  </svg>
+  <figcaption><strong>Delivery levers:</strong> Line breaks and punctuation pace breath; brackets shape timbre; <code>A:</code>/<code>B:</code> splits vocal takes; hyphenated phonetic spellings fix pronunciation and stretch syllables.</figcaption>
+</figure>
+
+<div class="contrast">
+  <div class="bad">
+    <strong>Before · Run-on lyric line</strong>
+    <p><code>"give me that energy, I'm ready to go, I need that fire burning inside"</code></p>
+    <p>Suno rushes through every clause in a single breathless phrase.</p>
+  </div>
+  <div class="good">
+    <strong>After · Paced lines with commas</strong>
+    <p><code>Give me that energy,<br>I'm ready to go,<br>I need that fire,<br>Burning inside,</code></p>
+    <p>Separate lines and trailing commas cue natural rests between phrases.</p>
+  </div>
+</div>
+
+<div class="prompt-grid">
+  <article class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>Formatted Lyrics A · Pipe Section Cues + Comma Pacing</strong>
+      <div class="prompt-meta"><span>Lyrics</span><span>[Section | cue]</span></div>
+    </div>
+    <pre>[Intro | single distorted guitar riff, no vocals]
+
+[Verse 1 | gritty raspy male vocal, close mic, dry]
+I got a cupboard full of reasons,
+To keep the blinds pulled tight,
+A bag of chips and three cold seasons,
+Stacked up against the night,
+
+[Pre Chorus | bass enters, tension rising]
+And the fork hits the plate,
+And I swallow it down,
+
+[Chorus | full band, crunchy power chords, strained vocal, sparse self harmonies]
+Eating the pain away,
+Stuffing the cracks in the wall,</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Pairs pipe-delimited mix cues with trailing commas so the singer breathes at the end of every line.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+
+  <article class="prompt-card violet">
+    <div class="prompt-head">
+      <strong>Formatted Lyrics B · Per-Line Colon Cues + Transitions</strong>
+      <div class="prompt-meta"><span>Lyrics</span><span>[Cue: ...] + (ad-libs)</span></div>
+    </div>
+    <pre>[Verse 1: autotuned vocoded sung-rap, smooth pitch glides]
+Switching dimensions (yeah)
+Astral projections (ooh)
+Mental to physical (woo)
+Connections (connect it)
+Dead end introspection (nah)
+Starry eyed weapons (yeah, yeah)
+into the void (void)
+[Echo: the next line cuts off mid-phrase, reverse delay, vocoder tail fades into the pre-hook]
+into the
+
+[Pre-Hook: melody lifts, vocoder harmonies stacked behind, building, picks up the phrase from the last line]</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Uses colon cues for vocal FX, parentheses for pocket ad-libs, and inline <code>[Echo: ...]</code> handoffs between sections.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+</div>
+
+<figure>
+  <a href="evidence/pipe-section-lyrics.jpg">
+    <img src="evidence/pipe-section-lyrics.jpg" width="1920" height="1080" loading="lazy" alt="Suno full-screen lyrics editor showing pipe-delimited section tags like Verse 1 | gritty raspy male vocal, close mic, dry and the bottom + Lyricist quick-edit chips.">
+  </a>
+  <figcaption><strong>What to notice — Pipe section tags &amp; <code>+ Lyricist</code>:</strong> Each section pairs a structural label with a pipe-separated mix cue (<code>[Verse 1 | gritty raspy male vocal, close mic, dry]</code>). At the bottom, the <code>+ Lyricist</code> bar offers one-click edits like <code>Tighten these lyrics</code> and <code>Cut the weakest lines</code>.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/per-line-vocal-tags.jpg">
+    <img src="evidence/per-line-vocal-tags.jpg" width="1920" height="1080" loading="lazy" alt="Suno Advanced Lyrics box showing colon-delimited cues like Verse 1: autotuned vocoded sung-rap, parenthesized ad-libs, and an inline Echo transition cue.">
+  </a>
+  <figcaption><strong>What to notice — Colon vocal cues &amp; inline transitions:</strong> <code>[Verse 1: autotuned vocoded sung-rap, smooth pitch glides]</code> steers vocal processing, parenthesized ad-libs <code>(yeah)</code> / <code>(ooh)</code> add pocket fills, and <code>[Echo: the next line cuts off mid-phrase, reverse delay...]</code> directs section handoffs.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/phonetic-spelling.jpg">
+    <img src="evidence/phonetic-spelling.jpg" width="1920" height="1080" loading="lazy" alt="Suno Lyrics box using phonetic spellings such as sp-wing, wheh-vuh, dwink, wund-uhs, kwee-chuhs, and mah-vuls uh kwee-a-shun alongside a bracketed bird sounds cue.">
+  </a>
+  <figcaption><strong>What to notice — Phonetic spelling:</strong> Hyphenated respellings (<code>"sp-wing"</code>, <code>"wheh-vuh"</code>, <code>"kwee-chuhs"</code>, <code>"con-juh-way-shun"</code>) force specific syllable stress, vowel tone, and cadence when standard spelling gets mangled or sung too stiffly.</figcaption>
+</figure>
+
+<figure>
+  <a href="evidence/ab-vocal-lines.jpg">
+    <img src="evidence/ab-vocal-lines.jpg" width="1920" height="1080" loading="lazy" alt="Suno Lyrics box showing Voice A and Voice B stage directions followed by A: and B: alternating lines with parenthesized backing phrases.">
+  </a>
+  <figcaption><strong>What to notice — <code>A:</code> / <code>B:</code> take separation:</strong> Placing a bracketed instruction (<code>[Voice A sings slowly, Voice B performs a repeating melodic phrase underneath]</code>) above <code>A:</code> and <code>B: (...)</code> lines tells Suno to treat the parts like two separate vocal takes.</figcaption>
+</figure>
+
+<div class="prompt-grid">
+  <article class="prompt-card amber" style="grid-column:1/-1">
+    <div class="prompt-head">
+      <strong>Phonetic Spelling ([fuh-NEH-tik]) + A:/B: Layered Takes</strong>
+      <div class="prompt-meta"><span>Lyrics</span><span>Pronunciation + 2 takes</span></div>
+    </div>
+    <pre>[Verse 1 | soft story-driven vocal]
+In the sp-wing along the wheh-vuh bank,
+Good puh-pus came to me.
+Off-uhd me to come and take a dwink,
+Alive with con-juh-way-shun.
+
+[Bridge | independent melodic lines]
+[Voice A sings slowly, Voice B performs a repeating melodic phrase underneath]
+A: Everything is moving so slowly
+B: (Round and round and round we go)
+A: Nothing ever stays where I left it
+B: (Round and round and round we go)</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why">Respells tricky vowels and consonants phonetically (<code>sp-wing</code>, <code>wheh-vuh</code>, <code>con-juh-way-shun</code>), then splits lead and repeating backing lines with <code>A:</code> and <code>B: (...)</code>.</p>
+      <button type="button" class="copy-btn">Copy prompt</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Rewrite one verse with bracketed cues and comma-paced lines.<span class="hint">Test on a single 4–8 line section first</span></summary>
+  <div class="body">
+    <ol>
+      <li>Add a header such as <code>[Verse 1 | intimate vocal, close mic, dry]</code> above your verse.</li>
+      <li>Break any long sentence into 4–6 short lines ending with commas where you want a breath.</li>
+      <li>Click <code>+ Lyricist</code> → <code>Tighten these lyrics</code> if a line still has too many syllables for the beat.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Listen for clean vocal phrasing and silent stage directions.<span class="hint">Quick A/B ear check</span></summary>
+  <div class="body">
+    <ul>
+      <li>The singer pauses naturally at line endings instead of racing across commas.</li>
+      <li>Bracketed cues and <code>A:</code>/<code>B:</code> labels are obeyed in performance rather than sung aloud.</li>
+      <li>Phonetic spellings sound like the intended accent or rhythm without sounding garbled.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Suno sings your bracket text aloud or ignores a cue.<span class="hint">Trim long prose inside brackets</span></summary>
+  <div class="body">
+    <p>Keep bracketed cues concise (3–7 concrete audio words) and always wrap them in square brackets <code>[...]</code> rather than parentheses <code>(...)</code>—parentheses are treated as sung backing vocals/ad-libs. If a single mispronounced word ruins an otherwise great take, switch to <code>Simple</code> remix mode or Pro Editor and replace just that lyric line.</p>
+  </div>
+</details>
+
+<h2 id="what-fails">4 · What still fails reliably</h2>
+<p><strong>Skip animal or crowd sound-effect brackets, unreliable <code>[rap flow]</code> tags, and artist-name shortcuts—use <code>Sounds</code> mode, rhythmic syllable phrasing, and production-cue prompts instead.</strong></p>
+<p>Live Suno v6 demos confirm that literal SFX brackets like <code>[bear growling]</code> and <code>[live crowd singing]</code> fail consistently, and <code>[rap flow]</code> is hit-or-miss. Stacked synonym gender brackets (<code>[female, woman, girl, lady]</code> vs. <code>[male, dude, guy, man, boy]</code>) push voice gender better than single labels, though true overlapping duets work much more reliably in Studio multi-track or Cover voice swaps.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Keep handy · What fails</th>
+        <th>Why it breaks</th>
+        <th>Reliable v6 workaround</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>[bear growling]</code>, <code>[live crowd singing]</code></td>
+        <td>Literal SFX and crowd-singing brackets are ignored in most generations</td>
+        <td>Generate real SFX in the <code>Sounds</code> tab, or describe crowd/gang vocals in <code>Styles</code> (<code>"layered crowd-style gang vocals"</code>)</td>
+      </tr>
+      <tr>
+        <td><code>[rap flow]</code> alone</td>
+        <td>Often reverts to standard melodic singing</td>
+        <td>Put <code>sung-rap</code> or cadence specs in <code>Styles</code> + write tighter rhythmic lyrics with short lines</td>
+      </tr>
+      <tr>
+        <td>Artist or band names</td>
+        <td>Blocked immediately by Suno's artist-name filter</td>
+        <td>Model one anchor track's era, groove, vocal harmony, and studio mix chain</td>
+      </tr>
+      <tr>
+        <td><code>"no guitars"</code> inside <code>Styles</code></td>
+        <td>Word-piece matching reads <code>guitars</code> and adds them</td>
+        <td>Put <code>guitars</code> in <code>Exclude styles</code> instead</td>
+      </tr>
+      <tr>
+        <td>Single-word gender tag for duets</td>
+        <td>Voice drifts back to the primary singer</td>
+        <td>Use stacked synonyms (<code>[female, woman, girl, lady]</code>) or separate Studio vocal lanes (Guide 4)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try:</strong> Swap one failing bracket cue for its reliable Styles or Sounds alternative.<span class="hint">Takes 2 minutes · Stops wasted rerolls</span></summary>
+  <div class="body">
+    <ol>
+      <li>Delete any literal animal/SFX bracket from <code>Lyrics</code>; if you need a sound effect, generate it in <code>Create → Sounds</code>.</li>
+      <li>Move group-vocal or rap-cadence expectations into the top lines of <code>Styles</code> (e.g., <code>"rhythmic sung-rap, tight dry vocal"</code> or <code>"layered gang chorus"</code>).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check:</strong> Confirm your prompt passes a clean pre-flight before spending credits.<span class="hint">Fewer duds per 10-credit roll</span></summary>
+  <div class="body">
+    <ul>
+      <li>Zero artist names anywhere in <code>Simple</code>, <code>Styles</code>, or <code>Lyrics</code>.</li>
+      <li>Zero <code>"no ..."</code> negations inside <code>Styles</code>.</li>
+      <li>No reliance on unverified SFX brackets to carry a hook.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck:</strong> Great arrangement, but the vocal style or chorus still misses.<span class="hint">Iterate by locking what worked</span></summary>
+  <div class="body">
+    <p>Do not throw away a good instrumental groove—open <code>Advanced → Cover</code> on that track (or drag it into <code>Simple</code>) to rewrite only the vocal gender, delivery cue, or chorus line while keeping the backing foundation intact. See <a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a> next.</p>
+  </div>
+</details>
+
+<details id="sources">
+  <summary>Sources &amp; version notes</summary>
+  <p><strong>Version &amp; confidence notes:</strong> v6 prompting behavior, substring traps, phonetic spelling, <code>A:</code>/<code>B:</code> lines, and live tag failures come from Sept–Nov 2026 Suno v6 tutorials. Two foundational techniques—single-song artist-anchor prompts (Feb 2026) and line-break/comma breathing cadence (Mar 2026)—were demonstrated prior to v6 and continue to apply in v6's <code>Styles</code> and <code>Lyrics</code> boxes. Top-down priority inside the <code>Styles</code> box is flagged by its demonstrator as an observed pattern from repeated tests rather than an official specification.</p>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=EUW5hReKw6w">Suno V6 Changed EVERYTHING. Here’s What Works Now.</a> — ChillPanic (2026-10-09). Beating v6's generic default via detailed production cues (Dariacore example, <code>7:06</code>–<code>9:20</code>, <code>8:22</code>).</li>
+    <li><a href="https://www.youtube.com/watch?v=Cj1-tg6BNbE">10 Things You Didn't Know You Could Do With Suno V6</a> — Jeremiah The Stranger (2026-11-09). Phonetic spelling (<code>2:07</code>), <code>A:</code>/<code>B:</code> vocal take lines (<code>2:34</code>–<code>3:05</code>), simultaneous <code>Simple</code> + <code>Advanced</code> prompting (<code>3:29</code>–<code>4:04</code>), substring trap (<code>"harmonically"</code>, <code>5:15</code>), <code>Exclude styles</code> rule, and top-down priority theory (<code>5:05</code>–<code>6:21</code>).</li>
+    <li><a href="https://www.youtube.com/watch?v=rigDs4cuJvI">Behind Dream Relic’s Viral Song: The Secret to his Creative Process</a> — Suno Music (2026-11-25). Mood-to-Musical-Language feedback loop (<code>4:55</code>–<code>6:29</code>), colon-style per-line vocal cues and <code>[Echo: ...]</code> tags (<code>6:57</code>).</li>
+    <li><a href="https://www.youtube.com/watch?v=8OspaWz6NAo">Suno AI Tutorial 2026 (For Complete Beginners) (Suno V6 Update)</a> — ChillPanic (2026-09-24). Pipe-delimited section tags and <code>+ Lyricist</code> quick-edit bar (<code>6:00</code>), <code>Simple</code> 3,000-char / <code>Styles</code> 1,000-char limits, and <code>Exclude styles</code>.</li>
+    <li><a href="https://www.youtube.com/watch?v=DrRRvM4oc4w">How to Use Suno AI Better than 99% of People</a> — Isa does AI (2026-03-17, v5 era). Run-on vs. comma-paced line breaks for vocal breathing (<code>12:40</code>–<code>13:57</code>) and bracketed delivery cues.</li>
+    <li><a href="https://www.youtube.com/watch?v=3DiaXhCcYZE">How to sound like a specific Artist in Suno (without using their name).</a> — Jamie Aplin (2026-02-15, pre-v6). Artist-name moderation error (<code>1:22</code>–<code>1:55</code>), single-song anchor framework (<code>4:51</code>–<code>7:20</code>), and ~20–24% keeper rate (<code>14:50</code>–<code>15:15</code>).</li>
+    <li><a href="https://www.youtube.com/watch?v=cSyWC79HDmc">How to *actually* Turn Pro on Suno Ai</a> — ChillPanic (2026-11-19). One-word prompt expansion (<code>"motorik"</code>, <code>3:21</code>–<code>5:43</code>), stacked-synonym gender tags (<code>6:38</code>–<code>8:08</code>), and live failures of <code>[bear growling]</code>, <code>[live crowd singing]</code>, and <code>[rap flow]</code> (<code>8:36</code>–<code>9:02</code>).</li>
+    <li><a href="https://www.youtube.com/watch?v=Vfai49qhluA">How to Use Suno: From Beginner to Pro Features Explained</a> — Suno Music (2026-05-05, v5.5 era). Two-stage <code>Magic Wand</code> lyric + style expansion (<code>3:47</code>–<code>6:12</code>).</li>
+  </ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide navigation">
+  <a href="../suno-v6-guide-hub/guide.html">← Prev: Start · Mastery Map</a>
+  <a href="../suno-v6-sliders-and-covers/guide.html">Next: 2 · Sliders &amp; Covers →</a>
+</nav>
+
+</main>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pre=btn.closest('.prompt-card')?.querySelector('pre');
+    if(!pre)return;
+    navigator.clipboard?.writeText(pre.innerText).then(()=>{
+      const orig=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>{btn.textContent=orig;},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>

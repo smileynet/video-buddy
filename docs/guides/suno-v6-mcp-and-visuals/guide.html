@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suno MCP &amp; Suno Visuals · Suno v6 Guide</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Suno v6 Practical Guide Suite</p>
+<ul class="suite-nav" aria-label="Suno v6 guide suite">
+  <li><a href="../suno-v6-guide-hub/guide.html">Start · Mastery Map</a></li>
+  <li><a href="../suno-v6-prompting/guide.html">1 · Prompting &amp; Lyrics</a></li>
+  <li><a href="../suno-v6-sliders-and-covers/guide.html">2 · Sliders &amp; Covers</a></li>
+  <li><a href="../suno-v6-editing-and-studio/guide.html">3 · Editing &amp; Studio 2.0</a></li>
+  <li><a href="../suno-v6-vocals-duets-and-audio/guide.html">4 · Vocals &amp; Duets</a></li>
+  <li><a href="../suno-v6-daw-and-midi/guide.html">5 · DAW &amp; MIDI</a></li>
+  <li><a href="../suno-v6-mcp-and-visuals/guide.html" aria-current="page">6 · MCP &amp; Visuals</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+  <a href="#connect-mcp">1. Connect Suno MCP</a>
+  <a href="#chat-songs">2. Generate &amp; refine songs</a>
+  <a href="#suno-visuals">3. Plan videos (Suno Visuals)</a>
+  <a href="#mcp-scope">4. Extra tools &amp; limits</a>
+</nav>
+</header>
+<main>
+<h1>Suno MCP &amp; Suno Visuals</h1>
+<p class="lead">Connect your Suno account to ChatGPT, Claude, Gemini, Cursor, or Claude Code—then gate video rendering behind reference stills and a shot plan before spending credits.</p>
+
+<div class="pills">
+  <span class="pill p-v6">Generates Suno V6 Takes</span>
+  <span class="pill p-pro">OAuth · No API Key</span>
+  <span class="pill p-cost">Uses Normal Plan Credits</span>
+  <span class="pill p-premier">Suno Visuals + Web Animate</span>
+</div>
+
+<section class="box overview" aria-label="Guide overview">
+  <h2>At a glance</h2>
+  <p><strong>MCP</strong> (Model Context Protocol—a bridge letting chat assistants act inside your Suno account) lets your assistant read the story or project notes already in your chat and turn them into songs, edits, and videos without re-explaining your idea.</p>
+  <ul class="map">
+    <li><strong>1. One-time bridge</strong>Point your assistant to <code>https://api.suno.com/mcp</code> and approve access with browser sign-in.</li>
+    <li><strong>2. Chat-to-song</strong>Turn active story or scene notes into two playable <code>Suno V6</code> takes saved to your library.</li>
+    <li><strong>3. Two-stage video gate</strong>Inspect reference stills and a timed shot plan before approving clip generation.</li>
+  </ul>
+</section>
+
+<div class="caution">
+  <strong>Important plan &amp; credit limit:</strong> Connecting Suno MCP does <strong>not</strong> give you separate or free credits. Every song, edit, and video runs on your existing Suno subscription tier and normal credit pool.
+</div>
+
+<h2 id="connect-mcp">1. Connect Suno MCP in 60 seconds</h2>
+<p><strong>Takeaway:</strong> Point your AI assistant at <code>https://api.suno.com/mcp</code> and authorize with <strong>OAuth</strong> (standard browser sign-in)—no separate API key is needed.</p>
+<p>Suno hosts one official MCP endpoint at <code>https://api.suno.com/mcp</code> alongside client setup guides at <code>https://suno.com/mcp</code>. It works across ChatGPT, Claude, Gemini, Claude Code, Cursor, and other MCP-compatible assistants, routing tool calls straight to your own Suno library.</p>
+
+<figure>
+  <svg viewBox="0 0 860 220" role="img" aria-label="Diagram showing AI assistants connecting through https://api.suno.com/mcp using browser OAuth to your Suno account and library">
+    <defs>
+      <marker id="arrow-mcp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill="#84b9ff"/>
+      </marker>
+    </defs>
+    <rect x="8" y="16" width="245" height="184" rx="12" fill="#0e1e33" stroke="#4d87c9" stroke-width="2"/>
+    <text x="130" y="50" text-anchor="middle" fill="#edf5ff" font-size="16" font-weight="700">Your AI Assistant</text>
+    <text x="130" y="78" text-anchor="middle" fill="#b8cee6" font-size="13">ChatGPT · Claude · Gemini</text>
+    <text x="130" y="99" text-anchor="middle" fill="#b8cee6" font-size="13">Cursor · Claude Code</text>
+    <rect x="28" y="122" width="205" height="58" rx="8" fill="#152a43" stroke="#355275"/>
+    <text x="130" y="147" text-anchor="middle" fill="#96e4ca" font-size="12" font-weight="700">Sends chat context</text>
+    <text x="130" y="167" text-anchor="middle" fill="#cfe2fb" font-size="12">Story, lyrics, edits, shot requests</text>
+
+    <line x1="258" y1="108" x2="316" y2="108" stroke="#84b9ff" stroke-width="2.5" marker-start="url(#arrow-mcp)" marker-end="url(#arrow-mcp)"/>
+
+    <rect x="322" y="34" width="216" height="148" rx="12" fill="#173d66" stroke="#84b9ff" stroke-width="2"/>
+    <text x="430" y="68" text-anchor="middle" fill="#edf5ff" font-size="15" font-weight="700">Suno MCP Bridge</text>
+    <text x="430" y="96" text-anchor="middle" fill="#dceeff" font-size="13" font-family="ui-monospace,monospace">api.suno.com/mcp</text>
+    <rect x="342" y="114" width="176" height="48" rx="8" fill="#102136" stroke="#4d87c9"/>
+    <text x="430" y="135" text-anchor="middle" fill="#96e4ca" font-size="12" font-weight="700">Browser OAuth Sign-In</text>
+    <text x="430" y="153" text-anchor="middle" fill="#cfe2fb" font-size="12">No separate API key</text>
+
+    <line x1="544" y1="108" x2="602" y2="108" stroke="#84b9ff" stroke-width="2.5" marker-start="url(#arrow-mcp)" marker-end="url(#arrow-mcp)"/>
+
+    <rect x="608" y="16" width="244" height="184" rx="12" fill="#0e1e33" stroke="#6bd2b4" stroke-width="2"/>
+    <text x="730" y="50" text-anchor="middle" fill="#edf5ff" font-size="16" font-weight="700">Your Suno Account</text>
+    <text x="730" y="78" text-anchor="middle" fill="#b8cee6" font-size="13">Library · Voices · Workspaces</text>
+    <text x="730" y="99" text-anchor="middle" fill="#96e4ca" font-size="13" font-weight="600">Generates Suno V6 takes</text>
+    <rect x="626" y="122" width="208" height="58" rx="8" fill="#30281c" stroke="#b38840"/>
+    <text x="730" y="147" text-anchor="middle" fill="#f2d699" font-size="12" font-weight="700">Normal Plan &amp; Credits</text>
+    <text x="730" y="167" text-anchor="middle" fill="#ffe6b5" font-size="12">Same limits as suno.com</text>
+  </svg>
+  <figcaption><strong>How Suno MCP connects your AI assistant:</strong> The assistant talks to <code>https://api.suno.com/mcp</code> through a standard browser OAuth sign-in, using your normal Suno plan and credit balance.</figcaption>
+</figure>
+
+<figure>
+  <img src="evidence/mcp-overview-cards.jpg" width="1920" height="1080" loading="lazy" alt="Suno MCP overview cards showing Create conversationally, Upload your own audio, Remix anything, and Use your Voice">
+  <figcaption><strong>Four core MCP workflows:</strong> Create conversationally, upload voice memos or audio clips, remix songs in your library, and apply saved Suno Voices from inside chat. <a href="evidence/mcp-overview-cards.jpg">View full-size screenshot</a></figcaption>
+</figure>
+
+<figure>
+  <img src="evidence/chatgpt-mcp-setup.jpg" width="1920" height="1080" loading="lazy" alt="ChatGPT Add custom MCP server dialog with Name set to Suno, Connection set to https://api.suno.com/mcp, and Authentication set to OAuth">
+  <figcaption><strong>ChatGPT setup dialog:</strong> In <code>Plugins → Add custom MCP server</code>, enter <code>Suno</code>, set Server URL to <code>https://api.suno.com/mcp</code>, and leave Authentication on <code>OAuth</code>. <a href="evidence/chatgpt-mcp-setup.jpg">View full-size screenshot</a></figcaption>
+</figure>
+
+<details class="reading-block">
+  <summary><strong>Try: Connect Suno MCP in ChatGPT (or pick your client)</strong><span class="hint">Takes under a minute using browser sign-in</span></summary>
+  <div class="body">
+    <ol>
+      <li>For Claude, Gemini, Claude Code, or Cursor, follow the client-specific steps at <code>https://suno.com/mcp</code>.</li>
+      <li>In ChatGPT, open <code>Plugins</code> in the left sidebar and click <code>Add custom MCP server</code>.</li>
+      <li>Set <strong>Name</strong> to <code>Suno</code>, <strong>Connection</strong> (Server URL) to <code>https://api.suno.com/mcp</code>, and <strong>Authentication</strong> to <code>OAuth</code>.</li>
+      <li>Check <em>I understand and want to continue</em>, click <code>Create as a plugin</code>, and authorize your Suno account in the browser prompt.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check: Verify your bridge before generating</strong><span class="hint">Run a zero-credit read check first</span></summary>
+  <div class="body">
+    <p>Ask your assistant <code>"check my remaining Suno credits"</code> or <code>"find the synth pop songs I made recently"</code>. Seeing your real account data confirms the OAuth link works before you spend credits.</p>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck: Connected, but Pro tools or extra generations fail</strong><span class="hint">Why plan tiers still govern MCP</span></summary>
+  <div class="body">
+    <p>MCP mirrors your Suno subscription. If a feature requires Pro or Premier—or your credit balance hits zero—re-authorizing the plugin will not bypass it; check your plan status on <code>suno.com</code>.</p>
+  </div>
+</details>
+
+<h2 id="chat-songs">2. Generate &amp; refine songs from chat context</h2>
+<p><strong>Takeaway:</strong> Turn an active story, game scene, or creative thread straight into two playable <code>Suno V6</code> takes without re-typing your premise.</p>
+<p>Each generation request returns two options right inside the chat window and saves both automatically to your Suno library. Because the assistant already sees your conversation, you can refine energy or fix single lyric lines conversationally.</p>
+
+<figure>
+  <img src="evidence/chatgpt-suno-v6-songs.jpg" width="1920" height="1080" loading="lazy" alt="ChatGPT thread rendering Take 1 and Take 2 playback cards for The Long Way Home labeled Suno V6 Indie Rock">
+  <figcaption><strong>In-chat playback cards:</strong> ChatGPT renders <code>Take 1</code> and <code>Take 2</code> (explicitly labeled <code>Suno V6 · Indie Rock</code>) and saves both tracks to your Suno library. <a href="evidence/chatgpt-suno-v6-songs.jpg">View full-size screenshot</a></figcaption>
+</figure>
+
+<div class="prompt-grid">
+  <article class="prompt-card">
+    <div class="prompt-head">
+      <strong>Direct Song Generation</strong>
+      <div class="prompt-meta">
+        <span>ChatGPT / Claude · Suno MCP</span>
+        <span>Fresh Prompt</span>
+      </div>
+    </div>
+    <pre>"make an indie rock song about driving home through the town I grew up in. Reflective verses, big hopeful chorus, warm guitars, live sounding drums."</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why"><strong>Why it works:</strong> Pairs a clear scene with section dynamics (reflective verses into a lifted chorus) and concrete instrument cues so Suno V6 locks the arrangement on the first pair of takes.</p>
+      <button type="button" class="copy-btn">Copy</button>
+    </div>
+  </article>
+  <article class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>Story-Context Scoring</strong>
+      <div class="prompt-meta">
+        <span>ChatGPT / Claude · Suno MCP</span>
+        <span>Thread Context</span>
+      </div>
+    </div>
+    <pre>"use the story we've been developing and make a song for the final scene. Keep the tone nostalgic, but give it a hopeful ending."</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why"><strong>Why it works:</strong> Skips re-explaining your characters or setting—your assistant pulls plot context straight from the active thread and shapes the closing emotional turn.</p>
+      <button type="button" class="copy-btn">Copy</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try: Iterate on a take without starting from scratch</strong><span class="hint">Arrangement nudges, single-line fixes, and Voices</span></summary>
+  <div class="body">
+    <ul>
+      <li><strong>Lift section energy:</strong> Ask <code>"make the chorus bigger"</code> while referencing the take you liked.</li>
+      <li><strong>Fix one lyric line:</strong> Ask the assistant to rewrite a specific line while keeping the rest of the song intact.</li>
+      <li><strong>Remix or cast a Voice:</strong> Request Covers, Mashups, or one of your saved Suno Voices on a track right from the thread.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check: Confirm your takes landed in your Suno library</strong><span class="hint">Chat cards are backed by real library items</span></summary>
+  <div class="body">
+    <p>Open the song link on the playback card (or check your library on <code>suno.com</code>) to verify both takes are saved and ready for Studio, stems, or visuals later.</p>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck: The first two takes miss the mood</strong><span class="hint">Steer inside the same thread</span></summary>
+  <div class="body">
+    <p>Stay in the same chat thread and name exactly what missed—tempo, vocal feel, or ending emotion—so the assistant keeps your story context instead of starting blind.</p>
+  </div>
+</details>
+
+<h2 id="suno-visuals">3. Plan videos before spending credits (Suno Visuals)</h2>
+<p><strong>Takeaway:</strong> Never ask for a finished video in one prompt—lock reference stills first, then approve a timed shot plan before rendering clips.</p>
+<p><code>Suno Visuals</code> lets your assistant design a visual concept, generate still references, map timed 10-second shots to a song section, render the clips, and assemble them into one video that stays editable in Suno. For a faster single-clip loop inside the Suno web app, you can also click <code>+ Animate</code> directly on any track's cover art.</p>
+
+<figure>
+  <svg viewBox="0 0 860 190" role="img" aria-label="Four-stage Suno Visuals workflow showing Prompt Concept, Inspect Reference Stills gate, Review Shot Plan gate, and Render Clips and Assemble Video">
+    <defs>
+      <marker id="arrow-vis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#6bd2b4"/>
+      </marker>
+    </defs>
+    <rect x="8" y="24" width="184" height="138" rx="10" fill="#0e1e33" stroke="#4d87c9" stroke-width="2"/>
+    <text x="100" y="54" text-anchor="middle" fill="#84b9ff" font-size="12" font-weight="700">STAGE 1</text>
+    <text x="100" y="78" text-anchor="middle" fill="#edf5ff" font-size="14" font-weight="700">1. Prompt Concept</text>
+    <text x="100" y="106" text-anchor="middle" fill="#b8cee6" font-size="12">Describe story, mood,</text>
+    <text x="100" y="124" text-anchor="middle" fill="#b8cee6" font-size="12">and target song section</text>
+
+    <line x1="196" y1="93" x2="220" y2="93" stroke="#6bd2b4" stroke-width="2.5" marker-end="url(#arrow-vis)"/>
+
+    <rect x="226" y="24" width="194" height="138" rx="10" fill="#112e2d" stroke="#6bd2b4" stroke-width="2"/>
+    <text x="323" y="54" text-anchor="middle" fill="#96e4ca" font-size="12" font-weight="700">BUDGET GATE 1</text>
+    <text x="323" y="78" text-anchor="middle" fill="#edf5ff" font-size="14" font-weight="700">2. Reference Stills</text>
+    <text x="323" y="106" text-anchor="middle" fill="#cbf5e6" font-size="12">Approve color &amp; look</text>
+    <text x="323" y="124" text-anchor="middle" fill="#cbf5e6" font-size="12">before video spend</text>
+
+    <line x1="424" y1="93" x2="448" y2="93" stroke="#6bd2b4" stroke-width="2.5" marker-end="url(#arrow-vis)"/>
+
+    <rect x="454" y="24" width="194" height="138" rx="10" fill="#112e2d" stroke="#6bd2b4" stroke-width="2"/>
+    <text x="551" y="54" text-anchor="middle" fill="#96e4ca" font-size="12" font-weight="700">BUDGET GATE 2</text>
+    <text x="551" y="78" text-anchor="middle" fill="#edf5ff" font-size="14" font-weight="700">3. Review Shot Plan</text>
+    <text x="551" y="106" text-anchor="middle" fill="#cbf5e6" font-size="12">Approve timed 10s shots</text>
+    <text x="551" y="124" text-anchor="middle" fill="#cbf5e6" font-size="12">&amp; pacing notes first</text>
+
+    <line x1="652" y1="93" x2="676" y2="93" stroke="#6bd2b4" stroke-width="2.5" marker-end="url(#arrow-vis)"/>
+
+    <rect x="682" y="24" width="170" height="138" rx="10" fill="#173d66" stroke="#84b9ff" stroke-width="2"/>
+    <text x="767" y="54" text-anchor="middle" fill="#dceeff" font-size="12" font-weight="700">FINAL RENDER</text>
+    <text x="767" y="78" text-anchor="middle" fill="#edf5ff" font-size="14" font-weight="700">4. Clips &amp; Assembly</text>
+    <text x="767" y="106" text-anchor="middle" fill="#cfe2fb" font-size="12">Render approved shots</text>
+    <text x="767" y="124" text-anchor="middle" fill="#cfe2fb" font-size="12">&amp; sync with song</text>
+  </svg>
+  <figcaption><strong>Two-stage video budget gate (<code>Suno Visuals</code>):</strong> Require reference stills first and a timed shot plan second so you catch aesthetic or pacing misses before spending video credits.</figcaption>
+</figure>
+
+<div class="contrast">
+  <div class="bad">
+    <strong>One-shot video prompt (wastes credits)</strong>
+    <p>Asking <em>"make a 20-second music video for this song"</em> sends your assistant straight into clip rendering—if the palette, camera angle, or story beat feels wrong, those video credits are already spent.</p>
+  </div>
+  <div class="good">
+    <strong>Two-stage Concept + Shot Plan gate</strong>
+    <p>Asking for reference stills first and a timed 10-second shot plan second gives you two cheap checkpoints to approve or adjust visuals before rendering a single frame of video.</p>
+  </div>
+</div>
+
+<figure>
+  <img src="evidence/visuals-shot-plan.jpg" width="1920" height="1080" loading="lazy" alt="ChatGPT displaying a two-shot Suno Visuals Shot plan for 0-10 seconds and 10-20 seconds and waiting for approval before rendering">
+  <figcaption><strong>Shot plan checkpoint in ChatGPT:</strong> <code>Shot 1 (0–10 seconds)</code> and <code>Shot 2 (10–20 seconds)</code> show preview frames and music edit notes, pausing until you confirm clip rendering. <a href="evidence/visuals-shot-plan.jpg">View full-size screenshot</a></figcaption>
+</figure>
+
+<figure>
+  <img src="evidence/animate-cover-art.jpg" width="1920" height="1080" loading="lazy" alt="Suno track page showing the + Animate button on song cover art">
+  <figcaption><strong>Web UI alternative (<code>+ Animate</code> Cover Art):</strong> On any song page in Suno, click <code>+ Animate</code> on the cover art to turn still art into a <code>5s</code> or <code>10s</code> motion loop (<code>Basic</code> or <code>Advanced</code>). <a href="evidence/animate-cover-art.jpg">View full-size screenshot</a></figcaption>
+</figure>
+
+<h3>Two-stage Suno Visuals prompts</h3>
+<p>Run Gate 1 first to approve reference stills, then send Gate 2 with your chosen look to inspect the <code>0–10s</code> and <code>10–20s</code> shot plan before approving clip rendering.</p>
+
+<div class="prompt-grid">
+  <article class="prompt-card teal">
+    <div class="prompt-head">
+      <strong>Suno Visuals Stage 1 — Concept &amp; Reference Stills First</strong>
+      <div class="prompt-meta">
+        <span>Suno Visuals · Gate 1</span>
+        <span>Stills Before Video</span>
+      </div>
+    </div>
+    <pre>"let's build a short video for this song. Start with the visual concept and show me some reference images before making the video. The story is a nighttime drive through a small town with a few warm nostalgic memories along the way."</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why"><strong>Why it works:</strong> The explicit <code>"before making the video"</code> pause generates low-cost reference stills first so you lock palette and mood before spending video credits.</p>
+      <button type="button" class="copy-btn">Copy</button>
+    </div>
+  </article>
+  <article class="prompt-card violet">
+    <div class="prompt-head">
+      <strong>Suno Visuals Stage 2 — Timed Shot Plan Before Rendering</strong>
+      <div class="prompt-meta">
+        <span>Suno Visuals · Gate 2</span>
+        <span>Shot Plan Lock</span>
+      </div>
+    </div>
+    <pre>"use the look from the first reference to create a 20-second video sequence around the chorus. Start by planning two 10-second shots and show me the shot plan first. Then generate the clips and assemble them into one video with the song."</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why"><strong>Why it works:</strong> Anchors visual style to your chosen still and forces a <code>"show me the shot plan first"</code> checkpoint to review <code>0–10s</code> and <code>10–20s</code> timing before rendering clips.</p>
+      <button type="button" class="copy-btn">Copy</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try: Simpler Web UI <code>+ Animate</code> Cover Art loop</strong><span class="hint">Fast single-shot motion without MCP</span></summary>
+  <div class="body">
+    <ol>
+      <li>Open your song page on Suno and click <code>+ Animate</code> on the cover artwork.</li>
+      <li>Type a short motion seed such as <code>"walking down the path"</code>, then click the <strong>Magic Wand</strong>—Suno inspects the cover image to expand it into an image-aware motion prompt.</li>
+      <li>Pick <code>Basic</code> + <code>5s</code> for a quick test or <code>Advanced</code> + <code>10s</code> for higher quality, start generation, and close the modal while Suno renders in the background.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check: Inspect the shot plan before green-lighting clips</strong><span class="hint">Three things to verify in five seconds</span></summary>
+  <div class="body">
+    <ul>
+      <li>Each shot states a clear time window (such as <code>0–10 seconds</code> and <code>10–20 seconds</code>) aligned to your chorus or verse.</li>
+      <li>Look and color palette match the reference still you chose.</li>
+      <li>Unwanted overlays (such as on-screen titles or lyrics) are explicitly excluded if you want clean visuals.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck: Assistant tries to render video immediately</strong><span class="hint">How to enforce the pause and edit afterward</span></summary>
+  <div class="body">
+    <p>Include explicit pause phrases—<code>"before making the video"</code> and <code>"show me the shot plan first"</code>—in your request. If a clip still needs tweaks after assembly, open the finished video project in Suno to adjust it directly.</p>
+  </div>
+</details>
+
+<h2 id="mcp-scope">4. What else MCP unlocks (and current limits)</h2>
+<p><strong>Takeaway:</strong> Suno MCP also exposes audio listening, stems, MIDI, Voices, and library organization from chat—treat un-demoed secondary tools as capabilities to verify in your own client.</p>
+<p>Suno's launch walkthrough demonstrates song creation (<code>Suno V6</code>) and the <code>Suno Visuals</code> shot-plan pipeline live on screen. Other MCP actions—listening to and describing audio, stems, MIDI, Covers, Mashups, Speech, saved Voices, playlists, workspaces, credit checks, and audio uploads—are introduced as supported capabilities without full live demonstrations.</p>
+
+<h3>Keep handy: MCP &amp; Visuals quick reference</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Workflow</th>
+        <th>Where it runs</th>
+        <th>Walkthrough status</th>
+        <th>Key rule</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Connect Suno MCP</strong></td>
+        <td><code>https://api.suno.com/mcp</code> (<code>OAuth</code>)</td>
+        <td>Demonstrated end-to-end</td>
+        <td>Shares your Suno plan &amp; credit balance</td>
+      </tr>
+      <tr>
+        <td><strong>Chat-to-song &amp; edits</strong></td>
+        <td>ChatGPT / Claude / Gemini / Cursor / Claude Code</td>
+        <td>Demonstrated (<code>Suno V6</code> takes)</td>
+        <td>Generates 2 takes; auto-saves to library</td>
+      </tr>
+      <tr>
+        <td><strong>Suno Visuals</strong></td>
+        <td>MCP chat (<code>Stills → Shot plan → Clips</code>)</td>
+        <td>Demonstrated end-to-end</td>
+        <td>Approve stills &amp; shot plan before video spend</td>
+      </tr>
+      <tr>
+        <td><strong>Animate Cover Art</strong></td>
+        <td>Suno web song page (<code>+ Animate</code>)</td>
+        <td>Demonstrated (web UI)</td>
+        <td>Use image-aware <code>Magic Wand</code>; pick <code>5s</code>/<code>10s</code></td>
+      </tr>
+      <tr>
+        <td><strong>Audio analysis, Stems, MIDI, Uploads</strong></td>
+        <td>MCP chat tools</td>
+        <td>Announced (test in client)</td>
+        <td>Verify tool availability before automating</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Worked MCP chains: library edits &amp; voice-memo covers</h3>
+<p>Pair a zero-credit library or audio read step with a targeted edit or Cover request so you modify the right track on the first pass.</p>
+
+<div class="prompt-grid">
+  <article class="prompt-card violet">
+    <div class="prompt-head">
+      <strong>Library Search + Targeted Edit Chain</strong>
+      <div class="prompt-meta">
+        <span>Suno MCP · Library + Edit</span>
+        <span>2-Step Chain</span>
+      </div>
+    </div>
+    <pre>1. "Find the synth-pop songs I made recently and show me the latest takes."
+
+2. "Make the chorus bigger and swap line 2 to 'headlights cutting through the rain' while keeping the rest of the song intact."</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why"><strong>Why it works:</strong> Runs a zero-credit library search to target the exact track first, then scopes the generation to a chorus energy lift and single-line lyric replacement.</p>
+      <button type="button" class="copy-btn">Copy</button>
+    </div>
+  </article>
+  <article class="prompt-card amber">
+    <div class="prompt-head">
+      <strong>Voice Memo Upload + Saved Voice Cover Chain</strong>
+      <div class="prompt-meta">
+        <span>Suno MCP · Audio + Voices</span>
+        <span>Upload + Cover</span>
+      </div>
+    </div>
+    <pre>1. "Upload this voice memo to my Suno library, listen to it, and confirm the melody and tempo you hear."
+
+2. "Turn this uploaded voice memo into an upbeat 118 BPM 90s synth-pop Cover using my saved Marlowe Voice."</pre>
+    <div class="prompt-foot">
+      <p class="prompt-why"><strong>Why it works:</strong> Verifies how the assistant interprets your uploaded recording before spending credits, then locks BPM, genre era, Cover mode, and your saved Voice together.</p>
+      <button type="button" class="copy-btn">Copy</button>
+    </div>
+  </article>
+</div>
+
+<details class="reading-block">
+  <summary><strong>Try: Test secondary MCP capabilities safely</strong><span class="hint">Start with read-only checks before spending credits</span></summary>
+  <div class="body">
+    <ul>
+      <li>Ask <code>"check my Suno credits"</code> or <code>"list my workspaces and recent synth pop tracks"</code> to test library queries.</li>
+      <li>Ask your assistant to <em>listen to and describe</em> a track in your library before requesting stems, MIDI, or an audio upload remix.</li>
+    </ul>
+  </div>
+</details>
+
+<details class="reading-block check">
+  <summary><strong>Check: Know which tasks belong in chat vs. Suno web/Studio</strong><span class="hint">Everything created via MCP is saved in your library</span></summary>
+  <div class="body">
+    <p>Use MCP chat when brainstorming from existing notes, generating rapid <code>Suno V6</code> takes, or planning <code>Suno Visuals</code> shots. Switch to the Suno web app or Studio whenever you want timeline precision, visual sliders, or direct stem mixing.</p>
+  </div>
+</details>
+
+<details class="reading-block recovery">
+  <summary><strong>If stuck: Your client hides or skips a secondary MCP tool</strong><span class="hint">Fall back to your saved Suno library</span></summary>
+  <div class="body">
+    <p>Client support for file uploads, stems, and MIDI varies by assistant. Because every MCP generation saves to your Suno account automatically, you can always open the track on <code>suno.com</code> to finish stems, cover animation, or Studio edits.</p>
+  </div>
+</details>
+
+<details>
+  <summary>Sources &amp; version notes</summary>
+  <ul>
+    <li><strong>Official MCP &amp; Visuals walkthrough:</strong> <em>Suno MCP Is Here! Create Music &amp; Videos in ChatGPT</em> (Suno Music, Luke Conard, uploaded 2026-11-18, 08:12) — <a href="https://www.youtube.com/watch?v=vdBHr4mlUss">youtube.com/watch?v=vdBHr4mlUss</a>. Covers endpoint &amp; OAuth setup (<code>00:30</code>–<code>02:17</code>), plan/credit limits (<code>00:58</code>–<code>01:27</code>), <code>Suno V6</code> chat takes &amp; context prompts (<code>02:17</code>–<code>03:48</code>), <code>Suno Visuals</code> reference stills &amp; shot planning (<code>03:55</code>–<code>05:45</code>), and secondary MCP tools (<code>05:45</code>–<code>07:17</code>).</li>
+    <li><strong>Web UI <code>+ Animate</code> Cover Art walkthrough:</strong> <em>How to Use Suno: From Beginner to Pro Features Explained</em> (Suno Music, Luke Conard, uploaded 2026-05-05, 16:48) — <a href="https://www.youtube.com/watch?v=Vfai49qhluA">youtube.com/watch?v=Vfai49qhluA</a> (<code>08:24</code>–<code>09:50</code>; filmed on the May 2026 <code>v5.5</code> web interface).</li>
+    <li><strong>Setup documentation referenced:</strong> <a href="https://suno.com/mcp">suno.com/mcp</a> (MCP server URL: <code>https://api.suno.com/mcp</code>).</li>
+  </ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide suite navigation">
+  <a href="../suno-v6-daw-and-midi/guide.html">← 5 · DAW &amp; MIDI</a>
+  <a href="../suno-v6-guide-hub/guide.html">Back to Start · Mastery Map ↑</a>
+</nav>
+</main>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pre=btn.closest('.prompt-card')?.querySelector('pre');
+    if(!pre)return;
+    navigator.clipboard?.writeText(pre.innerText).then(()=>{
+      const orig=btn.textContent;btn.textContent='Copied';
+      setTimeout(()=>{btn.textContent=orig;},1400);
+    });
+  });
+});
+</script>
+</body>
+</html>
