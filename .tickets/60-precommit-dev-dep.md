@@ -25,3 +25,10 @@ Found during: building the four animation guides on 2026-12-02 (`docs/guides/ai-
 
 - [ ] pre-commit is a dev dependency (or AGENTS.md documents the supported invocation) and a fresh sync can run it.
 - [ ] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
+
+## Note — 2026-12-03
+
+By: anonymous
+
+<!-- tkt-note:v1 1894385-1796313135633727732 -->
+The accepted environment proposal (docs/agents/research/ml-environment-proposal-2026-12.md) recommends documenting `uv tool run pre-commit run --files ...` in AGENTS.md rather than adding pre-commit to the lock. Separate fix: the pre-commit ruff hook rev (v0.13.0) lags the locked ruff (0.15.13).
