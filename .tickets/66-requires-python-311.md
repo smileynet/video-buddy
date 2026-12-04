@@ -1,7 +1,7 @@
 ---
 id: "66"
 title: "Raise requires-python to 3.11"
-status: open
+status: in_progress
 blocked_by: ["57"]
 priority: low
 validation_criteria:
