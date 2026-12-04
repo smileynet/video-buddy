@@ -21,6 +21,8 @@ Optional extras:
 - `[gpu-ocr]` — easyocr for GPU-accelerated OCR
 - `[ocr-cpu]` — pytesseract (system `tesseract` binary required at runtime)
 
+WhisperX is not an app extra: its torch and Hugging Face pins conflict with the rest of the install. `--whisper-engine whisperx` falls back to faster-whisper unless WhisperX is importable.
+
 Whisper is part of the base install. GPU OCR is genuinely optional: without `[gpu-ocr]`, video-buddy falls back to remote EasyOCR (if configured) or local Tesseract, which is slower and usually lower quality on code-heavy frames.
 
 If no OCR engine is available at all, `frames` fails with an actionable error and tells you how to disable OCR intentionally via `[frames].ocr = "off"` or `--ocr off`.

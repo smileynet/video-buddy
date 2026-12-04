@@ -20,3 +20,5 @@ Three alternatives existed:
 - Install docs lead with `uv sync --extra gpu-ocr`, not `--extra whisper`.
 - `init` may assume Whisper is importable; missing Whisper is an environment breakage, not an expected optional path.
 - If `[gpu-ocr]` is absent, docs and runtime messaging must say what changes: OCR falls back to remote EasyOCR (if configured) or local Tesseract, with lower speed and usually lower quality on code-heavy frames.
+
+**Amendment (2026-12-03).** The `whisperx` extra was removed from the app (ticket 57). It was never locked, and resolving it pulled torch 2.8 and huggingface-hub < 1 into every install. `--whisper-engine whisperx` still falls back to faster-whisper when WhisperX is absent. If the word-alignment spike (ticket 64) keeps WhisperX, it moves to its own uv worker project (ticket 62); see `docs/agents/research/ml-environment-proposal-2026-12.md`. Option 1's `--extra whisper` above is a rejected alternative, never a real extra.

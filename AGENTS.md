@@ -92,7 +92,9 @@ Backend selection is config-driven via `[[compute]]` entries with `priority` and
 
 Audio downloads produce webm format. Remote workers must convert to wav for engines that require it (CrisperWhisper worker handles this with ffmpeg).
 
-YouTube download failures (HTTP 403) usually mean yt-dlp needs updating — YouTube periodically breaks older player client APIs.
+YouTube download failures (HTTP 403) usually mean yt-dlp needs updating — YouTube periodically breaks older player client APIs. Bump it with `uv lock --upgrade-package yt-dlp` and check that the `uv.lock` diff touches nothing else.
+
+Do not add engines whose torch or Hugging Face pins conflict with the app lock (WhisperX pins torch 2.8 and huggingface-hub < 1) as extras. They belong in their own uv worker project (ticket 62); `--whisper-engine whisperx` falls back to faster-whisper when WhisperX is absent.
 
 Use these workspace paths, never invented ones:
 - source JSON: `vb-workspace/intermediates/video_<id>.json` or `article_<source_id>.json`
