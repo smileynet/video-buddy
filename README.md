@@ -43,7 +43,7 @@ For `/digest`, the finished output is a grouped digest note for a batch of YouTu
 ## Requirements
 
 Required:
-- Python 3.10+
+- Python 3.11+
 - `uv`
 - `ffmpeg`
 - `git`
