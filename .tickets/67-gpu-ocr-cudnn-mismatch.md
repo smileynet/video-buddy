@@ -1,7 +1,7 @@
 ---
 id: "67"
 title: "Fix EasyOCR GPU failure with the locked torch 2.12 cuDNN on this machine"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
