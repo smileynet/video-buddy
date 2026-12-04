@@ -1,7 +1,7 @@
 ---
 id: "57"
 title: "Restore YouTube downloads by bumping the locked yt-dlp"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -27,12 +27,20 @@ Verify in a separate venv before touching the real `.venv` (its torch 2.8 / cu12
 
 ## Acceptance criteria
 
-- [ ] `uv.lock` pins a yt-dlp release that downloads a current YouTube video (record version and test URL).
-- [ ] The lock diff changes only yt-dlp on Python 3.11+ (3.10-only markers allowed and listed); `uv lock --check` passes.
-- [ ] The whisperx extra is gone and ADR 0010, AGENTS.md and README describe the remaining extras.
-- [ ] Separate-venv smoke test (pytest, fetch, EasyOCR frames, transcribe) recorded.
-- [ ] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
+- [x] `uv.lock` pins a yt-dlp release that downloads a current YouTube video (record version and test URL).
+- [x] The lock diff changes only yt-dlp on Python 3.11+ (3.10-only markers allowed and listed); `uv lock --check` passes.
+- [x] The whisperx extra is gone and ADR 0010, AGENTS.md and README describe the remaining extras.
+- [x] Separate-venv smoke test (pytest, fetch, EasyOCR frames, transcribe) recorded.
+- [x] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
 
 ## History
 
 The earlier `[tool.uv] conflicts` recommendation (two adversarial review passes, 2026-12-02) is in this file's git history; it was superseded because it kept whisperx in the app lock (about 3.9k lock lines) and stopped engines being installed together.
+
+## Resolution (2026-12-04)
+
+Dropped the never-locked whisperx extra and ran uv lock --upgrade-package yt-dlp (2da75cf). yt-dlp 2026.3.17 -> 2026.11.23 on Python 3.11+ (2026.10.21 on 3.10). EasyOCR on the local GPU fails with the lock's torch 2.12/cuDNN 9.20 (system cuDNN 9.28 sublibrary mismatch); that is pre-existing and filed as ticket 67.
+
+### Verification
+1. ✓ real ingest of one YouTube URL succeeds without --with — "uv.lock diff 201 lines; uv export diff for dev, gpu-ocr+dev and ocr-cpu shows only yt-dlp changing outside python_full_version < '3.11' markers; uv lock --check: Resolved 119 packages. Scratch venv (uv sync --frozen --extra gpu-ocr --extra dev): pytest 120 passed. Real ingest of https://www.youtube.com/watch?v=G2EGrci6E6A without --with: yt-dlp 2026.11.23 downloaded the 16.22 MiB audio and the video frames; faster-whisper on CUDA wrote a 148-segment transcript; captions got 429 (warning); frames/EasyOCR then failed with CUDNN_STATUS_SUBLIBRARY_VERSION_MISMATCH, reproduced by a bare torch Conv2d (ticket 67). pre-commit on the 5 changed files: all Passed/Skipped. Real .venv not re-synced."
+2. ✓ tkt validate exits 0 — "(no evidence)"
