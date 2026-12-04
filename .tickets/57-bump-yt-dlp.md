@@ -44,3 +44,10 @@ Dropped the never-locked whisperx extra and ran uv lock --upgrade-package yt-dlp
 ### Verification
 1. ✓ real ingest of one YouTube URL succeeds without --with — "uv.lock diff 201 lines; uv export diff for dev, gpu-ocr+dev and ocr-cpu shows only yt-dlp changing outside python_full_version < '3.11' markers; uv lock --check: Resolved 119 packages. Scratch venv (uv sync --frozen --extra gpu-ocr --extra dev): pytest 120 passed. Real ingest of https://www.youtube.com/watch?v=G2EGrci6E6A without --with: yt-dlp 2026.11.23 downloaded the 16.22 MiB audio and the video frames; faster-whisper on CUDA wrote a 148-segment transcript; captions got 429 (warning); frames/EasyOCR then failed with CUDNN_STATUS_SUBLIBRARY_VERSION_MISMATCH, reproduced by a bare torch Conv2d (ticket 67). pre-commit on the 5 changed files: all Passed/Skipped. Real .venv not re-synced."
 2. ✓ tkt validate exits 0 — "(no evidence)"
+
+## Note — 2026-12-04
+
+By: anonymous
+
+<!-- tkt-note:v1 3343473-1796382692680594123 -->
+Criterion 2 evidence: tkt validate after close reports status pass (exit 0).
