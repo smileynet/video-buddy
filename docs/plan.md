@@ -38,7 +38,7 @@ Ticket **44 follow-up exploration open**: [concept-linked research and multi-sou
 | 57 | Restore YouTube downloads by bumping the locked yt-dlp | ✅ done |
 | 58 | Make frame selection cover the whole video | open |
 | 59 | Reuse an existing transcript instead of re-transcribing on ingest | ✅ done |
-| 60 | Make pre-commit available from the project environment | in_progress |
+| 60 | Make pre-commit available from the project environment | ✅ done |
 | 30 | Compare Gemini region grounding and temporal evidence | open |
 | 33 | Compare hosted DINO-X grounding against local baselines | open |
 | 34 | Evaluate NVIDIA reasoning for physical demonstration evidence | open |
