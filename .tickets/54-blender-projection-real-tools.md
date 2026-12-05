@@ -40,3 +40,10 @@ Spike rules: prototype code and raw outputs stay out of production code; record 
 ## Out of scope
 
 Production pipeline integration; unmeasured "winner" claims; spending beyond the stated cost class without asking.
+
+## Note — 2026-12-05
+
+By: anonymous
+
+<!-- tkt-note:v1 1036264-1796481077976151764 -->
+2026-12-05: installs done on the user's instruction ('install all needed'). fSpy importer 1.0.3 (fSpy-Blender-1.0.3.zip, sha256 ac10ee2b…f207) and Ucupaint 3.0.2 (ucupaint-no-auto-update-3.0.2.zip as a Blender extension, sha256 0f3d42b8…eb2) installed and enabled headless in separate user folders via BLENDER_USER_RESOURCES: Blender 4.5.9 LTS at /tmp/claude-1000/-home-sam-code-video-buddy/3cca4f12-3928-40b9-9183-76f44902bb76/scratchpad/spike54/blender-user and Blender 5.2.5 LTS at /tmp/claude-1000/-home-sam-code-video-buddy/3cca4f12-3928-40b9-9183-76f44902bb76/scratchpad/spike54/blender-user-5.2. Both register cleanly; bpy.ops.fspy_blender.import_project exists in both. The user's normal Blender config is untouched. fSpy app 1.0.3 AppImage (sha256 2feaac48…770) is executable and libfuse2 is present; not launched. Scratch is tmpfs, so a reboot clears these folders. Still open: who makes the .fspy camera-match file (it needs the fSpy app's GUI), and the run itself.
