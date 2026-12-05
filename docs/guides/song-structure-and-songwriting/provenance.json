@@ -1,0 +1,125 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-05",
+  "sources": [
+    {
+      "video_id": "SDJwg1JoPtY",
+      "url": "https://www.youtube.com/watch?v=SDJwg1JoPtY",
+      "title": "Every type of Song Structure EXPLAINED",
+      "channel": "David Bennett Music Theory",
+      "published": "2024-03-25",
+      "role": "primary source for section names, forms and terminology history; frames used",
+      "source_json_sha256": "d579fbdfd69943f1e1951754491b763ffcf7e4116a1a8298bd42a68d8041febe",
+      "transcript_json_sha256": "4655ba0d37909949a0c0a370492988c2ff41465f36268097fefce1e98839c60f",
+      "finalized_note": "vb-workspace/notes/every-type-of-song-structure-explained-SDJwg1JoPtY.md"
+    },
+    {
+      "video_id": "tbDb_if8jWI",
+      "url": "https://www.youtube.com/watch?v=tbDb_if8jWI",
+      "title": "Every Type of Song Structure Explained",
+      "channel": "Jaco Explains",
+      "published": "2026-10-26",
+      "role": "section jobs; rondo, drop, call and response, loop/groove, verse-refrain, through-composed; cited by timestamp, no frames",
+      "source_json_sha256": "5da5144670e07a1522d07ff300e5394180358a805d20218867624b7d441199a7",
+      "transcript_json_sha256": "0d07164586d90b6866c658bbb1a2f21f87215907dee1dba72cf7cbb48e918808",
+      "finalized_note": "vb-workspace/notes/every-type-of-song-structure-explained.md"
+    },
+    {
+      "video_id": "cnQVdE5y2BE",
+      "url": "https://www.youtube.com/watch?v=cnQVdE5y2BE",
+      "title": "The Entire Songwriting Process Explained in 250 Seconds.",
+      "channel": "NoodleCafé",
+      "published": "2026-11-04",
+      "role": "the nine-step process (section 4); frames used",
+      "source_json_sha256": "2d449664d00cfdefdcb4d0f71d7a4b6b831ece73bc2725a142afe01a37607c8c",
+      "transcript_json_sha256": "05970b6fd359ff822efaa5151db79a8b3853f706b0454acc5413e9b9b4b59156",
+      "finalized_note": "vb-workspace/notes/the-entire-songwriting-process-explained-in-250-seconds.md"
+    }
+  ],
+  "caption_provenance": "Local transcription; the source JSON for all three videos records has_captions=false, so no YouTube captions were used. Misheard names (Toonbat, jaw, Rhymes.com) corrected from the video descriptions and frames.",
+  "duplicate_check": "SDJwg1JoPtY and tbDb_if8jWI are different videos by different channels with the same topic; both used.",
+  "researched": [
+    {
+      "claim": "Tunebat song lookup is free; paid tiers exist, current prices not confirmed",
+      "urls": [
+        "https://tunebat.com/Analyzer",
+        "https://www.digitaldjtips.com/reviews/tunebat-online-music-database/"
+      ],
+      "method": "web search results, pages not opened",
+      "checked": "2026-12-05"
+    },
+    {
+      "claim": "Hooktheory TheoryTab analyses are free to browse; Hookpad has a free plan and a Standard plan at $7.99/month or $199 lifetime",
+      "urls": [
+        "https://www.hooktheory.com/pricing",
+        "https://www.hooktheory.com/blog/free-hooktheory-resources/"
+      ],
+      "method": "web search results, pages not opened",
+      "checked": "2026-12-05"
+    },
+    {
+      "claim": "RhymeZone is a free, ad-supported website with a near-rhymes tab; the iOS app is a paid download",
+      "urls": [
+        "https://www.rhymezone.com/help/",
+        "https://apps.apple.com/app/id493493802"
+      ],
+      "method": "web search results, pages not opened",
+      "checked": "2026-12-05"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse, relative links, local assets and in-page anchors",
+      "env": "Python 3 html.parser, Linux, 2026-12-05",
+      "result": "parses with no tag mismatches; all in-page anchors and the ../suno-v6-prompting/guide.html#format-lyrics fragment resolve; ../stage-musical-craft/song-craft-guide.md and all four evidence images exist; sibling music guide folders exist"
+    },
+    {
+      "check": "pre-commit on changed files",
+      "command": ".venv/bin/pre-commit run --files docs/guides/song-structure-and-songwriting/... (uv shim had no version set, so the venv binary was used)",
+      "result": "all applicable hooks passed; yaml, toml and ruff skipped (no matching files)"
+    }
+  ],
+  "not_tested": [
+    "the listening exercises and one-week practice with any reader",
+    "song key and chord claims (for example Clocks' bridge key, the F minor in Creep) by ear",
+    "tool prices on the live pricing pages"
+  ],
+  "files": [
+    {
+      "path": "evidence/lucy-form-map-0155.jpg",
+      "source_video": "SDJwg1JoPtY",
+      "source_seconds": 115.954,
+      "workspace_original": "vb-workspace/notes/media/SDJwg1JoPtY/frame_00115954.jpg",
+      "bytes": 54488,
+      "sha256": "f86e7de8495aae37267751da745ecaff7d0fc3fba7c3617a75196c710943391d",
+      "role": "CLI-selected source frame; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/showtune-verse-chorus-1229.jpg",
+      "source_video": "SDJwg1JoPtY",
+      "source_seconds": 749.002,
+      "workspace_original": "vb-workspace/notes/media/SDJwg1JoPtY/frame_00749002.jpg",
+      "bytes": 47661,
+      "sha256": "63a1c8486cc065952d5c1e692a61bf19963bea6d1f959b8575367ca51630e3af",
+      "role": "CLI-selected source frame; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/reference-key-bpm-0009.jpg",
+      "source_video": "cnQVdE5y2BE",
+      "source_seconds": 9.503,
+      "workspace_original": "vb-workspace/notes/media/cnQVdE5y2BE/frame_00009503.jpg",
+      "bytes": 42633,
+      "sha256": "20ef3580f9be997b86be0655c690ab9488d043996d6e9268a31376407c363cb3",
+      "role": "CLI-selected source frame; resized to 960 px wide; visually inspected"
+    },
+    {
+      "path": "evidence/chord-loop-0120.jpg",
+      "source_video": "cnQVdE5y2BE",
+      "source_seconds": 80.53,
+      "workspace_original": "vb-workspace/notes/media/cnQVdE5y2BE/frame_00080530.jpg",
+      "bytes": 30969,
+      "sha256": "fc5667e8d049ccfadc083d7e2ee1d9cd96bf94f34e3e02bef4a11c3b7ebbef24",
+      "role": "CLI-selected source frame; resized to 960 px wide; visually inspected"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-05",
+  "sources": [
+    {
+      "video_id": "OtfWzbQxu0M",
+      "url": "https://www.youtube.com/watch?v=OtfWzbQxu0M",
+      "title": "Every Type of Vocal Stack Explained",
+      "channel": "Jaco Explains",
+      "published": "2026-09-10",
+      "role": "primary source for sections 1-5; three frames used",
+      "source_json_sha256": "51959a78ac17d51e034224d6a508ec3a67b6faf479c759d43f4f9f0f3114e015",
+      "transcript_json_sha256": "3970b3554fb97ae05b18f0e95f0731f97c4941b08040ae83f5a8b57949c223a3",
+      "finalized_note": "vb-workspace/notes/every-type-of-vocal-stack-explained.md"
+    },
+    {
+      "video_id": "xCr0V9z4KSY",
+      "url": "https://www.youtube.com/watch?v=xCr0V9z4KSY",
+      "title": "Every Type of Vocal Effect Explained",
+      "channel": "Jaco Explains",
+      "published": "2026-10-08",
+      "role": "primary source for sections 5-6 and the ADT history in section 1; one frame used",
+      "source_json_sha256": "014649b4018f02e833143c776263673990a1d891559b72a07025fabe3a76bec8",
+      "transcript_json_sha256": "5deb921c60539b51b7ed15ec55f24731f3e5ef3dcfe8035bca3ffa86119a8fad",
+      "finalized_note": "vb-workspace/notes/every-type-of-vocal-effect-explained.md"
+    }
+  ],
+  "caption_provenance": "Local Whisper transcripts; both source JSON files record has_captions=false. Not independent human listening.",
+  "researched": [
+    {
+      "claim": "Graillon 3 Free Edition (Auburn Sounds) offers pitch correction, pitch shifting and formant shifting; doubler, microtuning and pitch-tracking modulation are Full Edition only ($29 on itch.io); Linux builds (VST3, LV2, CLAP) exist; version reported as 3.1.1 (product page) or 3.2 (KVR)",
+      "urls": [
+        "https://www.auburnsounds.com/products/Graillon.html",
+        "https://www.auburnsounds.com/downloads/Graillon%203%20User's%20Guide.pdf",
+        "https://auburnsounds.itch.io/graillon",
+        "https://musictech.com/news/gear/auburn-sounds-graillon-3/"
+      ],
+      "checked": "2026-12-05"
+    },
+    {
+      "claim": "MAutoPitch is a free pitch-correction plugin with formant shift and stereo expansion, part of MeldaProduction's free MFreeFXBundle (Windows, macOS); paid licence unlocks extra features",
+      "urls": [
+        "https://www.meldaproduction.com/MAutopitch",
+        "https://www.meldaproduction.com/MFreeFXBundle"
+      ],
+      "checked": "2026-12-05"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse, local href/src and same-page anchor resolution",
+      "env": "Python 3 html.parser, Linux, 2026-12-05",
+      "result": "parses with no tag mismatches; 93 href/src values, every local file and same-page or sibling-guide anchor resolves (sibling M1-M3, M5 and hub folders existed at check time)"
+    },
+    {
+      "check": "pre-commit on the guide's files",
+      "command": "MISE_UV_VERSION=0.13.10 uv run pre-commit run --files docs/guides/vocal-production/{guide.html,README.md,provenance.json,evidence/*.jpg}",
+      "env": "Linux, 2026-12-05",
+      "result": "all applicable hooks passed (trailing whitespace, end of files, merge conflicts, large files, private key, secrets); yaml/toml/ruff skipped, no matching files"
+    }
+  ],
+  "not_tested": [
+    "the free plugins (not installed or run)",
+    "the faux-double values (20 ms, -20 cents) and the processed-stack recipe in any DAW",
+    "the guide with a human or agent reader",
+    "browser rendering at desktop or mobile widths"
+  ],
+  "files": [
+    {
+      "path": "evidence/faux-double-0027.jpg",
+      "source_video": "OtfWzbQxu0M",
+      "source_seconds": 27.774,
+      "workspace_original": "vb-workspace/notes/media/OtfWzbQxu0M/frame_00027774.jpg",
+      "bytes": 53033,
+      "sha256": "bcd2e00a50442db32dda3175cf514cac6ef1e54799f96003c9ff51f8e21d2290",
+      "role": "CLI-selected source frame; resized to 960 px wide; visually inspected; on-screen text reads 20 ms delay, -20 cents pitch shift"
+    },
+    {
+      "path": "evidence/whisper-underlay-0648.jpg",
+      "source_video": "OtfWzbQxu0M",
+      "source_seconds": 408.065,
+      "workspace_original": "vb-workspace/notes/media/OtfWzbQxu0M/frame_00408065.jpg",
+      "bytes": 93258,
+      "sha256": "16d2df766bd28297c6447d4e9269ed063af3c678532788bc30084fbb8526a6df",
+      "role": "CLI-selected source frame; resized to 960 px wide; visually inspected; appears to be a generated illustration, captioned as such"
+    },
+    {
+      "path": "evidence/harmony-intervals-0722.jpg",
+      "source_video": "OtfWzbQxu0M",
+      "source_seconds": 442.249,
+      "workspace_original": "vb-workspace/notes/media/OtfWzbQxu0M/frame_00442249.jpg",
+      "bytes": 92380,
+      "sha256": "12c3f44b81462ad265b2be9abd58f218adb3ca661b8206c6e81e5671e16c6807",
+      "role": "CLI-selected source frame; resized to 960 px wide; visually inspected; appears to be a generated illustration, captioned as such"
+    },
+    {
+      "path": "evidence/tremolo-vibrato-labels-1500.jpg",
+      "source_video": "xCr0V9z4KSY",
+      "source_seconds": 900.199,
+      "workspace_original": "vb-workspace/notes/media/xCr0V9z4KSY/frame_00900199.jpg",
+      "bytes": 56366,
+      "sha256": "ad4756c7ed1a81eecbce7a2ffe7093cfc8cb49f6e580761a313f2ec6294181d9",
+      "role": "CLI-selected source frame; resized to 960 px wide; visually inspected"
+    }
+  ]
+}

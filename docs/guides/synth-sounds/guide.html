@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twelve iconic synth sounds and how to rebuild them · Video Buddy</title>
+<style>
+
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.map{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.flow-text{font-size:.86rem;color:#b8cee6}
+.status td:first-child{white-space:nowrap}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.sound-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.sound{background:#0f2036;border:1px solid #355075;border-top:3px solid #7da4ff;border-radius:10px;padding:14px 16px}
+.sound h3{margin:0 0 6px}
+.sound p{margin:.35em 0;font-size:.92rem}
+.sound .k{display:inline-block;min-width:5.6em;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#93b6e0}
+.sound .try{border-top:1px dashed #3c5f87;margin-top:8px;padding-top:8px}
+.g-width .sound{border-top-color:#69cfbe}
+.g-motion .sound{border-top-color:#e6bd70}
+.g-glide .sound{border-top-color:#c8a3eb}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+@media(max-width:760px){.sound-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Music craft guides</p>
+<ul class="suite-nav" aria-label="Music craft guides">
+<li><a href="../music-craft-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../song-structure-and-songwriting/guide.html">M1 · Song structure &amp; writing</a></li>
+<li><a href="../arranging-music/guide.html">M2 · Arranging</a></li>
+<li><a href="../vocal-performance/guide.html">M3 · Voice types, riffs &amp; runs</a></li>
+<li><a href="../vocal-production/guide.html">M4 · Vocal stacks &amp; effects</a></li>
+<li><a href="../synth-sounds/guide.html" aria-current="page">M5 · Synth sounds</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#glance">At a glance</a>
+<a href="#chain">1 · The recipe</a>
+<a href="#width">2 · Width</a>
+<a href="#motion">3 · Motion</a>
+<a href="#glide">4 · Glide, FM, samples, chips</a>
+<a href="#rebuild">5 · Rebuild on a free synth</a>
+<a href="#handy">Keep handy</a>
+<a href="#sources">Sources and checks</a>
+</nav>
+</header>
+<main>
+
+<p class="eyebrow">Concept guide · synth timbre</p>
+<h1>Recognise twelve iconic synth sounds and rebuild them on a free synth</h1>
+<p class="lead">You'll be able to name each of the twelve sounds when you hear it, say which part of the patch carries its character, and build a rough version in Surge XT, a free synth.</p>
+
+<div class="pills">
+<span class="pill p-v6">Source: "Every Iconic Synth Sound Explained", Synthesizers channel</span>
+<span class="pill p-pro">Free route: Surge XT (open source)</span>
+<span class="pill p-cost">No paid tool needed</span>
+</div>
+
+<section class="box context" aria-labelledby="fits">
+<h2 id="fits">Where this fits</h2>
+<p>Most of these sounds come from <strong>subtractive synthesis</strong>: start with a waveform full of harmonics, cut some away with a filter, and shape the result over time. Two are different: the FM electric piano builds its tone by having sine waves modulate each other, and the orchestra hit is a recording (a sample).</p>
+<p><strong>One distinction helps.</strong> A famous sound is a <em>recipe</em>, not a preset name or a piece of hardware. The hardware made it famous, but the few settings that matter carry over to any synth that has the same building blocks. That's why you can get close on a free plugin. <span class="tag ours">our framing</span></p>
+</section>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>The video opens with a 2008 study it cites: listeners sorted songs into genres well above chance from "about a quarter of a second of audio" (<a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=0s">0:00</a>) <span class="tag src">source claim</span>. So the sound you choose signals genre and era almost at once. Then it takes twelve sounds one by one: the recipe, the machine and the records.</p>
+<p>Each recipe has the same four slots: a <strong>source</strong> (which oscillators, how many, how detuned), a <strong>shaper</strong> (filter and envelope), <strong>motion</strong> (LFO, envelope, glide or sequencer) and often one <strong>finishing effect</strong> (chorus, delay). Every sound has one slot that defines it. Learn that slot, and you can recognise the sound and rebuild it.</p>
+<ul class="map">
+<li><strong>2 · Width</strong>Several detuned oscillators or a chorus: supersaw, Reese bass, Juno pad, hoover.</li>
+<li><strong>3 · Motion</strong>A filter that moves: wobble bass, acid bass, synth brass, sequenced bass.</li>
+<li><strong>4 · Glide, FM, samples, chips</strong>Portamento, sine operators, an 8-bit sample, pulse waves: G-funk lead, FM piano, orchestra hit, chiptune lead.</li>
+<li><strong>5 · Rebuild</strong>Surge XT recommended; Vital as the alternative.</li>
+</ul>
+<p style="margin-bottom:0">Labels: <span class="tag src">source</span> means the video says or shows it. <span class="tag docs">docs</span> means a page we checked on 5 December 2026. <span class="tag ours">our application</span> marks the "try it" recipes and exercises, which we wrote and haven't played on a synth.</p>
+</section>
+
+<div class="start"><strong>First action:</strong> pick one sound from the <a href="#handy">Keep handy</a> table and play the record the video names for it. Listen for the slot in the "Listen for" column. Then come back to that sound's card.</div>
+
+<div class="caution"><strong>What this guide hasn't done:</strong> nobody has played the "try it" recipes on Surge XT or Vital for this guide. They're starting points built from each synth's documented controls, not tested patches. Several history details are disputed within the video itself (which Casio made the Reese, 303 or MC-202 on Josh Wink's track, which Oberheim is on Prince's "1999"); this guide keeps that uncertainty.</div>
+
+<h2 id="chain">1 · Every sound is a short recipe</h2>
+<p><strong>Takeaway: find the one slot that defines the sound (source, shaper, motion or effect) before you touch anything else.</strong></p>
+
+<figure>
+<svg viewBox="0 0 900 250" role="img" aria-labelledby="chain-t chain-d" xmlns="http://www.w3.org/2000/svg">
+<title id="chain-t">A synth patch as a signal chain</title>
+<desc id="chain-d">Oscillators feed a filter, which feeds an amplifier, which feeds effects such as chorus and delay. Below the chain, modulators act on it: an envelope opens the filter and shapes the amplifier over each note, an LFO moves the filter cutoff or pulse width repeatedly, and glide or a sequencer changes pitch between notes.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<rect width="900" height="250" rx="12" fill="#0b1829"/>
+<g font-family="system-ui,sans-serif" fill="#edf5ff">
+<rect x="20" y="30" width="190" height="70" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="115" y="60" text-anchor="middle" font-weight="700" font-size="15">Source</text><text x="115" y="82" text-anchor="middle" font-size="12" fill="#b8cee6">oscillators, detune, sub</text>
+<rect x="250" y="30" width="170" height="70" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="335" y="60" text-anchor="middle" font-weight="700" font-size="15">Filter</text><text x="335" y="82" text-anchor="middle" font-size="12" fill="#b8cee6">cutoff, resonance, slope</text>
+<rect x="460" y="30" width="170" height="70" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="545" y="60" text-anchor="middle" font-weight="700" font-size="15">Amp</text><text x="545" y="82" text-anchor="middle" font-size="12" fill="#b8cee6">volume over time</text>
+<rect x="670" y="30" width="210" height="70" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="775" y="60" text-anchor="middle" font-weight="700" font-size="15">Effect</text><text x="775" y="82" text-anchor="middle" font-size="12" fill="#b8cee6">chorus, delay, reverb</text>
+<rect x="120" y="160" width="200" height="64" rx="10" fill="#1b2a1f" stroke="#e6bd70" stroke-width="2"/><text x="220" y="188" text-anchor="middle" font-weight="700" font-size="14">Envelope</text><text x="220" y="208" text-anchor="middle" font-size="12" fill="#b8cee6">once per note</text>
+<rect x="350" y="160" width="200" height="64" rx="10" fill="#1b2a1f" stroke="#e6bd70" stroke-width="2"/><text x="450" y="188" text-anchor="middle" font-weight="700" font-size="14">LFO</text><text x="450" y="208" text-anchor="middle" font-size="12" fill="#b8cee6">repeating, can sync to tempo</text>
+<rect x="580" y="160" width="220" height="64" rx="10" fill="#1b2a1f" stroke="#e6bd70" stroke-width="2"/><text x="690" y="188" text-anchor="middle" font-weight="700" font-size="14">Glide / sequencer</text><text x="690" y="208" text-anchor="middle" font-size="12" fill="#b8cee6">pitch between notes</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M210 65 L246 65"/><path d="M420 65 L456 65"/><path d="M630 65 L666 65"/>
+</g>
+<g stroke="#e6bd70" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)">
+<path d="M220 160 L320 104"/><path d="M240 160 L520 104"/><path d="M450 160 L350 104"/><path d="M430 160 L140 104"/><path d="M690 160 L150 104"/>
+</g>
+</svg>
+<figcaption><strong>Our diagram.</strong> Solid arrows carry sound and dashed arrows carry control. The envelope opens the filter and shapes the amp, the LFO moves the cutoff or the pulse width, and glide or a sequencer moves the oscillator's pitch. Text equivalent: oscillators → filter → amp → effect, with an envelope, an LFO and glide or a sequencer acting on them.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/sine-saw-spectrum-1149.jpg" alt="Three spectrum analyser panels: a sine wave with a single peak, a saw wave with a long falling row of harmonic peaks, and an impulse wave with an even row of peaks." loading="lazy">
+<figcaption><strong>Source frame, 11:49 (cropped).</strong> A sine is one frequency. A saw carries a whole row of harmonics. That's why most recipes start from saws and pulses: they give a filter something to remove. Shown during the Reese bass section.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> name the defining slot for one sound before you read its card<span class="hint">Two minutes, just your ears</span></summary><div class="body">
+<ol>
+<li>Play the record the video names for any sound in the <a href="#handy">Keep handy</a> table.</li>
+<li>Ask: is the interest in how <em>thick</em> it is (source), how it <em>changes over each note</em> (filter and envelope), how it <em>moves over time</em> (LFO, glide, sequencer), or the <em>space around it</em> (effect)?</li>
+<li>Write one word. Then open that sound's card and compare. <span class="tag ours">our application</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> your word matches the card's "Defining slot" line<span class="hint">For example, "motion" for the wobble bass</span></summary><div class="body">
+<p>Partial matches count. The hoover, for instance, gets its character from a moving pulse width (motion), a thick chorus (effect) and a pitch bend. If you named any one of those, you heard it.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> hold one note in your head and compare its start, middle and end<span class="hint">A sound that changes within one note is a shaper or motion sound</span></summary><div class="body">
+<p>If the note sounds the same all the way through but huge, it's a source sound (detune or unison). If it swells, squelches or wobbles, it's a shaper or motion sound. If notes slide into each other, it's glide.</p></div></details>
+
+<h2 id="width">2 · Width: detuned oscillators and chorus</h2>
+<p><strong>Takeaway: several copies of one note, slightly out of tune, beat against each other. That beating is the size, the shimmer or the churn.</strong></p>
+<figure>
+<img src="evidence/twelve-sounds-0236.jpg" alt="Grid of twelve illustrated synthesizers with labels: supersaw on a Roland JP-8000, sequenced bass on a Moog modular, FM electric piano on a Yamaha DX7, wobble bass on a plugin with filter and LFO controls, G-funk lead on a Minimoog, hoover on an Alpha Juno 2, Juno pad on a Juno-106, acid bass on a Roland Bass Line, synth brass on an Oberheim OB-Xa, Reese bass on a Casio CZ-101, orchestra hit on a Fairlight CMI, and chiptune lead on a Commodore 64 with an NES controller." loading="lazy">
+<figcaption><strong>Source frame, 2:36.</strong> The video's map of all twelve sounds and the machine it links to each. The illustrations are the channel's own; the exact models shown sometimes differ from those named in the narration (for example a CZ-101 for the Reese, which the narration says was a CZ-1000 or CZ-5000).</figcaption>
+</figure>
+
+<div class="sound-grid g-width">
+<div class="sound" id="supersaw">
+<h3>Supersaw</h3>
+<p><span class="k">Defining slot</span> Source: seven detuned saws.</p>
+<p><span class="k">Recipe</span> "One key, seven sawtooth waves, one dead center, six pulled slightly sharp and flat." As they drift in and out of phase, "the tone never settles. It shimmers," and in stereo "one note sounds like a crowd." The detune control doesn't spread the saws evenly; Adam Szabo reverse-engineered that curve in a 2010 thesis. <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> Roland JP-8000 (unveiled 1996), rack JP-8080 (1998).</p>
+<p><span class="k">Records</span> Ferry Corsten, "Out of the Blue"; trance. <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=18s">0:18</a></p>
+<p class="try"><span class="k">Try it</span> Surge XT Classic oscillator, Shape 0% (saw), Unison Voices 7, raise Unison Detune until it shimmers rather than sounds out of tune. Hold a chord and add reverb. Surge's detune spread is its own, not the JP-8000 curve. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="reese">
+<h3>Reese bass</h3>
+<p><span class="k">Defining slot</span> Source: two detuned oscillators on one note.</p>
+<p><span class="k">Recipe</span> "Two oscillators on the same note, detuned slightly apart. Their peaks line up, cancel out, then line up again," so the bass "rolls and churns by itself, even when the note never changes." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> A Casio CZ. Kevin Saunderson has named the CZ-1000 and the CZ-5000 in different interviews.</p>
+<p><span class="k">Records</span> Reese, "Just Want Another Chance" (1988); sampled by Renegade (Ray Keith) for "Terrorist" (1994), then drum and bass; Netsky's "Escape" as a modern example. <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=670s">11:10</a></p>
+<p class="try"><span class="k">Try it</span> Two Classic saw oscillators at the same pitch, the second a few cents sharp. Play one low note in Mono and hold it: you should hear a slow roll. A 24 dB low-pass filter tames the top. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="juno">
+<h3>Juno pad</h3>
+<p><span class="k">Defining slot</span> Effect: the built-in chorus.</p>
+<p><span class="k">Recipe</span> A simple voice: "one digitally controlled oscillator per voice, a sub-oscillator under it, one filter." The chorus does the rest: "a slightly delayed copy of the signal, whose pitch slowly wavers, so the whole chord seems to swim." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> Roland Juno-60; the Juno-106 kept the filters and chorus and added MIDI, which let players layer it with a DX7.</p>
+<p><span class="k">Records</span> Mr. Fingers (Larry Heard), "Can You Feel It", made on a Juno-60 and a TR-909. <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=455s">7:35</a></p>
+<p class="try"><span class="k">Try it</span> Classic oscillator with some Sub Mix, low-pass filter half closed, slow amp attack and release. Add the Ensemble effect (Surge's model of a bucket-brigade chorus) or Chorus. Toggle the effect off and on while holding a chord. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="hoover">
+<h3>Hoover</h3>
+<p><span class="k">Defining slot</span> Motion plus effect: a swept pulse width, thick chorus and a pitch bend down.</p>
+<p><span class="k">Recipe</span> The Alpha Juno's "sawtooth with flat sections cut into it," whose width can be modulated. "Sweep that width with a fast LFO, pour a thick chorus over it," then "bend the pitch down into each note, and it sounds like a vacuum cleaner." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> Roland Alpha Juno; Eric Persing's joke preset "What The" (1985).</p>
+<p><span class="k">Records</span> Second Phase, "Mentasm" (1991); Human Resource, "Dominator" (1991). <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=368s">6:08</a></p>
+<p class="try"><span class="k">Try it</span> An approximation: Classic oscillator with Shape toward dual saw, a fast LFO on Width 1, Unison 3–5, then Chorus. Add an envelope-shaped LFO on pitch, set negative, so each note drops into place. Surge has no Alpha Juno waveform; expect something close, not identical. <span class="tag ours">our application</span></p>
+</div>
+</div>
+
+<details class="reading-block action"><summary><strong>Try:</strong> hear detune turn into width<span class="hint">One held note, one control</span></summary><div class="body">
+<p>On any synth with unison: hold one saw note with unison at 1. Raise unison to 7 and slowly raise detune. Stop where it first sounds wide rather than sour. Then set unison to 2 and play an octave lower. That's the step from supersaw to Reese. <span class="tag ours">our application</span></p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the held note moves even though you aren't touching anything<span class="hint">Shimmer up high, a slow roll down low</span></summary><div class="body">
+<p>With two voices you should hear a regular rise and fall in loudness (beating). More detune makes it faster. With seven voices it smears into a shimmer. If the note is static, detune is at zero or unison is off.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> sounds out of tune instead of wide? Halve the detune<span class="hint">Width comes from a few cents, not a semitone</span></summary><div class="body">
+<p>Bring detune down until the pitch centre is clear again. If it sounds thin in mono, check you haven't panned all the unison voices hard left and right; mono-sum the track and listen again.</p></div></details>
+
+<h2 id="motion">3 · Motion: filters, envelopes, LFOs and sequencers</h2>
+<p><strong>Takeaway: the same saw becomes four different sounds depending on what opens and closes the filter, and when.</strong></p>
+
+<div class="sound-grid g-motion">
+<div class="sound" id="wobble">
+<h3>Wobble bass</h3>
+<p><span class="k">Defining slot</span> Motion: a tempo-synced LFO on the filter cutoff.</p>
+<p><span class="k">Recipe</span> "An LFO sweeping a low-pass filter open and shut, locked to the tempo. At half notes, the bass breathes. Switch to triplets or sixteenths mid-phrase, and it starts to sound like it's talking. Those rate changes are the actual performance." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> Software synths that let producers sync and reshape the LFO, Native Instruments Massive in particular.</p>
+<p><span class="k">Records</span> Coki of Digital Mystikz (2007); Rusko's "Cockney Thug" at the centre of the <em>FabricLive 37</em> mix. <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=232s">3:52</a></p>
+<p class="try"><span class="k">Try it</span> Saw plus sub, 24 dB low-pass, resonance moderate. Route a sine LFO to cutoff, Tempo Sync on, rate 1/2. In your DAW, automate the LFO rate to 1/8 triplet and 1/16 in the second half of a bar. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="acid">
+<h3>Acid bass</h3>
+<p><span class="k">Defining slot</span> Motion: per-step accent and slide into a resonant filter.</p>
+<p><span class="k">Recipe</span> "Every step in the 303 sequencer can carry an accent, which kicks the filter open harder, or a slide, which glides into the next note." "Turn the resonance up, ride the cutoff, and the filter yelps on every accent." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> Roland TB-303.</p>
+<p><span class="k">Records</span> Charanjit Singh, <em>Synthesizing: Ten Ragas to a Disco Beat</em> (1982), called acid house after its 2010 reissue; Josh Wink, "Higher State of Consciousness" (1995), though forums argue it may be an MC-202. <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=520s">8:40</a></p>
+<p class="try"><span class="k">Try it</span> Play mode Mono (ST+FP), short portamento: overlapping notes in the piano roll now slide, separate notes don't. Saw, 24 dB low-pass with high resonance, short filter envelope decay. Use high velocity for accents and route velocity to cutoff. Ride the cutoff by hand. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="brass">
+<h3>Synth brass</h3>
+<p><span class="k">Defining slot</span> Shaper: a filter envelope that opens a little after the note starts.</p>
+<p><span class="k">Recipe</span> A trumpet "swells from dull to brassy right at the front." Synth brass fakes it with "a sawtooth into a low-pass filter, with an envelope that opens the filter a fraction slower than the note itself, then eases it back a little as the note holds. Get that attack wrong, and it sounds like an organ." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> Oberheim OB-Xa (1980), with a switch between a softer 2-pole and a steeper 4-pole filter.</p>
+<p><span class="k">Records</span> Prince, "1999" (1982); most accounts say OB-Xa plus ARP Omni 2, others name the OB-X or OB-SX. <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=600s">10:00</a></p>
+<p class="try"><span class="k">Try it</span> Saw (with some unison) into a low-pass filter. Give the filter envelope a slightly longer attack than the amp envelope, and a sustain a little below the peak. Compare Surge's 12 dB (2-pole) and 24 dB (4-pole) low-pass types. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="sequenced">
+<h3>Sequenced bass</h3>
+<p><span class="k">Defining slot</span> Motion plus effect: a repeating pattern doubled by a stereo delay.</p>
+<p><span class="k">Recipe</span> "A short repeating pattern, but the trick is the delay. Every note is doubled by an echo, the original in one channel and the repeat in the other, so the pulse seems to run twice as fast." A modular "could be told what to play, then left to play it." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> A Moog modular owned by composer Eberhard Schoener.</p>
+<p><span class="k">Records</span> Donna Summer, "I Feel Love" (1977), Giorgio Moroder and Pete Bellotte. <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=94s">1:34</a></p>
+<p class="try"><span class="k">Try it</span> Write a one-bar eighth-note bass pattern. Add Surge's Delay effect with tempo-synced times (try 1/16 dotted on the right, 1/8 on the left, low feedback) and listen for the gaps filling in. Short, plucky amp envelope. <span class="tag ours">our application</span></p>
+</div>
+</div>
+
+<details class="reading-block action"><summary><strong>Try:</strong> one saw, four motions<span class="hint">Change only the modulation, never the oscillator</span></summary><div class="body">
+<ol>
+<li>Start with one saw through a low-pass filter, cutoff half closed.</li>
+<li>Add an LFO on cutoff (wobble). Remove it.</li>
+<li>Add a short filter envelope plus high resonance (acid). Remove it.</li>
+<li>Add a slow filter-envelope attack (brass). Remove it.</li>
+<li>Add a stereo delay to a repeating pattern (sequenced bass). <span class="tag ours">our application</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> each version is recognisably a different sound<span class="hint">If two sound alike, the modulation amount is too small</span></summary><div class="body">
+<p>Wobble repeats at the tempo, acid yelps on accented notes, brass swells at the start of each chord, and the sequenced bass sounds faster than you are playing.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> nothing moves? Open the cutoff less and the modulation more<span class="hint">A fully open filter has nothing left to sweep</span></summary><div class="body">
+<p>Set cutoff around a third and modulation depth around half, then adjust by ear. Check the modulation is routed to cutoff, not to volume. For acid, resonance needs to be high enough that you hear a peak.</p></div></details>
+
+<h2 id="glide">4 · Glide, FM, early samples and chip voices</h2>
+<p><strong>Takeaway: these four aren't about filters. Pitch glide, sine-on-sine modulation, a crunchy 8-bit recording and fixed pulse widths carry them.</strong></p>
+
+<div class="sound-grid g-glide">
+<div class="sound" id="gfunk">
+<h3>G-funk lead</h3>
+<p><span class="k">Defining slot</span> Motion: heavy portamento.</p>
+<p><span class="k">Recipe</span> "A bright sawtooth played very high, one note at a time, with portamento turned way up so every note slides into the next." "That glide is the whole personality." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> ARP Soloist on the original; usually a Minimoog on the replayed versions.</p>
+<p><span class="k">Records</span> Ohio Players, "Funky Worm" (1973), Junie Morrison's solo; sampled on N.W.A's "Dope Man"; replayed on "Nuthin' but a 'G' Thang". <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=293s">4:53</a></p>
+<p class="try"><span class="k">Try it</span> One saw, Mono, Portamento high (try Constant rate so wide leaps take longer). Play two octaves above middle C, legato. Light vibrato from an LFO on pitch if it sounds too static. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="fm">
+<h3>FM electric piano</h3>
+<p><span class="k">Defining slot</span> Source: sine operators modulating each other, no filter.</p>
+<p><span class="k">Recipe</span> It imitates a Fender Rhodes "by a completely different road": sine operators modulating each other, "with no filter in the machine at all." The result is "cleaner and brighter, with a gap in its upper harmonics that gives it that glassy, hollow ring." <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> Yamaha DX7 preset E.PIANO 1.</p>
+<p><span class="k">Records</span> The video reports music theorist Megan Lavengood's finding that the preset is on 39% of 1986 Hot 100 number ones <span class="tag src">source claim</span>; she names "Careless Whisper", "What's Love Got to Do With It" and "Hard Habit to Break" (all 1984). <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=155s">2:35</a></p>
+<p class="try"><span class="k">Try it</span> Surge's FM2 oscillator: a sine carrier with two modulators at whole-number ratios (try 1 and a high ratio such as 14 for the tine). Short, decaying modulator amount so the attack is bright and the tail mellow; filter fully open. A DX7 uses six operators, so this is a sketch. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="orch">
+<h3>Orchestra hit</h3>
+<p><span class="k">Defining slot</span> Source: a low-resolution sample.</p>
+<p><span class="k">Recipe</span> One chord from Stravinsky's <em>The Firebird</em>, sampled for the Fairlight library as ORCH5: "8 bits, low resolution, pitched down, and slowed." "A real orchestral stab has room and air around it"; ORCH5 has "the crunch of a machine that could barely hold it," and that crunch cuts through. <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> Fairlight CMI.</p>
+<p><span class="k">Records</span> Afrika Bambaataa &amp; the Soulsonic Force, "Planet Rock" (1982); Art of Noise, "Close (to the Edit)"; Bruno Mars, "Finesse". <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=733s">12:13</a></p>
+<p class="try"><span class="k">Try it</span> Surge XT isn't a sampler. Record or render your own short full-band chord stab, load it in your DAW's sampler, pitch it down, and reduce the bit depth with a bit-crusher. Don't sample a commercial recording you haven't cleared. <span class="tag ours">our application</span></p>
+</div>
+<div class="sound" id="chip">
+<h3>Chiptune lead</h3>
+<p><span class="k">Defining slot</span> Source: a pulse wave with a fixed duty cycle, nothing else.</p>
+<p><span class="k">Recipe</span> NES pulse channels offer duty cycles of 12.5%, 25%, 50% or 75%; "the narrow setting is thin and nasal," 50% "the full, hollow square." "No filter, no chorus, 16 volume steps." The Commodore 64's SID chip went the other way, with real envelopes and a real filter. <span class="tag src">source</span></p>
+<p><span class="k">Hardware</span> NES (two pulse channels, triangle, noise, a crude sample channel); C64 SID (6581, later 8580).</p>
+<p><span class="k">Records</span> Anamanaguchi, the <em>Scott Pilgrim</em> game score (2010), the album <em>Endless Fantasy</em>. <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=801s">13:21</a></p>
+<p class="try"><span class="k">Try it</span> Classic oscillator, Shape −100% (pulse), Width 1 at 12.5%, then 25%, then 50%. Filter off, no unison, no effects, instant attack. Add a Modern oscillator set to triangle an octave down for an NES-style bass. <span class="tag ours">our application</span></p>
+</div>
+</div>
+
+<details class="reading-block action"><summary><strong>Try:</strong> hear the chip duty cycles side by side<span class="hint">Three settings, one melody</span></summary><div class="body">
+<p>Play the same four-note phrase at 12.5%, 25% and 50% pulse width. Then turn on glide and play it again: it stops sounding like a chip voice and starts heading towards the G-funk lead. <span class="tag ours">our application</span></p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> 12.5% sounds nasal and 50% sounds hollow<span class="hint">As the video describes at 13:44</span></summary><div class="body">
+<p>If they sound the same, the oscillator is probably on saw (Shape 0%) rather than pulse, or a filter is closed enough to hide the difference.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> FM piano sounds like a bell or a buzz? Lower the modulation amount<span class="hint">FM gets harsh fast</span></summary><div class="body">
+<p>Start with the modulator amount at zero (a pure sine), then raise it slowly while playing. Make the modulation decay faster than the note, so only the attack is bright.</p></div></details>
+
+<h2 id="rebuild">5 · Rebuild them on a free synth</h2>
+<p><strong>Takeaway: use Surge XT. It's free and open source, and its documented controls cover eleven of the twelve recipes. The orchestra hit needs a sampler.</strong></p>
+<p><strong>Recommended starting point: Surge XT.</strong> A free, open-source (GPL-3.0) synth for Windows, macOS and Linux, as a plugin or standalone. Its manual documents everything the cards above use <span class="tag docs">docs, checked 2026-12-05</span>:</p>
+<ul>
+<li>a Classic oscillator that morphs between pulse, saw and dual saw, with a pulse-width control (Width 1), a sub-oscillator, hard sync and up to 16 unison voices;</li>
+<li>FM2 and FM3 oscillators (a sine carrier with two or three modulators);</li>
+<li>portamento with tempo sync and a constant-rate option, plus mono modes where portamento only applies between overlapping notes (Mono FP and Mono ST+FP);</li>
+<li>low-pass filters in 12 dB (2-pole) and 24 dB (4-pole) types;</li>
+<li>LFOs that sync to tempo or act as a 16-step sequencer;</li>
+<li>Chorus, a bucket-brigade Ensemble, and a Delay with separate tempo-synced left and right times.</li>
+</ul>
+<p><strong>Cost and effort:</strong> free. Download from <a href="https://surge-synthesizer.github.io/">surge-synthesizer.github.io</a>, then load it in your DAW or run it standalone. It has no 303-style step sequencer with per-step accent and slide; use the piano roll as the acid card describes.</p>
+
+<details><summary>Alternative starting point: Vital, and how it compares</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Fit</th><th scope="col">Setup</th><th scope="col">Cost / terms</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td><strong>Surge XT</strong> (recommended)</td><td>Classic pulse/saw with PWM, 16-voice unison, FM2/FM3, portamento and mono modes, step-sequencer LFO, BBD-style Ensemble; all in its manual</td><td>Download and install; no account</td><td>Free, GPL-3.0</td><td>You want every recipe here from one documented free synth</td></tr>
+<tr><td><strong>Vital</strong> (free Basic tier)</td><td>A wavetable synth; vital.audio says the free tier is "the full synth with all features", with 75 presets and 25 wavetables. We did not check its manual for each control above</td><td>Get it from vital.audio; Windows 10+, macOS 10.15+, Linux</td><td>Basic free; Plus, Pro and a subscription add presets, wavetables and services, not synth features. Source on GitHub under GPLv3</td><td>You prefer a visual, drag-to-modulate synth and will translate the recipes to wavetables</td></tr>
+<tr><td>Your DAW's own synth and sampler</td><td>Varies; the sampler is needed for the orchestra hit anyway</td><td>None</td><td>Included with the DAW</td><td>You'd rather not install anything</td></tr>
+</tbody></table></div>
+<p>Sources: <a href="https://surge-synthesizer.github.io/manual-xt/">Surge XT manual</a>, <a href="https://surge-synthesizer.github.io/">Surge XT home</a>, <a href="https://vital.audio/">vital.audio</a>, <a href="https://github.com/mtytel/vital">Vital source repository</a>. Checked 5 December 2026.</p>
+</details>
+
+<details class="reading-block action"><summary><strong>Optional practice:</strong> rebuild one sound and A/B it against the record<span class="hint">About 30 minutes; our exercise, not from the video</span></summary><div class="body">
+<ol>
+<li>Pick one sound whose record you can play.</li>
+<li>Build its "Try it" recipe in Surge XT. Change one setting at a time.</li>
+<li>Loop four bars of the record next to your patch, at matching pitch and level.</li>
+<li>Stop when the <em>defining slot</em> matches, even if the rest doesn't. Save the patch with the sound's name. <span class="tag ours">our application</span></li>
+</ol>
+<p><strong>Done when:</strong> someone who hasn't seen your screen can name the sound from your patch alone.</p></div></details>
+
+<p>Where a sound sits in the mix matters as much as the patch: a Reese and a sub bass fight for the same space. The <a href="../arranging-music/guide.html">arranging guide (M2)</a> covers giving each part its own range. If you prompt Suno, these names (supersaw, Reese bass, Juno pad, acid 303 bass) are the kind of instrument and genre words the <a href="../suno-v6-prompting/guide.html#beat-generic">Suno v6 prompting guide</a> uses to steer away from the generic default.</p>
+
+<h2 id="handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Sound</th><th scope="col">Listen for</th><th scope="col">Key ingredient</th><th scope="col">Video</th></tr></thead>
+<tbody>
+<tr><td><a href="#supersaw">Supersaw</a></td><td>One note like a crowd</td><td>7 detuned saws, stereo</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=18s">0:18</a></td></tr>
+<tr><td><a href="#sequenced">Sequenced bass</a></td><td>Pulse faster than the notes</td><td>Repeating pattern + left/right delay</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=94s">1:34</a></td></tr>
+<tr><td><a href="#fm">FM electric piano</a></td><td>Glassy, bright attack</td><td>Sine operators, no filter</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=155s">2:35</a></td></tr>
+<tr><td><a href="#wobble">Wobble bass</a></td><td>Bass that "talks" in tempo</td><td>Synced LFO on cutoff, rate changes</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=232s">3:52</a></td></tr>
+<tr><td><a href="#gfunk">G-funk lead</a></td><td>High whine sliding between notes</td><td>Mono saw + heavy portamento</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=293s">4:53</a></td></tr>
+<tr><td><a href="#hoover">Hoover</a></td><td>Swirling groan dropping into each note</td><td>PWM saw, fast LFO, chorus, pitch bend down</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=368s">6:08</a></td></tr>
+<tr><td><a href="#juno">Juno pad</a></td><td>Chords that swim</td><td>Simple voice + BBD chorus</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=455s">7:35</a></td></tr>
+<tr><td><a href="#acid">Acid bass</a></td><td>Squelch and yelp on accents</td><td>Accent + slide + high resonance</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=520s">8:40</a></td></tr>
+<tr><td><a href="#brass">Synth brass</a></td><td>Chords that swell bright</td><td>Filter envelope slightly slower than the note</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=600s">10:00</a></td></tr>
+<tr><td><a href="#reese">Reese bass</a></td><td>Low note that churns by itself</td><td>2 detuned oscillators, one note</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=670s">11:10</a></td></tr>
+<tr><td><a href="#orch">Orchestra hit</a></td><td>Crunchy full-orchestra stab</td><td>8-bit, pitched-down sample</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=733s">12:13</a></td></tr>
+<tr><td><a href="#chip">Chiptune lead</a></td><td>Thin or hollow square, no polish</td><td>Pulse at 12.5/25/50%, no filter</td><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM&amp;t=801s">13:21</a></td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources and checks</h2>
+<p><strong>Source:</strong> <a href="https://www.youtube.com/watch?v=dBWNk8yQAaM">Every Iconic Synth Sound Explained (You've Heard All of These)</a>, Synthesizers channel, published 6 November 2026, 14:44. Quotes come from a local Whisper transcript (the video had no YouTube captions). Some names were misheard by Whisper and are given here in their usual spelling (for example Szabo, Lavengood, Digital Mystikz, Anamanaguchi). The finalized note is at <code>vb-workspace/notes/every-iconic-synth-sound-explained-you-ve-heard-all-of-these.md</code>.</p>
+<p><strong>Disputed in the video itself:</strong> which Casio made the Reese; whether "Higher State of Consciousness" used a 303 or an MC-202; which Oberheim is on "1999"; whether Dr. Dre or Cold 187um started G-funk. The 39% and quarter-second figures are the video's reports of others' research; we didn't check the underlying papers.</p>
+<p><strong>Checks (5 December 2026):</strong> artifact checks only. The page parses, its links and anchors resolve, and pre-commit passes. Surge XT and Vital facts come from their own pages. No synth was run, no browser view was inspected, and no reader has used this guide yet, so whether the "Try it" recipes sound right is unknown.</p>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../music-craft-hub/guide.html">← Guide map</a>
+<a href="../arranging-music/guide.html">M2 · Arranging →</a>
+</nav>
+</main>
+</body>
+</html>

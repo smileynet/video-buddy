@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocal stacks and effects · Music craft guides · Video Buddy</title>
+<style>
+
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.map{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.flow-text{font-size:.86rem;color:#b8cee6}
+.status td:first-child{white-space:nowrap}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.context{background:#112b2c;border:1px solid #2f5c58;border-top:4px solid #6bd2b4}
+.context h2{margin:0 0 10px;padding:0;border:0}
+h3 .lbl{vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Music craft guides</p>
+<ul class="suite-nav" aria-label="Music craft guides">
+<li><a href="../music-craft-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../song-structure-and-songwriting/guide.html">M1 · Song structure &amp; writing</a></li>
+<li><a href="../arranging-music/guide.html">M2 · Arranging</a></li>
+<li><a href="../vocal-performance/guide.html">M3 · Voice types, riffs &amp; runs</a></li>
+<li><a href="../vocal-production/guide.html" aria-current="page">M4 · Vocal stacks &amp; effects</a></li>
+<li><a href="../synth-sounds/guide.html">M5 · Synth sounds</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#why">1 · Why stacks work</a>
+<a href="#size">2 · Size</a>
+<a href="#parts">3 · Parts</a>
+<a href="#closer">4 · Closer or stranger</a>
+<a href="#stack-or-effect">5 · Stack or effect?</a>
+<a href="#effects">6 · Name the effects</a>
+<a href="#try-it">7 · Try it</a>
+<a href="#handy">Keep handy</a>
+<a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+
+<p class="eyebrow">Concept guide · vocal production</p>
+<h1>Build a vocal from one take to a finished stack, and name every effect you hear</h1>
+<p class="lead">You will be able to hear a finished vocal and say what it is made of: how many takes, which ones change the notes, and which sounds come from processing. Then you can choose, for your own vocal, between singing it again and processing it.</p>
+
+<div class="pills">
+<span class="pill p-v6">Jaco Explains: vocal stacks</span>
+<span class="pill p-v6">Jaco Explains: vocal effects</span>
+<span class="pill p-pro">Free tools are enough to try it</span>
+<span class="pill p-cost">Recording more takes costs singer time</span>
+</div>
+
+<section class="box context" aria-labelledby="fits-heading">
+<h2 id="fits-heading">Where this fits</h2>
+<p>This is the production half of the vocal guides. <a href="../vocal-performance/guide.html">M3</a> covers who sings and how they ornament the line. This guide starts once a take exists and covers what happens to it next: more takes, then processing.</p>
+<p><strong>One distinction prevents most confusion:</strong> a <em>stack</em> is several recorded performances played together. An <em>effect</em> is processing applied to a signal. Several effects (ADT, chorus, harmonizer, octave pitch shift) exist to imitate a stack without recording one. Section 5 lines them up. <span class="lbl">our framing</span></p>
+</section>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>Both videos rest on one mechanism: <strong>a vocal gets bigger through difference, not repetition.</strong> Two takes of the same line thicken because no singer sings it the same way twice. A pasted copy only gets louder. Every stack chooses how much of that human difference to keep. Many effects manufacture the difference electronically when you can't, or don't want to, record it. The order to work in runs from performance to processing:</p>
+<ul class="map">
+<li><strong>1 · Size, same melody</strong>Double, unison and octave stacks make the line bigger and wider without new notes.</li>
+<li><strong>2 · New parts</strong>Harmony, ad-lib and choir stacks add notes, counter-lines and other voices.</li>
+<li><strong>3 · Closeness or strangeness</strong>Breath and whisper layers bring the singer closer; processed stacks turn the voice into an instrument.</li>
+<li><strong>4 · Effects</strong>Space, width, pitch, synthesis, tone and modulation, used to place, fix or transform what you recorded.</li>
+</ul>
+<p style="margin-bottom:0">The stacks video ends on the point that ties it together: "A vocal recording is not necessarily the finished vocal, it's material" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=818s">13:38</a>). Done well, most listeners never notice the layers. They hear one vocal that sounds "wider, warmer, closer, bigger, or completely impossible" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=846s">14:06</a>).</p>
+</section>
+
+<div class="start"><strong>First action:</strong> play a pop song you know well. Listen to the first verse, then the first chorus, and count how many voices you hear singing the lead line in each. If the chorus seems to have more, you have heard a unison stack (section 2). Keep the song: the <a href="#handy">Keep handy</a> table gives you more things to listen for in it.</div>
+
+<h2 id="why">1 · Why stacks work: the imperfections are the effect</h2>
+<p><strong>Two takes fuse into one larger voice because they differ slightly. An identical copy doesn't.</strong></p>
+<p>"No human being is able to sing the same line exactly the same way twice. One consonant arrives a few milliseconds earlier. One note is a few cents sharper. A vowel lasts slightly longer." Played together, those differences make one voice that "feels slightly larger". A copied file does nothing of the kind: "If the waveform is identical, you've made the same recording louder" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=24s">0:24–1:20</a>). <span class="lbl source">Source</span></p>
+<p>The history shows the same thing. John Lennon disliked singing everything twice, so in 1966 Abbey Road engineer Ken Townsend built artificial double tracking (ADT): a second tape machine playing a slightly delayed, slightly speed-varied copy. The Beatles used it heavily on the <em>Revolver</em> sessions (<a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=226s">effects video 3:46</a>). ADT works because it adds back the difference a copy lacks. "The imperfections are the effect" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=111s">stacks video 1:51</a>). <span class="lbl source">Source</span></p>
+<p>There is a limit in the other direction too: "If the second vocal becomes too different, the listener hears two separate performances. Close enough and the brain fuses them" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=111s">1:51</a>).</p>
+
+<figure>
+<img src="evidence/faux-double-0027.jpg" alt="A three-track session: a main vocal and a duplicate of it, with a pitch plugin on the duplicate. On-screen text reads: Faux Double, 1 main track, 1 duplicate track (20 ms delay, -20 cents pitch shift)." loading="lazy" width="960" height="540">
+<figcaption><strong>Source frame, stacks video 0:27.</strong> A "faux double": the duplicate is delayed 20 ms and detuned by 20 cents, which is what ADT does with tape. Notice the two waveforms look almost identical; the difference is in time and pitch, not shape.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> hear why a copy fails and a faux double works<span class="hint">Five minutes in any DAW, with any vocal clip (our application)</span></summary><div class="body">
+<ol>
+<li>Put a vocal on one track. Duplicate the track and play both. Note that it only gets louder.</li>
+<li>On the duplicate, add a delay of 20 ms with the dry signal off (100% wet, no feedback), then detune it by 20 cents with a pitch shifter. These are the values on screen at 0:27.</li>
+<li>Play both again, both centered, then pan them apart.</li>
+</ol>
+<p>No vocal of your own? A Suno vocal stem works: see <a href="../suno-v6-daw-and-midi/guide.html#stems-midi">Suno to DAW: stems and MIDI</a>.</p>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the faux double sounds thicker, not just louder<span class="hint">Match levels before you judge</span></summary><div class="body">
+<p>Turn the stack down until it is as loud as the single track. If it still sounds thicker or wider, the difference is doing the work. If it sounds identical at matched level, the duplicate isn't changed enough or the delay is bypassed.</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> it sounds like an echo, or the sound goes thin and hollow<span class="hint">Too much time offset, or phase cancellation</span></summary><div class="body">
+<ul>
+<li><strong>A distinct echo:</strong> the delay is too long. Shorten it; at 60–120 ms you are into slapback territory (section 6).</li>
+<li><strong>Thin, hollow or whooshing:</strong> with a fixed tiny offset and no detune, the two copies cancel some frequencies. That is the comb filtering behind flanging (section 6). Add the detune, or record a real second take.</li>
+</ul>
+</div></details>
+
+<h2 id="size">2 · Add size without changing the melody: double, unison and octave stacks</h2>
+<p><strong>Sing the same line again, several times or in another octave, to make it bigger without adding a competing tune.</strong></p>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="st-t st-d">
+<title id="st-t">Where stacked vocals sit in the stereo field</title>
+<desc id="st-d">A listener at the bottom faces an arc from hard left to hard right. The lead vocal sits in the center, front. Two doubles sit hard left and hard right. Two more unison takes sit in the center underneath the lead, quieter. Harmony groups sit part-way left and right. A whisper layer sits in the center, very close to the listener and very quiet.</desc>
+<rect width="900" height="330" rx="12" fill="#0b1829"/>
+<path d="M90 250 Q450 -20 810 250" fill="none" stroke="#355275" stroke-width="2" stroke-dasharray="6 6"/>
+<g font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">
+<text x="80" y="275" fill="#93b6e0">hard left</text>
+<text x="820" y="275" fill="#93b6e0">hard right</text>
+<rect x="385" y="70" width="130" height="40" rx="8" fill="#173d66" stroke="#87bdff" stroke-width="2"/><text x="450" y="95" fill="#edf5ff" font-weight="700">Lead</text>
+<rect x="385" y="120" width="130" height="34" rx="8" fill="#112036" stroke="#4d87c9"/><text x="450" y="142" fill="#dceeff">2 unison, quieter</text>
+<rect x="95" y="190" width="120" height="40" rx="8" fill="#174a3f" stroke="#6bd2b4" stroke-width="2"/><text x="155" y="215" fill="#cbf5e6">Double L</text>
+<rect x="685" y="190" width="120" height="40" rx="8" fill="#174a3f" stroke="#6bd2b4" stroke-width="2"/><text x="745" y="215" fill="#cbf5e6">Double R</text>
+<rect x="205" y="95" width="130" height="40" rx="8" fill="#34264f" stroke="#c8a3eb"/><text x="270" y="120" fill="#eadcff">Harmony above</text>
+<rect x="565" y="95" width="130" height="40" rx="8" fill="#34264f" stroke="#c8a3eb"/><text x="630" y="120" fill="#eadcff">Harmony below</text>
+<rect x="380" y="225" width="140" height="34" rx="8" fill="#473517" stroke="#e6bd70"/><text x="450" y="247" fill="#ffe6b5">Whisper, very low</text>
+<circle cx="450" cy="300" r="14" fill="#87bdff"/><text x="450" y="325" fill="#b8cee6" font-size="12">listener</text>
+</g>
+</svg>
+<figcaption><strong>Our diagram</strong>, built from the layout the stacks video describes: "one lead vocal in the center, another performance on the left, another on the right, two more underneath" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=146s">2:26</a>), plus the harmony and whisper layers from sections 3 and 4. Distance from the listener stands for level and closeness, not a rule. Producers also leave doubles centered or only slightly offset (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=111s">1:51</a>).</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Stack</th><th scope="col">What it is</th><th scope="col">What it does</th><th scope="col">Source example and moment</th></tr></thead>
+<tbody>
+<tr><td><strong>Double track</strong></td><td>The lead sung a second time</td><td>One slightly larger voice; the starting point for "almost every vocal arrangement in commercial music"</td><td>John Lennon; Ken Townsend's ADT (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=20s">0:20</a>)</td></tr>
+<tr><td><strong>Unison stack</strong></td><td>The same melody three, four or more times, no harmony</td><td>Surrounds the listener; makes a chorus "dramatically larger than the verses" even when the band barely changes</td><td><a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=129s">2:09</a></td></tr>
+<tr><td><strong>Octave stack</strong></td><td>The melody an octave above or below</td><td>Below adds "weight and darkness"; above adds "brightness and height". Octaves fuse easily, so the tune stays the tune</td><td>Male and female voices an octave apart (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=433s">7:13</a>)</td></tr>
+</tbody></table></div>
+
+<p><strong>How many takes?</strong> Past a point the individual quirks average out. "Four closely recorded takes might still sound unmistakably like one singer. Twenty takes can begin sounding more like a small crowd made entirely from that singer." Then you choose how tight to edit them: "Very tight timing produces a polished, modern sound. Slightly looser produces something broader and more organic. Too loose and it stops sounding powerful and starts sounding messy" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=173s">2:53–3:40</a>). <span class="lbl source">Source</span></p>
+<p>The octave stack is technically a harmony interval. Producers treat it separately "because it functions differently in practice": it is the way to make a chorus much bigger "without a complicated harmony part distracting from the main melody" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=480s">8:00</a>).</p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> find the verse-to-chorus jump in your reference song<span class="hint">Listening only (our application)</span></summary><div class="body">
+<ol>
+<li>Play the last line of verse 1 and the first line of the chorus back to back on headphones.</li>
+<li>Listen to the edges of the stereo image, not the middle. Do voices appear left and right at the chorus?</li>
+<li>Listen under the lead. Is there a lower or higher copy of the same tune?</li>
+</ol>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> you can say "double", "unison" or "octave" and point to where it sits<span class="hint">Left, right, center, above, below</span></summary><div class="body">
+<p>A useful answer sounds like: "Verse: one lead, center. Chorus: lead plus doubles hard left and right, and an octave below." If you hear more voices but can't place them, mute one headphone side at a time.</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> you can't tell whether the chorus has more voices<span class="hint">Try a mono switch or a different song</span></summary><div class="body">
+<p>Switch your player or system output to mono and back. Wide doubles shift when you do; a single lead doesn't. If nothing changes, the song may genuinely use one lead throughout. Try a big pop chorus instead.</p>
+</div></details>
+
+<h2 id="parts">3 · Add parts: harmony, ad-lib and choir stacks</h2>
+<p><strong>These stacks change the notes, the timing or the singers, and that is how "three people can sound like 30".</strong></p>
+
+<h3>Harmony stack</h3>
+<p>Extra voices sing different notes around the lead. The simplest version is a third above. Real arrangements are more involved: "The correct interval changes depending on the chord underneath. The melody. The range of the singers and the character the arranger wants." Each harmony part can be doubled in turn: a lead, a harmony above recorded four times and a harmony below recorded four times is "nine vocal recordings before a single ad-lib". Beyoncé's engineer Stuart White has described stacking each background harmony part four times, and Queen built the operatic section of <em>Bohemian Rhapsody</em> from three voices overdubbed repeatedly (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=222s">3:42–5:40</a>). <span class="lbl source">Source</span></p>
+<figure>
+<img src="evidence/harmony-intervals-0722.jpg" alt="A DAW piano roll with three lanes labelled Melody (C4), Harmony +3rd and Harmony +5th, and a panel reading: Major 3rd = 4 semitones, Perfect 5th = 7 semitones; adding a 3rd and 5th above creates a C major triad, C-E-G." loading="lazy" width="960" height="540">
+<figcaption><strong>Source frame, stacks video 7:22</strong> (an illustration, not a real session). Over a C, a third above is E (4 semitones) and a fifth above is G (7 semitones): together a C major triad. The video's caveat applies: the right interval depends on the chord at that moment, so a fixed "+4" part goes wrong when the chord changes.</figcaption>
+</figure>
+
+<h3>Ad-lib stack</h3>
+<p>Ad-libs are "everything happening around" the lead: runs, oohs, answers at the ends of lines, the high note behind the last chorus. Unlike a harmony stack the parts don't have to move together, so it can feel like "one singer having a conversation with several versions of themselves". The video's example is Mariah Carey. The key point is that ad-libs are curated, not accidental: several performances are recorded, some phrases kept, some moved outward in the stereo field, and "a high run appearing only once because repeating it would reduce its impact" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=515s">8:35–10:15</a>). For the runs themselves, see <a href="../vocal-performance/guide.html">M3</a>. <span class="lbl source">Source</span></p>
+
+<h3>Choir stack</h3>
+<p>Different singers add something overdubbing can't: "different vocal tract shapes, different formants, different vibratos, different timing tendencies". "Record one singer 20 times and you have 20 performances of one voice. Record 20 different singers and you have 20 different instruments." Phil Spector's Wall of Sound records used large groups of session singers, sometimes ten or more on one part. Combining the two approaches multiplies fast: three singers, three harmony parts, each doubled, is 18 tracks (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=616s">10:16–11:40</a>). <span class="lbl source">Source</span></p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> plan the vocal parts for one chorus on paper<span class="hint">Ten minutes, no recording (our application)</span></summary><div class="body">
+<ol>
+<li>Write the chorus chords above the lyric.</li>
+<li>For each chord, mark a harmony note that belongs to the chord and sits a third or so above the melody note.</li>
+<li>Pick one place for a single ad-lib, and decide it happens only once.</li>
+<li>Count your tracks: lead, doubles, harmony parts times takes. Compare with the 9-track example above.</li>
+</ol>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> every harmony note is in the chord under it<span class="hint">Play the chord and the harmony note together</span></summary><div class="body">
+<p>Play each chord on a keyboard (or an online piano) with your harmony note on top. If one clashes, move that note to the nearest chord tone. This catches the "always a third above" mistake the video warns about.</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> you don't know the chords<span class="hint">Use an octave stack instead</span></summary><div class="body">
+<p>An octave stack needs no chord knowledge and still makes the chorus bigger (section 2). Come back to harmony once you have the chords; <a href="../song-structure-and-songwriting/guide.html">M1</a> covers finding a progression.</p>
+</div></details>
+
+<h2 id="closer">4 · Closer or stranger: breath layers and processed stacks</h2>
+<p><strong>More tracks can make a vocal closer rather than bigger, or turn it into a new instrument.</strong></p>
+
+<h3>Breath and whisper layer</h3>
+<p>A very quiet, airy performance placed under or around the lead. Breathy singing is still voiced and follows the melody; a true whisper has no vocal-fold pitch at all. In production both do the same job: texture. Because they're recorded close to the mic, they carry "air moving, consonants, lip sounds", and "you just feel that the singer is closer". The video uses Billie Eilish, and notes that Finneas has described <em>When the Party's Over</em> as roughly 100 vocal tracks: "What sounds like a simple, intimate vocal is often an enormous construction" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=336s">5:36–7:10</a>). <span class="lbl source">Source</span></p>
+<figure>
+<img src="evidence/whisper-underlay-0648.jpg" alt="A vocal mix session with lanes for lead vox main, lead vox double, harmonies high and low, backing vox stack, and a whisper underlay labelled quiet, minus 21.5 dB, low. A note on the desk reads: place whisper under everything, low level bed." loading="lazy" width="960" height="540">
+<figcaption><strong>Source frame, stacks video 6:48</strong> (an illustration). The whisper underlay sits at the bottom of the session at about −21.5 dB: felt more than heard. Treat the number as an example level, not a setting.</figcaption>
+</figure>
+
+<h3>Processed stack</h3>
+<p>Vocals altered electronically before they're combined: pitch and formant shifting, distortion, delay, heavy reverb, artificial harmony, audible Auto-Tune. "The human voice stops being a singer being recorded and becomes raw material for an instrument." Two examples from the video:</p>
+<ul>
+<li>Imogen Heap's <em>Hide and Seek</em>: one live voice through a DigiTech harmonizer played from a keyboard, which generated the other voices. Queen and Heap both end with a vocal stack, but "they reach it from opposite directions".</li>
+<li>Kanye West's <em>808s &amp; Heartbreak</em>: Auto-Tune as an aesthetic, which Mike Dean has called "the heartbreak sound".</li>
+</ul>
+<p>The video's recipe for doing it yourself: record one line, duplicate it, pitch one copy up, shift the formants on another, distort a third, send a fourth to a large reverb, and pan them around the original (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=708s">11:48–13:40</a>). <span class="lbl source">Source</span></p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> build the five-layer processed stack from one line<span class="hint">The video's recipe, about 15 minutes in a DAW</span></summary><div class="body">
+<ol>
+<li>Duplicate one vocal line four times.</li>
+<li>Copy 1: pitch up an octave. Copy 2: shift formants down without changing pitch. Copy 3: distortion. Copy 4: 100% wet long reverb.</li>
+<li>Pan the copies to different places around the dry original, and pull each down until it supports rather than competes.</li>
+</ol>
+<p>Free tools that cover pitch and formant shifting are in section 7.</p>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> each layer has a job you can name<span class="hint">Mute them one at a time</span></summary><div class="body">
+<p>Mute each copy in turn. You should be able to say what disappears: "the shimmer on top", "the dark body", "the grit". If muting a layer changes nothing, it isn't earning its place: change it or delete it.</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> it sounds like a mess rather than an instrument<span class="hint">Fewer layers, lower levels</span></summary><div class="body">
+<p>Start again with two copies, not four. Keep the dry lead clearly loudest. Add one layer at a time and only keep it if the check above passes.</p>
+</div></details>
+
+<h2 id="stack-or-effect">5 · Stack or effect? Sing it again or process it</h2>
+<p><strong>Where an effect imitates a stack, the recorded stack carries real human difference; the effect is faster, repeatable and available when the singer isn't.</strong></p>
+<p>The effects video says it directly about chorus: it "is not the same as actually recording the singer several times. Real vocal doubles contain completely different imperfections. Chorus is manufacturing that instability electronically" (<a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=192s">3:12</a>). The same trade runs through every pair below.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">You want…</th><th scope="col">Sing it again (stack)</th><th scope="col">Process it (effect)</th><th scope="col">How they differ</th></tr></thead>
+<tbody>
+<tr><td>A thicker single voice</td><td><strong>Double track</strong></td><td><strong>ADT</strong> (delayed, speed-varied copy); <strong>chorus</strong> (several drifting copies); <strong>slapback</strong> (one 60–120 ms repeat)</td><td>A double has different consonants, pitch and vowel lengths. ADT and chorus vary only time and pitch, evenly. Pushed, chorus turns "watery, swirling" (<a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=169s">2:49</a>)</td></tr>
+<tr><td>A wider chorus</td><td><strong>Unison stack</strong>, doubles panned hard left and right</td><td><strong>Stereo widening</strong>: small left/right time or pitch offsets, or an imager</td><td>Panned real layers give "width without necessarily processing the central vocal at all" (<a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=1052s">17:32</a>)</td></tr>
+<tr><td>Harmony</td><td><strong>Harmony stack</strong></td><td><strong>Harmonizer</strong>, ideally key- and scale-aware</td><td>A harmonizer "is deliberately generating different notes". It suits live shows, where one singer can't record parts (<a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=402s">6:42</a>). Imogen Heap's processed stack is built this way</td></tr>
+<tr><td>Weight under the lead</td><td><strong>Octave stack</strong>, sung an octave down</td><td><strong>Pitch shift</strong> a copy 12 semitones down and blend it quietly</td><td>The shifted copy keeps the lead's exact timing and voice; a sung octave brings its own register and tone. Common in hip-hop, electronic and cinematic mixes (<a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=705s">11:45</a>)</td></tr>
+<tr><td>Many different voices</td><td><strong>Choir stack</strong></td><td><strong>Formant shifting</strong> on copies (changes apparent size of the voice, not the note)</td><td>The stacks video says real voices give a complexity "that cannot be manufactured from a single source" (<a href="https://www.youtube.com/watch?v=OtfWzbQxu0M&amp;t=701s">11:41</a>). Formant-shifted copies are a stand-in, not a choir <span class="lbl">our application</span></td></tr>
+</tbody></table></div>
+<div class="caution"><strong>Rule of thumb (ours):</strong> if the singer is available and the part matters, record it. Reach for the effect when the part is background, when you need it live, or when the artificial sound is the point, as with Cher's "Believe" or a harmonizer stack.</div>
+
+<h2 id="effects">6 · Name the effects you hear, by family</h2>
+<p><strong>About twenty vocal effects fall into six families; learn the question each family answers, then the few distinctions people mix up.</strong></p>
+<p>Each row links to its moment in the effects video. <span class="lbl source">Source</span> throughout, except where marked.</p>
+
+<h3>Space and time: where is the singer?</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Effect</th><th scope="col">What it does</th><th scope="col">Hear it in (from the video)</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=20s">Reverb</a></td><td>A dense wash of reflections after the sound. Short and small feels close; a long tail feels huge and distant</td><td>Billie Eilish (deliberately minimal); Florence + the Machine (long tails)</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=73s">Delay</a></td><td>Distinct, identifiable repeats. Adds depth and width while the lead stays clear</td><td>The Weeknd</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=114s">Slapback</a></td><td>One short repeat, about 60–120 ms, little or no feedback. Fuses with the voice into a punchy, doubled sound</td><td>Elvis Presley's Sun Studio records; Jack White</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=984s">Reverse reverb</a></td><td>The wash swells <em>into</em> the word. Made by reversing the vocal, adding reverb, printing, then reversing back. Used before key entrances</td><td>(no song named)</td></tr>
+</tbody></table></div>
+
+<h3>Thickening and width: how big is the voice?</h3>
+<p>Chorus, doubling/ADT and stereo widening. All three are in the <a href="#stack-or-effect">section 5 table</a>, because each imitates a stack.</p>
+
+<h3>Pitch and harmony: which notes?</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Effect</th><th scope="col">What it does</th><th scope="col">Hear it in</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=349s">Pitch correction</a></td><td>Moves notes that landed off target. Natural or robotic depending on retune speed, correction strength, which notes it may target, how transitions are handled and how much natural variation is kept</td><td>"Most of the time, the whole point is that you never noticed it happened"</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=286s">Auto-Tune, the "Cher effect"</a></td><td>One pitch-correction system (Antares, 1997, by Andy Hildebrand). Very fast retuning makes the pitch jump between notes</td><td>Cher's "Believe" (1998); T-Pain; Travis Scott</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=402s">Harmonizer</a></td><td>Generates new pitched voices from the lead; key-aware ones follow the scale</td><td>Live harmony from one singer</td></tr>
+</tbody></table></div>
+
+<h3>Voice synthesis: voice, instrument, or both?</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Effect</th><th scope="col">What it does</th><th scope="col">Hear it in</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=452s">Vocoder</a></td><td>Electronic analysis: the voice (modulator) shapes a synth (carrier). You mostly hear the synth, moving like speech</td><td>Kraftwerk; Daft Punk, "Harder, Better, Faster, Stronger"</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=507s">Talkbox</a></td><td>Physical: the instrument's sound goes up a tube into the performer's mouth, shaped by lips, tongue and jaw</td><td>Peter Frampton, "Do You Feel Like We Do"; Roger Troutman (Zapp); Bruno Mars, "24K Magic"</td></tr>
+</tbody></table></div>
+<p>"Vocoder is electronic analysis. Talkbox is a literal tube in the mouth" (<a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=534s">8:54</a>).</p>
+
+<h3>Tone and identity: what does the voice sound like?</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Effect</th><th scope="col">What it does</th><th scope="col">Distinguish it from</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=563s">Distortion and saturation</a></td><td>Adds harmonics: subtle tape-like warmth up to heavy grit</td><td>Growls and screams, which the singer makes with their own anatomy</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=603s">Telephone / radio</a></td><td>A band-pass filter keeping roughly 300–3400 Hz. Says "this voice is somewhere else", and makes the return to full range hit harder</td><td>A plain EQ cut: here the point is the contrast</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=653s">Formant shifting</a></td><td>Moves the vocal tract's resonances. Down sounds larger and darker; up, smaller and younger. The note stays the same</td><td>Pitch shifting</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=705s">Pitch shifting</a></td><td>Moves the actual note (e.g. −12 semitones = an octave down) while keeping the length</td><td>Formant shifting. "If somebody sings an A and you change the formants, it can still be an A"</td></tr>
+</tbody></table></div>
+
+<h3>Modulation and edits: what is moving?</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Effect</th><th scope="col">What it does</th><th scope="col">Distinguish it from</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=757s">Flanger</a></td><td>Mixes the signal with a copy whose very short delay keeps changing. The comb filter sweeps: a metallic "jet plane"</td><td>Phaser</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=813s">Phaser</a></td><td>Shifts the phase of frequency regions and recombines. Smoother, "liquid", rotating; 1970s rock and funk</td><td>Flanger, which is more metallic</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=861s">Tremolo</a></td><td>Volume goes up and down: a pulse when slow, a chop when fast</td><td>Vibrato, which moves the pitch</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=924s">Stutter and glitch</a></td><td>Stutter repeats a tiny fragment on the grid ("I-I-I-I want you"). Glitch makes the repeats, dropouts and errors unpredictable</td><td>Skrillex and EDM vocal chops</td></tr>
+</tbody></table></div>
+<figure>
+<img src="evidence/tremolo-vibrato-labels-1500.jpg" alt="Two Fender amplifier control panels: a Vibro Champ Reverb-Amp with Speed and Intensity knobs, and another amp with Depth and Frequency knobs grouped under Tremolo. Caption: Labeled Amplitude Modulation As Vibrato." loading="lazy" width="960" height="540">
+<figcaption><strong>Source frame, effects video 15:00.</strong> Gear names are unreliable: some classic amps called their volume modulation "vibrato", and a guitar's "tremolo arm" actually bends pitch. The video's rule: "tremolo equals volume changes. Vibrato equals pitch changes" (<a href="https://www.youtube.com/watch?v=xCr0V9z4KSY&amp;t=888s">14:48</a>).</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> name three effects on your reference song<span class="hint">Use the family questions (our application)</span></summary><div class="body">
+<ol>
+<li>Where is the singer? Close and dry, or in a big space? Any audible repeats?</li>
+<li>Which notes? Does the pitch slide naturally between notes or jump?</li>
+<li>What is moving? Is anything pulsing, sweeping or chopping?</li>
+</ol>
+<p>Write one effect per question, with the time in the song where you hear it.</p>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> each name survives its "distinguish it from" column<span class="hint">The pairs people mix up</span></summary><div class="body">
+<p>If you wrote "vibrato", is the pitch moving or the volume? If you wrote "Auto-Tune", is it audible jumping or just in tune? If you wrote "reverb", is it a wash or separate repeats (delay)? An answer that survives these questions is probably right.</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> everything sounds like "some reverb"<span class="hint">Start with the clearest examples</span></summary><div class="body">
+<p>Use the songs the video names, where the effect is the feature: Cher's "Believe" for hard retune, "Harder, Better, Faster, Stronger" for vocoder, Elvis's Sun recordings for slapback. Once you know the exaggerated version, the subtle one is easier to hear.</p>
+</div></details>
+
+<h2 id="try-it">7 · Try it on your own vocal</h2>
+<p><strong>Your DAW's built-in delay, pitch shift, chorus and reverb cover most of this guide; add one free pitch plugin for correction and formants.</strong> <span class="lbl">our application</span></p>
+<p><strong>Recommended starting point: the effects already in your DAW.</strong> Every section above uses delay, pitch shift, reverb, panning and, for section 5, chorus. If you have no DAW, Audacity is free on Windows, macOS and Linux and has echo, reverb and pitch change built in; it is clumsier for multitrack panning.</p>
+<p><strong>Cost and effort:</strong> free. The real cost is recording time: a true double or harmony stack means singing each part several times.</p>
+<details><summary>Free plugins for pitch correction and formant shifting (checked 5 December 2026)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Plugin</th><th scope="col">Covers</th><th scope="col">Platforms</th><th scope="col">Limits / cost</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.auburnsounds.com/products/Graillon.html">Graillon 3, Free Edition</a> (Auburn Sounds)</td><td>Pitch correction (natural to hard-tune), pitch shift, formant shift</td><td>Windows, macOS, Linux (VST3, LV2, CLAP on Linux per the <a href="https://www.auburnsounds.com/downloads/Graillon%203%20User's%20Guide.pdf">user guide</a>)</td><td>The doubler, microtuning and pitch-tracking modulation are Full Edition only, listed at $29 on <a href="https://auburnsounds.itch.io/graillon">itch.io</a></td></tr>
+<tr><td><a href="https://www.meldaproduction.com/MAutopitch">MAutoPitch</a> (MeldaProduction, in <a href="https://www.meldaproduction.com/MFreeFXBundle">MFreeFXBundle</a>)</td><td>Automatic pitch correction, formant shift, stereo expansion</td><td>Windows, macOS</td><td>Free; paid licence unlocks extra features</td></tr>
+</tbody></table></div>
+<p>Docs, checked 5 December 2026. Neither plugin was installed or run for this guide. Sources disagree on Graillon's current version (3.1.1 on the product page, 3.2 on KVR).</p>
+</details>
+
+<h3>Optional practice: one chorus line, five ways <span class="lbl">our application</span></h3>
+<p>Purpose: hear every idea in this guide on your own voice. About an hour. Needs a mic or phone recording and a DAW.</p>
+<ol>
+<li>Record one chorus line three times.</li>
+<li>Play take 1 against a pasted copy of itself, then against take 2 (section 1).</li>
+<li>Pan takes 2 and 3 hard left and right under take 1 (section 2).</li>
+<li>Add a pitch-shifted copy an octave down, quietly (section 5).</li>
+<li>Record a whispered take, close to the mic, and tuck it well under the rest (section 4).</li>
+</ol>
+<p><strong>Done when:</strong> muting each layer in turn changes something you can name, and the full stack at matched level sounds bigger or closer than take 1 alone.</p>
+<p>Working from Suno rather than your own voice? Export the vocal stem (<a href="../suno-v6-daw-and-midi/guide.html#stems-midi">Suno to DAW</a>) and use the faux double and processed stack, since you have only one take. To shape the vocal at generation time instead, see <a href="../suno-v6-vocals-duets-and-audio/guide.html">Suno v6 vocals, duets and audio</a>.</p>
+
+<h2 id="handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need to…</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><td>Make a vocal thicker</td><td>Record a double. No second take? Faux double: copy, delay ~20 ms, detune ~20 cents (<a href="#why">1</a>)</td></tr>
+<tr><td>Make the chorus bigger than the verse</td><td>Unison stack, doubles panned wide; or an octave stack (<a href="#size">2</a>)</td></tr>
+<tr><td>Add harmony</td><td>Harmony stack with chord tones; harmonizer if live or background (<a href="#parts">3</a>, <a href="#stack-or-effect">5</a>)</td></tr>
+<tr><td>Make the singer feel closer</td><td>Breath or whisper layer, very low; little reverb (<a href="#closer">4</a>, <a href="#effects">6</a>)</td></tr>
+<tr><td>Turn the voice into an instrument</td><td>Processed stack: pitch, formant, distortion, reverb copies around the dry lead (<a href="#closer">4</a>)</td></tr>
+<tr><td>Tell vocoder from talkbox</td><td>Vocoder: electronic, synth shaped by voice. Talkbox: tube in the mouth (<a href="#effects">6</a>)</td></tr>
+<tr><td>Tell formant from pitch shift</td><td>Formant changes the apparent size of the voice; pitch changes the note (<a href="#effects">6</a>)</td></tr>
+<tr><td>Tell tremolo from vibrato</td><td>Tremolo: volume. Vibrato: pitch (<a href="#effects">6</a>)</td></tr>
+<tr><td>Tell flanger from phaser</td><td>Flanger: moving short delay, metallic jet. Phaser: phase shift, smoother and liquid (<a href="#effects">6</a>)</td></tr>
+<tr><td>Get the 1950s rock and roll vocal</td><td>Slapback: one repeat, 60–120 ms, little feedback (<a href="#effects">6</a>)</td></tr>
+<tr><td>Make a voice sound like it's on the phone</td><td>Band-pass roughly 300–3400 Hz, then return to full range (<a href="#effects">6</a>)</td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources and checks</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Used for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=OtfWzbQxu0M">Every Type of Vocal Stack Explained</a> (14:15, 10 September 2026)</td><td>Jaco Explains</td><td>Sections 1–5; three frames</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY">Every Type of Vocal Effect Explained</a> (18:15, 8 October 2026)</td><td>Jaco Explains</td><td>Sections 1, 5, 6; one frame</td></tr>
+</tbody></table></div>
+<details><summary>What was checked, and what wasn't</summary>
+<ul>
+<li><strong>Source:</strong> quotes and times come from local Whisper transcripts (the videos had no YouTube captions), not from careful human listening. Song and artist examples are the videos' own; we have not checked their production histories independently.</li>
+<li><strong>Frames:</strong> four frames were viewed and resized to 960 px. The 6:48 and 7:22 frames look like generated illustrations, not real sessions, and are captioned that way.</li>
+<li><strong>Docs:</strong> the free-plugin table, checked 5 December 2026. Not installed or run.</li>
+<li><strong>Our application:</strong> the Try, Check and If stuck steps, the stack-or-effect rule of thumb and the practice task. None has been tried by a reader yet; whether the guide teaches well is unknown.</li>
+<li><strong>Artifact checks:</strong> the page parses and its local links and anchors resolve; see the README.</li>
+</ul>
+<p>Finalized notes (in the ignored workspace): <code>vb-workspace/notes/every-type-of-vocal-stack-explained.md</code> and <code>vb-workspace/notes/every-type-of-vocal-effect-explained.md</code>.</p>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../vocal-performance/guide.html">← M3 · Voice types, riffs &amp; runs</a>
+<a href="../synth-sounds/guide.html">M5 · Synth sounds →</a>
+</nav>
+</main>
+</body>
+</html>

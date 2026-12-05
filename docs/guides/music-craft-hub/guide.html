@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here: music craft guides · Video Buddy</title>
+<style>
+
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.map{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.flow-text{font-size:.86rem;color:#b8cee6}
+.status td:first-child{white-space:nowrap}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Music craft guides</p>
+<ul class="suite-nav" aria-label="Music craft guides">
+<li><a href="../music-craft-hub/guide.html" aria-current="page">Start · Guide map</a></li>
+<li><a href="../song-structure-and-songwriting/guide.html">M1 · Song structure &amp; writing</a></li>
+<li><a href="../arranging-music/guide.html">M2 · Arranging</a></li>
+<li><a href="../vocal-performance/guide.html">M3 · Voice types, riffs &amp; runs</a></li>
+<li><a href="../vocal-production/guide.html">M4 · Vocal stacks &amp; effects</a></li>
+<li><a href="../synth-sounds/guide.html">M5 · Synth sounds</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#glance">At a glance</a>
+<a href="#choose">Choose a guide</a>
+<a href="#connect">How they fit together</a>
+<a href="#status">What has been tested</a>
+<a href="#related">Related guides</a>
+<a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+<h1>Write, arrange and produce a song: start here</h1>
+<p class="lead">Five guides, built from nine videos, give you the working vocabulary of a song. They cover how songs are structured and written, how parts are arranged, how voices are chosen and ornamented, how vocals are stacked and processed, and how twelve iconic synth sounds are built.</p>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>The videos are surveys: each names every type of something and plays examples. Read together, they share one idea: <strong>every choice in a song is contrast against repetition.</strong> Structure decides what comes back and what departs. Arrangement adds or removes one thing per section, and gives each part its own range. A vocal gets bigger by singing it again, slightly differently, before any processing. A synth sound is a short recipe whose movement carries the genre.</p>
+<ul class="map">
+<li><strong>1 · Write it</strong>Name the sections, pick a form, then follow nine steps from reference track to rough demo (M1).</li>
+<li><strong>2 · Arrange it</strong>Give each part a shape and a range, group instruments into teams, and plan entries and drop-outs (M2).</li>
+<li><strong>3 · Voice it</strong>Choose a voice by range and timbre and name its ornaments (M3), then stack and process it (M4).</li>
+<li><strong>4 · Choose sounds</strong>Recognise twelve classic synth patches and rebuild them on a free synth (M5).</li>
+</ul>
+</section>
+
+<div class="start"><strong>First action:</strong> pick the row below that matches what you're working on, open that guide, and do its first step. Each guide stands alone. If you have no song yet, start with M1.</div>
+
+<div class="caution"><strong>What these guides are:</strong> the source videos explain and play examples; none sets practice tasks. The listening checks and exercises in each guide are ours and are labelled that way. No reader has used these guides for a song yet.</div>
+
+<h2 id="choose">1 · Choose a guide by what you're doing</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">You want to…</th><th scope="col">Open</th><th scope="col">You'll come away with</th></tr></thead>
+<tbody>
+<tr><td>Write a song, or understand why one is built the way it is</td><td><a href="../song-structure-and-songwriting/guide.html">M1 · Song structure &amp; writing</a></td><td>A table of sections and the job each one does, the common forms from strophic to through-composed, and a nine-step path to a rough demo (David Bennett, Jaco Explains, NoodleCafé).</td></tr>
+<tr><td>Make a track that sounds full without sounding cluttered</td><td><a href="../arranging-music/guide.html">M2 · Arranging</a></td><td>Five arranging habits: distinct part shapes, separate ranges, instruments as teams, staged entries and drop-outs, and where to study good arrangements (Ear Opener).</td></tr>
+<tr><td>Brief a singer, or describe the vocal you want</td><td><a href="../vocal-performance/guide.html">M3 · Voice types, riffs &amp; runs</a></td><td>Nine voice types by range and timbre, the names of vocal ornaments, and when a run is too much (Jaco Explains).</td></tr>
+<tr><td>Make a vocal bigger, closer or stranger in production</td><td><a href="../vocal-production/guide.html">M4 · Vocal stacks &amp; effects</a></td><td>Eight kinds of vocal stack, eighteen effects by family, and whether to sing it again or process it (Jaco Explains).</td></tr>
+<tr><td>Name a synth sound you heard, or make one</td><td><a href="../synth-sounds/guide.html">M5 · Synth sounds</a></td><td>Twelve classic patches, each with its recipe, the hardware and the records that made it, and how to approximate it on a free synth (Synthesizers).</td></tr>
+</tbody></table></div>
+
+<h2 id="connect">2 · How they fit together</h2>
+<figure>
+<svg viewBox="0 0 900 220" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">How the five music guides connect</title>
+<desc id="flow-desc">M1, structure and writing, produces a song with sections. M2, arranging, decides which parts play in each section. Two kinds of part feed the arrangement: the vocal, covered by M3 for performance and M4 for production, and synth sounds, covered by M5.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#edf5ff">
+<rect x="10" y="78" width="200" height="64" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="110" y="105" text-anchor="middle" font-weight="700">M1 · Write</text><text x="110" y="126" text-anchor="middle" font-size="12" fill="#b8cee6">sections, form, demo</text>
+<rect x="340" y="78" width="200" height="64" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="440" y="105" text-anchor="middle" font-weight="700">M2 · Arrange</text><text x="440" y="126" text-anchor="middle" font-size="12" fill="#b8cee6">who plays when, where</text>
+<rect x="670" y="14" width="220" height="64" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="780" y="41" text-anchor="middle" font-weight="700">M3 + M4 · Vocal</text><text x="780" y="62" text-anchor="middle" font-size="12" fill="#b8cee6">voice, ornament, stack, effect</text>
+<rect x="670" y="142" width="220" height="64" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/><text x="780" y="169" text-anchor="middle" font-weight="700">M5 · Synth sounds</text><text x="780" y="190" text-anchor="middle" font-size="12" fill="#b8cee6">twelve patch recipes</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M210 110 L336 110"/><path d="M666 46 L544 98"/><path d="M666 174 L544 122"/>
+</g>
+</svg>
+<figcaption><strong>Our diagram.</strong> Structure comes first, because the arrangement changes section by section. The vocal and the synth sounds are parts the arrangement places; M2's range lanes tell you where they sit. You don't need to read the guides in order.</figcaption>
+</figure>
+
+<h2 id="status">3 · What has been tested</h2>
+<p>All nine transcripts are local speech-to-text, because the videos had no YouTube captions. Each guide labels its claims: <span class="lbl source">Source</span> means the video says or shows it, <span class="lbl">Docs</span> means a researched page, and <span class="lbl">our application</span> marks an exercise or listening check we added. As of 5 December 2026:</p>
+<div class="table-wrap"><table class="status">
+<thead><tr><th scope="col">Guide</th><th scope="col">Checked</th><th scope="col">Still open</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td>Free and paid tiers of Tunebat, Hooktheory and RhymeZone researched; four source frames inspected</td><td><span class="lbl open">open</span> Prices not read from live pricing pages; chord and key claims not checked by ear</td></tr>
+<tr><td>M2</td><td>Free and paid DAW routes researched; three source frames inspected</td><td><span class="lbl open">open</span> No DAW installed; no arrangement built from the guide</td></tr>
+<tr><td>M3</td><td>Tables and range diagram drawn from the transcripts; misheard names corrected</td><td><span class="lbl open">open</span> Suno cue examples not tried in Suno; the video's claim about studies of descending runs names no study</td></tr>
+<tr><td>M4</td><td>Free pitch-correction plugins researched from vendor pages; four source frames inspected</td><td><span class="lbl open">open</span> No plugin installed; the faux-double settings not tried in a DAW</td></tr>
+<tr><td>M5</td><td>Surge XT and Vital researched from their own pages; two source frames inspected</td><td><span class="lbl open">open</span> No recipe played on any synth; the video's statistics are attributed, not checked</td></tr>
+</tbody></table></div>
+
+<h2 id="related">4 · Related guides</h2>
+<div class="cards">
+<div class="card"><h3><a href="../suno-v6-guide-hub/guide.html">Suno v6</a></h3><p>If you write with Suno, the vocabulary here is what its style box and section tags expect. Start with <a href="../suno-v6-prompting/guide.html">prompting and lyrics</a>; for voices and duets, see <a href="../suno-v6-vocals-duets-and-audio/guide.html">vocals, duets and audio</a>; to rearrange or reprocess stems, see <a href="../suno-v6-daw-and-midi/guide.html">Suno to DAW</a>.</p></div>
+<div class="card"><h3><a href="../stage-musical-craft/song-craft-guide.md">Songs for a stage musical</a></h3><p>Why a character sings at a given moment, song types such as the "I want" song, and prosody. M1 covers how a song is built; that guide covers what a song is for in a story.</p></div>
+</div>
+
+<h2 id="sources">5 · Sources</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Used in</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY">Every type of Song Structure EXPLAINED</a></td><td>David Bennett Music Theory</td><td>M1 (main)</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=tbDb_if8jWI">Every Type of Song Structure Explained</a></td><td>Jaco Explains</td><td>M1</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=cnQVdE5y2BE">The Entire Songwriting Process Explained in 250 Seconds</a></td><td>NoodleCafé</td><td>M1, M2</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=_gAqfQwHQs4">Arranging Your Music 1: Techniques And Tips</a></td><td>Ear Opener</td><td>M2 (main)</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=ls3bgAn8ya0">Every Singing Voice Type Explained</a></td><td>Jaco Explains</td><td>M3</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=BntFqhpxzew">Every Type of Vocal Riff and Run Explained</a></td><td>Jaco Explains</td><td>M3</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=OtfWzbQxu0M">Every Type of Vocal Stack Explained</a></td><td>Jaco Explains</td><td>M4</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xCr0V9z4KSY">Every Type of Vocal Effect Explained</a></td><td>Jaco Explains</td><td>M4</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=dBWNk8yQAaM">Every Iconic Synth Sound Explained (You've Heard All of These)</a></td><td>Synthesizers</td><td>M5 (main)</td></tr>
+</tbody></table></div>
+<p>The two song-structure videos share a title but are different videos by different creators. M1 uses both: Bennett for section names and their history, Jaco Explains for forms Bennett doesn't cover.</p>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../song-structure-and-songwriting/guide.html">Start with M1 · Song structure &amp; writing →</a>
+<a href="../vocal-performance/guide.html">Or M3 · Voice types, riffs &amp; runs →</a>
+</nav>
+</main>
+</body>
+</html>

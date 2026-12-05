@@ -1,0 +1,56 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-05",
+  "sources": [
+    {
+      "video_id": "ls3bgAn8ya0",
+      "url": "https://www.youtube.com/watch?v=ls3bgAn8ya0",
+      "title": "Every Singing Voice Type Explained",
+      "channel": "Jaco Explains",
+      "published": "2026-07-30",
+      "role": "primary source for sections 1-2; ranges, quotes and timestamps from transcript",
+      "source_json_sha256": "2dc7b613be0c282b393370bc299ea426901831bb593cdedf19cc94dff2e56d2b",
+      "transcript_json_sha256": "36fb53e3abf62b3039bb99dab0173df70995d7e80eb74f5f6794972f4d226990",
+      "finalized_note": "vb-workspace/notes/every-singing-voice-type-explained.md"
+    },
+    {
+      "video_id": "BntFqhpxzew",
+      "url": "https://www.youtube.com/watch?v=BntFqhpxzew",
+      "title": "Every Type of Vocal Riff and Run Explained",
+      "channel": "Jaco Explains",
+      "published": "2026-09-17",
+      "role": "primary source for sections 3-4; quotes and timestamps from transcript",
+      "source_json_sha256": "f709a6f806522f2138ed380ba5bcaf8db47548345a6acfcd0bde3dff13b766dd",
+      "transcript_json_sha256": "2e6a405a4f2b8f46e655f12a499c144a48154b91a85cf6e888e27f9ac44f3bb2",
+      "finalized_note": "vb-workspace/notes/every-type-of-vocal-riff-and-run-explained.md"
+    }
+  ],
+  "caption_provenance": "Local transcription: both source JSONs record has_captions false and empty captions; the engine is not recorded. Not independent human listening. Misheard words corrected in the guide: 'blend' to 'bend' (BntFqhpxzew 7:30-7:35), 'Summer' to Sumner, 'Schall' to Scholl, 'Jarowski' to Jaroussky.",
+  "researched": [],
+  "derived": [
+    {
+      "claim": "C4 is middle C",
+      "basis": "the video places the soprano's C6 'two octaves above middle C' (ls3bgAn8ya0 9:26)"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse, relative links and in-page anchors",
+      "env": "Python 3 html.parser, Linux, 2026-12-05",
+      "result": "tags balanced; all 7 relative guide links and 3 Suno anchors (#format-lyrics, #voices-personas, #duets) resolve; all in-page anchors resolve"
+    },
+    {
+      "check": "pre-commit on the three files",
+      "command": ".venv/bin/pre-commit run --files docs/guides/vocal-performance/guide.html docs/guides/vocal-performance/README.md docs/guides/vocal-performance/provenance.json",
+      "env": "project venv (uv run unavailable: mise had no uv version set), 2026-12-05",
+      "result": "all applicable hooks passed; yaml, toml and ruff skipped (no files)"
+    }
+  ],
+  "not_tested": [
+    "the vocal-brief format and Suno cue examples in Suno",
+    "the claim about studies of descending-run accuracy (the video names no study)",
+    "any reader using the guide",
+    "page layout in a browser (no browser available to this session)"
+  ],
+  "files": []
+}

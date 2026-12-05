@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Song structure and the songwriting process · Music craft guides · Video Buddy</title>
+<style>
+
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.map{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.flow-text{font-size:.86rem;color:#b8cee6}
+.status td:first-child{white-space:nowrap}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.context{background:#13243a;border:1px solid #3a5878;border-left:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0;font-size:1.15rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.t-src{background:#174a3f;border:1px solid #449c85;color:#cbf5e6}
+.t-ours{background:#34264f;border:1px solid #8b6bc4;color:#eadcff}
+.t-docs{background:#173d66;border:1px solid #4d87c9;color:#dceeff}
+main h3[id^="step-"]{margin-top:1.8em;padding-top:10px;border-top:1px solid #344e70}
+</style>
+
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Music craft guides</p>
+<ul class="suite-nav" aria-label="Music craft guides">
+<li><a href="../music-craft-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../song-structure-and-songwriting/guide.html" aria-current="page">M1 · Song structure &amp; writing</a></li>
+<li><a href="../arranging-music/guide.html">M2 · Arranging</a></li>
+<li><a href="../vocal-performance/guide.html">M3 · Voice types, riffs &amp; runs</a></li>
+<li><a href="../vocal-production/guide.html">M4 · Vocal stacks &amp; effects</a></li>
+<li><a href="../synth-sounds/guide.html">M5 · Synth sounds</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#sections">1 · Sections</a>
+<a href="#forms">2 · Forms</a>
+<a href="#labels">3 · When names disagree</a>
+<a href="#process">4 · Write one</a>
+<a href="#handy">Keep handy</a>
+<a href="#practice">Practice</a>
+<a href="#sources">Sources and checks</a>
+</nav>
+</header>
+<main>
+
+<p class="eyebrow">Concept guide and walkthrough · song form and the writing process</p>
+<h1>Name the parts of a song, then write one from a reference track to a rough demo</h1>
+<p class="lead">You'll be able to hear a song and say which section you're in and what job it's doing. Then you'll use that vocabulary to write your own song, from a reference track to a voice-and-one-instrument demo.</p>
+
+<div class="pills">
+<span class="pill p-v6">David Bennett: section names and their history</span>
+<span class="pill p-pro">Jaco Explains: ten forms and devices</span>
+<span class="pill p-premier">NoodleCafé: nine-step process</span>
+<span class="pill p-cost">Free to learn; free web tools</span>
+</div>
+
+<section class="box context" aria-labelledby="fits-heading">
+<h2 id="fits-heading">Where this fits</h2>
+<p>Song <strong>form</strong> is the order of a song's sections: which ones repeat, which ones appear once, and where the big moment lands. It sits between melody and lyrics (what happens inside a section) and arrangement (which instruments play when, covered in <a href="../arranging-music/guide.html">M2 · Arranging</a>).</p>
+<p><strong>One distinction prevents most confusion:</strong> a section's <em>name</em> is a label, and labels have changed over the last hundred years. Its <em>job</em> (setting the scene, building tension, paying off, contrasting, ending) is what you actually hear. Learn the jobs and the names follow. <span class="tag t-ours">our framing</span></p>
+<details>
+<summary>Related guides: why a moment sings, and section tags for AI music</summary>
+<ul>
+<li><a href="../stage-musical-craft/song-craft-guide.md">Stage-musical song craft</a> covers the earlier question of <em>why</em> a moment in a story becomes a song, plus prosody (making the structure feel what the words say). Use it before this guide if you're writing for a show.</li>
+<li><a href="../suno-v6-prompting/guide.html#format-lyrics">Suno v6 prompting: format lyrics for real vocal delivery</a> uses section tags like <code>[Verse]</code>, <code>[Pre-Chorus]</code> and <code>[Bridge]</code>. The section table below tells you what each tag should <em>do</em>.</li>
+</ul>
+</details>
+</section>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>Every song form is a plan for <strong>repetition and contrast</strong>. Something repeats so the listener can learn it and sing along. Something departs so the return feels earned. Verses carry the details, the chorus carries the feeling, and the other sections (pre-chorus, bridge, post-chorus, coda, intro) exist to manage the move between them. Bennett's closing line sums it up: "there's no rules when it comes to song form, but there's certainly particular formulas that songwriters come back to time and time again" (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=1215s">SDJwg1JoPtY 20:15</a>).</p>
+<p>NoodleCafé's process turns that into a working order: fix tempo, key and energy from a reference track, find a title, loop four chords, hum until you find a hook, write lyrics, drop them into the standard pop structure, change one instrument per section, and record a demo by a deadline.</p>
+<ul class="map">
+<li><strong>1 · Sections</strong>What each part of a song does, with the songs the videos use as examples.</li>
+<li><strong>2 · Forms</strong>How sections combine: strophic, verse-chorus, AABA, rondo, through-composed and more.</li>
+<li><strong>3 · When names disagree</strong>Bridge vs middle 8, refrain vs chorus, and why "verse" once meant intro.</li>
+<li><strong>4 · Write one</strong>NoodleCafé's nine steps, from reference track to rough demo.</li>
+</ul>
+</section>
+
+<div class="start"><strong>First action:</strong> put on one song you know well. Each time you think a new section starts, note the time and what changed (melody, chords, loudness, lyrics). Then match each part to a row in the <a href="#section-table">section table</a>. It takes about five minutes.</div>
+
+<h2 id="sections">1 · Every section has a job</h2>
+<p><strong>Takeaway: the verse gives information, the chorus gives the feeling, and every other section helps the song move between them or end.</strong></p>
+<p>Jaco puts it this way: "The verse carries information, context, narrative, specificity. The chorus carries the emotional center of the song." When it works, the chorus "doesn't feel like an interruption. It feels like a resolution" (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=26s">tbDb_if8jWI 0:26</a>).</p>
+
+<div class="table-wrap" id="section-table"><table>
+<thead><tr><th scope="col">Section</th><th scope="col">Its job</th><th scope="col">Example the video names</th><th scope="col">Also called</th><th scope="col">Video</th></tr></thead>
+<tbody>
+<tr><td><strong>Intro</strong></td><td>Sets up the song. It can be a one-off hook, a preview of the verse's accompaniment, or a deliberate surprise.</td><td>One-off riff: <em>Sweet Child o' Mine</em>. Preview: <em>Imagine</em>. Surprise in a different key: <em>Under the Bridge</em> (intro in F♯ major, verse in E major).</td><td>Vamp (when it repeats the verse's backing); re-intro (when it comes back later, as in <em>In My Life</em>)</td><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=927s">Bennett 15:27</a></td></tr>
+<tr><td><strong>Verse</strong></td><td>Tells the story. Same music each time, new lyrics each time.</td><td><em>Rolling in the Deep</em>: verses "controlled, almost conversational"</td><td>A section</td><td><a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=47s">Jaco 0:47</a></td></tr>
+<tr><td><strong>Pre-chorus</strong></td><td>Builds tension so the chorus arrival feels earned. Often changes chords, key or momentum.</td><td><em>Lucy in the Sky with Diamonds</em> (verse in A major, pre-chorus in B♭ major); <em>drivers license</em></td><td>B section (in an A-B-C song); sometimes blurred into the verse</td><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=92s">Bennett 1:32</a>, <a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=85s">Jaco 1:25</a></td></tr>
+<tr><td><strong>Chorus</strong></td><td>The peak: usually the loudest part, with the same lyrics each time.</td><td><em>Hello</em> (big dynamic change); <em>Mr. Brightside</em>, <em>Someone Like You</em></td><td>Refrain (older word); B section in binary form</td><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=854s">Bennett 14:14</a></td></tr>
+<tr><td><strong>Post-chorus</strong></td><td>Keeps the chorus's energy going before the verse returns. "A pre-chorus… after the chorus instead of before."</td><td><em>Smells Like Teen Spirit</em></td><td>—</td><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=464s">Bennett 7:44</a></td></tr>
+<tr><td><strong>Bridge</strong></td><td>A late contrast, usually in the last third, that refreshes the song so the final chorus lands as a conclusion. Changing key works well.</td><td><em>The Power of Love</em>; key changes in <em>Summer of '69</em>, <em>Clocks</em>, <em>Say It Ain't So</em>; <em>All Too Well</em></td><td>Often confused with middle 8 (see <a href="#labels">section 3</a>)</td><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=216s">Bennett 3:36</a>, <a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=374s">Jaco 6:14</a></td></tr>
+<tr><td><strong>Middle 8</strong></td><td>The contrasting 8-bar B section in the middle of a 32-bar AABA song.</td><td><em>Something</em>; <em>Every Breath You Take</em> has a middle 8 <em>and</em> a bridge</td><td>B section; Jaco calls this part "the bridge"</td><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=620s">Bennett 10:20</a></td></tr>
+<tr><td><strong>Refrain</strong></td><td>A short repeated line, usually the title, at the end of each verse rather than a section of its own.</td><td><em>Blowin' in the Wind</em>; <em>Hallelujah</em></td><td>Older word for chorus</td><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=871s">Bennett 14:31</a>, <a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=784s">Jaco 13:04</a></td></tr>
+<tr><td><strong>Coda</strong></td><td>A brand-new section at the very end. "Coda" is Italian for tail.</td><td><em>Hey Jude</em> (the coda outlasts every other section); <em>Layla</em></td><td>Extended outro</td><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=365s">Bennett 6:05</a></td></tr>
+<tr><td><strong>Drop</strong></td><td>In dance music, the moment built-up tension turns into a big change in rhythm or intensity. The build strips bass and drums first, and the drop can be delayed or faked.</td><td>Electronic dance music in general</td><td>—</td><td><a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=498s">Jaco 8:18</a></td></tr>
+</tbody></table></div>
+
+<figure>
+<img src="evidence/lucy-form-map-0155.jpg" alt="Waveform of Lucy in the Sky with Diamonds colored by section: Verse 1, Pre-chorus, Chorus, Verse 2, Pre-chorus, Chorus, Verse 3, Double Chorus, on a 0:00 to 3:30 timeline." loading="lazy">
+<figcaption><strong>Source frame, David Bennett 1:55.</strong> A song map: each section is a color on the waveform. Notice the pre-choruses (white) sitting between quieter verses and louder choruses. Drawing a map like this is the listening exercise below.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> map one song's sections in five minutes<span class="hint">Our listening exercise</span></summary><div class="body">
+<ol>
+<li>Pick a song from the table above, or any song you know well.</li>
+<li>Play it once and write the time each section starts, e.g. <code>0:00 intro · 0:14 verse 1 · 0:45 pre-chorus · 1:02 chorus</code>.</li>
+<li>Next to each, write what changed: new chords, louder, new melody, same lyrics as before.</li>
+<li>Label each section with a name from the table.</li>
+</ol>
+<p><span class="tag t-ours">our application</span></p>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> every chorus has the same lyrics, and every verse has new ones<span class="hint">If not, one of your labels is probably wrong</span></summary><div class="body">
+<p>A chorus keeps its lyrics on every repeat; a verse changes them (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=860s">Bennett 14:20</a>). If a "chorus" has new lyrics each time, it may be a verse with a refrain at the end. If a section appears only once, late on, and sounds different, it's probably a bridge or a coda.</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> you can't tell where the verse ends and the pre-chorus starts<span class="hint">That's normal: some songs blur it</span></summary><div class="body">
+<p>Bennett says <em>Hello</em> has a pre-chorus with new chords and melody but the same mood as the verse, so "you could easily just lump all of this in together" and call it verse-chorus (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=147s">2:27</a>). Label it "verse (pre-chorus?)" and move on. Listen for the chord change rather than the loudness.</p>
+</div></details>
+
+<h2 id="forms">2 · Forms: how sections combine</h2>
+<p><strong>Takeaway: forms differ in how much they repeat. Strophic repeats one section; through-composed repeats none; most pop sits in between.</strong></p>
+<p>Bennett builds forms up by counting sections: one section (strophic), two (binary), three (pre-chorus, bridge or coda added). Jaco adds forms from jazz, classical, dance and funk. Letters name sections: A is the first, B the second, and so on.</p>
+
+<div class="cards">
+<div class="card"><h3>Strophic · A A A</h3><p>One section repeats with new lyrics each time. It suits hymns, anthems, folk and children's songs, because a crowd doesn't have to track what's coming next (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=18s">Bennett 0:18</a>). It's useful "when the words are doing most of the work", as in <em>The Times They Are A-Changin'</em>. The danger is repetition: "you should have something worth saying in each" verse (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=115s">Jaco 1:55</a>).</p></div>
+<div class="card"><h3>Binary / verse-chorus · A B A B</h3><p>Two contrasting sections back and forth: <em>Hotel California</em>, <em>Foxy Lady</em>, <em>Honky Tonk Women</em> (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=52s">Bennett 0:52</a>). Jaco calls verse-chorus "the most common shape in popular music" (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=16s">0:16</a>).</p></div>
+<div class="card"><h3>Verse, pre-chorus, chorus · A B C</h3><p>The most common way to add a third section. <em>You Really Got Me</em>, <em>Message in a Bottle</em>, <em>Like a Rolling Stone</em>, <em>Just</em> (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=92s">Bennett 1:32</a>). Add a bridge late on and you have the modern pop shape used in <a href="#step-7">step 7</a>.</p></div>
+<div class="card"><h3>32-bar form · A A B A</h3><p>Two 8-bar statements, an 8-bar contrast (the middle 8), then a return. Common in the 1930s–50s Great American Songbook; still found in <em>Wake Me Up When September Ends</em> (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=495s">Bennett 8:15</a>). Jaco: "because some time has been spent away from it, the melody doesn't feel quite the same" when A returns. Jazz players improvise over its chords; <em>I Got Rhythm</em>'s became "rhythm changes" (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=200s">Jaco 3:20</a>).</p></div>
+<div class="card"><h3>A B A C</h3><p>A statement answered by two different responses: <em>White Christmas</em>, <em>Moon River</em>, <em>Someday My Prince Will Come</em>, <em>Every Time We Say Goodbye</em> (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=1037s">Bennett 17:17</a>).</p></div>
+<div class="card"><h3>Rondo · A B A C A</h3><p>A main theme keeps coming back between contrasting episodes, as in <em>Für Elise</em>. Unlike verse-chorus, where "you often feel the verse pushing toward the chorus", the rondo's theme is "a home base" (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=430s">Jaco 7:10</a>).</p></div>
+<div class="card"><h3>Verse-refrain</h3><p>A short line returns inside or at the end of each verse instead of a separate chorus. In <em>Hallelujah</em> the refrain means something different each time because the verse around it changes (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=784s">Jaco 13:04</a>).</p></div>
+<div class="card"><h3>Loop / groove</h3><p>A repeating rhythmic or instrumental pattern is the point; small changes (an accent shifts, a horn enters, an instrument drops out) keep it alive. James Brown, <em>Superstition</em>; <em>What's Going On</em> keeps normal sections on top of a groove. It's why so many groove records fade out (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=688s">Jaco 11:28</a>).</p></div>
+<div class="card"><h3>Call and response</h3><p>A device more than a form: one phrase asks, another answers. From work songs, worship, gospel and blues; <em>Respect</em> and James Brown's band are Jaco's examples (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=588s">Jaco 9:48</a>). NoodleCafé uses it in arrangement (<a href="#step-8">step 8</a>).</p></div>
+<div class="card"><h3>Through-composed · A B C D E</h3><p>Sections never return. <em>Bohemian Rhapsody</em> (intro, ballad, operatic passage, hard rock, coda), <em>A Day in the Life</em>, <em>Paranoid Android</em>. It works when "the transitions feel dramatic rather than arbitrary" (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=291s">Jaco 4:51</a>; <a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=1095s">Bennett 18:15</a>).</p></div>
+<div class="card"><h3>Front-loaded chorus</h3><p>Open with the chorus: <em>Eleanor Rigby</em>, <em>Clint Eastwood</em>, <em>Love the Way You Lie</em>. Common in rap, because the verses have little melody, so the hook has to come first (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=1150s">Bennett 19:10</a>).</p></div>
+</div>
+
+<details class="reading-block action"><summary><strong>Try:</strong> write your mapped song as letters<span class="hint">Our exercise; uses the map from section 1</span></summary><div class="body">
+<p>Turn the section map from section 1 into letters. Give each new kind of section the next letter, so verse = A and chorus = B, and a pre-chorus between them makes it A B C. Then find the closest card above. <span class="tag t-ours">our application</span></p>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> you can say what repeats and what departs<span class="hint">That's the real test of a form</span></summary><div class="body">
+<p>Say in one sentence what the listener learns early and what takes them somewhere new. "Verse and chorus alternate; the bridge changes key; the last chorus comes back stronger" is a good answer. If your song fits no card exactly, that's fine: Jaco notes that "music doesn't always respect the categories invented to explain it" (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=860s">14:20</a>).</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> it looks strophic, but there's a repeated line<span class="hint">Strophic, verse-refrain and verse-chorus blur into each other</span></summary><div class="body">
+<p>Jaco: "A song can be fundamentally strophic while still containing a recurring refrain. And a refrain can gradually develop into something independent enough to be called a chorus" (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=845s">14:05</a>). Ask whether the repeated line has its own music. If it only ends each verse, call it a refrain. If it's a separate, contrasting section, call it a chorus.</p>
+</div></details>
+
+<h2 id="labels">3 · When the names disagree</h2>
+<p><strong>Takeaway: if two musicians argue about a section's name, ask what the section does and where it sits.</strong> Bennett made his video because musicians "disagree on what exactly these terms mean" (from the video description).</p>
+
+<h3>Bridge vs middle 8</h3>
+<p>Bennett: a <strong>bridge</strong> comes late in a verse-chorus song to refresh it. A <strong>middle 8</strong> is the 8-bar B section of a 32-bar AABA song. "They're their own distinct thing really", and <em>Every Breath You Take</em> has both (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=620s">10:20</a>, <a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=688s">11:28</a>).</p>
+<div class="caution"><strong>The two videos disagree here.</strong> Jaco describes AABA as "two statements of the main idea, a contrasting middle section, and then a return", and in <em>Over the Rainbow</em> says "the bridge introduces a contrasting idea" (<a href="https://www.youtube.com/watch?v=tbDb_if8jWI&amp;t=228s">3:48</a>). In Bennett's terms that B section is a middle 8. Many musicians use "bridge" for both, so check which one someone means.</div>
+
+<h3>Refrain vs chorus</h3>
+<p>Bennett: "refrain is just another, more old-fashioned word for chorus". Today people often use it for something shorter: a few bars at the end of each verse, repeating the title, as in <em>Blowin' in the Wind</em>. "The verse is asking a question and the refrain is giving an answer" (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=871s">14:31</a>). Jaco uses the newer meaning and treats verse-refrain as a form of its own.</p>
+
+<h3>When "verse" meant the intro</h3>
+<figure>
+<img src="evidence/showtune-verse-chorus-1229.jpg" alt="Diagram: a box labelled verse containing sixteen blank bars, above a box labelled chorus containing four rows of eight bars marked A section, A section, B section, A section." loading="lazy">
+<figcaption><strong>Source frame, David Bennett 12:29.</strong> In early 20th-century show tunes the whole AABA body was the "chorus", and the "verse" was a one-off, loosely timed lead-in from the story.</figcaption>
+</figure>
+<p>Songs like <em>I Got Rhythm</em> were written for musicals (<em>Girl Crazy</em>, 1930). Characters were led into the song by a conversational "verse", then the "chorus" kicked in. Later cover versions dropped that verse, and the names shifted. Today "chorus" means the main peak of the song, with fixed lyrics (<a href="https://www.youtube.com/watch?v=SDJwg1JoPtY&amp;t=731s">Bennett 12:11</a>). If you write for a stage musical, the old "verse" job is the ramp from speech into song covered in the <a href="../stage-musical-craft/song-craft-guide.md">stage-musical song-craft guide</a>.</p>
+
+<details class="reading-block check"><summary><strong>Check:</strong> explain the difference between a bridge and a middle 8 in one sentence<span class="hint">Without looking back</span></summary><div class="body">
+<p>Good answer: "A middle 8 is the B in an AABA song; a bridge is a late, one-time contrast in a verse-chorus song." If you mentioned only "it's in the middle", reread the first part of this section.</p>
+</div></details>
+
+<h2 id="process">4 · Write a song in nine steps</h2>
+<p><strong>Takeaway: make decisions early, write before you produce, and call a song finished when it works on one instrument and your voice.</strong></p>
+<p>These are NoodleCafé's steps, in their order, from a 4-minute video. Each step is short in the source, so the <em>Check</em> lines quote the source's own test where there is one. The process says nothing about genre, so the defaults (four chords, standard pop structure) are a starting point, not a rule.</p>
+
+<div class="caution"><strong>Before you start:</strong> you need a way to record your voice (a phone is enough), a loop or one instrument (guitar, keyboard, or a DAW: digital audio workstation, the recording software), and about an evening per step at first. The three web tools are free to use for this; see <a href="#tools">the tools box in step 1</a>.</div>
+
+<h3 id="step-1">Step 1 · Find a reference track</h3>
+<p><strong>Do:</strong> pick a song you love that sounds like the song you want to write. Look it up on Tunebat to get its tempo, key and energy, and use all three for your song.</p>
+<p><strong>Why:</strong> "That is three decisions made before you touch an instrument." The blank page stops beginners, and a reference removes it.</p>
+<p><strong>Check:</strong> you have a number of beats per minute (BPM), a key and an energy score written down.</p>
+<p><strong>If this fails:</strong> if the song isn't on Tunebat, tap along to find the tempo and play along on an instrument to find the key. Or pick a different reference.</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=0s">cnQVdE5y2BE 0:00</a>.</p>
+<figure>
+<img src="evidence/reference-key-bpm-0009.jpg" alt="Tunebat page for Electric Dreams by Perturbator, with A Minor key, 90 BPM and an energy score of 70 highlighted." loading="lazy">
+<figcaption><strong>Source frame, NoodleCafé 0:09.</strong> Key, BPM and energy are the three numbers to copy. Here: A minor, 90 BPM, energy 70.</figcaption>
+</figure>
+<details class="reading-block" id="tools"><summary><strong>The three web tools the video uses, and what they cost</strong><span class="hint">Checked 5 December 2026 from search results; not opened in a browser</span></summary><div class="body">
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Tool</th><th scope="col">Used for</th><th scope="col">Cost</th></tr></thead>
+<tbody>
+<tr><td><a href="https://tunebat.com/">Tunebat</a></td><td>Key, BPM and energy of a reference track (step 1)</td><td>Song lookup is free. Paid tiers exist; we could not confirm current prices.</td></tr>
+<tr><td><a href="https://www.hooktheory.com/theorytab">Hooktheory TheoryTab</a></td><td>See which songs share a chord progression (step 3)</td><td>TheoryTab song analyses are free to browse. Hookpad, its songwriting app, has a free plan; its <a href="https://www.hooktheory.com/pricing">pricing page</a> lists Standard at $7.99/month or $199 lifetime.</td></tr>
+<tr><td><a href="https://www.rhymezone.com/">RhymeZone</a></td><td>Near rhymes for lyrics (step 6)</td><td>Free, ad-supported website with a near-rhymes tab. The iOS app is a paid download.</td></tr>
+</tbody></table></div>
+<p><span class="tag t-docs">Docs</span> Prices change; check before paying. Tunebat's database values are estimates and can be wrong for some songs, so trust your ears if they disagree.</p>
+</div></details>
+
+<h3 id="step-2">Step 2 · Start with a spark: a title</h3>
+<p><strong>Do:</strong> keep a note on your phone called "titles" and add a line whenever something catches your ear. When you sit down to write, pick one.</p>
+<p><strong>Why:</strong> "A title tells you what the song is about before you write a single word."</p>
+<p><strong>Check:</strong> the title sounds like "a text from a real person". The video's examples: "I don't miss you anymore", "Call me when you land".</p>
+<p><strong>If this fails:</strong> the spark can also be a chord loop or a melody. Start there and find the title later.</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=23s">0:23</a>.</p>
+
+<h3 id="step-3">Step 3 · Choose four chords in a key you can sing</h3>
+<p><strong>Do:</strong> sing your title, find the note that feels comfortable, and build the key from there. Use four chords from that key. In C major, the I–V–vi–IV progression is C, G, Am, F. Use a capo if the key is awkward on guitar.</p>
+<p><strong>Why:</strong> the source says this loop appears in <em>Let It Be</em> and <em>Someone Like You</em>, and searching Hooktheory shows it "over and over". Starting the same loop on A minor makes it sound sad. For "more pain", play F minor right after F; the source calls that chord "the ache" in Radiohead's <em>Creep</em>.</p>
+<p><strong>Check:</strong> you can sing the title over the chords without straining.</p>
+<p><strong>If this fails:</strong> move the key up or down until it's comfortable. Don't change the chords yet.</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=45s">0:45</a>.</p>
+
+<h3 id="step-4">Step 4 · Loop the chords before choosing any sounds</h3>
+<p><strong>Do:</strong> one chord per bar, at your reference tempo, over the most basic drum beat in your DAW. Don't touch the mix, and don't pick sounds.</p>
+<p><strong>Why:</strong> "Writing and producing at the same time is how songs die in the projects folder."</p>
+<p><strong>Check:</strong> "The good loop is one you can hear 20 times without getting bored."</p>
+<p><strong>If this fails:</strong> if it gets boring, "change the rhythm of the chords, or move the bass to a different note".</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=74s">1:14</a>.</p>
+<figure>
+<img src="evidence/chord-loop-0120.jpg" alt="DAW session with five tracks: the reference track, a four-bar drum beat, chords labelled Am F C G with one chord per bar, a bass track, and an empty vocal track." loading="lazy">
+<figcaption><strong>Source frame, NoodleCafé 1:20.</strong> The whole session at this stage: the reference on its own track, a basic beat, one chord per bar, a bass note per chord, and an empty vocal track waiting for step 5.</figcaption>
+</figure>
+
+<h3 id="step-5">Step 5 · Hum over the loop to find the hook</h3>
+<p><strong>Do:</strong> hit record on your phone, play the loop and hum over it for 15 minutes. Mumble, sing nonsense, and don't delete anything.</p>
+<p><strong>Why:</strong> "Somewhere in that recording, there are about three seconds that give you goosebumps. That is your hook."</p>
+<p><strong>Check:</strong> three tests from the source, in this order:</p>
+<ul>
+<li>Tap the hook's rhythm on the table. "If the tapping is catchy, the melody will be too."</li>
+<li>Every long note that lands on a strong beat is a note from the chord underneath.</li>
+<li>The verse sits low and fast, close to talking; the chorus sits higher with longer notes. "That jump is what makes a room sing along."</li>
+</ul>
+<p><strong>If this fails:</strong> no goosebumps after 15 minutes? Change one thing in the loop (step 4's fix) and record another 15.</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=93s">1:33</a>.</p>
+
+<h3 id="step-6">Step 6 · Write lyrics: the chorus is the feeling, the verses are the proof</h3>
+<p><strong>Do:</strong> put the title on the first or last line of the chorus. In the verses, write what a camera would see. The source's example: "Your mug is still in the sink. I haven't washed it in a week." Use near rhymes (sink/week), and give paired lines the same number of syllables.</p>
+<p><strong>Why:</strong> a verse that says "I'm so sad, I miss you so much" is just "the chorus again, in weaker words". With concrete details, "the listener feels it, and you never said sad." Near rhymes "sound like a real person talking".</p>
+<p><strong>Check:</strong> "If you can swap verse 1 and verse 2 and nothing changes, rewrite verse 2."</p>
+<p><strong>If this fails:</strong> stuck for a rhyme? Use RhymeZone's near-rhymes tab rather than forcing a perfect rhyme.</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=128s">2:08</a>.</p>
+
+<h3 id="step-7">Step 7 · Put it into a structure</h3>
+<p><strong>Do:</strong> once you have a hook, a verse and a chorus, use this order: intro, verse, pre-chorus, chorus, verse, pre-chorus, chorus, bridge, final chorus. Start the pre-chorus on the IV or vi chord, let the melody climb, and pull the drums out just before the chorus. Give the bridge new chords and a new angle.</p>
+<p><strong>Why:</strong> the pre-chorus builds tension, and the gap before the chorus makes it feel huge. These are the jobs in the <a href="#section-table">section table</a>.</p>
+<p><strong>Check:</strong> the first chorus arrives within one minute. "After that, you are asking a stranger for patience."</p>
+<p><strong>If this fails:</strong> the intro or first verse is too long? Cut it, or try a front-loaded chorus (<a href="#forms">section 2</a>).</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=165s">2:45</a>.</p>
+<p><strong>For your setup:</strong> the source says "almost every song uses the same one". Treat that as the beginner's default, not a fact about all songs: sections 1 and 2 show many other shapes. If you're prompting Suno, the same order becomes your section tags; see <a href="../suno-v6-prompting/guide.html#format-lyrics">Suno v6 prompting</a>. <span class="tag t-ours">our application</span></p>
+
+<h3 id="step-8">Step 8 · Arrange: change one thing per section</h3>
+<p><strong>Do:</strong> the source's plan: first verse is guitar and voice; the chorus adds drums; verse 2 keeps the drums and adds bass; the bridge strips everything out; the final chorus has everything. When the vocal takes a breath, fill the gap with a short guitar or synth line that answers it.</p>
+<p><strong>Why:</strong> each section sounds different from the last, so energy builds. The answering line is call and response, "in almost every song you love".</p>
+<p><strong>Check:</strong> you can name the one thing that changes at each section boundary.</p>
+<p><strong>If this fails:</strong> everything sounds crowded? <a href="../arranging-music/guide.html">M2 · Arranging</a> covers giving each part its own shape and pitch range, and when to bring ideas in or drop them.</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=193s">3:13</a>.</p>
+
+<h3 id="step-9">Step 9 · Finish it by a deadline</h3>
+<p><strong>Do:</strong> set a date. On that date, record a rough demo on your phone no matter what. If something still bugs you, fix it then or leave it and write down what you left.</p>
+<p><strong>Why:</strong> "That note is your lesson for the next song. Your first finished song will be worse than the songs you love. Finishing it is how the second one gets better."</p>
+<p><strong>Check:</strong> "A song is finished when you can play it start to finish on one instrument with your voice." Production and mixing come after.</p>
+<p><strong>If this fails:</strong> missed the date? Record whatever exists, with gaps hummed, and write the missing parts on the list for the next song.</p>
+<p><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=218s">3:38</a>.</p>
+
+<h2 id="handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need to…</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><td>Make the chorus feel earned</td><td>Add a pre-chorus that climbs, and pull the drums out just before the chorus (<a href="#step-7">step 7</a>).</td></tr>
+<tr><td>Stop a verse-chorus song getting predictable</td><td>Add a bridge in the last third with new chords, or a key change (<a href="#section-table">section table</a>).</td></tr>
+<tr><td>Hook a listener right away</td><td>Front-load the chorus, or open with a one-off riff intro (<a href="#forms">section 2</a>).</td></tr>
+<tr><td>End with something new</td><td>A coda (<em>Hey Jude</em>), or a fade-out on a groove.</td></tr>
+<tr><td>Tell a long story</td><td>Strophic or verse-refrain, so the music stays out of the words' way.</td></tr>
+<tr><td>Tell bridge from middle 8</td><td>Middle 8 = B in AABA; bridge = late contrast in verse-chorus (<a href="#labels">section 3</a>).</td></tr>
+<tr><td>Know the standard pop order</td><td>Intro · V · PC · C · V · PC · C · Bridge · Final C; first chorus within one minute.</td></tr>
+<tr><td>Test a melody</td><td>Tap the rhythm; long notes on strong beats are chord tones; chorus higher than verse (<a href="#step-5">step 5</a>).</td></tr>
+<tr><td>Test a lyric</td><td>Swap verses 1 and 2; if nothing changes, rewrite verse 2 (<a href="#step-6">step 6</a>).</td></tr>
+<tr><td>Know you're done</td><td>It plays start to finish on one instrument and your voice (<a href="#step-9">step 9</a>).</td></tr>
+</tbody></table></div>
+
+<h2 id="practice">Optional practice: one song in a week</h2>
+<p><span class="tag t-ours">our application</span> A bounded way to use the whole guide once.</p>
+<ol>
+<li><strong>Day 1:</strong> map your reference track's sections (section 1) and copy its BPM, key and energy (step 1).</li>
+<li><strong>Days 2–3:</strong> title, four chords, a loop, and 15 minutes of humming (steps 2–5).</li>
+<li><strong>Days 4–5:</strong> chorus and two verses, then put them in the standard order (steps 6–7).</li>
+<li><strong>Day 6:</strong> write down the one change per section (step 8).</li>
+<li><strong>Day 7:</strong> record the phone demo and the "what I left" note (step 9).</li>
+</ol>
+<details class="reading-block check"><summary><strong>Check:</strong> what a finished week looks like<span class="hint">Criteria you can see or hear</span></summary><div class="body">
+<ul>
+<li>A phone recording that plays start to finish without stopping.</li>
+<li>The title appears in the chorus, and the first chorus starts before 1:00.</li>
+<li>Your section map of the demo matches the order you planned.</li>
+<li>A short note of what you'd fix next time.</li>
+</ul>
+<p>Hint: if you stall, skip to the next day's step with a placeholder (hummed melody, dummy lyrics). Finishing matters more than any one step.</p>
+</div></details>
+
+<h2 id="sources">Sources and checks</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Used for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=SDJwg1JoPtY">Every type of Song Structure EXPLAINED</a> (20:54, 25 March 2024)</td><td>David Bennett Music Theory</td><td>Section table, forms, terminology (main source for sections 1–3)</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=tbDb_if8jWI">Every Type of Song Structure Explained</a> (14:38, 26 October 2026)</td><td>Jaco Explains</td><td>Section jobs; rondo, drop, call and response, loop/groove, verse-refrain, through-composed</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=cnQVdE5y2BE">The Entire Songwriting Process Explained in 250 Seconds</a> (4:13, 4 November 2026)</td><td>NoodleCafé</td><td>The nine steps (section 4)</td></tr>
+</tbody></table></div>
+<details><summary>Labels, transcripts and what was checked</summary>
+<ul>
+<li><span class="tag t-src">Source</span> claims come from the videos; quotes are from local transcripts (no YouTube captions were available), checked against the on-screen text where there was one. The transcription misheard some names ("Toonbat", "jaw" for DAW, "Rhymes.com"); the guide uses the names from the video's description and frames, and song titles in their published spelling (for example <em>Love the Way You Lie</em>, <em>Honky Tonk Women</em>).</li>
+<li>Examples of songs are the videos' own. Key and chord claims about named songs (for example, <em>Clocks</em> moving to D♭ major for the bridge, or the F minor in <em>Creep</em>) are the creators' and were not checked by ear.</li>
+<li><span class="tag t-docs">Docs</span> Tool costs were checked on 5 December 2026 from search results, not by opening the pages.</li>
+<li><span class="tag t-ours">our application</span> marks our listening exercises, the practice week and framing. No reader has used this guide yet; whether it teaches well is unknown.</li>
+<li>Four frames are in <code>evidence/</code>; hashes and timestamps are in <code>provenance.json</code>. The finalized notes are in the workspace: vb-workspace/notes/every-type-of-song-structure-explained-SDJwg1JoPtY.md, vb-workspace/notes/every-type-of-song-structure-explained.md and vb-workspace/notes/the-entire-songwriting-process-explained-in-250-seconds.md.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../music-craft-hub/guide.html">← Guide map</a>
+<a href="../arranging-music/guide.html">Next: M2 · Arranging →</a>
+</nav>
+</main>
+</body>
+</html>

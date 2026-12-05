@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice types, riffs and runs · Music craft guides · Video Buddy</title>
+<style>
+
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.map{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.flow-text{font-size:.86rem;color:#b8cee6}
+.status td:first-child{white-space:nowrap}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.context{background:#132a36;border:1px solid #3a5d6e;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.lbl.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600;margin:.4em 0 .8em}
+.voices td:nth-child(2){white-space:nowrap}
+.src{font-size:.82rem;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Music craft guides</p>
+<ul class="suite-nav" aria-label="Music craft guides">
+<li><a href="../music-craft-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../song-structure-and-songwriting/guide.html">M1 · Song structure &amp; writing</a></li>
+<li><a href="../arranging-music/guide.html">M2 · Arranging</a></li>
+<li><a href="../vocal-performance/guide.html" aria-current="page">M3 · Voice types, riffs &amp; runs</a></li>
+<li><a href="../vocal-production/guide.html">M4 · Vocal stacks &amp; effects</a></li>
+<li><a href="../synth-sounds/guide.html">M5 · Synth sounds</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#glance">At a glance</a>
+<a href="#voice">1 · Voice types</a>
+<a href="#range">2 · Range is not enough</a>
+<a href="#ornaments">3 · Riffs and runs</a>
+<a href="#restraint">4 · Knowing when to stop</a>
+<a href="#brief">5 · Write a vocal brief</a>
+<a href="#handy">Keep handy</a>
+<a href="#sources">Sources and checks</a>
+</nav>
+</header>
+<main>
+
+<p class="eyebrow">Concept guide · singing voices and vocal ornaments</p>
+<h1>Choose a voice and name its ornaments: voice types, riffs and runs</h1>
+<p class="lead">You'll be able to pick the right voice type for a part by its weight and colour as well as its range, name the ornament you want (run or riff, melisma, scale, ascending, descending, chromatic, trill, gospel riff, ad-lib, bend, whistle), and tell when an ornament has stopped serving the song.</p>
+
+<div class="pills">
+<span class="pill p-v6">Source: two Jaco Explains videos</span>
+<span class="pill p-pro">No tools needed: listen and sing</span>
+<span class="pill p-premier">Briefing vocabulary for a singer or for Suno</span>
+<span class="pill p-cost">About 25 minutes to read</span>
+</div>
+
+<section class="box context" aria-labelledby="fits">
+<h2 id="fits">Where this fits</h2>
+<p>This guide covers the <strong>performance</strong> side of a vocal: who sings and how they decorate the melody. The <a href="../vocal-production/guide.html">vocal stacks and effects guide (M4)</a> covers the <strong>production</strong> side: how many takes you layer and what processing you add. Decide the performance first. A stack or an effect works on whatever voice and phrasing you give it.</p>
+<p><strong>One distinction prevents a misunderstanding.</strong> A voice type is not a pitch range. Two voices can cover the same notes and sound nothing alike. In the video's own figures, contralto and alto share the same range, and it is weight and darkness that separate them. <span class="lbl ours">our framing</span></p>
+</section>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>Both videos make the same argument from two ends. A voice type is <strong>range plus timbre plus the job the voice does</strong>: bright voices lead and cut through, dark voices sit underneath and carry authority. Ornaments are <strong>movement added to a melody</strong>: a run moves through notes, a riff is a short repeatable figure. Each ornament has a direction, a note set and a purpose. All of it serves the song: an ornament that keeps going after the phrase has made its point is an "oversung run", which is a misuse rather than a technique.</p>
+<ul class="map">
+<li><strong>1 · Who sings</strong>Nine voice types, from bass to coloratura soprano, with their ranges, tones and usual roles.</li>
+<li><strong>2 · Weight, not just notes</strong>Fold physics, overlapping ranges, and why technique can take a singer outside their natural type.</li>
+<li><strong>3 · How they decorate</strong>Run vs riff, then ten ornaments with their direction, notes and purpose.</li>
+<li><strong>4 · When to stop</strong>The oversung run, and four questions to ask before adding an ornament.</li>
+</ul>
+<p style="margin-bottom:0">Labels: <span class="lbl source">Source</span> the video says it. <span class="lbl ours">our application</span> listening tasks, exercises and the briefing format we added. None of the additions has been tried by a reader yet.</p>
+</section>
+
+<div class="start"><strong>First action:</strong> pick one song you know well and answer two questions. What voice type is the lead singer, judged by <em>colour</em> (dark and weighted, or bright and penetrating), not just how high they go? And where does the singer leave the written melody? Then check your answers against the <a href="#voice">voice table</a> and the <a href="#ornaments">ornament table</a>.</div>
+
+<h2 id="voice">1 · Voice types: who sings the part</h2>
+<p class="takeaway">Bright voices lead and cut through; dark voices sit underneath and carry weight. Pick the voice for the job the part has to do.</p>
+<p>The voice-types video runs from the lowest male voice to the highest female one. The ranges below are the ones the video gives, each introduced with "roughly" or "approximately". Treat them as rough guides, not limits. C4 is middle C: the video places the soprano's upper C, C6, "two octaves above middle C" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=566s">9:26</a>).</p>
+
+<div class="table-wrap"><table class="voices">
+<thead><tr><th scope="col">Type</th><th scope="col">Range (video)</th><th scope="col">Tone</th><th scope="col">Usual job</th><th scope="col">Singers the video names</th></tr></thead>
+<tbody>
+<tr><td><strong>Bass</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=0s">0:00</a></td><td>E2–E4</td><td>Dark, full, resonant; "not much brightness, not much edge". Presence rather than agility.</td><td>Opera: kings, gods, villains. Rare in pop. The video says only about 5% of male singers are true basses.</td><td>Barry White; gospel singer J.D. Sumner, who "could reportedly hit a C1"</td></tr>
+<tr><td><strong>Baritone</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=70s">1:10</a></td><td>A2–A4</td><td>Warm; sits in "roughly the same register as ordinary conversation".</td><td>The most common male voice. Opera: anti-heroes and "morally complicated roles".</td><td>Elvis Presley, Frank Sinatra, Johnny Cash, Jimi Hendrix, Kurt Cobain</td></tr>
+<tr><td><strong>Tenor</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=148s">2:28</a></td><td>C3–C5</td><td>Bright, penetrating. The "high C" (C5) is its benchmark.</td><td>Romantic leads; stadium held notes and climactic choruses. "Not the most common male voice", but "the one people tend to remember".</td><td>Luciano Pavarotti, Prince, Lenny Kravitz, Stevie Wonder, Bruno Mars, Sam Smith, Chester Bennington, Michael Jackson</td></tr>
+<tr><td><strong>Countertenor</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=260s">4:20</a></td><td>G3–E5</td><td>Alto range reached through a highly developed falsetto.</td><td>The highest and rarest male voice. Baroque repertoire first written for castrati (Handel, Purcell, Monteverdi); mostly early music today.</td><td>Andreas Scholl, Philippe Jaroussky</td></tr>
+<tr><td><strong>Contralto</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=342s">5:42</a></td><td>F3–F5</td><td>Dark, full, weighted in the low register: "a specific quality of low".</td><td>The lowest and rarest female voice, often lumped in with "alto" in pop. Opera: witches, prophetesses, mothers, goddesses.</td><td>Tracy Chapman, Cher, Nina Simone</td></tr>
+<tr><td><strong>Alto</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=409s">6:49</a></td><td>F3–F5</td><td>Warm, dark, grounded; "less sparkle, but considerably more texture".</td><td>Choir: the harmonic foundation under the soprano melody. Pop: voices built on tone rather than range.</td><td>Amy Winehouse, Billie Holiday</td></tr>
+<tr><td><strong>Mezzo-soprano</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=484s">8:04</a></td><td>A3–A5</td><td>More warmth and weight than a soprano, more top than an alto.</td><td>The most common and most versatile female voice; dominates commercial pop. Opera: "trouser roles", where women play young men. Often misplaced as altos in school choirs.</td><td>Adele, Beyoncé, Madonna, Dolly Parton</td></tr>
+<tr><td><strong>Soprano</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=559s">9:19</a></td><td>C4–C6</td><td>Projects naturally; carries a melody at full power.</td><td>The lead and the sustained high note, a role it shares with the tenor.</td><td>Whitney Houston, Ariana Grande, Christina Aguilera</td></tr>
+<tr><td><strong>Coloratura soprano</strong><br><a class="src" href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=638s">10:38</a></td><td>Up to F6 and above</td><td>A soprano built for "speed, precision" and fast ornament at the top.</td><td>Classical benchmark: the Queen of the Night aria in Mozart's <em>The Magic Flute</em>, which reaches a sustained F6 after a demanding run.</td><td>Joan Sutherland, Maria Callas; Mariah Carey in pop (a five-octave range including the whistle register)</td></tr>
+</tbody></table></div>
+
+<figure>
+<svg viewBox="0 0 880 330" role="img" aria-labelledby="rng-t rng-d" xmlns="http://www.w3.org/2000/svg">
+<title id="rng-t">The nine voice types on one pitch axis, using the ranges the video gives</title>
+<desc id="rng-d">Horizontal bars on a pitch axis from E2 to F6. Bass E2 to E4, baritone A2 to A4, tenor C3 to C5, countertenor G3 to E5, contralto F3 to F5, alto F3 to F5, mezzo-soprano A3 to A5, soprano C4 to C6, coloratura soprano extending the soprano bar from C6 to F6. Each bar spans about two octaves, and neighbouring types overlap by most of their range. Contralto and alto bars are identical. Vertical lines mark C3, middle C (C4), the tenor's high C (C5) and the soprano's upper C (C6).</desc>
+<rect width="880" height="330" rx="12" fill="#0b1829"/>
+<g stroke="#355475" stroke-width="1">
+<line x1="262" y1="36" x2="262" y2="290"/><line x1="430" y1="36" x2="430" y2="290" stroke="#87bdff" stroke-dasharray="4 4"/><line x1="598" y1="36" x2="598" y2="290"/><line x1="766" y1="36" x2="766" y2="290"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#dce9fa">
+<text x="150" y="26" fill="#b8cee6" font-size="12">Male voice types (blue), female voice types (green)</text>
+<g text-anchor="end">
+<text x="140" y="59">Bass</text><text x="140" y="85">Baritone</text><text x="140" y="111">Tenor</text><text x="140" y="137">Countertenor</text>
+<text x="140" y="163">Contralto</text><text x="140" y="189">Alto</text><text x="140" y="215">Mezzo-soprano</text><text x="140" y="241">Soprano</text><text x="140" y="267">Coloratura</text>
+</g>
+</g>
+<g fill="#2f6aa8" stroke="#87bdff">
+<rect x="150" y="46" width="336" height="16" rx="4"/><rect x="220" y="72" width="336" height="16" rx="4"/><rect x="262" y="98" width="336" height="16" rx="4"/><rect x="360" y="124" width="294" height="16" rx="4"/>
+</g>
+<g fill="#2b7a67" stroke="#6bd2b4">
+<rect x="332" y="150" width="336" height="16" rx="4"/><rect x="332" y="176" width="336" height="16" rx="4"/><rect x="388" y="202" width="336" height="16" rx="4"/><rect x="430" y="228" width="336" height="16" rx="4"/>
+<rect x="430" y="254" width="336" height="16" rx="4" fill="none" stroke-dasharray="5 4"/><rect x="766" y="254" width="70" height="16" rx="4"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="12" fill="#b8cee6" text-anchor="middle">
+<text x="150" y="310">E2</text><text x="262" y="310">C3</text><text x="430" y="310">C4 middle C</text><text x="598" y="310">C5 tenor's high C</text><text x="766" y="310">C6</text><text x="836" y="310">F6</text>
+</g>
+</svg>
+<figcaption><strong>Our diagram, from the video's figures.</strong> Notice how much the bars overlap: every type covers about two octaves, and contralto and alto are identical. Range alone can't tell you which voice you need (section 2). The coloratura bar is drawn as the soprano range extended to the F6 of the Queen of the Night aria; the video gives no lower bound for it.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> cast one part from your own song<span class="hint">our application</span></summary><div class="body">
+<ol>
+<li>Write down the part's job: lead melody, harmony underneath, or a voice of authority (a narrator, a villain, a parent).</li>
+<li>Note the lowest and highest note the melody needs. If you don't read music, sing it and find both notes on a piano or a free tuner app.</li>
+<li>List every type in the table whose range covers both notes. Usually that's two or three types.</li>
+<li>Choose among them by job and colour: tenor or soprano for a lead that has to cut through, alto or contralto to sit underneath, bass or baritone for weight and familiarity.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> play one named singer for each finalist and ask which colour the part needs<span class="hint">e.g. Johnny Cash against Stevie Wonder, or Tracy Chapman against Whitney Houston</span></summary><div class="body">
+<p>Play a few seconds of each named singer back to back. If you can say "the part needs <em>this</em> one" and why in a single word (darker, brighter, warmer, heavier), you've chosen by colour rather than by range. If you can't hear a difference, the part probably works for either type, and the singer you can actually get decides it.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the melody fits no type, or spans more than two octaves<span class="hint">Change the key or split the line before changing the singer</span></summary><div class="body">
+<ul>
+<li>Move the song's key until the melody sits inside one type's range. Most melodies fit easily; the two-octave spans in the table are the whole range, not the comfortable middle.</li>
+<li>If one phrase leaps out of range, give it to a second voice (a harmony or answer line), or let the lead take it in falsetto, as many pop singers do (section 2).</li>
+</ul></div></details>
+
+<h2 id="range">2 · Range is not enough: weight, physics and technique</h2>
+<p class="takeaway">What separates voices that share a range is the weight and colour of the sound, and a singer's natural type is a starting point, not a limit.</p>
+<div class="contrast">
+<div class="good"><strong>Why tenors sound bright <span class="lbl source">Source</span></strong><p>"Tenor vocal cords are shorter and thinner than those of a baritone or bass", so they "vibrate at a higher frequency and produce a brighter, more penetrating tone. It is the same principle as a violin string versus a cello string" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=189s">3:09</a>). That brightness is why tenors and sopranos carry the lead over a band or orchestra.</p></div>
+<div class="bad"><strong>Same notes, different voice <span class="lbl source">Source</span></strong><p>The contralto "is not simply a low female voice. It's a specific quality of low", one that "carries a particular authority and weight that higher voices rarely produce, even when they reach the same notes" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=366s">6:06</a>). The alto is described the same way: "directness and weight in the lower register".</p></div>
+</div>
+<p><strong>Technique can take a singer outside their type.</strong> The video says Freddie Mercury's natural voice "is said to be firmly in baritone territory", yet "he performed almost entirely in tenor, if not soprano, through a developed mix of voice and technique". It calls Kurt Cobain "another natural baritone, whose delivery suggested otherwise". Its conclusion: "the voice type is a starting point, but does not need to define your style" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=114s">1:54</a>).</p>
+<p><strong>Falsetto is not the same as being a countertenor.</strong> Falsetto bypasses full chest voice to make "a lighter, higher sound, using only the edges of the vocal cords rather than their full length" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=280s">4:40</a>). A countertenor has developed that into a full classical voice. "Most male singers who access high notes do so through a developed falsetto rather than a naturally high range, which is a related but distinct thing" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=331s">5:31</a>).</p>
+<details><summary>Pop labels are loose: what the video says gets misnamed</summary>
+<ul>
+<li>Contraltos are "often mislabeled or absorbed into the broader alto category" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=348s">5:48</a>).</li>
+<li>Altos are "more common than it appears, partly because it's frequently mislabeled" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=445s">7:25</a>).</li>
+<li>Mezzo-sopranos are "frequently misidentified as altos by school choir directors" (<a href="https://www.youtube.com/watch?v=ls3bgAn8ya0&amp;t=516s">8:36</a>), and most successful female pop artists of the last 30 years are mezzos "whether or not they have ever been labeled as such".</li>
+<li>Many singers are tenors "without ever being labeled as one" (Chester Bennington, Michael Jackson).</li>
+</ul>
+<p>So when a description of a singer uses one of these words, treat it as a hint about colour, not a measurement.</p>
+</details>
+<details class="reading-block check"><summary><strong>Check:</strong> can you say why two voices on the same notes sound different?<span class="hint">our application</span></summary><div class="body">
+<p>Pick a contralto and an alto the video names (Tracy Chapman or Nina Simone, then Amy Winehouse or Billie Holiday). Describe the difference in one sentence without mentioning pitch. If your sentence uses words like weight, darkness, authority, directness or texture, you've got the point of this section.</p></div></details>
+
+<h2 id="ornaments">3 · Riffs and runs: how the singer decorates the melody</h2>
+<p class="takeaway">A run is about movement through notes; a riff is a short figure you could repeat. Name an ornament by its notes, its direction and its job.</p>
+<p>The video starts by admitting the two words blur: "a run is a rapid sequence of notes that moves through a phrase, often on a single syllable. A riff behaves more like a compact, melodic idea, something rhythmically distinctive enough that it could be repeated, varied, or recognized as a pattern" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=3s">0:03</a>). Singers mix both "within a single performance without thinking about which is which". It then covers eleven types; the eleventh, the oversung run, has its own section below.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Ornament</th><th scope="col">What it is</th><th scope="col">What it does</th><th scope="col">Recordings and singers the video names</th></tr></thead>
+<tbody>
+<tr><td><strong>Melismatic run</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=40s">0:40</a></td><td>One syllable stretched across several notes. "The word stays the same. The melody moves."</td><td>The basis of modern runs. It needs pitch accuracy at speed, the same vowel shape throughout, and enough breath to finish.</td><td>Whitney Houston, "I Will Always Love You" (1992), stretching "I" for nearly six seconds; Mariah Carey, "Vision of Love" (1990). Roots in Gregorian chant, Baroque opera, West African traditions and gospel.</td></tr>
+<tr><td><strong>Scale run</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=166s">2:46</a></td><td>Step by step through neighbouring scale notes; "no large jumps".</td><td>Both a training exercise and a performance device. Real runs mix scale fragments with arpeggios and repeated notes.</td><td>Christina Aguilera (climbing toward the top of a phrase); Beyoncé (unwinding after a high note). "Tendencies rather than rules."</td></tr>
+<tr><td><strong>Descending run</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=256s">4:16</a></td><td>Starts high, moves down.</td><td>Lets a phrase "fall away from a climax rather than simply ending". Often at the end of a phrase.</td><td>Aretha Franklin, "Ain't No Way" and "Respect".</td></tr>
+<tr><td><strong>Ascending run</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=347s">5:47</a></td><td>Climbs.</td><td>Builds intensity. The register and vowel changes on the way up have to sound continuous, not "several different voices being stitched together".</td><td>Mariah Carey, "Vision of Love" and "Emotions".</td></tr>
+<tr><td><strong>Chromatic run</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=410s">6:50</a></td><td>Moves in semitones, including notes outside the key.</td><td>Adds tension, because some notes "sit outside the expected harmonic structure". Constant in jazz; brief colour in R&amp;B and pop.</td><td>No specific recording named.</td></tr>
+<tr><td><strong>Trill</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=493s">8:13</a></td><td>Fast alternation between two neighbouring notes, a semitone or a whole tone apart.</td><td>Movement without travel: "It goes nowhere. Very efficiently." In classical singing, a clean trill is a demanding skill.</td><td>Beyoncé, on sustained or climactic notes (gospel and R&amp;B use looser two-note figures).</td></tr>
+<tr><td><strong>Gospel riff</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=579s">9:39</a></td><td>A compact phrase with a strong rhythmic shape: "less a formally defined technique than a recognizable style".</td><td>It can be repeated and answered, and it comes from church call and response.</td><td>Aretha Franklin's "Respect", which reshaped Otis Redding's original through call-and-response backing vocals.</td></tr>
+<tr><td><strong>Ad-lib</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=657s">10:57</a></td><td>Improvised or freely chosen material "not rigidly tied to the written melody".</td><td>Answers, overlaps or leaves the melody, usually near the final chorus or outro, once the audience knows the tune. On records, often several takes layered together.</td><td>Mariah Carey's dense layered arrangements. Layering is covered in <a href="../vocal-production/guide.html">M4</a>.</td></tr>
+<tr><td><strong>Bend</strong> (scoop, fall)<br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=729s">12:09</a></td><td>Approaching a note from slightly above or below (a scoop rises into it), or sliding away from it (a fall).</td><td>Character rather than precision. Rooted in blues, which bends around the thirds, fifths and sevenths.</td><td>Billie Holiday (slides, delayed attacks, singing behind the beat); Bob Dylan.</td></tr>
+<tr><td><strong>Whistle run</strong><br><a class="src" href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=818s">13:38</a></td><td>A run sung in the whistle register, the highest one used in pop.</td><td>Hitting one whistle note is one skill; moving melodically up there is another.</td><td>Mariah Carey, "Emotions"; Ariana Grande; Minnie Riperton, "Lovin' You" (1975).</td></tr>
+</tbody></table></div>
+
+<h3>Three distinctions the video draws</h3>
+<figure>
+<svg viewBox="0 0 880 310" role="img" aria-labelledby="orn-t orn-d" xmlns="http://www.w3.org/2000/svg">
+<title id="orn-t">Pitch over time for six ornaments</title>
+<desc id="orn-d">Six small pitch-over-time sketches. Scale run: seven even steps upward. Chromatic run: twelve smaller steps covering the same climb, some outside the key. Trill: a square zigzag between two fixed notes. Vibrato: a smooth wave around one pitch. Scoop: a curve rising into a held target note. Fall: a held note that curves away downward.</desc>
+<rect width="880" height="310" rx="12" fill="#0b1829"/>
+<defs>
+<g id="frame"><rect x="0" y="0" width="280" height="140" rx="10" fill="#112036" stroke="#354e73"/></g>
+</defs>
+<g font-family="system-ui,sans-serif" fill="none" stroke-width="2.5" stroke-linejoin="round">
+<g transform="translate(10,10)"><use href="#frame"/><text x="14" y="24" fill="#edf5ff" stroke="none" font-size="14" font-weight="700">Scale run</text><path d="M20 115 h34 v-10 h34 v-10 h34 v-10 h34 v-10 h34 v-10 h34 v-10 h34" stroke="#87bdff"/><text x="14" y="132" fill="#b8cee6" stroke="none" font-size="11">steps through the scale's notes</text></g>
+<g transform="translate(300,10)"><use href="#frame"/><text x="14" y="24" fill="#edf5ff" stroke="none" font-size="14" font-weight="700">Chromatic run</text><path d="M20 115 h20 v-5 h20 v-5 h20 v-5 h20 v-5 h20 v-5 h20 v-5 h20 v-5 h20 v-5 h20 v-5 h20 v-5 h20 v-5 h20" stroke="#e6bd70"/><text x="14" y="132" fill="#b8cee6" stroke="none" font-size="11">every semitone, some outside the key</text></g>
+<g transform="translate(590,10)"><use href="#frame"/><text x="14" y="24" fill="#edf5ff" stroke="none" font-size="14" font-weight="700">Scoop (bend)</text><line x1="20" y1="60" x2="260" y2="60" stroke="#58708f" stroke-width="1" stroke-dasharray="4 4"/><path d="M20 108 C60 108 80 60 120 60 H260" stroke="#c8a3eb"/><text x="14" y="132" fill="#b8cee6" stroke="none" font-size="11">slides up into the target note</text></g>
+<g transform="translate(10,160)"><use href="#frame"/><text x="14" y="24" fill="#edf5ff" stroke="none" font-size="14" font-weight="700">Trill</text><path d="M20 84 h12 v-18 h12 v18 h12 v-18 h12 v18 h12 v-18 h12 v18 h12 v-18 h12 v18 h12 v-18 h12 v18 h12 v-18 h12 v18 h12 v-18 h12 v18 h12 v-18 h12 v18 h12 v-18 h12 v18 h12 v-18 h12" stroke="#6bd2b4"/><text x="14" y="132" fill="#b8cee6" stroke="none" font-size="11">two distinct notes, alternating</text></g>
+<g transform="translate(300,160)"><use href="#frame"/><text x="14" y="24" fill="#edf5ff" stroke="none" font-size="14" font-weight="700">Vibrato (not an ornament run)</text><line x1="20" y1="75" x2="260" y2="75" stroke="#58708f" stroke-width="1" stroke-dasharray="4 4"/><path d="M20 75 q7.5 -12 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0" stroke="#87bdff"/><text x="14" y="132" fill="#b8cee6" stroke="none" font-size="11">one pitch, wavering continuously</text></g>
+<g transform="translate(590,160)"><use href="#frame"/><text x="14" y="24" fill="#edf5ff" stroke="none" font-size="14" font-weight="700">Fall (bend)</text><line x1="20" y1="60" x2="260" y2="60" stroke="#58708f" stroke-width="1" stroke-dasharray="4 4"/><path d="M20 60 H150 C190 60 210 100 250 112" stroke="#c8a3eb"/><text x="14" y="132" fill="#b8cee6" stroke="none" font-size="11">holds the note, then slides away</text></g>
+</g>
+</svg>
+<figcaption><strong>Our diagram.</strong> Pitch goes up the page, time goes right; dashed lines mark the target pitch. Compare the panels in pairs: scale run against chromatic run, trill against vibrato, scoop against fall.</figcaption>
+</figure>
+<div class="cards">
+<div class="card"><h3>Note set vs direction</h3><p>"The scale run describes which notes the singer is moving through, and descending or ascending run describes in which direction the voice is moving" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=261s">4:21</a>). One run can be both: a descending scale run. <span class="lbl source">Source</span></p></div>
+<div class="card"><h3>Trill vs vibrato</h3><p>"Vibrato is a continuous periodic fluctuation around a central pitch. A trill deliberately alternates between two recognizable notes" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=534s">8:54</a>). <span class="lbl source">Source</span></p></div>
+<div class="card"><h3>Chromatic run vs bend</h3><p>"A chromatic run moves through identifiable semitone steps. A blues bend can move continuously between pitches, sometimes occupying microtonal territory that doesn't correspond neatly to fixed notes at all. Both create tension. They do it differently" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=455s">7:35</a>). <span class="lbl source">Source</span></p></div>
+<div class="card"><h3>Descending runs are harder than they sound</h3><p>The video cites studies finding singers "less precise on descending patterns than ascending ones" when the notes are fast, and suggests singers relax too early once the peak is behind them (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=276s">4:36</a>). It names no study; treat this as the video's claim. <span class="lbl source">Source</span></p></div>
+</div>
+
+<details class="reading-block action"><summary><strong>Try:</strong> sing one line three ways<span class="hint">our application · 10 minutes, a phone recorder</span></summary><div class="body">
+<ol>
+<li>Choose one line you can sing comfortably. Record it plain, exactly as written.</li>
+<li>Record it again with a short descending scale run on the last word: three to five notes falling to the final note.</li>
+<li>Record it a third time with a scoop into the first note and nothing else.</li>
+<li>Play the three back to back.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> does every note of the run sound placed rather than searched for?<span class="hint">The video's test for a good run</span></summary><div class="body">
+<p>The video's test: "Done correctly, it sounds effortless. Done incorrectly, it sounds like the singer is searching for the notes rather than placing them" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=151s">2:31</a>). Listen to the second take slowly (most phone players can play at half speed). Each note should be a distinct pitch, the vowel should stay the same, and the last note should land in tune. The scoop take should sound more like speech, not more like a mistake.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the run smears or goes flat at the end<span class="hint">Slow it down and shorten it</span></summary><div class="body">
+<ul>
+<li>Sing the run at half speed on one vowel ("ah") until each note is clean, then speed up. The video calls scale runs "one of the foundations of vocal agility training" for this reason.</li>
+<li>Cut it to three notes. A short run sung cleanly beats a long one sung blurred.</li>
+<li>If the end goes flat, keep your breath support going after the high point. That's where the video says descending runs go wrong.</li>
+</ul></div></details>
+
+<h2 id="restraint">4 · Knowing when to stop: the oversung run</h2>
+<p class="takeaway">An ornament should extend what the phrase already means. Once the phrase has made its point, stop.</p>
+<p>The video's last category "is not a separate technique. It's what happens when any of the above techniques is applied in a context that doesn't need it, for longer than the song requires, by a singer who has confused complexity with expression" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=898s">14:58</a>). It blames television singing competitions, which "awarded complexity over restraint". The tell: "it calls attention to the singer rather than to the song. The phrase is finished, the emotional point has been made, and the run continues anyway" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=939s">15:39</a>). Its verdict: "Aretha Franklin knew when to stop. Whitney Houston knew when to stop."</p>
+<p>The same point runs through the whole video. The best descending runs "don't sound like somebody demonstrating that they can sing many notes. They sound like the note had nowhere else to go" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=335s">5:35</a>). Chromatic runs "used selectively" sound sophisticated; used constantly, the melody sounds "held hostage by someone who knows too much theory" (<a href="https://www.youtube.com/watch?v=BntFqhpxzew&amp;t=484s">8:04</a>). Ad-libs come late, once "the audience knows the melody".</p>
+<details class="reading-block check"><summary><strong>Check:</strong> four questions before you keep an ornament<span class="hint">our application, drawn from the video's examples</span></summary><div class="body">
+<ol>
+<li><strong>Has the listener heard the plain melody yet?</strong> If not, sing it straight first. Save ad-libs for the last chorus or outro.</li>
+<li><strong>Does the ornament extend the line's feeling, or just decorate it?</strong> Ask whether "the note had nowhere else to go".</li>
+<li><strong>Is every note placed?</strong> If you're searching for notes, shorten the run or cut it.</li>
+<li><strong>Does it stop when the phrase is done?</strong> If the run carries on after the emotional point has landed, it's oversung.</li>
+</ol></div></details>
+
+<h2 id="brief">5 · Put it to use: write a vocal brief</h2>
+<p class="takeaway">Use the vocabulary to tell a singer, or a music model, exactly which voice and which ornaments you want, and where. <span class="lbl ours">our application</span></p>
+<p>The videos teach vocabulary, not briefing. This format is ours: one line per section, naming the voice by colour as well as type, and placing each ornament.</p>
+<pre>Lead: mezzo-soprano, warm low register, agile top.
+Verses: plain melody, no runs, slight scoops on line starts.
+Pre-chorus: build; one short ascending run into the chorus.
+Chorus: full voice; a single descending run on the last word only.
+Outro: gospel-style ad-libs answering the backing vocals.</pre>
+<p><strong>For Suno.</strong> The <a href="../suno-v6-prompting/guide.html#format-lyrics">Suno v6 prompting guide</a> puts per-section vocal cues in square brackets and ad-libs in parentheses. The same brief in that format might read <code>[Verse 1 | warm alto lead, plain melody, no runs]</code> and <code>[Final Chorus | bright soprano lead, descending run on the last word]</code>. We haven't tested whether Suno follows ornament words like "descending run" or "trill"; treat them as requests, and listen to check. To keep the same voice across songs, or to write a duet for two contrasting types (say baritone and soprano), see <a href="../suno-v6-vocals-duets-and-audio/guide.html#voices-personas">Voices and Personas</a> and <a href="../suno-v6-vocals-duets-and-audio/guide.html#duets">deterministic duets</a>.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> write a five-line brief for a song you're working on<span class="hint">our application</span></summary><div class="body">
+<p>Use the template above. Name one voice type and two colour words. Place at most two kinds of ornament, and give each a section and a reason.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> could a singer who has never heard the song follow it?<span class="hint">Every ornament has a place and a purpose</span></summary><div class="body">
+<p>Read the brief as if you were the singer. You should know where to sing straight, where to decorate, and roughly what each decoration is (direction and length). If an instruction just says "add runs", it's too vague: say which kind and where.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the result is busier than you wanted<span class="hint">Remove ornaments before adding anything else</span></summary><div class="body">
+<p>Go back to the four questions in <a href="#restraint">section 4</a>. Strip every ornament outside the final chorus and outro, then add them back one at a time. If the vocal still feels thin once the performance is right, the fix is probably production (doubling or stacking), which the <a href="../vocal-production/guide.html">vocal stacks and effects guide</a> covers.</p></div></details>
+
+<h2 id="handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need to…</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><td>Cast a lead that must cut through a full band</td><td>Tenor or soprano: thinner, shorter folds give a brighter, more penetrating tone (<a href="#range">section 2</a>).</td></tr>
+<tr><td>Cast a harmony part under the melody</td><td>Alto (or contralto for more weight and darkness).</td></tr>
+<tr><td>Cast authority, a villain or a parent figure</td><td>Bass or contralto: the roles opera gives them.</td></tr>
+<tr><td>Cast a familiar, conversational male voice</td><td>Baritone: "roughly the same register as ordinary conversation".</td></tr>
+<tr><td>Tell run from riff</td><td>A run moves through notes; a riff is a compact figure you could repeat.</td></tr>
+<tr><td>End a phrase gracefully</td><td>Descending run, but keep your breath support going to the last note.</td></tr>
+<tr><td>Build into a chorus</td><td>Ascending run, with smooth register changes.</td></tr>
+<tr><td>Add tension for a moment</td><td>Chromatic run (fixed semitone steps) or a bend (continuous slide).</td></tr>
+<tr><td>Add movement to a held note</td><td>Trill (two distinct notes), not vibrato (one wavering pitch).</td></tr>
+<tr><td>Make a line sound like speech</td><td>Scoops, falls and delayed attacks, as in Billie Holiday's phrasing.</td></tr>
+<tr><td>Know whether a run is too much</td><td>It carries on after the phrase has made its point (<a href="#restraint">section 4</a>).</td></tr>
+<tr><td>Make the vocal thicker or wider</td><td>That's production, not ornament: <a href="../vocal-production/guide.html">M4 · Vocal stacks &amp; effects</a>.</td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources and checks</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Used for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=ls3bgAn8ya0">Every Singing Voice Type Explained</a> (12:02, published 30 July 2026)</td><td>Jaco Explains</td><td>Sections 1–2</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=BntFqhpxzew">Every Type of Vocal Riff and Run Explained</a> (16:05, published 17 September 2026)</td><td>Jaco Explains</td><td>Sections 3–4</td></tr>
+</tbody></table></div>
+<p>Prepared 5 December 2026. Quotes and timestamps come from local transcripts; YouTube offered no captions for either video. Words the transcript misheard are corrected in quotes and names ("blend" to "bend"; J.D. Sumner, Andreas Scholl, Philippe Jaroussky). The finalized notes are in the ignored workspace at <code>vb-workspace/notes/every-singing-voice-type-explained.md</code> and <code>vb-workspace/notes/every-type-of-vocal-riff-and-run-explained.md</code>.</p>
+<details><summary>What has and hasn't been checked</summary>
+<ul>
+<li><strong>Artifact checks:</strong> the page parses, every link and anchor in it resolves, and pre-commit passes.</li>
+<li><strong>Not checked:</strong> no frames were used; both videos' overview screens are photo collages that the tables replace. The ranges are the video's rounded figures, and the claim about descending-run accuracy studies is the video's; we didn't trace the studies.</li>
+<li><strong>Not tested:</strong> the vocal-brief format and the Suno cue examples haven't been run in Suno. No reader has used this guide yet, so whether it teaches well is unknown.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../arranging-music/guide.html">← M2 · Arranging</a>
+<a href="../vocal-production/guide.html">Next: M4 · Vocal stacks &amp; effects →</a>
+</nav>
+</main>
+</body>
+</html>

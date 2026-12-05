@@ -1,0 +1,30 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-05",
+  "role": "hub; adds no claims of its own",
+  "guides": [
+    "../song-structure-and-songwriting/provenance.json",
+    "../arranging-music/provenance.json",
+    "../vocal-performance/provenance.json",
+    "../vocal-production/provenance.json",
+    "../synth-sounds/provenance.json"
+  ],
+  "sources": [
+    {"video_id": "SDJwg1JoPtY", "url": "https://www.youtube.com/watch?v=SDJwg1JoPtY", "channel": "David Bennett Music Theory", "used_in": ["M1"]},
+    {"video_id": "tbDb_if8jWI", "url": "https://www.youtube.com/watch?v=tbDb_if8jWI", "channel": "Jaco Explains", "used_in": ["M1"]},
+    {"video_id": "cnQVdE5y2BE", "url": "https://www.youtube.com/watch?v=cnQVdE5y2BE", "channel": "NoodleCafé", "used_in": ["M1", "M2"]},
+    {"video_id": "_gAqfQwHQs4", "url": "https://www.youtube.com/watch?v=_gAqfQwHQs4", "channel": "Ear Opener", "used_in": ["M2"]},
+    {"video_id": "ls3bgAn8ya0", "url": "https://www.youtube.com/watch?v=ls3bgAn8ya0", "channel": "Jaco Explains", "used_in": ["M3"]},
+    {"video_id": "BntFqhpxzew", "url": "https://www.youtube.com/watch?v=BntFqhpxzew", "channel": "Jaco Explains", "used_in": ["M3"]},
+    {"video_id": "OtfWzbQxu0M", "url": "https://www.youtube.com/watch?v=OtfWzbQxu0M", "channel": "Jaco Explains", "used_in": ["M4"]},
+    {"video_id": "xCr0V9z4KSY", "url": "https://www.youtube.com/watch?v=xCr0V9z4KSY", "channel": "Jaco Explains", "used_in": ["M4"]},
+    {"video_id": "dBWNk8yQAaM", "url": "https://www.youtube.com/watch?v=dBWNk8yQAaM", "channel": "Synthesizers", "used_in": ["M5"]}
+  ],
+  "duplicate_check": "the two song-structure notes are different videos (tbDb_if8jWI, Jaco Explains; SDJwg1JoPtY, David Bennett); both used",
+  "status_table_basis": "each guide's provenance.json researched/executed/not_tested fields, read 2026-12-05",
+  "executed": [
+    {"check": "HTML parse and relative link/anchor resolution across the hub, five guides and docs/guides/index.html"},
+    {"check": "pre-commit on changed files"}
+  ],
+  "not_tested": ["browser layout", "any reader using the guides"]
+}

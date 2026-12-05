@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrange a track so every part has room · Video Buddy</title>
+<style>
+
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt-card{background:#0d1c30;border:1px solid #355275;border-top:3px solid #74afff;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.prompt-card.teal{border-top-color:#6bd2b4}
+.prompt-card.violet{border-top-color:#c8a3eb}
+.prompt-card.amber{border-top-color:#e6bd70}
+.prompt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.prompt-head strong{font-size:.96rem;color:#edf5ff}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:6px}
+.prompt-meta span{font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#162d49;border:1px solid #3c5f87;color:#c9e2ff}
+.prompt-card pre{margin:2px 0;font-size:.84rem;background:#081220;border-color:#26415e}
+.prompt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.prompt-why{font-size:.84rem;color:#b2c9e3;margin:0;flex:1 1 200px}
+.copy-btn{font:600 .78rem/1 system-ui,sans-serif;padding:6px 10px;border-radius:6px;background:#193653;color:#dceeff;border:1px solid #4d78a8;cursor:pointer}
+.copy-btn:hover{background:#244969}
+.copy-btn:focus-visible{outline:3px solid #86c4ff;outline-offset:2px}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards,.prompt-grid{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.map{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+.flow-text{font-size:.86rem;color:#b8cee6}
+.status td:first-child{white-space:nowrap}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair figure{margin:12px 0}
+.lbl.open{white-space:nowrap}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.map[style]{grid-template-columns:1fr 1fr!important}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Music craft guides</p>
+<ul class="suite-nav" aria-label="Music craft guides">
+<li><a href="../music-craft-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../song-structure-and-songwriting/guide.html">M1 · Song structure &amp; writing</a></li>
+<li><a href="../arranging-music/guide.html" aria-current="page">M2 · Arranging</a></li>
+<li><a href="../vocal-performance/guide.html">M3 · Voice types, riffs &amp; runs</a></li>
+<li><a href="../vocal-production/guide.html">M4 · Vocal stacks &amp; effects</a></li>
+<li><a href="../synth-sounds/guide.html">M5 · Synth sounds</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#glance">At a glance</a>
+<a href="#shapes">1 · Shapes</a>
+<a href="#ranges">2 · Ranges</a>
+<a href="#teams">3 · Teams</a>
+<a href="#entries">4 · Entries &amp; drop-outs</a>
+<a href="#study">5 · Where to listen</a>
+<a href="#practice">Practice</a>
+<a href="#handy">Keep handy</a>
+<a href="#sources">Sources and checks</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">Concept guide · arrangement</p>
+<h1>Arrange a track so every part has room</h1>
+<p class="lead">Take a four-chord loop and arrange it across a song: give each part a shape it keeps, put each part in its own range, group parts into teams, and plan when each one comes in and drops out.</p>
+
+<div class="pills">
+<span class="pill p-v6">Ear Opener: five arranging tips, shown in Logic Pro</span>
+<span class="pill p-pro">NoodleCafé: one change per section</span>
+<span class="pill p-cost">Any DAW works; free ones exist</span>
+</div>
+
+<section class="box overview" aria-labelledby="fits">
+<h2 id="fits">Where this fits</h2>
+<p>Arrangement is the step after you have chords and a tune. The Ear Opener video starts from a low bar: "If you've made up a song and you're strumming four strums per bar and you're singing the tune over the top, that is your arrangement" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=2s">0:02</a>). The more instruments you add, the more arranging the song needs.</p>
+<p><strong>One distinction saves time.</strong> Arrangement is not mixing. These tips change <em>which notes, rhythms and registers each part plays, and when</em>. You can hear the results with every fader at the same level. Structure (which sections, in what order) is covered in <a href="../song-structure-and-songwriting/guide.html">M1 · Song structure &amp; writing</a>. This guide is about filling those sections. <span class="lbl">our framing</span></p>
+</section>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>The video arranges <em>We Wish You a Merry Christmas</em> several times over. A guest vocal by Cherise Adams-Burnett stays the same throughout. The first version is too simple: every part plays the same thing on the beat. The second is too busy: every part changes every bar. The fix is a short list of rules. <strong>Every part gets one shape it repeats. Each part sits in its own range. Parts that share a job lock together as a team. The teams arrive one at a time, and some drop out to make room.</strong> Then go and listen to how other people arranged songs you know.</p>
+<ul class="map" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+<li><strong>1 · Shapes</strong>One clear, repeatable rhythm or melody per part.</li>
+<li><strong>2 · Ranges</strong>Low, middle and top, with the middle kept clear.</li>
+<li><strong>3 · Teams</strong>Lock parts that share a job, like kick and bass.</li>
+<li><strong>4 · Entries</strong>Introduce ideas one by one, and use drop-outs.</li>
+<li><strong>5 · Listen</strong>Compare different versions of the same song.</li>
+</ul>
+<p style="margin-bottom:0">Labels: <span class="lbl source">Source</span> the video says or shows it; <span class="lbl">Docs</span> a researched page, checked 5 December 2026; <span class="lbl open">our application</span> a listening check or exercise we added. The creators give no exercises; every Try, Check and If stuck block below is ours, built on what they demonstrate.</p>
+</section>
+
+<div class="start"><strong>First action:</strong> open any loop you have, even four chords and a drum beat. Play it with all parts on, then mute everything except one part at a time. Write down, for each part, whether you could hum it back. That list is your starting point for section 1.</div>
+
+<h2 id="shapes">1 · Give each part a shape it keeps</h2>
+<p><strong>Takeaway: a part needs a recognisable rhythm or melody, and it needs to repeat long enough for the listener to learn it.</strong></p>
+<p>The video shows two ways to get this wrong, both with no wrong notes in them <span class="lbl source">Source</span>:</p>
+<div class="contrast">
+<div class="bad"><strong>Too simple (1:17)</strong>Keys play root-position chords, the bass plays one note per beat, the guitar strums, and everything lands on beat one at once. "All the parts sound okay by themselves. It's just when you play them together that it sounds so lumpy" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=211s">3:31</a>). Guests heard a demo with no build-up and no space.</div>
+<div class="bad"><strong>Too busy (4:08)</strong>Keys, bass and guitar each play complex lines that change every bar. "You never actually get to learn what the character or the shape is" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=407s">6:47</a>). A guest said they weren't sure what they were supposed to be listening to.</div>
+</div>
+<div class="pair">
+<figure><img src="evidence/bass-one-note-per-beat-0305.jpg" alt="Logic Pro piano roll of the bass part: four identical notes per bar, changing pitch each bar, with no rhythm of their own." loading="lazy"><figcaption><strong>Source frame, 3:05.</strong> The "too simple" bass: one note per beat, just following the chords. It has no shape of its own.</figcaption></figure>
+<figure><img src="evidence/busy-keys-0601.jpg" alt="Logic Pro piano roll of the keyboard part in the busy version, densely filled with short notes of many pitches across eight bars." loading="lazy"><figcaption><strong>Source frame, 6:01.</strong> The "too busy" keyboard: plenty of shape, but none of it repeats.</figcaption></figure>
+</div>
+<p>To prove the busy version was the backing's fault, the presenter solos the vocal. It sounds "way, way better just solo than with all the instruments" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=433s">7:13</a>). The fix is "to give each instrument and each part its own identity" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=470s">7:50</a>), in this order <span class="lbl source">Source</span>:</p>
+<ol>
+<li><strong>Drums:</strong> drop the random fills; keep a steady, disciplined pattern. "Musicians love organized drummers" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=516s">8:36</a>).</li>
+<li><strong>Bass:</strong> give it a tune you can hum, played as if the bassist is listening to the drummer (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=520s">8:40</a>).</li>
+<li><strong>Keys:</strong> stop "busking along" and give it a motif (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=563s">9:23</a>).</li>
+<li><strong>Guitar:</strong> leave it out, or give it a shape nobody else has: two chords per bar instead of constant strumming. The presenter would rather have no guitar at all (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=598s">9:58</a>).</li>
+</ol>
+<p>Ways to add shape without adding clutter include scale runs, short rhythmic riffs, dotted notes and triplets (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=219s">3:39</a>).</p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> rewrite your bass and one chord part so each has a one- or two-bar pattern that repeats<span class="hint">Our application of the video's fix</span></summary><div class="body"><ol>
+<li>Simplify the drums to one steady groove with no fills for now.</li>
+<li>Write a bass line you can sing back. Start from the root note, then add one passing note or a rhythm that answers the kick.</li>
+<li>Give the chord instrument a short motif, such as a rhythm, a broken chord or a two-note figure. Repeat it every bar or every two bars.</li>
+<li>Mute any part that duplicates another's job. Bring it back only if you can give it a shape nobody else has.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> you can hum every part, and the lead sounds no worse with the backing than alone<span class="hint">Two listening tests</span></summary><div class="body"><ul>
+<li><strong>Hum test:</strong> solo each part, then hum it from memory. If you can't, it either has no shape (too simple) or doesn't repeat (too busy).</li>
+<li><strong>Solo test (from the video):</strong> play the lead alone, then with everything. If it sounded better alone, the backing is competing with it.</li>
+</ul></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> take a part out rather than adding another<span class="hint">A guest's suggestion at 5:41</span></summary><div class="body"><p>A guest's advice for the busy version: "maybe try taking a part out or try simplifying a part" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=341s">5:41</a>). If a part still won't settle, cut it to its first bar and loop that bar.</p></div></details>
+
+<h2 id="ranges">2 · Put each part in its own range</h2>
+<p><strong>Takeaway: when bass, keys and guitar all sit in the middle of the keyboard, the track sounds congested. Use the lows and highs and keep the middle sparse.</strong></p>
+<figure>
+<svg viewBox="0 0 880 250" role="img" aria-labelledby="rng-t rng-d" xmlns="http://www.w3.org/2000/svg">
+<title id="rng-t">Crowded middle versus separated ranges</title>
+<desc id="rng-d">Left: bass, keys and guitar all drawn in the middle lane, overlapping. Right: guitar moved up to the top lane, keys alone in the middle, bass moved down to the low lane, leaving space between them.</desc>
+<rect width="880" height="250" rx="12" fill="#0b1829"/>
+<g font-family="system-ui,sans-serif" font-size="13">
+<text x="20" y="28" fill="#f0d398" font-weight="700">Congested: everything "around here"</text>
+<text x="470" y="28" fill="#96e4ca" font-weight="700">Separated: each part has a lane</text>
+<g fill="#b8cee6"><text x="20" y="72">High</text><text x="20" y="132">Middle</text><text x="20" y="192">Low</text>
+<text x="470" y="72">High</text><text x="470" y="132">Middle</text><text x="470" y="192">Low</text></g>
+<g stroke="#355475" stroke-dasharray="4 4"><path d="M80 95H420M80 155H420M530 95H870M530 155H870"/></g>
+<rect x="100" y="104" width="300" height="14" rx="4" fill="#7da4ff" opacity=".85"/>
+<rect x="120" y="118" width="280" height="14" rx="4" fill="#e6bd70" opacity=".85"/>
+<rect x="110" y="132" width="290" height="14" rx="4" fill="#c8a3eb" opacity=".85"/>
+<rect x="550" y="58" width="300" height="16" rx="4" fill="#e6bd70"/><text x="560" y="71" fill="#0b1829" font-weight="700">guitar, up an octave</text>
+<rect x="550" y="118" width="300" height="16" rx="4" fill="#7da4ff"/><text x="560" y="131" fill="#0b1829" font-weight="700">keys</text>
+<rect x="550" y="178" width="300" height="16" rx="4" fill="#c8a3eb"/><text x="560" y="191" fill="#0b1829" font-weight="700">bass, down an octave</text>
+<g fill="#dce9fa"><text x="100" y="224">blue keys · gold guitar · violet bass</text></g>
+</g>
+</svg>
+<figcaption><strong>Our diagram</strong> of the moves shown at 11:03–12:24. Not to scale: real parts span more than one octave.</figcaption>
+</figure>
+<p>What the video shows <span class="lbl source">Source</span>:</p>
+<ul>
+<li>Moving the guitar up an octave "created more space in the sound. I feel like I can hear the keyboard more now" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=663s">11:03</a>).</li>
+<li>In the original bad arrangement the bass sat in the same range as keys and guitar. Moving it down an octave adds space. Moving the bass <em>up</em> in the good version crowds it again: "Much better to have the bass down there" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=709s">11:49–12:24</a>).</li>
+<li>A guest: "If you're always in the middle, I get kind of bored… if you have the extremes, the highs and the lows… you can take stuff out that middle, maybe leave one thing or two things" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=758s">12:38</a>).</li>
+<li>A well-spread arrangement survives losing a part: the presenter mutes the guitar, then the keys, and it "still sounds okay" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=799s">13:19</a>).</li>
+</ul>
+<p><strong>Shapes plus ranges.</strong> The busy version is rescued by combining tips 1 and 2 in a "Baroque" arrangement. It has three distinctive lines, each in its own range. The bass is low "but it's not so bassy that it's muddy", one idea sits in the middle, and the top line is doubled an octave higher to make it clearly the highest (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=815s">13:35</a>). A lot is going on, but "each part has its place and has its range."</p>
+<figure>
+<img src="evidence/less-is-more-markers-1330.jpg" alt="Logic Pro arrangement view with three marker regions labelled 'Same but with simpler, almost in vocal register', 'ditto no guitar, less is more' and 'room for high keyboard now'." loading="lazy">
+<figcaption><strong>Source frame, 13:30.</strong> The presenter's own markers record the steps: simplify a part that sat almost in the vocal's register, drop the guitar ("less is more"), and then there is "room for high keyboard now".</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> move one middle part up an octave and the bass down one<span class="hint">Most DAWs: select the notes and transpose by ±12 semitones</span></summary><div class="body"><ol>
+<li>List each part's lowest and highest note. Mark any parts that overlap with the lead or with each other.</li>
+<li>Transpose the most crowded accompaniment part up 12 semitones.</li>
+<li>If the bass overlaps the chords, transpose it down 12.</li>
+<li>If the lead is a voice, keep the busiest accompaniment out of its range. The marker in the frame above, "almost in vocal register", is the warning sign.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> you can pick out each part by ear, and muting any one part doesn't collapse the track<span class="hint">The mute test from 13:19</span></summary><div class="body"><p>Play the full loop and try to follow each part in turn. Then mute one part at a time. If the track still holds up, the ranges are doing their job. If one part disappears into another when both play, they still share a range.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the bass got muddy or a high part got shrill; move it partway back or thin it<span class="hint">Too far is its own problem</span></summary><div class="body"><p>The source warns against a bass "so bassy that it's muddy". If dropping an octave makes the low end boomy or the notes hard to tell apart, try a different inversion, fewer notes, or only the root notes down low. On small speakers a very low bass can vanish; check on headphones too. <span class="lbl open">our application</span></p></div></details>
+
+<h2 id="teams">3 · Think in teams of instruments</h2>
+<p><strong>Takeaway: don't treat every track as a soloist. Group parts that share a job so they move together, the way an orchestra uses sections.</strong></p>
+<p>The first team is one you've already heard: the kick drum and bass playing the same rhythmic pattern. The hi-hat decorates on top, but "that kick drum was locked in and the bass just immediately tightened up" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=941s">15:41</a>). "Exactly the same thing happens with electronic music" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=965s">16:05</a>). The minor-key electronic version is built from four colour-coded teams <span class="lbl source">Source</span>, <a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1009s">16:49–18:06</a>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Team</th><th scope="col">Members</th><th scope="col">Its one job</th></tr></thead>
+<tbody>
+<tr><td>Red</td><td>Guitar and keys</td><td>A three-note riff, "really disciplined staying on those three notes"</td></tr>
+<tr><td>Blue</td><td>Clavinet, drums and bass</td><td>Rhythm: "really disciplined, staying on the rhythm"</td></tr>
+<tr><td>Green</td><td>Synth pad and a pulsing synth</td><td>Harmony: "changing notes at exactly the same time"</td></tr>
+<tr><td>Fourth</td><td>Vocal and synth-like harmony vocals</td><td>The lead</td></tr>
+</tbody></table></div>
+<p>Even with all four teams organised, the presenter is "still not really completely happy with it" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1104s">18:24</a>). All four teams start within about a second of each other. That leads to tip 4.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> colour your DAW tracks by team, then lock the bass to the kick<span class="hint">Our application of the colour-coding shown at 16:49</span></summary><div class="body"><ol>
+<li>Give each track one of four roles: rhythm, riff or hook, harmony, lead. Colour the tracks by role.</li>
+<li>In the rhythm team, line up bass notes with kick hits. Where they disagree, move the bass to match the kick, or the kick to match the bass.</li>
+<li>In the harmony team, make the pad and any other chord parts change chords at the same moment.</li>
+<li>If a track doesn't fit any team, it is a candidate to cut.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the groove tightens when kick and bass agree<span class="hint">Compare before and after</span></summary><div class="body"><p>Bounce or record a few bars before and after locking kick and bass. The locked version should feel tighter, with the low end landing as one hit instead of two near each other. Each team, soloed on its own, should sound like one idea.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> a team sounds stiff when every part plays exactly the same rhythm<span class="hint">Lock the important hits, decorate the rest</span></summary><div class="body"><p>The video locks the <em>kick</em> to the bass and lets the hi-hat decorate on top. Lock only the strong beats or accents, and let one member of the team add lighter detail. <span class="lbl open">our application</span></p></div></details>
+
+<h2 id="entries">4 · Introduce ideas one at a time, and drop parts out</h2>
+<p><strong>Takeaway: give each idea time to breathe so the listener learns the song as it builds, and take parts away to make room for new ones.</strong></p>
+<p>Instead of "presenting four ideas within about a second of each other", the presenter layers them one by one: drums, then the guitar riff, then the synth line, "and only then after 20 seconds" the vocal (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1116s">18:36–19:08</a>). They call it a classic trick, and give <em>Billie Jean</em> (Michael Jackson, produced by Quincy Jones) as an example: drums, then bass, then keyboard, and finally the vocal (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1181s">19:41</a>) <span class="lbl source">Source</span>.</p>
+<p><strong>Drop-outs.</strong> When the synth enters, the drums and bass drop out completely: "Give the synthesizer room" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1206s">20:06</a>). A guest uses full silence to put emphasis on a lyric (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1243s">20:43</a>). Less is more, but "doesn't mean you can't have busy things… often less information all coming at you at once really clarifies the sonic space" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1256s">20:56</a>).</p>
+<p><strong>The same rule across a whole song.</strong> NoodleCafé's songwriting walkthrough turns it into one rule: "every section changes one thing" (<a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=193s">3:13</a>) <span class="lbl source">Source</span>. Verse 1 is guitar and voice. The chorus brings in drums. Verse 2 keeps the drums and adds bass. The bridge strips everything out. The final chorus has everything. When the vocal takes a breath, fill the gap with a short guitar or synth line that answers it: call and response (<a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=209s">3:29</a>).</p>
+<figure>
+<svg viewBox="0 0 880 290" role="img" aria-labelledby="ent-t ent-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ent-t">Entry map: one change per section</title>
+<desc id="ent-d">A grid with sections across (Verse 1, Chorus 1, Verse 2, Chorus 2, Bridge, Final chorus) and parts down (Voice, Guitar, Drums, Bass). Voice and guitar play throughout except the bridge, where only voice plays. Drums enter at Chorus 1. Bass enters at Verse 2. The bridge strips to voice only. The final chorus has all four.</desc>
+<rect width="880" height="290" rx="12" fill="#0b1829"/>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#dce9fa">
+<g text-anchor="middle" font-weight="700"><text x="185" y="34">Verse 1</text><text x="305" y="34">Chorus 1</text><text x="425" y="34">Verse 2</text><text x="545" y="34">Chorus 2</text><text x="665" y="34">Bridge</text><text x="790" y="34">Final chorus</text></g>
+<g><text x="20" y="74">Voice</text><text x="20" y="124">Guitar</text><text x="20" y="174">Drums</text><text x="20" y="224">Bass</text></g>
+</g>
+<g fill="#7da4ff"><rect x="130" y="58" width="110" height="26" rx="5"/><rect x="250" y="58" width="110" height="26" rx="5"/><rect x="370" y="58" width="110" height="26" rx="5"/><rect x="490" y="58" width="110" height="26" rx="5"/><rect x="610" y="58" width="110" height="26" rx="5"/><rect x="730" y="58" width="120" height="26" rx="5"/></g>
+<g fill="#e6bd70"><rect x="130" y="108" width="110" height="26" rx="5"/><rect x="250" y="108" width="110" height="26" rx="5"/><rect x="370" y="108" width="110" height="26" rx="5"/><rect x="490" y="108" width="110" height="26" rx="5"/><rect x="730" y="108" width="120" height="26" rx="5"/></g>
+<g fill="#69cfbe"><rect x="250" y="158" width="110" height="26" rx="5"/><rect x="370" y="158" width="110" height="26" rx="5"/><rect x="490" y="158" width="110" height="26" rx="5"/><rect x="730" y="158" width="120" height="26" rx="5"/></g>
+<g fill="#c8a3eb"><rect x="370" y="208" width="110" height="26" rx="5"/><rect x="490" y="208" width="110" height="26" rx="5"/><rect x="730" y="208" width="120" height="26" rx="5"/></g>
+<g font-family="system-ui,sans-serif" font-size="12" fill="#b8cee6" text-anchor="middle"><text x="305" y="270">+ drums</text><text x="425" y="270">+ bass</text><text x="545" y="270">no change</text><text x="665" y="270">strip out</text><text x="790" y="270">everything</text></g>
+</svg>
+<figcaption><strong>Our diagram</strong> of NoodleCafé's example (3:13–3:24). The video doesn't mention a second chorus or say whether the voice keeps an instrument in the bridge. Here chorus 2 repeats verse 2's line-up and the bridge keeps only the voice.</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> draw an entry map for your song before you arrange the parts<span class="hint">Rows are teams, columns are sections</span></summary><div class="body"><ol>
+<li>List your sections across the top (see <a href="../song-structure-and-songwriting/guide.html">M1</a> if you haven't chosen a structure yet).</li>
+<li>List your teams down the side.</li>
+<li>Fill in which teams play in each section. Change one thing per section.</li>
+<li>Plan one drop-out: a bar or two where something important disappears just before a new idea or a key lyric.</li>
+<li>For the intro, bring the teams in one at a time, and hold the vocal back until the listener has heard the groove.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> listening from the top, you notice each new element as it arrives<span class="hint">If two arrive together, you won't</span></summary><div class="body"><p>Play the first minute to someone, or to yourself after a break, and ask them to name each new sound as it comes in. If they miss one, it arrived at the same time as something else or sits in the same range. Also check how long it takes to reach the first chorus. NoodleCafé's rule of thumb is under a minute (<a href="https://www.youtube.com/watch?v=cnQVdE5y2BE&amp;t=188s">3:08</a>), so a long staggered intro has to fit that budget.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the build feels slow; shorten each layer to two or four bars<span class="hint">Or start with two teams together</span></summary><div class="body"><p>Staggering takes time. If the intro drags, give each layer fewer bars, or bring in rhythm and bass as one team and stagger only the rest. If a drop-out sounds like a mistake, make it land on a bar line and bring the parts back on a strong beat. <span class="lbl open">our application</span></p></div></details>
+
+<h2 id="study">5 · Listen to how others arranged the same song</h2>
+<p><strong>Takeaway: chords and melody are only the start. The same song can become a completely different track depending on the arrangement, so compare versions.</strong></p>
+<p>"You can completely transform how that track sounds depending on how you arrange those basic musical ideas" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1292s">21:32</a>). The suggestions in the video <span class="lbl source">Source</span>:</p>
+<ul>
+<li><strong>The same song by different artists:</strong> a guest has listened to <em>Light My Fire</em> by The Doors, Shirley Bassey and Will Young, "almost like completely different tracks" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1319s">21:59</a>).</li>
+<li><strong>The same song by the same artist over time:</strong> Bob Dylan, Prince or Miles Davis "playing the same tunes in completely different ways" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1335s">22:15</a>).</li>
+<li><strong>Across traditions:</strong> Bulgarian folk music, Egyptian traditional music, and jazz, "a really brilliant place to start looking" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1360s">22:40</a>). Ear Opener links a playlist of arrangements they like in the video description.</li>
+</ul>
+<p>The warning cuts both ways: "you can actually destroy a good piece of music by a bad arrangement and you can save a really, really simple perhaps unpromising sounding track by good arrangement" (<a href="https://www.youtube.com/watch?v=_gAqfQwHQs4&amp;t=1344s">22:24</a>).</p>
+<details class="reading-block action"><summary><strong>Try:</strong> pick two versions of one song and score each against tips 1–4<span class="hint">A ten-minute listening exercise; ours</span></summary><div class="body"><p>For each version, note: which part carries the most distinctive shape; what plays low, middle and high; which instruments act as a team; and what the first 20 seconds introduce, in order. Write one line on what makes the two versions feel different.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> you can name at least one concrete arranging difference, not just "it's slower"<span class="hint">E.g. which instrument enters first, or what drops out</span></summary><div class="body"><p>Tempo and genre are results. The useful notes are causes: "the bass plays a riff instead of roots", "the intro is voice alone", "the strings take the guitar's register".</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> start with the intro only<span class="hint">The first 20 seconds show most arranging choices</span></summary><div class="body"><p>Compare just the openings. Count the entries and note their order, as in section 4.</p></div></details>
+
+<h2 id="practice">Optional practice: rearrange a simple tune <span class="lbl open">our application</span></h2>
+<p>The video's method is to take one tune everyone knows and arrange it badly twice, then well. You can do the same with a nursery tune, a carol, or your own four-chord loop.</p>
+<ol>
+<li><strong>Version A, "too simple":</strong> block chords on every beat, bass on the root every beat, everything from bar 1.</li>
+<li><strong>Version B, "too busy":</strong> let every part improvise a new idea each bar.</li>
+<li><strong>Version C:</strong> apply tips 1–4 in order: shapes, ranges, teams, entry map.</li>
+<li>Bounce all three and listen back to back the next day.</li>
+</ol>
+<p><strong>Done when:</strong> in version C you can hum every part, no two parts share a range, and a listener can name each part as it enters. Effort: about one to two hours in a DAW you know.</p>
+<p><strong>You need a DAW (digital audio workstation)</strong> with a piano roll for MIDI parts. The video uses Logic Pro (Mac, paid). Any DAW works for these tips. If you already have Suno stems, the <a href="../suno-v6-daw-and-midi/guide.html">Suno to DAW: stems and MIDI</a> guide shows how to get them into one. Then you can rearrange them with these tips.</p>
+<details><summary>Free or cheap DAWs to try the exercise in (checked 5 December 2026)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">DAW</th><th scope="col">Platforms</th><th scope="col">Cost</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td>GarageBand</td><td>Mac, iPad, iPhone</td><td>Free from Apple</td><td>You're on a Mac and want the closest thing to the Logic Pro shown in the video.</td></tr>
+<tr><td>REAPER</td><td>Windows, macOS, Linux</td><td>60-day full evaluation, then $60 discounted licence or $225 commercial (<a href="https://www.reaper.fm/purchase.php">reaper.fm</a>) <span class="lbl">Docs</span></td><td>You want a full DAW on any platform at low cost.</td></tr>
+<tr><td>Cakewalk Sonar / Next (BandLab)</td><td>Sonar: Windows and macOS; Next: entry-level</td><td>Replaced the free Cakewalk by BandLab in 2024. Next comes with BandLab membership; a free Sonar tier was reported in June 2025, but we couldn't confirm it on a BandLab page (<a href="https://www.musictech.net/news/cakewalk-sonar-cakewalk-next-bandlab-daw/">MusicTech</a>) <span class="lbl">Docs</span></td><td>You're on Windows and want a free start. Check BandLab's membership page for current terms.</td></tr>
+<tr><td>Ardour</td><td>Linux, macOS, Windows</td><td>Open source. Ready-made builds cost from $1; the free demo build goes silent now and then; building from source is free (<a href="https://discourse.ardour.org/t/ardour-newbie-process-to-get-rid-of-silent-break/103128">Ardour forum</a>) <span class="lbl">Docs</span></td><td>You're on Linux or want open source.</td></tr>
+</tbody></table></div>
+<p>Prices and tiers change. Read the vendor page before paying. None of these was installed or tested for this guide.</p>
+</details>
+
+<h2 id="handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need to…</th><th scope="col">Do this</th></tr></thead>
+<tbody>
+<tr><td>Fix a demo that sounds "lumpy" with no wrong notes</td><td>Give each part its own repeating shape; drop parts that duplicate another (<a href="#shapes">1</a>).</td></tr>
+<tr><td>Fix a backing that buries the vocal</td><td>Solo the vocal. If it sounds better alone, simplify or remove backing parts (<a href="#shapes">1</a>).</td></tr>
+<tr><td>Clear a muddy, crowded middle</td><td>Guitar or keys up an octave, bass down an octave, keep one or two parts in the middle (<a href="#ranges">2</a>).</td></tr>
+<tr><td>Tighten the groove</td><td>Lock the bass rhythm to the kick; let hi-hats decorate (<a href="#teams">3</a>).</td></tr>
+<tr><td>Organise many tracks</td><td>Colour them into a few teams: rhythm, riff, harmony, lead (<a href="#teams">3</a>).</td></tr>
+<tr><td>Make an intro that doesn't overwhelm</td><td>Bring teams in one at a time; the vocal comes last (<a href="#entries">4</a>).</td></tr>
+<tr><td>Make a section or lyric stand out</td><td>Drop parts out, or use a moment of silence, just before it (<a href="#entries">4</a>).</td></tr>
+<tr><td>Plan a whole song</td><td>One change per section; strip back for the bridge; everything in the final chorus (<a href="#entries">4</a>).</td></tr>
+<tr><td>Get ideas</td><td>Compare two versions of one song (<a href="#study">5</a>).</td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources and checks</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Used for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=_gAqfQwHQs4">Arranging Your Music 1: Techniques And Tips</a> (23:23, 14 September 2020)</td><td>Ear Opener. Guests credited in the description: Yazz Ahmed, Carly Paradis, Ed O'Brien, Isobel Waller-Bridge, Tristan Landymore and Lowkey; vocalist Cherise Adams-Burnett</td><td>Sections 1–5, all three frames</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=cnQVdE5y2BE">The Entire Songwriting Process Explained in 250 Seconds</a> (4:13, 4 November 2026)</td><td>NoodleCafé</td><td>Section 4: one change per section, call and response, the one-minute chorus rule</td></tr>
+</tbody></table></div>
+<p>Quotes come from local speech-to-text transcripts; neither video had YouTube captions. The transcript doesn't name which guest is speaking, so guest quotes are attributed to "a guest". Finalized notes in the ignored workspace: vb-workspace/notes/arranging-your-music-1-techniques-and-tips.md and vb-workspace/notes/the-entire-songwriting-process-explained-in-250-seconds.md.</p>
+<details><summary>What was checked, and what wasn't</summary>
+<ul>
+<li><strong>Artifact checks:</strong> the page parses, local links and anchors resolve, and the three frames exist and were inspected. pre-commit passes on this folder.</li>
+<li><strong>Not tested:</strong> no arrangement was built or played back for this guide. The Try, Check and If stuck steps are our application of the source, and no reader has used them yet. Whether the guide teaches well is unknown. The DAW table comes from vendor and press pages; nothing was installed.</li>
+<li><strong>UI:</strong> the layout has not been inspected in a browser.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../song-structure-and-songwriting/guide.html">← M1 · Song structure &amp; writing</a>
+<a href="../vocal-performance/guide.html">M3 · Voice types, riffs &amp; runs →</a>
+</nav>
+</main>
+</body>
+</html>

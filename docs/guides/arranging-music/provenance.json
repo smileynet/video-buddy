@@ -1,0 +1,110 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-05",
+  "sources": [
+    {
+      "video_id": "_gAqfQwHQs4",
+      "url": "https://www.youtube.com/watch?v=_gAqfQwHQs4",
+      "title": "Arranging Your Music 1: Techniques And Tips",
+      "channel": "Ear Opener",
+      "published": "2020-09-14",
+      "role": "primary teaching source; frames used",
+      "source_json_sha256": "e17eb080a78de254232914e2b0862cc84ed8dc8dcdb82800a8102af519ad1968",
+      "transcript_json_sha256": "c52a77066eed9911d70b7c3e80c5646b1a991f4c5ec80bb0a981685ebc602881",
+      "finalized_note": "vb-workspace/notes/arranging-your-music-1-techniques-and-tips.md"
+    },
+    {
+      "video_id": "cnQVdE5y2BE",
+      "url": "https://www.youtube.com/watch?v=cnQVdE5y2BE",
+      "title": "The Entire Songwriting Process Explained in 250 Seconds.",
+      "channel": "NoodleCafé",
+      "published": "2026-11-04",
+      "role": "arrangement step only (3:08-3:34): one change per section, call and response, first chorus within a minute; no frames",
+      "source_json_sha256": "2d449664d00cfdefdcb4d0f71d7a4b6b831ece73bc2725a142afe01a37607c8c",
+      "transcript_json_sha256": "05970b6fd359ff822efaa5151db79a8b3853f706b0454acc5413e9b9b4b59156",
+      "finalized_note": "vb-workspace/notes/the-entire-songwriting-process-explained-in-250-seconds.md"
+    }
+  ],
+  "caption_provenance": "Both source JSONs record has_captions: false; transcripts are local speech-to-text, not YouTube captions or human listening. Guest speakers are not identified in the transcript; the vocalist's name is spelled as in the video description.",
+  "researched": [
+    {
+      "claim": "REAPER: 60-day full evaluation; $60 discounted licence, $225 commercial licence",
+      "urls": [
+        "https://www.reaper.fm/purchase.php"
+      ],
+      "checked": "2026-12-05",
+      "basis": "search summary of the vendor purchase page"
+    },
+    {
+      "claim": "Cakewalk by BandLab was replaced in 2024 by Cakewalk Sonar and Cakewalk Next; Next comes with BandLab membership; a free Sonar tier was reported in June 2025 but not confirmed on a BandLab page",
+      "urls": [
+        "https://www.musictech.net/news/cakewalk-sonar-cakewalk-next-bandlab-daw/",
+        "https://blog.bandlab.com/bandlab-membership/"
+      ],
+      "checked": "2026-12-05",
+      "basis": "press and vendor blog via search; free-tier claim unconfirmed"
+    },
+    {
+      "claim": "Ardour: open source; ready-made builds from $1; free demo build has periodic silence; building from source is free",
+      "urls": [
+        "https://discourse.ardour.org/t/ardour-newbie-process-to-get-rid-of-silent-break/103128"
+      ],
+      "checked": "2026-12-05",
+      "basis": "project forum via search"
+    },
+    {
+      "claim": "GarageBand is free from Apple on Mac, iPad and iPhone",
+      "urls": [],
+      "checked": "2026-12-05",
+      "basis": "general knowledge; not re-checked against an Apple page"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse, local href/src and anchor resolution",
+      "env": "Python html.parser, Linux, 2026-12-05",
+      "result": "parses with no unclosed tags; all anchors resolve; evidence and Suno/index/hub links resolve; links to sibling music guides M1, M3, M4, M5 were pending their parallel authoring at check time"
+    },
+    {
+      "check": "pre-commit on the guide folder",
+      "command": ".venv/bin/pre-commit run --files docs/guides/arranging-music/{guide.html,README.md,provenance.json,evidence/*.jpg}",
+      "env": "repo pre-commit config, 2026-12-05",
+      "result": "trim whitespace, end of files, merge conflicts, large files, private key, secrets: Passed; yaml/toml/ruff: Skipped (no files). uv run failed (mise shim had no uv version set), so the project venv binary was used."
+    }
+  ],
+  "not_tested": [
+    "any arrangement built or auditioned following the guide",
+    "the DAWs in the table (none installed)",
+    "browser layout at desktop or mobile widths",
+    "any reader using the guide"
+  ],
+  "files": [
+    {
+      "path": "evidence/bass-one-note-per-beat-0305.jpg",
+      "source_video": "_gAqfQwHQs4",
+      "source_seconds": 185.924,
+      "workspace_original": "vb-workspace/notes/media/_gAqfQwHQs4/frame_00185924.jpg",
+      "bytes": 76187,
+      "sha256": "37b86cbdcb77f12d8d8c5634d8c907286d65445b96e26a2e7811107eee581f3e",
+      "role": "CLI-selected source frame; resized to 960 px wide with ffmpeg; visually inspected (bass piano roll, one note per beat)"
+    },
+    {
+      "path": "evidence/busy-keys-0601.jpg",
+      "source_video": "_gAqfQwHQs4",
+      "source_seconds": 361.324,
+      "workspace_original": "vb-workspace/notes/media/_gAqfQwHQs4/frame_00361324.jpg",
+      "bytes": 82606,
+      "sha256": "2ff0c7bab34f7c18b1fd3185d7fcf41b0a3e24ad80ab78c7d466f2102d2d45fe",
+      "role": "CLI-selected source frame; resized to 960 px wide with ffmpeg; visually inspected (busy keyboard piano roll)"
+    },
+    {
+      "path": "evidence/less-is-more-markers-1330.jpg",
+      "source_video": "_gAqfQwHQs4",
+      "source_seconds": 810.348,
+      "workspace_original": "vb-workspace/notes/media/_gAqfQwHQs4/frame_00810348.jpg",
+      "bytes": 70778,
+      "sha256": "8d7378a31cabc2155d303ef35eeb96e779e3875b80645cecd47cb6a0f6948e9f",
+      "role": "CLI-selected source frame; resized to 960 px wide with ffmpeg; visually inspected (arrangement markers: almost in vocal register, less is more, room for high keyboard)"
+    }
+  ]
+}

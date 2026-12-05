@@ -1,0 +1,87 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-05",
+  "sources": [
+    {
+      "video_id": "dBWNk8yQAaM",
+      "url": "https://www.youtube.com/watch?v=dBWNk8yQAaM",
+      "title": "Every Iconic Synth Sound Explained (You've Heard All of These)",
+      "channel": "Synthesizers",
+      "published": "2026-11-06",
+      "role": "sole teaching source; quotes and timestamps from transcript; two frames used",
+      "source_json_sha256": "5d3c85af049c3388f68ea83d84eb1fb45809fab074c303d31578da820d95d4d5",
+      "transcript_json_sha256": "bfcdfca79cf5385b3bde327ba8d0b725dc620b0fd3964cf02643eade11aead0d",
+      "finalized_note": "vb-workspace/notes/every-iconic-synth-sound-explained-you-ve-heard-all-of-these.md"
+    }
+  ],
+  "caption_provenance": "Local Whisper transcript (source JSON has_captions false); not independent human listening. Misheard names corrected to usual spelling: Szabo, Lavengood, Bellotte, Coki, Digital Mystikz, Anamanaguchi, Human Resource",
+  "source_claims_not_checked": [
+    "2008 study: genre sorting above chance from about a quarter-second of audio (0:00)",
+    "Megan Lavengood: DX7 E.PIANO 1 on 39% of 1986 Hot 100 number ones (2:48)"
+  ],
+  "researched": [
+    {
+      "claim": "Surge XT is free, GPL-3.0, for Windows, macOS and Linux; 12 oscillator algorithms including Classic (pulse/saw/dual saw, Width 1 duty cycle, sub-oscillator, hard sync, up to 16 unison voices), Modern (triangle) and FM2/FM3",
+      "urls": [
+        "https://surge-synthesizer.github.io/",
+        "https://surge-synthesizer.github.io/manual-xt/"
+      ],
+      "checked": "2026-12-05"
+    },
+    {
+      "claim": "Surge XT portamento with tempo sync and constant rate; Mono, Mono ST, Mono FP and Mono ST+FP play modes (FP: portamento only between overlapping notes); 12 dB = 2-pole and 24 dB = 4-pole filter types; LFO step-sequencer shape (16 steps); Chorus, Ensemble (BBD model) and Delay with separate tempo-synced left/right times",
+      "urls": [
+        "https://surge-synthesizer.github.io/manual-xt/"
+      ],
+      "checked": "2026-12-05"
+    },
+    {
+      "claim": "Vital Basic is free, 'the full synth with all features', 75 presets and 25 wavetables; paid tiers add presets, wavetables and services; Windows 10+, macOS 10.15+, Linux; source on GitHub under GPLv3",
+      "urls": [
+        "https://vital.audio/",
+        "https://github.com/mtytel/vital"
+      ],
+      "checked": "2026-12-05",
+      "limit": "Vital's manual was not checked control by control"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse and link/anchor resolution",
+      "command": "python3 html.parser script over guide.html: every relative href/src exists and every #fragment matches an id",
+      "env": "Python 3, Linux, 2026-12-05",
+      "result": "66 references, 0 unresolved; open/close tag counts balanced"
+    },
+    {
+      "check": "pre-commit",
+      "command": ".venv/bin/pre-commit run --files docs/guides/synth-sounds/* (uv shim had no version set under mise)",
+      "env": "Linux, 2026-12-05",
+      "result": "all hooks passed or skipped (no yaml/toml/python files)"
+    }
+  ],
+  "not_tested": [
+    "any 'Try it' recipe on Surge XT, Vital or other synth",
+    "browser rendering at desktop or mobile widths",
+    "use by a reader"
+  ],
+  "files": [
+    {
+      "path": "evidence/twelve-sounds-0236.jpg",
+      "source_video": "dBWNk8yQAaM",
+      "source_seconds": 156.851,
+      "workspace_original": "vb-workspace/notes/media/dBWNk8yQAaM/frame_00156851.jpg",
+      "bytes": 116626,
+      "sha256": "73a7028e19340dc32524c6e0e471a5a6000982e93a626d2a24fc0141a327cf6f",
+      "role": "CLI-selected source frame; resized to 960 px wide with ffmpeg; visually inspected"
+    },
+    {
+      "path": "evidence/sine-saw-spectrum-1149.jpg",
+      "source_video": "dBWNk8yQAaM",
+      "source_seconds": 709.142,
+      "workspace_original": "vb-workspace/notes/media/dBWNk8yQAaM/frame_00709142.jpg",
+      "bytes": 78756,
+      "sha256": "d921cca7771726d8e97618c43c70f570d744304a6670e1b194ee7e91f8abfbf4",
+      "role": "CLI-selected source frame; cropped to the spectrum panel (1330x748 at 295,76) and resized to 960 px wide with ffmpeg; visually inspected"
+    }
+  ]
+}
