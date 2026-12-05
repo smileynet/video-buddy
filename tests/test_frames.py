@@ -147,6 +147,40 @@ def test_select_frames_fills_budget_when_few_frames_pass_include_gate(
     assert max(buckets.count(b) for b in set(buckets)) <= max(1, max_frames // 4)
 
 
+def test_select_frames_fill_pass_skips_blank_frames(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Fade-to-white and black transition frames fail both gates; filling the
+    # budget with them adds nothing readable.
+    frames = []
+    scores = {}
+    for i in range(16):
+        ts = 1000 * (i + 1)
+        path = tmp_path / f"frame_{ts:08d}.jpg"
+        path.write_bytes(b"jpg")
+        frames.append(path)
+        blank = i >= 6
+        scores[path.name] = {
+            "edge_density": 0.0 if blank else (3.0 if i < 2 else 1.0),
+            "face_area_ratio": 0.0,
+            "brightness": 252.0 if blank else 120.0,
+            "hash": f"h{i}",
+            "should_ocr": not blank,
+            "should_include": i < 2,
+        }
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.score_frame", lambda path: scores[path.name]
+    )
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.hash_distance", lambda left, right: 99
+    )
+
+    selected = select_frames(frames, video_id="abc123def45", max_frames=8)
+
+    assert len(selected) == 6
+    assert all(frame["should_ocr"] for frame in selected)
+
+
 def test_apply_ocr_to_metadata_off_leaves_frames_untouched() -> None:
     metadata = {
         "frames": [

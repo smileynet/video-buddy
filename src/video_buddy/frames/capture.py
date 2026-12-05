@@ -282,12 +282,14 @@ def select_frames(
 
     # Low-detail frames get at most half the budget on the first pass so
     # included frames win; the second pass fills what included frames could
-    # not, since light slide decks mostly fail the edge-density gate.
+    # not, since light slide decks mostly fail the edge-density gate. Frames
+    # too dark or bright to read (transitions, fades) never fill.
     for candidate in candidates:
         if len(selected) >= max_frames:
             break
         if not candidate["should_include"] and len(selected) >= max_frames // 2:
-            deferred.append(candidate)
+            if candidate["should_ocr"]:
+                deferred.append(candidate)
             continue
         admit(candidate)
     for candidate in deferred:
