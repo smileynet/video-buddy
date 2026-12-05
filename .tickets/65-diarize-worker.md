@@ -2,7 +2,7 @@
 id: "65"
 title: "Add a pyannote diarization worker when speaker labels are needed"
 status: open
-blocked_by: ["62"]
+blocked_by: []
 priority: low
 validation_criteria:
   - "a real multi-speaker video gets speaker turns through the worker"
@@ -17,7 +17,10 @@ No current guide or digest needs speaker labels, but WhisperX's diarization is p
 
 ## What to build
 
-Only when a guide or digest needs speaker labels: `workers/diarize/` as a uv worker project on the local worker backend, returning speaker turns that the transcript can merge.
+Only when a guide or digest needs speaker labels:
+
+- **Local worker backend (moved here from ticket 62 on 2026-12-05):** a `[[compute]] type = "local"` backend that runs `uv run --frozen --project workers/<engine> python workers/<engine>/worker.py …`, speaking the JSON contract the SSH workers already use. Capabilities and priority come from config, never source (AGENTS.md "Compute backends"). One process per batch so VRAM is freed on exit. Record an ADR for per-engine worker projects.
+- `workers/diarize/` as the first uv worker project on that backend (own `pyproject.toml`, `uv.lock`), returning speaker turns that the transcript can merge.
 
 ## Acceptance criteria
 
