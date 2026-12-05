@@ -29,7 +29,7 @@ Ticket **44 follow-up exploration open**: [concept-linked research and multi-sou
 | 45 | Publish the Claude Code learning guide as rich HTML | ✅ done |
 | 46 | Preserve exact learner returns and qualified UI evidence in reusable guide guidance | ✅ done |
 | 61 | Relabel the animation guides' claims from the media-helper spike results | open |
-| 54 | Run the 2.5D projection guide with real fSpy, Ucupaint and a real painting | in_progress |
+| 54 | Run the 2.5D projection guide with real fSpy, Ucupaint and a real painting | ✅ done |
 | 56 | Trial G3's review checklist with a fresh reader | ✅ done |
 | 21 | Measure guide versus note usability with a fresh task performer | open |
 | 26 | Compare ordered frames and video input for action evidence | open |

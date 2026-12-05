@@ -1,7 +1,7 @@
 ---
 id: "54"
 title: "Run the 2.5D projection guide with real fSpy, Ucupaint and a real painting"
-status: in_progress
+status: done
 blocked_by: []
 spec: "apply-build"
 priority: medium
@@ -34,8 +34,8 @@ Spike rules: prototype code and raw outputs stay out of production code; record 
 
 ## Acceptance criteria
 
-- [ ] `docs/architecture/spikes/animation-blender-projection-results.md` records setup, raw-output locations, measurements, limitations and a keep / revise / unresolved disposition.
-- [ ] Each affected guide claim is relabelled (Tested under stated conditions, revised, or left as Source with the gap stated) and its `provenance.json` lists the run.
+- [x] `docs/architecture/spikes/animation-blender-projection-results.md` records setup, raw-output locations, measurements, limitations and a keep / revise / unresolved disposition.
+- [x] Each affected guide claim is relabelled (Tested under stated conditions, revised, or left as Source with the gap stated) and its `provenance.json` lists the run.
 
 ## Out of scope
 
@@ -47,3 +47,11 @@ By: anonymous
 
 <!-- tkt-note:v1 1036264-1796481077976151764 -->
 2026-12-05: installs done on the user's instruction ('install all needed'). fSpy importer 1.0.3 (fSpy-Blender-1.0.3.zip, sha256 ac10ee2b…f207) and Ucupaint 3.0.2 (ucupaint-no-auto-update-3.0.2.zip as a Blender extension, sha256 0f3d42b8…eb2) installed and enabled headless in separate user folders via BLENDER_USER_RESOURCES: Blender 4.5.9 LTS at /tmp/claude-1000/-home-sam-code-video-buddy/3cca4f12-3928-40b9-9183-76f44902bb76/scratchpad/spike54/blender-user and Blender 5.2.5 LTS at /tmp/claude-1000/-home-sam-code-video-buddy/3cca4f12-3928-40b9-9183-76f44902bb76/scratchpad/spike54/blender-user-5.2. Both register cleanly; bpy.ops.fspy_blender.import_project exists in both. The user's normal Blender config is untouched. fSpy app 1.0.3 AppImage (sha256 2feaac48…770) is executable and libfuse2 is present; not launched. Scratch is tmpfs, so a reboot clears these folders. Still open: who makes the .fspy camera-match file (it needs the fSpy app's GUI), and the run itself.
+
+## Resolution (2026-12-05)
+
+G4 steps 3-8 run headless on a real painting in Blender 4.5.9 and 5.2.5 with fSpy importer 1.0.3 and Ucupaint 3.0.2. Disposition: keep the steps; tested importer and Ucupaint Emission+Alpha; revise step 8 to pair orbits with a push-in; fSpy app, portrait FOV handling and hand-painted step 1-2 unresolved. Commit 7cdb956.
+
+### Verification
+1. ✓ docs/architecture/spikes/animation-blender-projection-results.md exists with a disposition — "docs/architecture/spikes/animation-blender-projection-results.md (commit 7cdb956) records setup, scripts, raw-output locations, measurements (locked mean diff 2.58/255; coverage per move), limitations and keep/revise/unresolved disposition; review.html holds the visuals"
+2. ✓ tkt validate exits 0 — "guide.html relabelled (importer, Ucupaint, locked match, step 8 push-in, limits, tools table, provenance list); provenance.json executed_checks lists the ticket 54 run and the 5.2.5 starter rerun; tkt validate exit 0; pre-commit passed on all changed files"
