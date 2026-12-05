@@ -1,7 +1,7 @@
 ---
 id: "71"
 title: "Spike: depth, chair cards and surface extension for the 2.5D projection set"
-status: open
+status: in_progress
 blocked_by: []
 spec: "apply-build"
 priority: medium
