@@ -39,3 +39,10 @@ The `tesseract` binary is not installed on this machine (installing it needs sud
 
 - [ ] A spike report under `docs/architecture/spikes/` records the selection rule, sample, labels, agreement precision, error catch rate, time cost and a verdict (adopt, reject or unresolved).
 - [ ] tkt validate exits 0.
+
+## Note — 2026-12-05
+
+By: anonymous
+
+<!-- tkt-note:v1 1036408-1796481080592745569 -->
+2026-12-05: blocker cleared. tesseract-ocr 5.5.0 (leptonica 1.86.0, eng + osd data) installed with apt on the user's instruction; pytesseract 0.3.13 finds it and video_buddy.frames.ocr.tesseract_available() returns True.
