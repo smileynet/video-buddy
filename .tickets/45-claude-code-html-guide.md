@@ -1,7 +1,7 @@
 ---
 id: "45"
 title: "Publish the Claude Code learning guide as rich HTML"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -28,12 +28,20 @@ The browser tool rejected file-protocol preview in this session. Do not work aro
 
 ## Acceptance criteria
 
-- [ ] An HTML lesson and required local assets are present in the established guide location and returned as the primary deliverable.
-- [ ] The overview, six teaching topics, source timestamps and action/check/recovery content retain source fidelity and clear provenance.
-- [ ] Required constraints and immediate recovery remain visible with optional panels closed.
-- [ ] Desktop/mobile layout, keyboard navigation/disclosures, source links and local assets have recorded check outcomes or specific unresolved blockers.
-- [ ] The finalized Markdown source note is linked as supporting material; authored guidance is distinguished from actually executed Claude workflows.
+- [x] An HTML lesson and required local assets are present in the established guide location and returned as the primary deliverable.
+- [x] The overview, six teaching topics, source timestamps and action/check/recovery content retain source fidelity and clear provenance.
+- [x] Required constraints and immediate recovery remain visible with optional panels closed.
+- [x] Desktop/mobile layout, keyboard navigation/disclosures, source links and local assets have recorded check outcomes or specific unresolved blockers.
+- [x] The finalized Markdown source note is linked as supporting material; authored guidance is distinguished from actually executed Claude workflows.
 
 ## Scope
 
 Capture the remaining artifact work during wrap-up; do not start a new build during session close. No model benchmark, Claude installation, public hosting or tool integration is required.
+
+## Resolution (2026-12-05)
+
+Done in ec760cc. docs/guides/claude-code-hidden-features/guide.html is the primary deliverable: overview with the speaker's four buckets, six teaching topics, a Start here action, Try/Check/If stuck disclosures, For-your-setup notes from the Claude Code docs (checked 5 Dec 2026 by a docs subagent; e.g. 'slash code' is /goal, cost is /usage, /simplify uses four agents not three), a Keep handy lookup with topic links and returns, and a sources/execution section. Source recovered fresh via CLI ingest (the earlier workspace artifacts were not in this checkout), note filled and finalized. Eight slide crops in evidence/ with hashes in frames.json. No workflows executed; no learner outcomes.
+
+### Verification
+1. ✓ A rich responsive HTML guide for P3TCZ2xrvbo exists with local assets and source links — "guide.html + evidence/ (8 JPGs, ~410 KB) in docs/guides/claude-code-hidden-features/, with 36 timestamped source links and links to the Claude Code docs"
+2. ✓ Desktop mobile keyboard and source-link checks have recorded outcomes or explicit blockers — "Headless Chromium 1255 via Playwright over a local HTTP server: 1280x900 and 390x844 have no horizontal overflow, 8/8 images load, 0/24 disclosures open on load with all summaries visible, skip link and Enter/Space disclosures work, no broken anchors, Keep handy to topic and back works, 36 timestamps within the video; one first-load 404 not reproduced on reload, consistent with the favicon request. Not checked: real phone, other browsers, screen reader, measured contrast. Recorded in the guide README."
