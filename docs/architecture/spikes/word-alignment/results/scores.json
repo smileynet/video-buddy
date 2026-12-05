@@ -1,0 +1,354 @@
+{
+  "fw-small": {
+    "matched_words": 153,
+    "reference_words": 159,
+    "matched_without_time": 0,
+    "start": {
+      "mean_ms": 86.2,
+      "median_ms": 42.5,
+      "p90_ms": 315.0,
+      "max_ms": 537.5,
+      "within_50ms": 0.569,
+      "within_100ms": 0.771,
+      "within_200ms": 0.876
+    },
+    "end": {
+      "mean_ms": 105.3,
+      "median_ms": 45.0,
+      "p90_ms": 340.0,
+      "max_ms": 635.0,
+      "within_50ms": 0.536,
+      "within_100ms": 0.719,
+      "within_200ms": 0.85
+    },
+    "worst_words": [
+      [
+        635,
+        "clip_09.wav",
+        "PNG"
+      ],
+      [
+        590,
+        "clip_03.wav",
+        "called"
+      ],
+      [
+        537,
+        "clip_01.wav",
+        "and"
+      ],
+      [
+        537,
+        "clip_01.wav",
+        "8080"
+      ],
+      [
+        515,
+        "clip_11.wav",
+        "request"
+      ]
+    ],
+    "load_seconds": 14.24,
+    "run_seconds": 2.6,
+    "peak_torch_bytes": 0,
+    "settings": {
+      "model": "small",
+      "device": "cuda",
+      "compute_type": "float16",
+      "beam_size": 5,
+      "vad_filter": true,
+      "word_timestamps": true
+    }
+  },
+  "fw-turbo": {
+    "matched_words": 155,
+    "reference_words": 159,
+    "matched_without_time": 0,
+    "start": {
+      "mean_ms": 81.1,
+      "median_ms": 35.0,
+      "p90_ms": 295.0,
+      "max_ms": 517.5,
+      "within_50ms": 0.632,
+      "within_100ms": 0.774,
+      "within_200ms": 0.871
+    },
+    "end": {
+      "mean_ms": 92.8,
+      "median_ms": 35.0,
+      "p90_ms": 325.0,
+      "max_ms": 575.0,
+      "within_50ms": 0.632,
+      "within_100ms": 0.774,
+      "within_200ms": 0.839
+    },
+    "worst_words": [
+      [
+        575,
+        "clip_11.wav",
+        "request"
+      ],
+      [
+        555,
+        "clip_09.wav",
+        "PNG"
+      ],
+      [
+        550,
+        "clip_03.wav",
+        "called"
+      ],
+      [
+        517,
+        "clip_01.wav",
+        "and"
+      ],
+      [
+        517,
+        "clip_01.wav",
+        "8080"
+      ]
+    ],
+    "load_seconds": 3.18,
+    "run_seconds": 3.61,
+    "peak_torch_bytes": 0,
+    "settings": {
+      "model": "large-v3-turbo",
+      "device": "cuda",
+      "compute_type": "float16",
+      "beam_size": 5,
+      "vad_filter": true,
+      "word_timestamps": true
+    }
+  },
+  "parakeet": {
+    "matched_words": 153,
+    "reference_words": 159,
+    "matched_without_time": 0,
+    "start": {
+      "mean_ms": 118.9,
+      "median_ms": 87.5,
+      "p90_ms": 260.0,
+      "max_ms": 505.0,
+      "within_50ms": 0.32,
+      "within_100ms": 0.542,
+      "within_200ms": 0.83
+    },
+    "end": {
+      "mean_ms": 118.3,
+      "median_ms": 97.5,
+      "p90_ms": 252.5,
+      "max_ms": 895.0,
+      "within_50ms": 0.32,
+      "within_100ms": 0.51,
+      "within_200ms": 0.843
+    },
+    "worst_words": [
+      [
+        895,
+        "clip_09.wav",
+        "50"
+      ],
+      [
+        580,
+        "clip_04.wav",
+        "index"
+      ],
+      [
+        505,
+        "clip_07.wav",
+        "Press"
+      ],
+      [
+        480,
+        "clip_10.wav",
+        "In"
+      ],
+      [
+        480,
+        "clip_00.wav",
+        "First"
+      ]
+    ],
+    "load_seconds": 17.42,
+    "run_seconds": 3.83,
+    "peak_torch_bytes": null,
+    "settings": {
+      "model": "nemo-parakeet-tdt-0.6b-v3 (onnx-asr)",
+      "provider": "CPU (CUDA provider failed: onnx-asr[gpu] does not install the CUDA 13 runtime libraries)",
+      "word_end": "next token start (TDT reports token starts only)"
+    }
+  },
+  "qwen-align-ref": {
+    "matched_words": 159,
+    "reference_words": 159,
+    "matched_without_time": 0,
+    "start": {
+      "mean_ms": 32.3,
+      "median_ms": 30.0,
+      "p90_ms": 60.0,
+      "max_ms": 105.0,
+      "within_50ms": 0.805,
+      "within_100ms": 0.981,
+      "within_200ms": 1.0
+    },
+    "end": {
+      "mean_ms": 60.1,
+      "median_ms": 32.5,
+      "p90_ms": 200.0,
+      "max_ms": 380.0,
+      "within_50ms": 0.717,
+      "within_100ms": 0.843,
+      "within_200ms": 0.893
+    },
+    "worst_words": [
+      [
+        380,
+        "clip_03.wav",
+        "called"
+      ],
+      [
+        337,
+        "clip_01.wav",
+        "8080"
+      ],
+      [
+        295,
+        "clip_09.wav",
+        "PNG"
+      ],
+      [
+        295,
+        "clip_01.wav",
+        "server"
+      ],
+      [
+        280,
+        "clip_09.wav",
+        "percent"
+      ]
+    ],
+    "load_seconds": 40.46,
+    "run_seconds": 3.55,
+    "peak_torch_bytes": 1909617664,
+    "settings": {
+      "model": "Qwen/Qwen3-ForcedAligner-0.6B",
+      "dtype": "bfloat16",
+      "text": "reference words"
+    }
+  },
+  "wx-align-ref": {
+    "matched_words": 159,
+    "reference_words": 159,
+    "matched_without_time": 0,
+    "start": {
+      "mean_ms": 79.4,
+      "median_ms": 72.5,
+      "p90_ms": 100.5,
+      "max_ms": 459.5,
+      "within_50ms": 0.113,
+      "within_100ms": 0.887,
+      "within_200ms": 0.987
+    },
+    "end": {
+      "mean_ms": 72.7,
+      "median_ms": 32.0,
+      "p90_ms": 266.0,
+      "max_ms": 587.0,
+      "within_50ms": 0.742,
+      "within_100ms": 0.836,
+      "within_200ms": 0.862
+    },
+    "worst_words": [
+      [
+        587,
+        "clip_09.wav",
+        "PNG"
+      ],
+      [
+        459,
+        "clip_10.wav",
+        "35"
+      ],
+      [
+        456,
+        "clip_03.wav",
+        "called"
+      ],
+      [
+        414,
+        "clip_01.wav",
+        "8080"
+      ],
+      [
+        394,
+        "clip_04.wav",
+        "World"
+      ]
+    ],
+    "load_seconds": 16.64,
+    "run_seconds": 2.26,
+    "peak_torch_bytes": 520620544,
+    "settings": {
+      "align_model": "whisperx default English (torchaudio WAV2VEC2_ASR_BASE_960H)",
+      "text": "reference words"
+    }
+  },
+  "wx-e2e-small": {
+    "matched_words": 155,
+    "reference_words": 159,
+    "matched_without_time": 0,
+    "start": {
+      "mean_ms": 78.7,
+      "median_ms": 73.0,
+      "p90_ms": 97.5,
+      "max_ms": 464.5,
+      "within_50ms": 0.123,
+      "within_100ms": 0.916,
+      "within_200ms": 0.981
+    },
+    "end": {
+      "mean_ms": 67.4,
+      "median_ms": 33.5,
+      "p90_ms": 244.0,
+      "max_ms": 496.0,
+      "within_50ms": 0.755,
+      "within_100ms": 0.852,
+      "within_200ms": 0.871
+    },
+    "worst_words": [
+      [
+        496,
+        "clip_09.wav",
+        "50"
+      ],
+      [
+        464,
+        "clip_10.wav",
+        "35"
+      ],
+      [
+        416,
+        "clip_01.wav",
+        "8080"
+      ],
+      [
+        368,
+        "clip_11.wav",
+        "request"
+      ],
+      [
+        360,
+        "clip_09.wav",
+        "PNG"
+      ]
+    ],
+    "load_seconds": 7.56,
+    "run_seconds": 2.86,
+    "peak_torch_bytes": 498052608,
+    "settings": {
+      "align_model": "whisperx default English (torchaudio WAV2VEC2_ASR_BASE_960H)",
+      "text": "whisperx small transcript"
+    }
+  }
+}

@@ -1,0 +1,832 @@
+{
+  "engine": "qwen-align-ref",
+  "settings": {
+    "model": "Qwen/Qwen3-ForcedAligner-0.6B",
+    "dtype": "bfloat16",
+    "text": "reference words"
+  },
+  "load_seconds": 40.4553939839825,
+  "run_seconds": 3.5546862069750205,
+  "peak_torch_bytes": 1909617664,
+  "clips": {
+    "clip_00.wav": [
+      {
+        "word": "First",
+        "start": 0.8,
+        "end": 1.12
+      },
+      {
+        "word": "run",
+        "start": 1.12,
+        "end": 1.36
+      },
+      {
+        "word": "git",
+        "start": 1.36,
+        "end": 1.52
+      },
+      {
+        "word": "add",
+        "start": 1.52,
+        "end": 1.76
+      },
+      {
+        "word": "with",
+        "start": 1.76,
+        "end": 1.84
+      },
+      {
+        "word": "the",
+        "start": 1.84,
+        "end": 1.92
+      },
+      {
+        "word": "dot",
+        "start": 1.92,
+        "end": 2.24
+      },
+      {
+        "word": "then",
+        "start": 2.64,
+        "end": 2.88
+      },
+      {
+        "word": "run",
+        "start": 2.88,
+        "end": 3.12
+      },
+      {
+        "word": "git",
+        "start": 3.12,
+        "end": 3.28
+      },
+      {
+        "word": "status",
+        "start": 3.28,
+        "end": 3.84
+      },
+      {
+        "word": "to",
+        "start": 3.84,
+        "end": 3.92
+      },
+      {
+        "word": "check",
+        "start": 3.92,
+        "end": 4.16
+      },
+      {
+        "word": "the",
+        "start": 4.16,
+        "end": 4.32
+      },
+      {
+        "word": "index",
+        "start": 4.32,
+        "end": 4.8
+      }
+    ],
+    "clip_01.wav": [
+      {
+        "word": "Set",
+        "start": 0.8,
+        "end": 1.12
+      },
+      {
+        "word": "the",
+        "start": 1.12,
+        "end": 1.12
+      },
+      {
+        "word": "port",
+        "start": 1.12,
+        "end": 1.44
+      },
+      {
+        "word": "to",
+        "start": 1.44,
+        "end": 1.52
+      },
+      {
+        "word": "8080",
+        "start": 1.6,
+        "end": 2.4
+      },
+      {
+        "word": "and",
+        "start": 2.8,
+        "end": 2.88
+      },
+      {
+        "word": "the",
+        "start": 2.88,
+        "end": 2.96
+      },
+      {
+        "word": "timeout",
+        "start": 2.96,
+        "end": 3.52
+      },
+      {
+        "word": "to",
+        "start": 3.52,
+        "end": 3.6
+      },
+      {
+        "word": "30",
+        "start": 3.6,
+        "end": 4.0
+      },
+      {
+        "word": "seconds",
+        "start": 4.0,
+        "end": 4.56
+      },
+      {
+        "word": "before",
+        "start": 4.56,
+        "end": 4.96
+      },
+      {
+        "word": "you",
+        "start": 4.96,
+        "end": 5.04
+      },
+      {
+        "word": "start",
+        "start": 5.04,
+        "end": 5.44
+      },
+      {
+        "word": "the",
+        "start": 5.44,
+        "end": 5.52
+      },
+      {
+        "word": "server",
+        "start": 5.52,
+        "end": 6.08
+      }
+    ],
+    "clip_02.wav": [
+      {
+        "word": "Do",
+        "start": 0.8,
+        "end": 0.88
+      },
+      {
+        "word": "not",
+        "start": 0.88,
+        "end": 1.12
+      },
+      {
+        "word": "set",
+        "start": 1.12,
+        "end": 1.28
+      },
+      {
+        "word": "the",
+        "start": 1.28,
+        "end": 1.36
+      },
+      {
+        "word": "retry",
+        "start": 1.36,
+        "end": 1.68
+      },
+      {
+        "word": "count",
+        "start": 1.68,
+        "end": 2.0
+      },
+      {
+        "word": "to",
+        "start": 2.08,
+        "end": 2.08
+      },
+      {
+        "word": "zero",
+        "start": 2.08,
+        "end": 2.56
+      },
+      {
+        "word": "or",
+        "start": 2.88,
+        "end": 3.04
+      },
+      {
+        "word": "the",
+        "start": 3.04,
+        "end": 3.12
+      },
+      {
+        "word": "job",
+        "start": 3.12,
+        "end": 3.44
+      },
+      {
+        "word": "will",
+        "start": 3.44,
+        "end": 3.52
+      },
+      {
+        "word": "fail",
+        "start": 3.52,
+        "end": 3.84
+      },
+      {
+        "word": "silently",
+        "start": 3.84,
+        "end": 4.56
+      }
+    ],
+    "clip_03.wav": [
+      {
+        "word": "Install",
+        "start": 0.88,
+        "end": 1.2
+      },
+      {
+        "word": "Python",
+        "start": 1.36,
+        "end": 1.92
+      },
+      {
+        "word": "312",
+        "start": 1.92,
+        "end": 3.2
+      },
+      {
+        "word": "then",
+        "start": 3.6,
+        "end": 3.84
+      },
+      {
+        "word": "create",
+        "start": 3.84,
+        "end": 4.24
+      },
+      {
+        "word": "a",
+        "start": 4.24,
+        "end": 4.32
+      },
+      {
+        "word": "virtual",
+        "start": 4.32,
+        "end": 4.88
+      },
+      {
+        "word": "environment",
+        "start": 4.88,
+        "end": 5.44
+      },
+      {
+        "word": "called",
+        "start": 5.44,
+        "end": 5.92
+      }
+    ],
+    "clip_04.wav": [
+      {
+        "word": "Open",
+        "start": 0.8,
+        "end": 1.12
+      },
+      {
+        "word": "the",
+        "start": 1.12,
+        "end": 1.12
+      },
+      {
+        "word": "file",
+        "start": 1.12,
+        "end": 1.52
+      },
+      {
+        "word": "index",
+        "start": 1.52,
+        "end": 1.92
+      },
+      {
+        "word": "dot",
+        "start": 1.92,
+        "end": 2.24
+      },
+      {
+        "word": "and",
+        "start": 2.56,
+        "end": 2.72
+      },
+      {
+        "word": "change",
+        "start": 2.72,
+        "end": 3.04
+      },
+      {
+        "word": "the",
+        "start": 3.04,
+        "end": 3.12
+      },
+      {
+        "word": "title",
+        "start": 3.12,
+        "end": 3.44
+      },
+      {
+        "word": "to",
+        "start": 3.52,
+        "end": 3.6
+      },
+      {
+        "word": "Hello",
+        "start": 3.6,
+        "end": 3.92
+      },
+      {
+        "word": "World",
+        "start": 3.92,
+        "end": 4.4
+      }
+    ],
+    "clip_05.wav": [
+      {
+        "word": "Run",
+        "start": 0.88,
+        "end": 1.2
+      },
+      {
+        "word": "install",
+        "start": 1.2,
+        "end": 1.84
+      },
+      {
+        "word": "wait",
+        "start": 1.84,
+        "end": 2.16
+      },
+      {
+        "word": "for",
+        "start": 2.16,
+        "end": 2.32
+      },
+      {
+        "word": "it",
+        "start": 2.32,
+        "end": 2.32
+      },
+      {
+        "word": "to",
+        "start": 2.4,
+        "end": 2.4
+      },
+      {
+        "word": "finish",
+        "start": 2.4,
+        "end": 2.96
+      },
+      {
+        "word": "and",
+        "start": 3.12,
+        "end": 3.28
+      },
+      {
+        "word": "then",
+        "start": 3.28,
+        "end": 3.44
+      },
+      {
+        "word": "run",
+        "start": 3.44,
+        "end": 3.68
+      }
+    ],
+    "clip_06.wav": [
+      {
+        "word": "The",
+        "start": 0.8,
+        "end": 0.88
+      },
+      {
+        "word": "function",
+        "start": 0.88,
+        "end": 1.28
+      },
+      {
+        "word": "takes",
+        "start": 1.28,
+        "end": 1.6
+      },
+      {
+        "word": "two",
+        "start": 1.6,
+        "end": 1.84
+      },
+      {
+        "word": "arguments",
+        "start": 1.84,
+        "end": 2.4
+      },
+      {
+        "word": "the",
+        "start": 2.8,
+        "end": 2.88
+      },
+      {
+        "word": "source",
+        "start": 2.88,
+        "end": 3.2
+      },
+      {
+        "word": "path",
+        "start": 3.2,
+        "end": 3.6
+      },
+      {
+        "word": "and",
+        "start": 3.6,
+        "end": 3.68
+      },
+      {
+        "word": "the",
+        "start": 3.68,
+        "end": 3.76
+      },
+      {
+        "word": "destination",
+        "start": 3.76,
+        "end": 4.48
+      },
+      {
+        "word": "path",
+        "start": 4.48,
+        "end": 4.8
+      }
+    ],
+    "clip_07.wav": [
+      {
+        "word": "Press",
+        "start": 0.88,
+        "end": 1.12
+      },
+      {
+        "word": "control",
+        "start": 1.12,
+        "end": 1.52
+      },
+      {
+        "word": "C",
+        "start": 1.52,
+        "end": 1.84
+      },
+      {
+        "word": "to",
+        "start": 1.84,
+        "end": 2.0
+      },
+      {
+        "word": "stop",
+        "start": 2.0,
+        "end": 2.32
+      },
+      {
+        "word": "the",
+        "start": 2.32,
+        "end": 2.4
+      },
+      {
+        "word": "process",
+        "start": 2.4,
+        "end": 3.04
+      },
+      {
+        "word": "then",
+        "start": 3.44,
+        "end": 3.68
+      },
+      {
+        "word": "restart",
+        "start": 3.68,
+        "end": 4.24
+      },
+      {
+        "word": "it",
+        "start": 4.24,
+        "end": 4.32
+      },
+      {
+        "word": "with",
+        "start": 4.32,
+        "end": 4.56
+      },
+      {
+        "word": "the",
+        "start": 4.56,
+        "end": 4.56
+      },
+      {
+        "word": "verbose",
+        "start": 4.56,
+        "end": 5.04
+      },
+      {
+        "word": "flag",
+        "start": 5.04,
+        "end": 5.6
+      }
+    ],
+    "clip_08.wav": [
+      {
+        "word": "Make",
+        "start": 0.8,
+        "end": 0.96
+      },
+      {
+        "word": "a",
+        "start": 0.96,
+        "end": 1.04
+      },
+      {
+        "word": "new",
+        "start": 1.04,
+        "end": 1.28
+      },
+      {
+        "word": "directory",
+        "start": 1.28,
+        "end": 1.76
+      },
+      {
+        "word": "named",
+        "start": 1.76,
+        "end": 2.08
+      },
+      {
+        "word": "pset2",
+        "start": 2.08,
+        "end": 2.48
+      },
+      {
+        "word": "and",
+        "start": 2.72,
+        "end": 2.88
+      },
+      {
+        "word": "copy",
+        "start": 2.88,
+        "end": 3.2
+      },
+      {
+        "word": "the",
+        "start": 3.2,
+        "end": 3.28
+      },
+      {
+        "word": "starter",
+        "start": 3.28,
+        "end": 3.68
+      },
+      {
+        "word": "files",
+        "start": 3.68,
+        "end": 4.0
+      },
+      {
+        "word": "into",
+        "start": 4.0,
+        "end": 4.24
+      },
+      {
+        "word": "it",
+        "start": 4.24,
+        "end": 4.48
+      }
+    ],
+    "clip_09.wav": [
+      {
+        "word": "Scale",
+        "start": 0.88,
+        "end": 1.28
+      },
+      {
+        "word": "the",
+        "start": 1.28,
+        "end": 1.44
+      },
+      {
+        "word": "image",
+        "start": 1.44,
+        "end": 1.76
+      },
+      {
+        "word": "to",
+        "start": 1.84,
+        "end": 1.84
+      },
+      {
+        "word": "50",
+        "start": 1.84,
+        "end": 2.24
+      },
+      {
+        "word": "percent",
+        "start": 2.24,
+        "end": 2.72
+      },
+      {
+        "word": "rotate",
+        "start": 3.12,
+        "end": 3.6
+      },
+      {
+        "word": "it",
+        "start": 3.6,
+        "end": 3.68
+      },
+      {
+        "word": "90",
+        "start": 3.68,
+        "end": 4.08
+      },
+      {
+        "word": "degrees",
+        "start": 4.08,
+        "end": 4.8
+      },
+      {
+        "word": "and",
+        "start": 5.04,
+        "end": 5.12
+      },
+      {
+        "word": "export",
+        "start": 5.2,
+        "end": 5.68
+      },
+      {
+        "word": "it",
+        "start": 5.68,
+        "end": 5.84
+      },
+      {
+        "word": "as",
+        "start": 5.92,
+        "end": 6.08
+      },
+      {
+        "word": "PNG",
+        "start": 6.08,
+        "end": 6.88
+      }
+    ],
+    "clip_10.wav": [
+      {
+        "word": "In",
+        "start": 0.8,
+        "end": 0.96
+      },
+      {
+        "word": "Blender",
+        "start": 0.96,
+        "end": 1.44
+      },
+      {
+        "word": "add",
+        "start": 1.52,
+        "end": 1.68
+      },
+      {
+        "word": "a",
+        "start": 1.68,
+        "end": 1.76
+      },
+      {
+        "word": "camera",
+        "start": 1.76,
+        "end": 2.24
+      },
+      {
+        "word": "set",
+        "start": 2.64,
+        "end": 2.88
+      },
+      {
+        "word": "the",
+        "start": 2.88,
+        "end": 2.88
+      },
+      {
+        "word": "focal",
+        "start": 2.88,
+        "end": 3.36
+      },
+      {
+        "word": "length",
+        "start": 3.36,
+        "end": 3.6
+      },
+      {
+        "word": "to",
+        "start": 3.68,
+        "end": 3.68
+      },
+      {
+        "word": "35",
+        "start": 3.68,
+        "end": 4.48
+      },
+      {
+        "word": "millimeters",
+        "start": 4.48,
+        "end": 5.2
+      },
+      {
+        "word": "and",
+        "start": 5.28,
+        "end": 5.44
+      },
+      {
+        "word": "render",
+        "start": 5.44,
+        "end": 5.84
+      }
+    ],
+    "clip_11.wav": [
+      {
+        "word": "Commit",
+        "start": 0.88,
+        "end": 1.2
+      },
+      {
+        "word": "with",
+        "start": 1.2,
+        "end": 1.28
+      },
+      {
+        "word": "a",
+        "start": 1.28,
+        "end": 1.36
+      },
+      {
+        "word": "short",
+        "start": 1.36,
+        "end": 1.68
+      },
+      {
+        "word": "message",
+        "start": 1.68,
+        "end": 2.24
+      },
+      {
+        "word": "push",
+        "start": 2.56,
+        "end": 2.8
+      },
+      {
+        "word": "to",
+        "start": 2.8,
+        "end": 2.88
+      },
+      {
+        "word": "the",
+        "start": 2.88,
+        "end": 2.96
+      },
+      {
+        "word": "main",
+        "start": 2.96,
+        "end": 3.36
+      },
+      {
+        "word": "branch",
+        "start": 3.36,
+        "end": 3.84
+      },
+      {
+        "word": "and",
+        "start": 3.84,
+        "end": 4.0
+      },
+      {
+        "word": "open",
+        "start": 4.0,
+        "end": 4.32
+      },
+      {
+        "word": "a",
+        "start": 4.32,
+        "end": 4.4
+      },
+      {
+        "word": "pull",
+        "start": 4.4,
+        "end": 4.72
+      },
+      {
+        "word": "request",
+        "start": 4.72,
+        "end": 5.36
+      }
+    ]
+  }
+}
