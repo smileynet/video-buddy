@@ -97,6 +97,82 @@ Batch form adds:
 }
 ```
 
+## `diarize` and `transcribe --diarize`
+
+Install the optional local CPU backend:
+
+```bash
+uv sync --extra diarization
+```
+
+Add speaker labels to an existing workspace transcript without retranscribing:
+
+```bash
+uv run --extra diarization video-buddy --json diarize zcLPGC-tvgk --num-speakers 2
+```
+
+For a newly fetched video, use `transcribe <id> --diarize`. Both commands accept:
+
+- `--num-speakers N`: known speaker count; omit for automatic clustering.
+- `--speaker-threshold FLOAT`: clustering threshold in `(0, 1]` (default `0.5`);
+  larger values infer fewer speakers when the count is unspecified.
+- `--diarization-threads N`: local CPU thread count (default `2`).
+- `--media-file PATH`: reuse a specific local audio/video file with one target.
+- `--segmentation-model PATH` and `--embedding-model PATH`: custom ONNX models.
+- The usual workspace/model-cache overrides and `--video-json`.
+
+The command automatically reuses a retained `notes/media/<id>/<id>.*` video.
+Otherwise it downloads temporary audio. FFmpeg converts the input to mono audio
+at the model's sample rate. The default public Sherpa-ONNX pyannote segmentation
+and NeMo English TitaNet embedding models are downloaded on first use to
+`<model_cache>/diarization/`; no account token is required. The default embedding
+model is intended for English; use an appropriate custom model for other languages.
+See the [upstream models and API](https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/index.html).
+
+The `diarize` success envelope matches `transcribe`, with `verb = "diarize"`.
+The existing `intermediates/transcript_<id>.json` is atomically replaced only
+after successful diarization. Text, segment timing, word timing, and existing v2
+metadata are preserved. Its content becomes a v2 transcript:
+
+```json
+{
+  "schema_version": "2.0",
+  "metadata": {
+    "diarization": {
+      "engine": "sherpa-onnx",
+      "assignment": "temporal-overlap",
+      "speaker_count": 2,
+      "num_speakers": 2,
+      "threshold": 0.5,
+      "segmentation_model": "sherpa-onnx-pyannote-segmentation-3-0",
+      "embedding_model": "nemo_en_titanet_small.onnx"
+    }
+  },
+  "speaker_turns": [
+    {"start": 0.0, "end": 2.0, "speaker": "SPEAKER_00"},
+    {"start": 2.0, "end": 5.0, "speaker": "SPEAKER_01"}
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "duration": 3.0,
+      "text": "A segment spanning a speaker change.",
+      "speaker": "SPEAKER_00",
+      "speakers": ["SPEAKER_00", "SPEAKER_01"]
+    }
+  ]
+}
+```
+
+Speaker IDs are anonymous and ordered by first appearance, not inferred names.
+`speaker` selects the speaker with the greatest total temporal overlap;
+`speakers` lists every intersecting speaker in descending overlap order. Unmatched
+segments have `speaker = "UNKNOWN"` and `speakers = []`. Aligned words receive
+the same fields individually. Acoustic turns retain overlap and silence boundaries.
+Without aligned words, mixed transcript segments remain intact: no text is guessed
+or split at estimated word positions. Rendered notes retain labels and mark these
+mixed segments. Automated speaker clustering and boundaries may need review.
+
 ## `frames`
 
 ```json

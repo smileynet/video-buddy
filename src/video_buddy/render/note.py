@@ -203,6 +203,19 @@ def _yaml_escape(value: str) -> str:
 def _build_transcript(captions: list[dict]) -> str:
     if not captions:
         return ""
+    if any("speaker" in cap for cap in captions):
+        lines = []
+        for cap in captions:
+            text = str(cap.get("intended_text") or cap.get("text", "")).strip()
+            if not text:
+                continue
+            speaker = cap.get("speaker", "UNKNOWN")
+            speakers = cap.get("speakers", [])
+            if len(speakers) > 1:
+                speaker += f" (mixed segment: {', '.join(speakers)})"
+            timestamp = _format_timestamp(float(cap.get("start", 0)))
+            lines.append(f"[{timestamp}] **{speaker}:** {text}")
+        return "\n\n".join(lines)
     real_captions = [cap for cap in captions if cap.get("duration", 0) > 0.02]
     deduped: list[dict] = []
     prev_text = None

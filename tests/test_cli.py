@@ -8,6 +8,37 @@ import pytest
 from video_buddy.cli import main
 
 
+def test_fetch_retains_downloaded_video(tmp_path, monkeypatch, capsys):
+    import video_buddy.cli as cli
+    import video_buddy.frames.capture as capture
+
+    monkeypatch.setattr(cli, "fetch_video", lambda *a, **kw: {"video_id": "example"})
+
+    def download(url, output_dir, **kwargs):
+        output_dir.mkdir(parents=True, exist_ok=True)
+        path = output_dir / "example.mp4"
+        path.write_bytes(b"video")
+        return path
+
+    monkeypatch.setattr(capture, "download_video", download)
+    assert (
+        main(
+            [
+                "--json",
+                "fetch",
+                "https://www.youtube.com/watch?v=zcLPGC-tvgk",
+                "--workspace",
+                str(tmp_path),
+                "--download-video",
+            ]
+        )
+        == 0
+    )
+    result = json.loads(capsys.readouterr().out)
+    assert len(result["written"]) == 2
+    assert Path(result["written"][1]).read_bytes() == b"video"
+
+
 def test_init_creates_workspace_layout(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

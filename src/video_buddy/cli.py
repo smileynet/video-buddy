@@ -51,6 +51,9 @@ def build_parser() -> argparse.ArgumentParser:
         "fetch", help="Fetch source metadata into the workspace."
     )
     fetch_parser.add_argument("url", help="Source URL.")
+    fetch_parser.add_argument(
+        "--download-video", action="store_true", help="Keep the YouTube video file."
+    )
     _add_workspace_args(fetch_parser)
     fetch_parser.add_argument(
         "--cookies-from-browser",
@@ -81,6 +84,24 @@ def build_parser() -> argparse.ArgumentParser:
         help="Whisper compute type.",
     )
     transcribe_parser.set_defaults(handler=_handle_transcribe)
+    transcribe_parser.add_argument(
+        "--diarize",
+        action="store_true",
+        help="Add acoustic speaker labels after transcription.",
+    )
+    _add_diarization_args(transcribe_parser)
+
+    diarize_parser = subparsers.add_parser(
+        "diarize",
+        help="Add speaker labels to an existing transcript without retranscribing.",
+    )
+    _add_workspace_args(diarize_parser)
+    diarize_parser.add_argument("video_ids", nargs="*", help="Fetched video ids.")
+    diarize_parser.add_argument(
+        "--video-json", help="Workspace-external video JSON file."
+    )
+    _add_diarization_args(diarize_parser)
+    diarize_parser.set_defaults(handler=_handle_diarize)
 
     frames_parser = subparsers.add_parser(
         "frames", help="Capture representative frames and optionally OCR them."
@@ -421,27 +442,123 @@ def _handle_fetch(args: argparse.Namespace) -> int:
     output_path.write_text(
         json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
     )
+    written = [str(output_path)]
+    if args.download_video:
+        if not payload.get("video_id"):
+            raise ValueError("--download-video requires a YouTube URL")
+        from .frames.capture import download_video
+
+        video_path = download_video(
+            args.url,
+            workspace.media_for(str(payload["video_id"])),
+            cookies_from_browser=cookies,
+        )
+        written.append(str(video_path))
     _emit_success(
         args,
         verb="fetch",
         scope=str(payload.get("video_id") or payload.get("source_id") or args.url),
         path=str(output_path),
-        extra={"written": [str(output_path)]},
+        extra={"written": written},
     )
     return 0
 
 
 def _handle_transcribe(args: argparse.Namespace) -> int:
     context = _resolve_context(args)
+    targets = _transcribe_targets(args, context.workspace)
+    if args.diarize:
+        _validate_diarization_args(args, targets)
     outputs = []
-    for video_id, video_json_path in _transcribe_targets(args, context.workspace):
+    for video_id, video_json_path in targets:
         captions = _transcribe_path(args, context, video_json_path)
+        if args.diarize:
+            captions = _diarize_path(args, context, video_id, video_json_path, captions)
         output_path = context.workspace.transcript_json(video_id)
         output_path.write_text(
             json.dumps(captions, indent=2, sort_keys=True), encoding="utf-8"
         )
         outputs.append({"scope": video_id, "path": str(output_path)})
     _emit_outputs(args, verb="transcribe", outputs=outputs)
+    return 0
+
+
+def _add_diarization_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--num-speakers", type=int, help="Known speaker count; otherwise infer it."
+    )
+    parser.add_argument(
+        "--speaker-threshold",
+        type=float,
+        default=0.5,
+        help="Clustering threshold (0, 1]; higher finds fewer speakers.",
+    )
+    parser.add_argument(
+        "--diarization-threads",
+        type=int,
+        default=2,
+        help="Local CPU threads for diarization.",
+    )
+    parser.add_argument(
+        "--segmentation-model", help="Custom segmentation ONNX model path."
+    )
+    parser.add_argument(
+        "--embedding-model", help="Custom speaker embedding ONNX model path."
+    )
+    parser.add_argument(
+        "--media-file", help="Local video/audio file; use with exactly one video id."
+    )
+
+
+def _diarize_path(args, context, video_id, video_json_path, transcript):
+    from .transcribe.diarization import diarize_video
+
+    return diarize_video(
+        video_json_path,
+        transcript,
+        media_dir=context.workspace.media_for(video_id),
+        model_cache=context.workspace.model_cache,
+        media_path=_path_or_none(args.media_file),
+        ffmpeg_bin=context.config.tools.ffmpeg,
+        num_speakers=args.num_speakers,
+        threshold=args.speaker_threshold,
+        num_threads=args.diarization_threads,
+        segmentation_model=_path_or_none(args.segmentation_model),
+        embedding_model=_path_or_none(args.embedding_model),
+    )
+
+
+def _validate_diarization_args(args, targets):
+    if args.media_file and len(targets) != 1:
+        raise ValueError("--media-file requires exactly one target")
+    if args.num_speakers is not None and args.num_speakers < 1:
+        raise ValueError("--num-speakers must be positive")
+    if not 0 < args.speaker_threshold <= 1:
+        raise ValueError("--speaker-threshold must be in (0, 1]")
+    if args.diarization_threads < 1:
+        raise ValueError("--diarization-threads must be positive")
+
+
+def _handle_diarize(args: argparse.Namespace) -> int:
+    context = _resolve_context(args)
+    targets = _transcribe_targets(args, context.workspace)
+    _validate_diarization_args(args, targets)
+    outputs = []
+    for video_id, video_json_path in targets:
+        path = context.workspace.transcript_json(video_id)
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"Run transcribe first; transcript not found: {path}"
+            )
+        transcript = json.loads(path.read_text(encoding="utf-8"))
+        result = _diarize_path(args, context, video_id, video_json_path, transcript)
+        temporary = path.with_suffix(".json.tmp")
+        temporary.write_text(
+            json.dumps(result, indent=2, sort_keys=True), encoding="utf-8"
+        )
+        temporary.replace(path)
+        outputs.append({"scope": video_id, "path": str(path)})
+    _emit_outputs(args, verb="diarize", outputs=outputs)
     return 0
 
 
