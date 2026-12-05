@@ -134,7 +134,7 @@ figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
 <p><span class="label l-source">Source</span>The painting began in Procreate. Pat isolates each major element on its own layer, paints in what was hidden behind it where needed, and saves each as a transparent PNG (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=76s">1:16</a>). Frames show Clip Studio Paint and Photoshop also being used.</p>
 <details class="reading-block"><summary><strong>Try:</strong> Export three layers: the background (walls and floor), one big object, one small object.<span class="hint">What to separate and how</span></summary><div class="body"><p class="origin">Our application guidance</p><ol>
 <li>Duplicate your painting file first; keep the original untouched.</li>
-<li>For each object that sticks out (fridge, counter, chair), cut it to its own layer.</li>
+<li>For each object that sticks out (fridge, counter, chair), cut it to its own layer. <span class="label l-tested">Tested</span> On a real painting, a chair left on the wall layer bent across the floor crease from 8° of orbit. Cut to its own upright card, it stayed standing. A folded card (seat and back) looked no better than a single card (<a href="../../architecture/spikes/animation-blender-projection-variants/review.html#chair">review</a>).</li>
 <li>On the layer underneath, paint in what the object was covering—roughly is fine. When the camera moves, this hidden area will show.</li>
 <li>Export every layer at the painting’s full canvas size, as PNG with transparency. Keeping the full canvas keeps every layer aligned to the same camera.</li></ol></div></details>
 <details class="reading-block check"><summary><strong>Check:</strong> Stacking your PNGs in order recreates the original painting exactly.<span class="hint">Alignment test</span></summary><div class="body"><ol><li>Open them as layers in any image editor; there should be no shift or gap.</li><li>Hide one object layer: the background beneath it should be plausibly painted, not a hole.</li></ol></div></details>
@@ -155,6 +155,15 @@ figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
 <details class="reading-block check"><summary><strong>Check:</strong> The flat looks like a straight-on photo of the object.<span class="hint">What good looks like</span></summary><div class="body"><ol><li>Rectangular things are rectangles; handles and knobs are not stretched.</li></ol></div></details>
 <details class="reading-block recovery"><summary><strong>If stuck:</strong> Paint over instead of fixing distortion.<span class="hint">When the skew smears details</span></summary><div class="body"><ol><li>Pat repaints parts of chairs rather than forcing a transform; a rough paint-over at the right size reads better than a stretched original.</li></ol></div></details>
 <p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=110s">1:50—flat images and their limits</a>, <a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=146s">2:26—straighten and make sheets</a>. Sponsor segment: 3:00–4:40.</p>
+<p><span class="label l-ours">Our example</span><span class="label l-tested">Tested</span> Floors, walls and ceilings run past the painting’s frame, so a moved camera finds them unpainted. Projected as is, they repeat the edge pixels as streaks. We compared four ways to extend them on a real painting (180 variants, 5 December 2026):</p>
+<ul>
+<li><strong>Any extension helped:</strong> pixels broken in ±8° orbits, a 0.5 m truck and a 0.4 m crane fell from 8.4% to 1.5%.</li>
+<li><strong>Outpainting worked best:</strong> extending the whole painting with the free LaMa inpainting model, then projecting it, looked most natural.</li>
+<li><strong>Mirroring the canvas duplicated the chair.</strong></li>
+<li><strong>Unwarped floor and wall flats were clean but less faithful:</strong> no duplicates and a plain ceiling, but slightly less faithful in the locked view.</li>
+<li><strong>A floorboard normal map did nothing under Emission.</strong> Under a lit shader its grooves missed the painted seams.</li>
+</ul>
+<p>See the <a href="../../architecture/spikes/animation-blender-projection-variants/review.html#surf">review</a>.</p>
 
 <h2 id="step-3">3. Match the camera with fSpy</h2>
 <p class="lead"><strong>fSpy works out the painting’s camera from two sets of parallel lines. That camera is the one you project from.</strong></p>
@@ -233,6 +242,7 @@ figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
 <tr><td>Thin edge the camera passes (table top, chair seat)</td><td>Projected mesh with a real modelled edge</td><td>A plane’s missing thickness shows</td><td>Table top, chair seat (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=704s">11:44</a>)</td></tr>
 <tr><td>The focal object</td><td>Split into parts, cut holes for depth</td><td>The viewer studies it longest</td><td>Fridge door, handles, freezer (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=460s">7:40</a>)</td></tr>
 </tbody></table></div>
+<p><span class="label l-tested">Tested</span> On a real painting, giving two doors 4 cm of thickness made them read as solid when seen edge-on. But one door was almost edge-on to the painting’s camera, so its side face showed in the unmoved view and added error there. Placing that leaf to fit its doorway, rather than from a rough floor point, helped more: large-move breakage fell from 18% to 15%. Doorway reveals added stretched pixels and barely showed (<a href="../../architecture/spikes/animation-blender-projection-variants/review.html#doors">review</a>).</p>
 <p>Rows are the creator’s decisions; the table layout is ours. His rule: “Anytime you can get away with a flat texture, it’s going to be a lot easier” (<a href="https://www.youtube.com/watch?v=G2EGrci6E6A&amp;t=775s">12:55</a>).</p>
 
 <h2 id="step-7">7. Bring one element to life</h2>
@@ -276,6 +286,7 @@ figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
 </figure>
 <p><span class="label l-ours">Our example</span><span class="label l-tested">Tested</span> On a real painting (Hammershøi, <em>Interior. Strandgade 30</em>), run through steps 3–8 in Blender 4.5.9 and 5.2.5 on 5 December 2026, the starter’s two moves behaved the same: 6° with a slight push-in held, 35° broke. Orbits of 4–8° with no push-in held in the middle of the frame but stretched its edges. Past about 8°, what limited the move was the area behind the doors, which needs painting. Coverage passes and renders for each move are on the <a href="../../architecture/spikes/animation-blender-projection/review.html">review page</a>; numbers and limits are in the <a href="../../architecture/spikes/animation-blender-projection-results.md">results</a>.</p>
 <p>Rule of thumb from this test (ours, not the creator’s): a camera rotation of about 6° around the set held; 35° did not. Your limit depends on how much hidden area you painted in step 1.</p>
+<p><span class="label l-ours">Our example</span><span class="label l-tested">Tested</span> A follow-up on the same painting extended the floor and walls past the frame and cut the chair to a card. With those changes, ±8° orbits, a 0.5 m truck and a 0.4 m crane held: about 1.4% of pixels broken, against 8.2% before. Orbits of 15°, a 30% dolly-in and the 35° move still broke at 13–16%. The dolly’s failure is magnification, which only a higher-resolution source fixes (<a href="../../architecture/spikes/animation-blender-projection-variants/review.html">review</a>, <a href="../../architecture/spikes/animation-blender-projection-variants.md">results</a>).</p>
 
 <h2 id="your-setup">For your setup: tools and costs</h2>
 <p><strong>Recommended starting point: Blender plus fSpy, with any paint app that exports layered PNGs.</strong> All three can be free. The creator’s paid tools (Procreate, Clip Studio Paint, Photoshop, Moho) are interchangeable with the free options below.</p>
@@ -314,8 +325,8 @@ figcaption{font-size:.85rem;color:#b2c9e3;margin-top:10px}
 <ul>
 <li>Source: transcript by local Whisper (YouTube captions were rate-limited) plus frames extracted at exact timestamps and visually inspected. The creator’s Blender version (5.1.1) and Ucupaint version (2.4.8) come from on-screen text.</li>
 <li>Researched: fSpy and importer releases (GitHub), Ucupaint extension listing, Blenspy listing, Moho vendor pricing—all checked 2 December 2026.</li>
-<li>Tested on this machine (Linux, Blender 4.5.9 LTS): the starter script end to end; the built-in Images as Planes operator; Blender’s GIF handling. On 5 December 2026, in 4.5.9 and 5.2.5 LTS: the fSpy importer 1.0.3, Ucupaint 3.0.2’s Emission + Alpha setup, and steps 3–8 on a real painting, all headless (<a href="../../architecture/spikes/animation-blender-projection-results.md">results</a>).</li>
-<li>Not tested: the fSpy app (our <code>.fspy</code> was written by script), Blenspy, the Ucupaint and import panels, painting in hidden areas by hand (step 1), flats (step 2), and Moho. No reader has used this guide yet.</li>
+<li>Tested on this machine (Linux, Blender 4.5.9 LTS): the starter script end to end; the built-in Images as Planes operator; Blender’s GIF handling. On 5 December 2026, in 4.5.9 and 5.2.5 LTS: the fSpy importer 1.0.3, Ucupaint 3.0.2’s Emission + Alpha setup, and steps 3–8 on a real painting, all headless (<a href="../../architecture/spikes/animation-blender-projection-results.md">results</a>). In 5.2.5, with 4.5.9 spot checks: 180 variants of door thickness, chair cards, doorway reveals and floor/wall extension on that painting, plus floor normal maps (<a href="../../architecture/spikes/animation-blender-projection-variants.md">results</a>).</li>
+<li>Not tested: the fSpy app (our <code>.fspy</code> was written by script), Blenspy, the Ucupaint and import panels, painting in hidden areas by hand (step 1), straightening small objects into flats (step 2; ticket 71 tested only floor and wall flats), and Moho. No reader has used this guide yet.</li>
 </ul>
 </details>
 </main>

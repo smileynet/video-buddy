@@ -140,6 +140,12 @@
       "environment": "Linux, Blender 4.5.9 LTS and 5.2.5 LTS headless; fSpy-Blender importer 1.0.3; Ucupaint 3.0.2; Cycles CPU 32 samples; 2026-12-05",
       "result": "script-written .fspy imported via fspy_blender.import_project with identical cameras in both versions; Ucupaint quick setup (Emission, Alpha) + open image as layer FINISHED in both, building Mix(Transparent, Emission); locked render vs painting mean abs diff 2.58/255; 6 deg + push 0.92 holds, 35 deg + push 0.80 breaks, bare orbits smear frame edges from 4 deg; 5.2.5 new World ignores world.color (grey background)",
       "record": "docs/architecture/spikes/animation-blender-projection-results.md"
+    },
+    {
+      "check": "ticket 71: full factorial of door depth (card/4 cm slab), left-leaf placement (floor point/fitted), doorway reveals (none/projected/flat), chair (wall/card/folded card), surfaces (projected/mirror pad/unwarped flats/LaMa outpaint/flats+LaMa) on the ticket 54 painting; plus floor normal-map check",
+      "environment": "Linux, Blender 5.2.5 LTS headless (180 variants x 13 moves + 4 normal-map variants), 8 variants re-run in 4.5.9 LTS; fSpy-Blender 1.0.3; Ucupaint 3.0.2; Cycles CPU 16 spp beauty; LaMa ONNX (Carve/LaMa-ONNX lama_fp32.onnx, Apache-2.0) on onnxruntime CPU; 2026-12-05",
+      "result": "medium moves (orbit +-8, truck 0.5 m, crane 0.4 m) broken 8.4% -> 1.5% with any surface extension; LaMa outpaint looked best, mirror padding duplicates the chair, flats +0.47/255 locked; chair card stands where wall-painted chair bends; slab +0.84/255 locked (near edge-on leaf side face), fitted leaf large-move broken 18.1% -> 15.3%; reveals add stretch; normal map no effect under Emission, lit floor 8-11/255 off the painting; 4.5.9 vs 5.2.5 metrics within 0.001 pct points",
+      "record": "docs/architecture/spikes/animation-blender-projection-variants.md"
     }
   ],
   "not_executed": [
@@ -147,7 +153,7 @@
     "Blenspy",
     "fSpy import menu and Ucupaint panel UI (runs were headless)",
     "step 1 paint-over of hidden areas (a rough mirror fill stood in)",
-    "step 2 flats",
+    "step 2 flats of small objects (ticket 71 tested floor and wall flats only)",
     "Moho"
   ]
 }
