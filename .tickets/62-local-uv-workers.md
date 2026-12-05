@@ -30,3 +30,10 @@ All ML engines share the app's one lock, so their torch and Hugging Face pins co
 - [ ] `backends list` shows the local worker with its capabilities from config.
 - [ ] ADR recorded for per-engine worker projects; AGENTS.md updated.
 - [ ] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
+
+## Note — 2026-12-05
+
+By: anonymous
+
+<!-- tkt-note:v1 897520-1796477533534340905 -->
+2026-12-05: wider OCR check (docs/architecture/spikes/ocr-rapidocr-wide-results.md, commit ddde6ba). 262 frames from 10 videos; engines disagree on 8,005 of 11,409 regions. On an 80-region blind sample (agent-labelled), RapidOCR CPU is right on ~5,400 of the disagreements vs EasyOCR ~2,300; EasyOCR misses ~3,670 real text regions. RapidOCR emits more junk (~900 vs ~510). Supports rescoping 62 to swap EasyOCR for CPU RapidOCR; awaiting user decision.
