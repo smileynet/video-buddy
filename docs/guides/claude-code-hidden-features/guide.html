@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get more out of Claude Code: six habits from a daily user · Video Buddy guide</title>
+<style>
+:root{color-scheme:dark;--bg:#091422;--panel:#102136;--panel2:#13263e;--line:#324e70;--text:#dce9fa;--muted:#a7bed9;--head:#edf5ff;--link:#87bdff;--visited:#b9b6ff;--code:#0b192b;--codetext:#c5e1ff;--try:#5fb3ff;--check:#5ed39a;--stuck:#f0b45c;--source:#c49bff;--setup:#63d2d2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--link)}a:visited{color:var(--visited)}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--panel);padding:8px 12px;z-index:9}
+header,main,footer{max-width:940px;margin:auto;padding:24px}
+header{padding-bottom:0}
+header nav{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.95rem}
+.tag{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;color:var(--muted);margin:0 0 8px}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.2;margin:.4em 0;color:var(--head)}
+h2{font-size:1.55rem;line-height:1.3;color:var(--head);margin:0 0 .6em}
+h3{font-size:1.15rem;color:var(--head);margin:1.2em 0 .4em}
+p{margin:.6em 0}
+code,kbd{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--code);color:var(--codetext);border:1px solid var(--line);border-radius:5px;padding:.05em .35em}
+pre{background:var(--code);color:var(--codetext);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+.byline{color:var(--muted)}
+.status{border:1px solid var(--line);border-left:4px solid var(--muted);background:var(--panel);border-radius:10px;padding:12px 16px;margin:16px 0}
+.status strong{color:var(--head)}
+section.block{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:22px;margin:24px 0}
+.context{border-left:4px solid var(--setup)}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;color:var(--setup);margin:0 0 4px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.map{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.map li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.map a{font-weight:700}
+.map span{display:block;color:var(--muted);font-size:.92rem;margin-top:4px}
+.start{border-left:4px solid var(--try)}
+figure{margin:16px 0}
+figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.takeaway{font-size:1.1rem;font-weight:600;color:var(--head)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 14px}
+details>summary{cursor:pointer;padding:10px 0;color:#bdd9ff;list-style-position:outside;margin-left:18px}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+details>*:last-child{margin-bottom:12px}
+.rb{border-left-width:5px}
+.rb>summary strong{margin-right:.2em}
+.try{border-left-color:var(--try)}.try>summary strong{color:var(--try)}
+.check{border-left-color:var(--check)}.check>summary strong{color:var(--check)}
+.stuck{border-left-color:var(--stuck)}.stuck>summary strong{color:var(--stuck)}
+.setup{border:1px solid var(--line);border-left:4px solid var(--setup);background:var(--panel);border-radius:10px;padding:10px 14px;margin:12px 0}
+.setup>strong:first-child,.invideo>strong:first-child{color:var(--setup)}
+.invideo{color:var(--muted);font-size:.95rem}
+.invideo strong{color:var(--source)}
+.opinion{border:1px dashed var(--stuck);border-radius:10px;padding:10px 14px;margin:12px 0}
+.opinion strong:first-child{color:var(--stuck)}
+.topic-foot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.92rem;border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:var(--head)}
+tr:target{outline:2px solid var(--try);outline-offset:-2px;background:#173350}
+section.block:target{outline:2px solid var(--try);outline-offset:4px}
+footer{color:var(--muted);font-size:.92rem}
+@media (max-width:760px){.map,.contrast{grid-template-columns:1fr}body{font-size:16px}header,main,footer{padding:16px}section.block{padding:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#start-here">Skip to the first action</a>
+<header>
+<p class="tag">Video guide · concepts and habits</p>
+<nav aria-label="Guide shortcuts">
+<a href="#start-here">Start here</a>
+<a href="#topics">Six topics</a>
+<a href="#keep-handy">Find a command</a>
+<a href="#sources">Sources and what was checked</a>
+</nav>
+</header>
+<main>
+<h1 id="top">Get more out of Claude Code: six habits from a daily user</h1>
+<p class="byline">Based on <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo">Gui Ferreira's <em>What Claude Code Can Do That You Haven't Tried</em></a>, NDC Oslo 2026 (uploaded 28 October 2026, 54 minutes). Prepared 5 December 2026 for developers who already use Claude Code.</p>
+<p>You will learn which habits make Claude Code more useful once you are past the basics: keeping its instructions lean, steering before it builds, watching what fills its context, working on several things at once, letting tools give it feedback, and using it for work that isn't code. Pick two or three to try this week; that is the speaker's own measure of success.</p>
+<p class="status"><strong>What this guide is.</strong> A teaching guide to the talk. Command names were checked against the Claude Code documentation on 5 December 2026, and differences are marked <em>For your setup</em>. None of the workflows were run for this guide, and no reader has used it yet, so whether it teaches well is unknown.</p>
+
+<section class="block context" aria-labelledby="context-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="context-title">Context engineering for a coding agent</h2>
+<p>Most of the talk is about one idea: an agent works from what is in its context window, so the habits that matter are the ones that control what goes in, when, and at what cost. Commands and shortcuts are how you apply that idea.</p>
+<div class="contrast">
+<div><strong>Feature knowledge</strong><p>Knowing that <code>/compact</code> or a hook exists.</p></div>
+<div><strong>Context discipline</strong><p>Knowing when using it keeps Claude's context relevant, cheap and safe.</p></div>
+</div>
+<p class="invideo">“Context engineering” is our framing; the speaker doesn't use the term.</p>
+<details><summary>Compare related approaches</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Related direction</th><th>The job it serves</th><th>Important distinction</th></tr></thead>
+<tbody>
+<tr><td>Prompt craft</td><td>Writing a better single request</td><td>A good prompt can't fix a context full of stale directions</td></tr>
+<tr><td>Agent instruction files (<code>CLAUDE.md</code>, <code>AGENTS.md</code>)</td><td>Standing guidance for every session</td><td>Everything in them is paid for on every task, so shorter is often better</td></tr>
+<tr><td>Deterministic tooling (hooks, scripts, CI)</td><td>Checks that must always run</td><td>A tool runs every time; an instruction is a request the model may skip</td></tr>
+</tbody>
+</table></div>
+<p>Starting references: <a href="https://code.claude.com/docs/en/memory">Claude Code memory and CLAUDE.md</a>, <a href="https://code.claude.com/docs/en/hooks-guide">hooks guide</a>, <a href="https://code.claude.com/docs/en/costs">managing costs</a>. These add orientation; they are not from the talk.</p>
+</details>
+</section>
+
+<section class="block" aria-labelledby="whole">
+<h2 id="whole">The whole approach at a glance</h2>
+<p>Ferreira sorts about 40 features into four buckets: things you <strong>set up once</strong>, a <strong>daily workflow</strong>, the <strong>platform layer</strong> you can extend, and uses <strong>beyond code</strong>. Underneath runs one rule: keep Claude's context small and relevant. A lean CLAUDE.md, proactive compaction and audited memories keep it clean; planning, being interviewed and rewinding keep wrong directions out of it; hooks and scripts do deterministic work so Claude doesn't have to reason about it. The parallel and remote features follow from that: once Claude can work unattended toward a checkable goal, you can run several sessions and step away.</p>
+<figure>
+<img src="evidence/02m05s-four-buckets.jpg" width="1342" height="754" alt="Slide titled Four buckets: 01 Setup, configure once and benefit forever; 02 Daily Workflow, shortcuts hiding in plain sight; 03 The Platform Layer, extension points you never ran; 04 Beyond Code, break your mental model.">
+<figcaption>In the video at <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=122s">2:02</a>: the four buckets. This guide splits the daily workflow into three topics.</figcaption>
+</figure>
+<ul class="map" id="topics" aria-label="Six topics">
+<li><a href="#t1">1. Set up once</a><span>Lean CLAUDE.md, the right scope, secrets denied, a status line.</span></li>
+<li><a href="#t2">2. Steer before Claude builds</a><span>Plan mode, edit the plan, be interviewed, rewind, pick model and effort.</span></li>
+<li><a href="#t3">3. Watch what fills the context</a><span><code>/context</code>, compaction, memories, cost and small time-savers.</span></li>
+<li><a href="#t4">4. Work in parallel and away</a><span>Worktrees, <code>/goal</code>, <code>/focus</code>, agent view, Remote Control, voice.</span></li>
+<li><a href="#t5">5. Let tools give feedback</a><span>Hooks, skills as packages, built-in skills, shared MCP, headless mode.</span></li>
+<li><a href="#t6">6. Use it beyond code</a><span>Reviews, tidying files, a Markdown second brain, a running coach.</span></li>
+</ul>
+<p>Limits stated by the speaker: he isn't affiliated with Anthropic, he works in the terminal, and features change fast (104 slash commands the Friday before the talk). The “40% dumb zone” is his opinion, not a study.</p>
+</section>
+
+<section class="block start" aria-labelledby="start-here">
+<h2 id="start-here">Start here: see what Claude loads before you ask anything</h2>
+<p>This takes two minutes, needs no setup beyond Claude Code, and shows you which topic matters most for you.</p>
+<details class="rb try"><summary><strong>Try:</strong> start a fresh session in your main project and run <code>/context</code> before typing anything.</summary>
+<p>Open a terminal in the repository you use most, run <code>claude</code>, and type <code>/context</code> as the first thing. You'll see a grid and a breakdown by category: system prompt, tools, memory files (CLAUDE.md), skills, MCP tools and messages.</p>
+</details>
+<details class="rb check"><summary><strong>Check:</strong> note the percentage already used and the largest category.</summary>
+<p>A small baseline (the speaker's example shows 3% of a 1M-token window) means little is loaded by default. If memory files, skills or MCP tools take a noticeable share, that is what you pay for on every request. The speaker's threshold: if an empty session already uses something like 8%, find out why.</p>
+</details>
+<details class="rb stuck"><summary><strong>If stuck:</strong> if the breakdown is hard to read, run <code>/context all</code> or go straight to <a href="#t1">topic 1</a> to trim CLAUDE.md.</summary>
+<p>A large “Memory files” share points to <a href="#t1">topic 1</a>; large skills or MCP shares point to <a href="#t5">topic 5</a>. If your baseline is already small, start with <a href="#t2">topic 2</a>.</p>
+</details>
+<p class="invideo"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1402s">23:22–24:28</a>, “See what fills the context window”.</p>
+</section>
+
+<section class="block" id="t1" aria-labelledby="t1-title">
+<p class="eyebrow">Topic 1 of 6 · Set up once</p>
+<h2 id="t1-title">Keep CLAUDE.md lean and put each instruction where it belongs</h2>
+<p class="takeaway">A shorter CLAUDE.md is usually better: every line is read on every task, and lines that drift from reality mislead Claude.</p>
+<p>The speaker used to put everything into CLAUDE.md. He now cites an ETH Zurich study comparing hand-written, generated and absent agent files: long, descriptive files cost about 20% more and performed about 3% worse. Duplication between README and CLAUDE.md also confuses the agent; use an <code>@path</code> import to pull a file in instead of copying it.</p>
+<figure>
+<img src="evidence/08m55s-three-question-audit.jpg" width="1342" height="754" loading="lazy" alt="Slide titled The 3-question audit: 1. Needed for every task? stays in CLAUDE.md. 2. Specific, occasional tasks? skill (or rules) file. 3. Agent figures it out alone? delete it.">
+<figcaption>In the video at <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=460s">7:40</a>: ask three questions of every instruction.</figcaption>
+</figure>
+<p>Then put what remains in the right scope:</p>
+<figure>
+<img src="evidence/11m00s-three-scopes.jpg" width="1342" height="754" loading="lazy" alt="Slide titled Three scopes: CLAUDE.local.md, personal and gitignored; CLAUDE.md, shared with the team; ~/.claude/CLAUDE.md, your global preferences.">
+<figcaption>In the video at <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=572s">9:32</a>: his examples are a personal test-driven-development preference in <code>CLAUDE.local.md</code> and “talk to me in Portuguese” in <code>~/.claude/CLAUDE.md</code>.</figcaption>
+</figure>
+<p>Two more one-time jobs: deny secrets, and add a status line.</p>
+<ul>
+<li><strong>Deny secrets.</strong> While debugging, Claude will read settings, secrets and environment variables unless told not to, and someone will eventually put a real key there. Add <code>permissions.deny</code> rules to <code>.claude/settings.json</code>.</li>
+<li><strong>Status line.</strong> Use <code>/statusline</code> to have Claude write a script showing branch, model, effort and context percentage, so you always know where you are.</li>
+</ul>
+<details class="rb try"><summary><strong>Try:</strong> run the three questions over your CLAUDE.md and move or delete at least one instruction.</summary>
+<ol>
+<li>Open your project's <code>CLAUDE.md</code>. For each instruction ask: is it needed for every task?</li>
+<li>If not, move it: occasional procedures (running performance tests) become a skill; language or file rules go in <code>.claude/rules/</code>.</li>
+<li>Ask: could Claude work this out alone? Folder layouts and “controllers are here” notes usually can be found by reading the code. Delete them.</li>
+<li>Replace any text copied from README with an <code>@README.md</code> import, or drop it.</li>
+<li>Move personal preferences into <code>CLAUDE.local.md</code> (and make sure it is git-ignored) or <code>~/.claude/CLAUDE.md</code>.</li>
+</ol>
+<p>Then add deny rules, for example:</p>
+<pre><code>{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+  }
+}</code></pre>
+<p>This example uses the documented rule syntax; the talk's slide names <code>permissions.deny</code> but shows no rules.</p>
+</details>
+<details class="rb check"><summary><strong>Check:</strong> run <code>/context</code> in a fresh session: the memory-files share should drop, and Claude should refuse to read <code>.env</code>.</summary>
+<p>Ask Claude to “show me what's in .env”; with the deny rule it should report it can't read the file. If you moved instructions into rules or skills, check that they still apply when relevant: open a file the rule covers, or invoke the skill.</p>
+</details>
+<details class="rb stuck"><summary><strong>If stuck:</strong> run <code>/doctor</code> and let it propose fixes to your setup and CLAUDE.md.</summary>
+<p>The speaker says <code>/doctor</code> now applies these questions for you inside a project. If a moved rule stops applying, check its <code>paths:</code> frontmatter matches the files you edit. If a deny rule doesn't seem to work, check the path is relative to the project and that no broader allow rule is in a settings file you forgot (deny is checked first, so a matching deny always wins).</p>
+</details>
+<div class="setup"><strong>For your setup</strong> (docs checked 5 Dec 2026):
+<ul>
+<li><code>.claude/rules/</code> scopes rules by file path with a <code>paths:</code> glob (for example <code>**/*.py</code>), not by language name.</li>
+<li>The docs describe <code>/doctor</code> as a checkup of installation, settings, extensions and CLAUDE.md; they don't spell out the three questions. <code>/doctor prompt-audit</code> (v2.1.283+) audits CLAUDE.md, rules and skills.</li>
+<li>Deny rules for <code>Bash(...)</code> commands are easy to get around (for example through <code>sh -c</code>); treat them as a guard rail, not a security boundary.</li>
+<li><code>/import codex</code> (also <code>gemini</code> or <code>cursor</code>) brings instructions, MCP servers, commands, subagents and skills over from another agent; Cursor import needs v2.1.265+.</li>
+</ul></div>
+<details><summary>Why lean matters, in the speaker's words, and what we haven't checked</summary>
+<p>He frames the study as proof that a good agent file is “lean enough” and throws away what is useless. We have not read the ETH Zurich study; the 3% and 20% figures are as he quoted them. The direction (shorter, non-duplicated, non-derivable instructions) matches the documentation's own advice to keep CLAUDE.md concise.</p>
+<p>Also in this part of the talk: <code>/theme</code> to choose a colour theme (<a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=722s">12:02</a>).</p>
+</details>
+<p class="invideo"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=270s">4:30</a> import, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=306s">5:06</a> CLAUDE.md, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=647s">10:47</a> deny secrets, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=760s">12:40</a> status line.</p>
+<p class="topic-foot"><a href="#topics">Back to the six topics</a><a href="#t2">Next: Steer before Claude builds</a><a href="#keep-handy">Look up a command</a></p>
+</section>
+
+<section class="block" id="t2" aria-labelledby="t2-title">
+<p class="eyebrow">Topic 2 of 6 · Daily workflow</p>
+<h2 id="t2-title">Steer before Claude builds, and rewind instead of patching</h2>
+<p class="takeaway">Settle decisions in the plan, where changing them is cheap. When a direction turns out wrong anyway, go back rather than forward, so the abandoned direction leaves the context.</p>
+<ul>
+<li><strong>Edit the plan yourself.</strong> In plan mode (Shift+Tab until it shows), instead of chatting about one wrong line, press <kbd>Ctrl</kbd>+<kbd>G</kbd>: the plan opens as Markdown in your editor; change it, save, and Claude continues from your version. He compares it to a shared Google Doc.</li>
+<li><strong>Be interviewed.</strong> Plans hide assumptions. Ask “interview me about everything I might have missed and don't stop until every decision is settled”; Claude uses its multiple-choice question tool (AskUserQuestion) to put each decision to you.</li>
+<li><strong>Rewind.</strong> When Claude's recommendation (his example: an MVC pattern instead of minimal APIs) turns out to be too much, don't ask for a refactor: the old direction stays in context. Press <kbd>Esc</kbd> <kbd>Esc</kbd> or run <code>/rewind</code>, pick the earlier prompt, and take the other path.</li>
+<li><strong>Pick model and effort for the job.</strong> <code>/model</code> switches model mid-conversation; effort levels trade cost for reasoning. For one hard prompt, write <code>ultrathink</code> in it rather than changing the session's effort and forgetting to change it back.</li>
+</ul>
+<figure>
+<img src="evidence/18m15s-rewind.jpg" width="1342" height="754" loading="lazy" alt="Slide titled Undo a wrong turn: Esc + Esc (or /rewind). Checkpoint-based undo. Do something wrong, roll it back. It's gone.">
+<figcaption>In the video at <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1088s">18:08</a>: one step back, then two steps forward.</figcaption>
+</figure>
+<details class="rb try"><summary><strong>Try:</strong> on your next feature, plan first, ask Claude to interview you, then fix the plan in your editor with <kbd>Ctrl</kbd>+<kbd>G</kbd>.</summary>
+<ol>
+<li>Switch to plan mode (Shift+Tab) and describe the feature briefly.</li>
+<li>Before accepting, type: “Interview me about everything I might have missed. Don't stop until every decision is settled.” Answer each question.</li>
+<li>When the revised plan appears, press <kbd>Esc</kbd> at the approval prompt if needed, then <kbd>Ctrl</kbd>+<kbd>G</kbd>, correct anything small yourself, and save.</li>
+<li>Approve and let Claude implement.</li>
+</ol>
+</details>
+<details class="rb check"><summary><strong>Check:</strong> at least one decision came up in the interview that you hadn't considered, and the final plan reflects your edits.</summary>
+<p>The point is to meet the “nobody discussed this” moment during planning instead of when writing an <code>if</code> statement weeks later. If the interview only asked obvious questions, your request was already well specified; that's a fine result too.</p>
+</details>
+<details class="rb stuck"><summary><strong>If stuck:</strong> if Claude has already built the wrong thing, press <kbd>Esc</kbd> <kbd>Esc</kbd> and choose the prompt before the decision.</summary>
+<p>Rewind lets you restore code, conversation or both. Changes made through shell commands aren't tracked by checkpoints, so check <code>git status</code> afterwards. If <kbd>Ctrl</kbd>+<kbd>G</kbd> opens the wrong editor, set your <code>EDITOR</code> environment variable.</p>
+</details>
+<div class="setup"><strong>For your setup</strong> (docs checked 5 Dec 2026):
+<ul>
+<li>At the plan approval prompt, Shift+Tab approves the plan, so press <kbd>Esc</kbd> first if you only want to edit it.</li>
+<li><code>/effort</code> (low, medium, high, xhigh, max, auto) sets effort directly; in <code>/model</code> the left and right arrows change it.</li>
+<li><code>ultrathink</code> raises reasoning for that turn only; <code>think</code> and <code>think hard</code> are not keywords.</li>
+</ul></div>
+<p class="invideo"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=841s">14:01</a> plan mode and Ctrl+G, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=918s">15:18</a> interview, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1044s">17:24</a> rewind, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1132s">18:52</a> model, effort and ultrathink.</p>
+<p class="topic-foot"><a href="#topics">Back to the six topics</a><a href="#t3">Next: Watch what fills the context</a><a href="#keep-handy">Look up a command</a></p>
+</section>
+
+<section class="block" id="t3" aria-labelledby="t3-title">
+<p class="eyebrow">Topic 3 of 6 · Daily workflow</p>
+<h2 id="t3-title">Watch what fills the context, and clean it before Claude flounders</h2>
+<p class="takeaway">Measure the empty-session baseline, compact at natural breakpoints yourself, and keep side questions and routine commands out of Claude's reasoning.</p>
+<figure>
+<img src="evidence/24m20s-context.jpg" width="1342" height="754" loading="lazy" alt="Slide titled See what fills the context window, with /context output for Opus 4.7: 33.9k of 1m tokens used (3%), broken down into system prompt, system tools, memory files, skills and messages.">
+<figcaption>In the video at <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1422s">23:42</a>: an empty session already holds system prompt, tools, memory files and skills.</figcaption>
+</figure>
+<ul>
+<li><strong>Compact before you have to.</strong> Automatic compaction runs near 100%. When Claude starts trial and error (“try harder this time”), run <code>/compact</code> yourself. Between phases of a feature (data model, then domain, then UI), compact and continue rather than starting fresh, so the useful understanding survives as a summary.</li>
+<li><strong>Audit memories.</strong> Auto memory can store things you never meant (his story of a chatbot calling him “Emily” after he asked it to summarise someone's blog post), and also real preferences you didn't notice. Open <code>/memory</code>, delete the wrong ones, and promote real rules to CLAUDE.md for your team.</li>
+<li><strong>Keep side work out of the context.</strong> <kbd>Ctrl</kbd>+<kbd>S</kbd> stashes the prompt you're drafting so you can answer Claude, then brings it back. <code>/btw</code> asks a question while Claude keeps working, without adding it to the conversation. A leading <code>!</code> runs a command such as <code>git status</code> or <code>npm test</code> directly, without Claude reasoning about it.</li>
+<li><strong>See cost and changes.</strong> A usage command shows which models a session used, including those started by subagents. <code>/diff</code> opens a live diff beside the conversation.</li>
+</ul>
+<div class="opinion"><strong>The speaker's opinion, not a measurement:</strong> past about 40% of the context window you enter a “dumb zone” where each token buys less quality. He says he knows of no study proving it. Use it as a reason to keep context lean, not as a hard threshold.</div>
+<details class="rb try"><summary><strong>Try:</strong> during your next long task, run <code>/compact</code> when one phase is finished, before starting the next.</summary>
+<ol>
+<li>Split the work into phases before you start.</li>
+<li>When a phase is done and its result is useful later, run <code>/compact</code>, optionally with a focus such as <code>/compact keep the data model decisions</code>.</li>
+<li>Continue with the next phase in the same session.</li>
+<li>While Claude works, use <code>/btw</code> for quick questions and <kbd>Ctrl</kbd>+<kbd>S</kbd> when you need to answer Claude mid-draft.</li>
+</ol>
+</details>
+<details class="rb check"><summary><strong>Check:</strong> after compacting, <code>/context</code> shows a much smaller messages share, and Claude still knows the decisions from the earlier phase.</summary>
+<p>Ask Claude to restate one decision from the previous phase. If it can, the summary kept what mattered.</p>
+</details>
+<details class="rb stuck"><summary><strong>If stuck:</strong> if Claude lost something important after compacting, tell it once and add it to CLAUDE.md if it applies to every task.</summary>
+<p>Next time, give <code>/compact</code> a focus instruction naming what to keep. If a <code>!</code> command printed sensitive output, remember it is now in the context; start a fresh session if that matters.</p>
+</details>
+<div class="setup"><strong>For your setup</strong> (docs checked 5 Dec 2026):
+<ul>
+<li>The talk says “run status” for cost; the documented command is <code>/usage</code>, with <code>/cost</code> and <code>/stats</code> as aliases. It shows a usage-by-model breakdown; the cost figure is a local estimate, and subscription plans see usage bars instead.</li>
+<li><code>/memory</code> also toggles auto memory on or off.</li>
+<li><kbd>Ctrl</kbd>+<kbd>S</kbd> stashes the prompt text, pasted content and input mode; press it again on an empty prompt to restore.</li>
+</ul></div>
+<p class="invideo"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1233s">20:33</a> stash and <code>/btw</code>, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1333s">22:13</a> cost, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1503s">25:03</a> compaction, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1602s">26:42</a> memories, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1699s">28:19</a> <code>!</code> and <code>/diff</code>.</p>
+<p class="topic-foot"><a href="#topics">Back to the six topics</a><a href="#start-here">Back to Start here</a><a href="#t4">Next: Work in parallel and away</a><a href="#keep-handy">Look up a command</a></p>
+</section>
+
+<section class="block" id="t4" aria-labelledby="t4-title">
+<p class="eyebrow">Topic 4 of 6 · Daily workflow</p>
+<h2 id="t4-title">Work in parallel and away from the desk</h2>
+<p class="takeaway">Give Claude a goal it can check by itself, then stop watching: run several sessions, label them, and get notified on your phone when one needs you.</p>
+<figure>
+<img src="evidence/36m40s-goal.jpg" width="1342" height="754" loading="lazy" alt="Slide titled Keep Claude working until it's done: /goal implement the endpoint. don't stop until tests pass. Pin a goal. Claude keeps going until tests return OK.">
+<figcaption>In the video at <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2183s">36:23</a>: a goal with a stop condition you can verify.</figcaption>
+</figure>
+<ul>
+<li><strong><code>/goal</code> with a verifiable condition.</strong> Instead of a prompt, state the outcome and how to know it's done: tests pass, an API call returns a PDF that matches an example. Claude loops until the condition is met, rather than you babysitting every step.</li>
+<li><strong>Several sessions in one repo.</strong> Git worktrees let you build a feature, review code and fix a bug at once. Tell sessions apart with <code>/color</code> (his scheme: red for bug fixes, orange for refactoring, blue for features) and <code>/rename</code> (for example a GitHub issue number).</li>
+<li><strong>Less noise.</strong> <code>/focus</code> shows only your prompt and Claude's final answer. <code>claude agents</code> opens an overview of running sessions: which need you, which are working, which are done.</li>
+<li><strong>Away from the desk.</strong> <code>/remote-control</code> lets you continue a running session from your phone; he used it while collecting his father from a hospital appointment, and to take walks during long runs. <code>/voice</code> lets you dictate (he finds explaining out loud clarifies his thinking), and screenshots can be pasted or dragged into the terminal.</li>
+</ul>
+<details class="rb try"><summary><strong>Try:</strong> give Claude one task as a <code>/goal</code> with a test that proves it, then leave it alone until it reports back.</summary>
+<ol>
+<li>Pick a small, well-specified task with an existing or easy-to-write test.</li>
+<li>Run <code>/goal implement X. Done when the test Y passes; show the test output.</code></li>
+<li>Optionally <code>/rename</code> the session and give it a <code>/color</code>, then switch to other work or turn on <code>/focus</code>.</li>
+</ol>
+</details>
+<details class="rb check"><summary><strong>Check:</strong> Claude stops on its own and its final message includes passing test output you can confirm.</summary>
+<p>Run the test yourself to confirm. A goal that stops early, or keeps going after the test passes, usually means the condition wasn't checkable from what Claude printed.</p>
+</details>
+<details class="rb stuck"><summary><strong>If stuck:</strong> run <code>/goal</code> to see its status, or <code>/goal clear</code> and restate the condition so Claude's output can prove it.</summary>
+<p>Make the condition concrete (“the command <code>npm test -- invoice</code> exits 0 and its output is shown”) rather than vague (“the invoice feature works”).</p>
+</details>
+<div class="setup"><strong>For your setup</strong> (docs checked 5 Dec 2026):
+<ul>
+<li><code>/goal</code> is judged after each turn by a small model that can't run commands itself, so the condition must be provable from Claude's own output. Ask Claude to show the test result.</li>
+<li><code>claude --worktree &lt;name&gt;</code> (or <code>-w</code>) creates a worktree and session together.</li>
+<li><code>/focus</code> needs fullscreen rendering in the terminal. The agent view (<code>claude agents</code>) is a research preview.</li>
+<li>Remote Control continues a local session from claude.ai/code or the Claude mobile app, and needs a claude.ai subscription; the talk's slide says “desktop app”, but his stories use the phone. Voice dictation also needs a claude.ai login, and audio is sent to Anthropic for transcription.</li>
+<li>Pasting images: <kbd>Ctrl</kbd>+<kbd>V</kbd> (also on Mac, as he says); <kbd>Cmd</kbd>+<kbd>V</kbd> in iTerm2; <kbd>Alt</kbd>+<kbd>V</kbd> on Windows and WSL.</li>
+</ul></div>
+<p class="invideo"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1827s">30:27</a> Remote Control, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=1924s">32:04</a> voice and images, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2087s">34:47</a> worktrees, color and rename, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2278s">37:58</a> <code>/focus</code> and agent view.</p>
+<p class="topic-foot"><a href="#topics">Back to the six topics</a><a href="#t5">Next: Let tools give feedback</a><a href="#keep-handy">Look up a command</a></p>
+</section>
+
+<section class="block" id="t5" aria-labelledby="t5-title">
+<p class="eyebrow">Topic 5 of 6 · Platform layer</p>
+<h2 id="t5-title">Let tools give Claude feedback instead of instructions</h2>
+<p class="takeaway">If something must always happen, make it a hook or a script, not a sentence in CLAUDE.md: tools run every time and cost no reasoning tokens.</p>
+<figure>
+<img src="evidence/41m00s-test-hook.jpg" width="1342" height="754" loading="lazy" alt="Slide titled Catch mistakes sooner, not later and save some money too, showing settings.json with a PostToolUse hook: matcher Edit|Write, type command, command dotnet test tests/BudgetTracker.UnitTests 1>&amp;2 || exit 2.">
+<figcaption>In the video at <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2407s">40:07</a>: a hook that runs the unit tests after every edit and reports failures back to Claude.</figcaption>
+</figure>
+<ul>
+<li><strong>Hooks.</strong> “Always run the tests” in CLAUDE.md is a request Claude reasons about and may skip. A <code>PostToolUse</code> hook runs your tests or linter after edits; on failure (exit code 2) the output goes back to Claude, which fixes the problem before saying it's done.</li>
+<li><strong>Skills are packages, not just prompts.</strong> A skill is a folder: <code>SKILL.md</code> as the entry point, plus scripts, reference notes and templates. Package the team's fix-up scripts from a wiki page as a skill and Claude can run them.</li>
+<li><strong>Try the built-in skills first.</strong> <code>/simplify</code> (his favourite) reviews recent changes and cleans up duplication; <code>/batch</code> splits a large migration across parallel agents; <code>/loop</code> repeats a check, such as “every five minutes, check whether this is deployed”.</li>
+<li><strong>Share MCP servers through the repo.</strong> Commit a <code>.mcp.json</code> so everyone who opens the project gets the same servers, instead of each person installing them into their own profile.</li>
+<li><strong>Headless mode.</strong> <code>claude -p "…"</code> runs one prompt and exits, so it works in scripts and pipes: <code>cat log.txt | claude -p '…' &gt; out.txt</code>.</li>
+</ul>
+<details class="rb try"><summary><strong>Try:</strong> add a <code>PostToolUse</code> hook that runs your fastest test or lint command after Claude edits a file.</summary>
+<p>In <code>.claude/settings.json</code>, adapt the slide's example to your stack:</p>
+<pre><code>{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "npm test --silent 1&gt;&amp;2 || exit 2" }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>Use a command that finishes in seconds; it runs after every edit. <code>1&gt;&amp;2</code> sends the test output to standard error, which is what Claude sees when the hook exits with code 2.</p>
+</details>
+<details class="rb check"><summary><strong>Check:</strong> break a test on purpose and ask Claude for a small edit; it should see the failure and fix it without being asked.</summary>
+<p>Then remove any “always run the tests” line from CLAUDE.md; the hook now covers it.</p>
+</details>
+<details class="rb stuck"><summary><strong>If stuck:</strong> if Claude never sees the failure, check the command exits 2 on failure and writes its output to standard error.</summary>
+<p>Run the command yourself in a terminal and check <code>echo $?</code>. If the test suite is slow, point the hook at a fast subset, or use a <code>Stop</code> hook that runs once when Claude finishes a turn instead.</p>
+</details>
+<div class="setup"><strong>For your setup</strong> (docs checked 5 Dec 2026):
+<ul>
+<li>The slide says <code>/simplify</code> uses three parallel agents; the docs describe four review agents. <code>/batch</code> plans parallel units in worktrees, each opening a pull request.</li>
+<li><code>/loop</code> repeats only while the session is open.</li>
+<li>Claude Code asks for approval before using servers from a project <code>.mcp.json</code> in interactive sessions.</li>
+<li>Headless runs support <code>--output-format json</code> and <code>--allowedTools</code> for scripted use.</li>
+</ul></div>
+<p class="invideo"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2470s">41:10</a> skills, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2565s">42:45</a> <code>/batch</code> and <code>/simplify</code>, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2659s">44:19</a> <code>/loop</code> and MCP, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2721s">45:21</a> headless.</p>
+<p class="topic-foot"><a href="#topics">Back to the six topics</a><a href="#t6">Next: Use it beyond code</a><a href="#keep-handy">Look up a command</a></p>
+</section>
+
+<section class="block" id="t6" aria-labelledby="t6-title">
+<p class="eyebrow">Topic 6 of 6 · Beyond code</p>
+<h2 id="t6-title">Use it beyond code: a folder of Markdown plus a few skills</h2>
+<p class="takeaway">Claude Code works on any files on your machine. A folder of Markdown notes and two or three skills can cover personal admin you'd otherwise script or put off.</p>
+<figure>
+<img src="evidence/53m40s-running-coach.jpg" width="1342" height="754" loading="lazy" alt="Slide titled Running coach: /strava-sync and /running-coach. Markdown for memory. Skills for actions.">
+<figcaption>In the video at <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=3220s">53:40</a>: “Markdown for memory. Skills for actions.”</figcaption>
+</figure>
+<p>His examples, in the order he gave them:</p>
+<ul>
+<li><strong>Quarterly review.</strong> Ask Claude what you built over the quarter; make it a user-level skill so it's one command next time.</li>
+<li><strong>Downloads folder.</strong> Have Claude sort the files into folders, so deciding what to keep becomes a few decisions rather than hundreds.</li>
+<li><strong>A second brain.</strong> Obsidian is a client on top of a folder of Markdown files, so Claude Code can summarise meetings, surface upcoming work and link notes. The notes stay in a folder you control, usable with any tool.</li>
+<li><strong>Running coach.</strong> One skill pulls his Strava runs into the vault daily; another plans the next week so his training stays steady despite a chronic condition that made unstructured running a problem.</li>
+</ul>
+<p>His closing advice: if nothing else, run <code>/insights</code> to see how you use Claude Code.</p>
+<details class="rb try"><summary><strong>Try:</strong> point Claude Code at one messy folder or notes folder and ask for one useful job.</summary>
+<p>For example, in your Downloads folder: “Sort these files into folders by type and date; don't delete anything; show me the plan first.” Or in a notes folder: “Summarise this week's meeting notes and list open actions with dates.”</p>
+</details>
+<details class="rb check"><summary><strong>Check:</strong> the result saves you a decision or a search, and nothing was deleted or overwritten.</summary>
+<p>Review the plan before Claude moves files. Use <code>git</code> or a copy for anything you care about.</p>
+</details>
+<details class="rb stuck"><summary><strong>If stuck:</strong> start with plan mode and a read-only request, then let Claude act once the plan looks right.</summary>
+<p>If the job repeats, ask Claude to turn what worked into a skill in <code>~/.claude/skills/</code> so it's available in every session.</p>
+</details>
+<div class="setup"><strong>For your setup</strong> (docs checked 5 Dec 2026): <code>/insights</code> generates an HTML report of your recent sessions (projects, friction points, suggestions) and saves it to <code>~/.claude/usage-data/report.html</code>. The Strava and Obsidian set-ups are the speaker's own skills; the talk doesn't share their code.</div>
+<p class="invideo"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2783s">46:23</a> beyond code, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2935s">48:55</a> Downloads, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2997s">49:57</a> Obsidian, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=3120s">52:00</a> running, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=3214s">53:34</a> <code>/insights</code>.</p>
+<p class="topic-foot"><a href="#topics">Back to the six topics</a><a href="#keep-handy">Look up a command</a></p>
+</section>
+
+<section class="block" id="keep-handy" aria-labelledby="kh-title">
+<h2 id="kh-title">Keep handy: find a command again</h2>
+<p>Each row links to the topic that explains it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>When you want to…</th><th>Use</th><th>Topic</th></tr></thead>
+<tbody>
+<tr id="k-context"><td>See what's loaded before you ask anything</td><td><code>/context</code> in an empty session</td><td><a href="#start-here">Start here</a></td></tr>
+<tr id="k-claudemd"><td>Trim CLAUDE.md</td><td>Three questions; <code>@path</code> imports; <code>.claude/rules/</code>; <code>/doctor</code></td><td><a href="#t1">1. Set up once</a></td></tr>
+<tr id="k-scopes"><td>Keep a preference personal or global</td><td><code>CLAUDE.local.md</code> or <code>~/.claude/CLAUDE.md</code></td><td><a href="#t1">1. Set up once</a></td></tr>
+<tr id="k-deny"><td>Keep secrets out of reach</td><td><code>permissions.deny</code> in <code>.claude/settings.json</code></td><td><a href="#t1">1. Set up once</a></td></tr>
+<tr id="k-status"><td>Always see branch, model and context</td><td><code>/statusline</code></td><td><a href="#t1">1. Set up once</a></td></tr>
+<tr id="k-plan"><td>Fix a plan yourself</td><td>Plan mode, then <kbd>Ctrl</kbd>+<kbd>G</kbd></td><td><a href="#t2">2. Steer</a></td></tr>
+<tr id="k-interview"><td>Surface hidden assumptions</td><td>“Interview me…” (AskUserQuestion)</td><td><a href="#t2">2. Steer</a></td></tr>
+<tr id="k-rewind"><td>Undo a wrong direction</td><td><kbd>Esc</kbd> <kbd>Esc</kbd> or <code>/rewind</code></td><td><a href="#t2">2. Steer</a></td></tr>
+<tr id="k-effort"><td>Think harder on one prompt</td><td><code>ultrathink</code>; <code>/model</code>, <code>/effort</code></td><td><a href="#t2">2. Steer</a></td></tr>
+<tr id="k-compact"><td>Clean the context at a breakpoint</td><td><code>/compact [what to keep]</code></td><td><a href="#t3">3. Context</a></td></tr>
+<tr id="k-memory"><td>Check what Claude remembered</td><td><code>/memory</code></td><td><a href="#t3">3. Context</a></td></tr>
+<tr id="k-side"><td>Ask a side question or park a draft</td><td><code>/btw</code>; <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td><a href="#t3">3. Context</a></td></tr>
+<tr id="k-bang"><td>Run a command without Claude reasoning</td><td><code>!git status</code></td><td><a href="#t3">3. Context</a></td></tr>
+<tr id="k-cost"><td>See cost and models used</td><td><code>/usage</code> (also <code>/cost</code>, <code>/stats</code>)</td><td><a href="#t3">3. Context</a></td></tr>
+<tr id="k-diff"><td>Watch changes live</td><td><code>/diff</code></td><td><a href="#t3">3. Context</a></td></tr>
+<tr id="k-goal"><td>Let Claude work until a check passes</td><td><code>/goal … done when …</code></td><td><a href="#t4">4. Parallel</a></td></tr>
+<tr id="k-sessions"><td>Tell sessions apart</td><td><code>/color</code>, <code>/rename</code>, <code>claude -w &lt;name&gt;</code></td><td><a href="#t4">4. Parallel</a></td></tr>
+<tr id="k-focus"><td>Hide the intermediate steps</td><td><code>/focus</code>; <code>claude agents</code></td><td><a href="#t4">4. Parallel</a></td></tr>
+<tr id="k-remote"><td>Continue from your phone, or dictate</td><td><code>/remote-control</code>; <code>/voice</code></td><td><a href="#t4">4. Parallel</a></td></tr>
+<tr id="k-hook"><td>Run tests after every edit</td><td><code>PostToolUse</code> hook</td><td><a href="#t5">5. Feedback</a></td></tr>
+<tr id="k-skills"><td>Clean up, migrate or poll</td><td><code>/simplify</code>, <code>/batch</code>, <code>/loop</code></td><td><a href="#t5">5. Feedback</a></td></tr>
+<tr id="k-mcp"><td>Share MCP servers with the team</td><td><code>.mcp.json</code> in the repo</td><td><a href="#t5">5. Feedback</a></td></tr>
+<tr id="k-headless"><td>Use Claude in a script</td><td><code>claude -p "…"</code></td><td><a href="#t5">5. Feedback</a></td></tr>
+<tr id="k-import"><td>Bring setup over from another agent</td><td><code>/import codex</code> (or gemini, cursor)</td><td><a href="#t1">1. Set up once</a></td></tr>
+<tr id="k-insights"><td>See how you use Claude Code</td><td><code>/insights</code></td><td><a href="#t6">6. Beyond code</a></td></tr>
+</tbody>
+</table></div>
+<p class="topic-foot"><a href="#topics">Back to the six topics</a><a href="#top">Back to the top</a></p>
+</section>
+
+<section class="block" id="sources" aria-labelledby="src-title">
+<h2 id="src-title">Sources and what was checked</h2>
+<p><strong>Source:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo">Gui Ferreira, <em>What Claude Code Can Do That You Haven't Tried</em></a>, NDC Oslo 2026, NDC Conferences channel. Everything under the topic headings, the figures and the <em>In the video</em> links come from the talk.</p>
+<p><strong>Added by us:</strong> the six-topic grouping, the Try/Check/If stuck steps (our application guidance, not demonstrated in the talk), the deny-rule and <code>npm test</code> hook examples, the <em>Where this fits</em> framing and every <em>For your setup</em> note.</p>
+<details><summary>What was executed, checked and not checked</summary>
+<ul>
+<li><strong>Source recovery:</strong> transcribed with the Video Buddy CLI (faster-whisper, local GPU) on 5 December 2026. The automatic transcript garbles some commands (“slash ptw” for <code>/btw</code>, “slash code” for <code>/goal</code>); the slides and the documentation settled them.</li>
+<li><strong>Figures:</strong> eight slides cropped from the 1080p video at the stated times; hashes and crop boxes are in <code>frames.json</code>.</li>
+<li><strong>Documentation check:</strong> each command was looked up in the Claude Code documentation (code.claude.com/docs) on 5 December 2026. Command availability and versions change quickly.</li>
+<li><strong>Not checked:</strong> the ETH Zurich study the speaker cites; whether <code>/doctor</code> applies his three questions exactly.</li>
+<li><strong>Not executed:</strong> none of the workflows, hooks or commands were run for this guide.</li>
+<li><strong>Presentation:</strong> see this guide's README for the browser and link checks and their outcomes.</li>
+<li><strong>Not observed:</strong> no reader has used this guide; learning outcomes are unknown.</li>
+</ul>
+</details>
+<p>Supporting note: the finalized Video Buddy source note, <a href="../../../vb-workspace/notes/what-claude-code-can-do-that-you-haven-t-tried-gui-ferreira-ndc-oslo-2026.md">what-claude-code-can-do-that-you-haven-t-tried-gui-ferreira-ndc-oslo-2026.md</a>, with the summary, detailed notes, timestamps and full transcript. It lives in the workspace, which is not tracked in Git; on a fresh checkout, recreate it with <code>uv run video-buddy --json ingest https://www.youtube.com/watch?v=P3TCZ2xrvbo</code>.</p>
+</section>
+</main>
+<footer><p>Video Buddy guide · prepared 5 December 2026 · <a href="#top">Back to the top</a></p></footer>
+</body>
+</html>

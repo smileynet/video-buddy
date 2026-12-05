@@ -1,0 +1,98 @@
+[
+ {
+  "file": "evidence/02m05s-four-buckets.jpg",
+  "source_time_s": 125,
+  "crop_box_1080p": [
+   6,
+   162,
+   1348,
+   916
+  ],
+  "sha256": "0ee04b038f3d001e1956d9584690039e493ce1f9482c9696abfa522039c2539b",
+  "bytes": 41118
+ },
+ {
+  "file": "evidence/08m55s-three-question-audit.jpg",
+  "source_time_s": 535,
+  "crop_box_1080p": [
+   6,
+   162,
+   1348,
+   916
+  ],
+  "sha256": "c9031b8cc03558998143fad37a792ea12061077c230e448bd83164d5cefeb2a0",
+  "bytes": 52465
+ },
+ {
+  "file": "evidence/11m00s-three-scopes.jpg",
+  "source_time_s": 660,
+  "crop_box_1080p": [
+   6,
+   162,
+   1348,
+   916
+  ],
+  "sha256": "9a14eaea02a97a2054ed8caefec5297f12e33dc53bb7aad828240c2e66743b4b",
+  "bytes": 53338
+ },
+ {
+  "file": "evidence/18m15s-rewind.jpg",
+  "source_time_s": 1095,
+  "crop_box_1080p": [
+   6,
+   162,
+   1348,
+   916
+  ],
+  "sha256": "46740f1606e77e9744b1c5fc640ac687c6cb441e08aa2253b8fff147b49662c1",
+  "bytes": 38109
+ },
+ {
+  "file": "evidence/24m20s-context.jpg",
+  "source_time_s": 1460,
+  "crop_box_1080p": [
+   6,
+   162,
+   1348,
+   916
+  ],
+  "sha256": "6609d154a9412cb3675f1d38f1b4c29467e1a7c1a001982acb7109ee604f5dc8",
+  "bytes": 93220
+ },
+ {
+  "file": "evidence/36m40s-goal.jpg",
+  "source_time_s": 2200,
+  "crop_box_1080p": [
+   6,
+   162,
+   1348,
+   916
+  ],
+  "sha256": "05993bedeb7b1b07eed2ce3132ef4d1910923d70a75a8cce62b21f0b5594d753",
+  "bytes": 52949
+ },
+ {
+  "file": "evidence/41m00s-test-hook.jpg",
+  "source_time_s": 2460,
+  "crop_box_1080p": [
+   6,
+   162,
+   1348,
+   916
+  ],
+  "sha256": "6debe25389c6428dd3ed243d84939a0763608c1748d30adaa42a17f14eb6ca53",
+  "bytes": 54479
+ },
+ {
+  "file": "evidence/53m40s-running-coach.jpg",
+  "source_time_s": 3220,
+  "crop_box_1080p": [
+   6,
+   162,
+   1348,
+   916
+  ],
+  "sha256": "79cfaf8e3ed0511902afc3b73dd3a2b4ecc0a4b45ea9861621c119c1f50dcf3c",
+  "bytes": 35271
+ }
+]
