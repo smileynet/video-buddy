@@ -38,3 +38,9 @@ packages = ["src/video_buddy"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.uv]
+# torch 2.12 pins cuDNN 9.20.0.48, whose wheel lacks libcudnn_engines_tensor_ir;
+# cuDNN then loads a system copy of a different version and fails with
+# CUDNN_STATUS_SUBLIBRARY_VERSION_MISMATCH (ticket 67). 9.29 ships the library.
+override-dependencies = ["nvidia-cudnn-cu13==9.29.0.40; sys_platform == 'linux'"]
