@@ -1,7 +1,7 @@
 ---
 id: "62"
 title: "Replace EasyOCR with CPU RapidOCR for full-frame OCR"
-status: open
+status: in_progress
 blocked_by: ["57"]
 priority: medium
 validation_criteria:
