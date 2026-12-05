@@ -1,7 +1,7 @@
 ---
 id: "63"
 title: "Compare RapidOCR (PP-OCRv6) with EasyOCR and Tesseract on held-out code frames"
-status: in_progress
+status: done
 blocked_by: []
 spec: "apply-build"
 priority: medium
@@ -22,5 +22,13 @@ A throwaway spike: run RapidOCR (default PP-OCRv6, CPU and, if it co-installs cl
 
 ## Acceptance criteria
 
-- [ ] `docs/architecture/spikes/ocr-rapidocr-results.md` records fixture, environment, per-engine CER (crop and full frame), speed and VRAM.
-- [ ] The report states adopt, retain or reject, and which worker project (or the app env) RapidOCR would live in.
+- [x] `docs/architecture/spikes/ocr-rapidocr-results.md` records fixture, environment, per-engine CER (crop and full frame), speed and VRAM.
+- [x] The report states adopt, retain or reject, and which worker project (or the app env) RapidOCR would live in.
+
+## Resolution (2026-12-05)
+
+Disposition: adopt RapidOCR 3.10 PP-OCRv6 small as the full-frame OCR candidate (CPU onnxruntime in the app env; GPU only via a separate onnxruntime-gpu worker, ticket 62); retain Tesseract for crops; retire EasyOCR as default after review 28. Report: docs/architecture/spikes/ocr-rapidocr-results.md.
+
+### Verification
+1. ✓ docs/architecture/spikes/ocr-rapidocr-results.md exists with a disposition — "Report records fixture (S3 4df4a8d, hashes verified), environment (RTX 3070, driver 580.196.07, onnxruntime 1.32, torch 2.12/cuDNN 9.29), per-engine held-out results (RapidOCR crop 12/20 53 edits 15.14%, full 17/20 8 edits 2.29%; EasyOCR rerun 9/20 25, 13/20 15 matching S3), speed (CPU 4.2 s / GPU 1.2 s per 4 frames) and VRAM (RapidOCR 2.3 GB device, EasyOCR 2.0 GB); onnxruntime vs onnxruntime-gpu clash confirmed."
+2. ✓ tkt validate exits 0 — "tkt validate pass."
