@@ -1,7 +1,7 @@
 ---
 id: "45"
 title: "Publish the Claude Code learning guide as rich HTML"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
