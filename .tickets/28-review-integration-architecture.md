@@ -81,3 +81,10 @@ Consume `docs/architecture/spikes/s6-adaptation-results.md`. Conditional native 
 ## Local narration evidence from41
 
 User-authorized Qwen3-TTS/Chatterbox-Turbo execution now has docs/architecture/spikes/local-narration-results.md and pinned raw/listening evidence. Same two English paragraphs/reference, four cases each. Chatterbox faster warm generation, higher process RAM/longer initialization; Qwen lower measured RAM. ASR agreement is not listening quality; first Chatterbox retained/attained disagreement remains unadjudicated. Both guide layouts have the same measured findings/audio. Keep human acceptance distinct from model timing/ASR and from layout benefit. No production defaults or integration. Source protocol frozen e5004d9; retained results45e5ba848975958bce74c0f13624e1a112d92960.
+
+## Note — 2026-12-05
+
+By: anonymous
+
+<!-- tkt-note:v1 903735-1796477683163961388 -->
+2026-12-05: OCR engine decided by the user ahead of this review: replace EasyOCR with CPU RapidOCR for full frames, keep Tesseract for crops (ticket 62 rescoped; evidence docs/architecture/spikes/ocr-rapidocr-results.md and ocr-rapidocr-wide-results.md). Record it as adopted rather than re-deciding it.
