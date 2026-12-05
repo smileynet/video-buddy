@@ -36,7 +36,7 @@ Ticket **44 follow-up exploration open**: [concept-linked research and multi-sou
 | 27 | Qualify source acquisition and recovery before integration | open |
 | 22 | Restore CLI startup in a clean checkout by resolving the missing breakdown helper | ✅ done |
 | 57 | Restore YouTube downloads by bumping the locked yt-dlp | ✅ done |
-| 58 | Make frame selection cover the whole video | open |
+| 58 | Make frame selection cover the whole video | ✅ done |
 | 59 | Reuse an existing transcript instead of re-transcribing on ingest | ✅ done |
 | 60 | Make pre-commit available from the project environment | ✅ done |
 | 30 | Compare Gemini region grounding and temporal evidence | open |

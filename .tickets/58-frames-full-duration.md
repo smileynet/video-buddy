@@ -1,7 +1,7 @@
 ---
 id: "58"
 title: "Make frame selection cover the whole video"
-status: open
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -23,6 +23,14 @@ Selected frames span the full duration of long videos (e.g. 20–27 min sources)
 
 ## Acceptance criteria
 
-- [ ] A test shows selected frame timestamps distributed across the full duration for a long synthetic or fixture video.
-- [ ] A real run on one 20+ minute source (e.g. dRDU8HXVzi8) selects frames after the 10-minute mark.
-- [ ] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
+- [x] A test shows selected frame timestamps distributed across the full duration for a long synthetic or fixture video.
+- [x] A real run on one 20+ minute source (e.g. dRDU8HXVzi8) selects frames after the 10-minute mark.
+- [x] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
+
+## Resolution (2026-12-05)
+
+Frame selection now spans the full duration. tests/test_frames.py: 11 passed, incl. a spread-across-duration test. Real runs: x75TphEixkc (22 min) picked 8 of 15 frames past 10:00, last at 19:17; wzGXFMPoPtM (1h46m) picked frames up to 1:38:01. pre-commit passes on capture.py and test_frames.py.
+
+### Verification
+1. ✓ frames on a 20+ min source selects frames past 10:00 — "x75TphEixkc (22 min): 8 frames past 600 s; wzGXFMPoPtM: frames to 1:38:01"
+2. ✓ tkt validate exits 0 — "tkt validate exit 0 (2026-12-05)"
