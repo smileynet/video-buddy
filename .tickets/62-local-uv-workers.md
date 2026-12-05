@@ -1,7 +1,7 @@
 ---
 id: "62"
 title: "Replace EasyOCR with CPU RapidOCR for full-frame OCR"
-status: in_progress
+status: done
 blocked_by: ["57"]
 priority: medium
 validation_criteria:
@@ -33,12 +33,12 @@ Intent source: user decision 2026-12-05 ("Yes, rescope 62") after the wider chec
 
 ## Acceptance criteria
 
-- [ ] `uv run video-buddy --json frames <id>` with OCR on runs RapidOCR on the CPU on a real video, and the finished note or breakdown shows the OCR text; time per frame recorded.
-- [ ] The junk filter's rule and its effect on the labelled sample are recorded.
-- [ ] The app lock no longer contains torch or easyocr; `uv lock --check` passes.
-- [ ] Remote OCR is either retired or switched to RapidOCR, with the reason recorded.
-- [ ] ADR amendment, AGENTS.md, README.md and user guide notes updated.
-- [ ] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
+- [x] `uv run video-buddy --json frames <id>` with OCR on runs RapidOCR on the CPU on a real video, and the finished note or breakdown shows the OCR text; time per frame recorded.
+- [x] The junk filter's rule and its effect on the labelled sample are recorded.
+- [x] The app lock no longer contains torch or easyocr; `uv lock --check` passes.
+- [x] Remote OCR is either retired or switched to RapidOCR, with the reason recorded.
+- [x] ADR amendment, AGENTS.md, README.md and user guide notes updated.
+- [x] Relevant tests and `pre-commit` on changed files pass (AGENTS.md Verification).
 
 ## Note — 2026-12-05
 
@@ -46,3 +46,12 @@ By: anonymous
 
 <!-- tkt-note:v1 897520-1796477533534340905 -->
 2026-12-05: wider OCR check (docs/architecture/spikes/ocr-rapidocr-wide-results.md, commit ddde6ba). 262 frames from 10 videos; engines disagree on 8,005 of 11,409 regions. On an 80-region blind sample (agent-labelled), RapidOCR CPU is right on ~5,400 of the disagreements vs EasyOCR ~2,300; EasyOCR misses ~3,670 real text regions. RapidOCR emits more junk (~900 vs ~510). Supports rescoping 62 to swap EasyOCR for CPU RapidOCR; awaiting user decision.
+
+## Resolution (2026-12-05)
+
+Done in 85e382a. CPU RapidOCR (PP-OCRv6 small, models in the wheel) replaces EasyOCR; junk filter drops boxes scoring <0.6 or with no letter/digit (clears 5/6 labelled junk regions, empties 0/49 real-text regions, loses 1/32,757 agreed chars; tuned on the same sample, no held-out check). Remote OCR retired: remote GPU only ran the weaker engine, so frames lost --backend and SSH backends lost the easyocr capability and OCR worker. Tesseract fallback unchanged. Whisper GPU detection moved from torch to CTranslate2 and was checked on the RTX 3070. ADR 0012; ADR 0010 marked superseded in part; README, AGENTS.md, user guide, dashboard updated.
+
+### Verification
+1. ✓ frames with OCR runs RapidOCR on the CPU on a real video and the note shows its text — "uv run video-buddy --json ingest https://www.youtube.com/watch?v=mOI5yOzNL-4 in a scratch workspace: exit 0 in 61.7 s; 15/15 frames ocr_engine=rapidocr; draft note Visual Notes quotes the OCR text (e.g. 'WPC 5611 SUSPECTS ... THE GIANT OF MARATHON'); rerun of run_rapidocr on those 1920x1080 frames: 13.6 s, 0.91 s/frame"
+2. ✓ the app lock no longer contains torch or easyocr — "uv.lock has no torch, torchvision, easyocr or nvidia-cudnn-cu13 (83 packages, was 113); uv lock --check passes"
+3. ✓ tkt validate exits 0 — "tkt validate exits 0 (checked after the rescope; rechecked by close)"
