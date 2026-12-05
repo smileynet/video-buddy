@@ -13,6 +13,21 @@ from video_buddy.batch_digest import (
 from video_buddy.workspace import Workspace
 
 
+def test_find_breakdown_searches_digest_dates(tmp_path):
+    workspace = Workspace.resolve(
+        root=tmp_path / "ws", cwd=tmp_path, xdg_cache_home=tmp_path / "cache"
+    )
+    assert _find_breakdown(workspace, "", "example") is None
+    older = workspace.notes / "digests" / "2026-10-23" / "video_example.md"
+    older.parent.mkdir(parents=True)
+    older.write_text("existing breakdown", encoding="utf-8")
+    assert _find_breakdown(workspace, "", "example") == older
+    newer = workspace.notes / "digests" / "2026-10-24" / "video_example.md"
+    newer.parent.mkdir(parents=True)
+    newer.write_text("preferred breakdown", encoding="utf-8")
+    assert _find_breakdown(workspace, "2026-10-24", "example") == newer
+
+
 def test_load_urls_plain_and_json(tmp_path: Path) -> None:
     text_file = tmp_path / "urls.txt"
     text_file.write_text("a\na\nb\n", encoding="utf-8")
