@@ -99,7 +99,52 @@ def test_select_frames_falls_back_to_low_detail_frames(
 
     selected = select_frames(frames, video_id="abc123def45", max_frames=8)
 
-    assert len(selected) == 4
+    assert len(selected) == 8
+
+
+def test_select_frames_fills_budget_when_few_frames_pass_include_gate(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Light, low-contrast slide decks mostly fail the edge-density gate; the
+    # selector must still fill the budget instead of returning only the few
+    # passing frames (4gMB2isuRVs: 200 candidates, 2 selected).
+    frames = []
+    scores = {}
+    for i in range(20):
+        ts = 1000 * (i + 1)
+        path = tmp_path / f"frame_{ts:08d}.jpg"
+        path.write_bytes(b"jpg")
+        frames.append(path)
+        included = ts in (5000, 15000)
+        scores[path.name] = {
+            "edge_density": 3.0 if included else 1.0,
+            "face_area_ratio": 0.0,
+            "brightness": 120.0,
+            # Frames 2 and 3 repeat frame 1's slide; dedup must drop them.
+            "hash": "dup" if i in (1, 2, 3) else f"h{i}",
+            "should_ocr": True,
+            "should_include": included,
+        }
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.score_frame", lambda path: scores[path.name]
+    )
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.hash_distance",
+        lambda left, right: 0 if left == right else 99,
+    )
+
+    max_frames = 8
+    selected = select_frames(frames, video_id="abc123def45", max_frames=max_frames)
+
+    timestamps = [frame["timestamp_ms"] for frame in selected]
+    assert len(selected) == max_frames
+    assert {5000, 15000} <= set(timestamps)
+    assert timestamps == sorted(timestamps)
+    hashes = [frame["hash"] for frame in selected]
+    assert len(hashes) == len(set(hashes))
+    bucket_width = (20000 - 1000) // max_frames
+    buckets = [(ts - 1000) // bucket_width for ts in timestamps]
+    assert max(buckets.count(b) for b in set(buckets)) <= max(1, max_frames // 4)
 
 
 def test_apply_ocr_to_metadata_off_leaves_frames_untouched() -> None:

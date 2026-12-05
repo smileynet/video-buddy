@@ -265,23 +265,35 @@ def select_frames(
     bucket_width_ms = max(1, duration_ms // max_frames) if candidates else 1
     max_per_bucket = max(1, max_frames // 4)
     bucket_counts: dict[int, int] = {}
+    deferred: list[dict] = []
 
-    for candidate in candidates:
-        if len(selected) >= max_frames:
-            break
+    def admit(candidate: dict) -> None:
         if any(
             hash_distance(str(candidate["hash"]), existing) <= 6
             for existing in selected_hashes
         ):
-            continue
+            return
         idx = (candidate["timestamp_ms"] - min_ts) // bucket_width_ms
         if bucket_counts.get(idx, 0) >= max_per_bucket:
-            continue
-        if not candidate["should_include"] and len(selected) >= max_frames // 2:
-            continue
+            return
         selected.append(candidate)
         selected_hashes.append(str(candidate["hash"]))
         bucket_counts[idx] = bucket_counts.get(idx, 0) + 1
+
+    # Low-detail frames get at most half the budget on the first pass so
+    # included frames win; the second pass fills what included frames could
+    # not, since light slide decks mostly fail the edge-density gate.
+    for candidate in candidates:
+        if len(selected) >= max_frames:
+            break
+        if not candidate["should_include"] and len(selected) >= max_frames // 2:
+            deferred.append(candidate)
+            continue
+        admit(candidate)
+    for candidate in deferred:
+        if len(selected) >= max_frames:
+            break
+        admit(candidate)
 
     selected.sort(key=lambda item: int(item["timestamp_ms"]))
     return selected
