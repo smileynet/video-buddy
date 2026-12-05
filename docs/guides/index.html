@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All learning guides · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h2:first-child{margin-top:0}
+h3{color:#edf5ff;margin:0 0 6px;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-top:3px solid #7da4ff;border-radius:10px;padding:14px 16px}
+.card.hub{background:#152742;border-color:#405d86;border-top-color:#8eafff}
+.card.teal{border-top-color:#69cfbe}
+.card.violet{border-top-color:#c8a3eb}
+.card p{margin:.3em 0;font-size:.93rem}
+.card ul{margin:.4em 0 0;padding-left:20px;font-size:.9rem}
+.card li{margin:2px 0}
+.meta{font-size:.84rem;color:#b2c9e3}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Video Buddy · learning guides</p>
+<h1>All learning guides</h1>
+<p class="lead">Each guide teaches one source video, or a small set of them, as a self-contained lesson. Topic hubs group related guides and say which one to open first; the rest stand on their own.</p>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#hubs">Topic hubs</a>
+<a href="#agents">Coding agents and the web</a>
+<a href="#blender">Claude and Blender</a>
+</nav>
+</header>
+<main>
+
+<h2 id="hubs">Topic hubs</h2>
+<div class="cards">
+<div class="card hub">
+<h3><a href="animation-guide-hub/guide.html">AI 2D animation</a></h3>
+<p>Build a set, prepare images that survive motion, make a dialogue scene and judge the result with the 12 principles of animation. Four guides from eight videos.</p>
+<ul>
+<li><a href="ai-2d-dialogue-scenes/guide.html">Recurring 2D dialogue scene with AI</a></li>
+<li><a href="ai-animation-ready-stills/guide.html">Prepare stills so AI animation keeps its style</a></li>
+<li><a href="animation-principles-for-ai/guide.html">The 12 principles for directing AI animation</a></li>
+<li><a href="blender-2-5d-projection/guide.html">Turn a painting into a 2.5D Blender set</a></li>
+</ul>
+</div>
+<div class="card hub">
+<h3><a href="suno-v6-guide-hub/guide.html">Suno v6</a></h3>
+<p>Pick the right v6 model, mode and plan before spending credits, then go deeper. Six guides.</p>
+<ul>
+<li><a href="suno-v6-prompting/guide.html">Prompting and lyrics craft</a></li>
+<li><a href="suno-v6-sliders-and-covers/guide.html">Sliders, melody preservation and remixing</a></li>
+<li><a href="suno-v6-vocals-duets-and-audio/guide.html">Vocals, duets and audio-to-band</a></li>
+<li><a href="suno-v6-editing-and-studio/guide.html">Editing and Suno Studio 2.0</a></li>
+<li><a href="suno-v6-daw-and-midi/guide.html">Suno to DAW: stems and MIDI</a></li>
+<li><a href="suno-v6-mcp-and-visuals/guide.html">Suno MCP and Suno Visuals</a></li>
+</ul>
+</div>
+</div>
+
+<h2 id="agents">Coding agents and the web</h2>
+<div class="cards">
+<div class="card teal">
+<h3><a href="deepseek-superagent/guide.html">Put a dispatcher in front of your coding agents</a></h3>
+<p>DeepSeek's Super-agent: separating admission, dispatch and execution, reading its benchmark claims, and pricing repeated context.</p>
+<p class="meta">Kai · <a href="deepseek-superagent/README.md">source and checks</a></p>
+</div>
+<div class="card teal">
+<h3><a href="native-browser/guide.html">Replace a dependency with a browser feature</a></h3>
+<p>Native UI, tab coordination, screen capture, hardware and browser AI, one useful change at a time. Includes a runnable two-tab order board.</p>
+<p class="meta">Paul Conroy · <a href="native-browser/README.md">source and checks</a></p>
+</div>
+</div>
+
+<h2 id="blender">Claude and Blender</h2>
+<div class="cards">
+<div class="card violet">
+<h3><a href="claude-blender-workflow/guide.html">Make animated video with Claude Code and Blender</a></h3>
+<p>Start here: the seven stages the two routes below share, when to use each and how to combine them.</p>
+<p class="meta"><a href="claude-blender-workflow/README.md">source and checks</a></p>
+</div>
+<div class="card violet">
+<h3><a href="claude-blender-cartoons/guide.html">Make a 3D cartoon short with Claude Code and Blender</a></h3>
+<p>Idea, script, characters, world, camera, acting, voice and render, each checked on stills before the final render.</p>
+<p class="meta">Leverage Wolf · <a href="claude-blender-cartoons/README.md">source and checks</a></p>
+</div>
+<div class="card violet">
+<h3><a href="claude-3d-documentary/guide.html">Make a long-form 3D data documentary with Claude and Blender</a></h3>
+<p>Frozen chart templates, placing downloaded models instead of modelling, event-mapped sound and the buy-or-build choice.</p>
+<p class="meta">Mr omi · <a href="claude-3d-documentary/README.md">source and checks</a></p>
+</div>
+<div class="card violet">
+<h3><a href="blender-ai-addons/guide.html">Pick AI add-ons for your Blender work</a></h3>
+<p>A test for when an AI add-on earns its place, applied to six production stages, with free and open alternatives.</p>
+<p class="meta">NewCgi · <a href="blender-ai-addons/README.md">source and checks</a></p>
+</div>
+</div>
+
+</main>
+</body>
+</html>
