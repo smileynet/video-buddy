@@ -1,0 +1,83 @@
+{
+  "checked_date": "2026-11-03",
+  "scope": "Authored HTML guide and source-note workflow; no Super-agent deployment",
+  "checks": [
+    {
+      "command": "uv sync",
+      "outcome": "pass",
+      "observed": "Resolved 182 packages; checked 53 packages."
+    },
+    {
+      "command": "uv run video-buddy --json ingest https://www.youtube.com/watch?v=hwRu-ehkzCw",
+      "outcome": "infrastructure error",
+      "observed": "No OCR engine available."
+    },
+    {
+      "command": "uv run video-buddy --json ingest https://www.youtube.com/watch?v=hwRu-ehkzCw --ocr off --max-frames 8",
+      "outcome": "pass",
+      "observed": "Fetch, transcribe, frames, correlate and render completed; needs_agent_fill true; no warnings. Eight selected frames; OCR off."
+    },
+    {
+      "command": "uv run video-buddy --json finalize hwRu-ehkzCw",
+      "outcome": "pass",
+      "observed": "Final note written after agent sections and timestamps were filled; no warnings."
+    },
+    {
+      "command": "uv run pytest tests/test_render.py tests/test_finalize.py -q",
+      "outcome": "pass",
+      "observed": "12 passed in 0.49s."
+    },
+    {
+      "command": "Node VM execution of guide.html inline calculator with DOM stubs",
+      "outcome": "pass",
+      "observed": "Default $1.53, doubled rate $3.07, negative and blank inputs rejected, zero $0.00. Not a browser interaction test."
+    },
+    {
+      "command": "Python HTMLParser local links, anchors, image and disclosure audit",
+      "outcome": "assertion failure",
+      "observed": "Initial run found verification.json absent before this evidence record was created. Rerun recorded separately."
+    },
+    {
+      "command": "uv run pre-commit --version",
+      "outcome": "infrastructure error",
+      "observed": "pre-commit executable not installed in project environment; isolated tool runner attempted next."
+    },
+    {
+      "command": "cua.createBrowserTab(iab, about:blank)",
+      "outcome": "skip",
+      "observed": "Local browser use is disabled in Work settings. Desktop/mobile layout, keyboard operation, rendered disclosure behavior and visual contrast remain unverified."
+    },
+    {
+      "command": "Python HTMLParser local links, anchors, image and disclosure audit, rerun",
+      "outcome": "pass",
+      "observed": "34 links inspected; all local files and anchors resolve; timestamps below 1348 seconds; 21 details/summary pairs; no duplicate ids; source image has alt text. Remote HTTP status not tested."
+    },
+    {
+      "command": "uvx pre-commit run --files docs/guides/deepseek-superagent/guide.html docs/guides/deepseek-superagent/README.md docs/guides/deepseek-superagent/verification.json docs/guides/deepseek-superagent/evidence/frame_00522156.jpg",
+      "outcome": "pass",
+      "observed": "Whitespace, final newline, conflict markers, size, private-key and secret scans passed. YAML, TOML and Ruff skipped: no matching files."
+    }
+  ],
+  "source_frame": {
+    "path": "evidence/frame_00522156.jpg",
+    "timestamp_seconds": 522.156,
+    "bytes": 107145,
+    "provenance": "Original Video Buddy CLI capture; visually inspected; OCR off.",
+    "sha256": "d6a69890001496b6f1b06cbc45b6ac5bbd888847177f2a99c08ef7940c06d3c5"
+  },
+  "limits": [
+    "Benchmark figures are attributed to the video, not independently reproduced or checked against the original experiment report.",
+    "No installed prototype, model qualification, remote coding test or observed learner outcome.",
+    "Pricing and documentation are dated snapshots; external references can change.",
+    "Source-note link requires the original ignored workspace."
+  ],
+  "retention": {
+    "guide_bytes_before_final_evidence_update": 141564,
+    "selected_workspace_media_bytes": 894001,
+    "frame_metadata_bytes": 2806,
+    "state": "retained",
+    "owner": "project maintainer",
+    "purpose": "Guide and source-note revision/recovery; no unrelated artifacts deleted",
+    "end_condition": "Maintainer releases this guide recovery purpose"
+  }
+}
