@@ -1,7 +1,7 @@
 ---
 id: "64"
 title: "Compare word-timestamp engines on the S4 speech pack"
-status: open
+status: in_progress
 blocked_by: []
 spec: "apply-build"
 priority: medium
