@@ -21,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 ocr-cpu = ["pytesseract>=0.3.10"]
+diarization = ["sherpa-onnx>=1.12.14"]
 dev = [
     "pre-commit>=4.0",
     "pytest>=8.0.0",
