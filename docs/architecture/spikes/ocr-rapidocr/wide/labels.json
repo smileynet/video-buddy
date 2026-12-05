@@ -1,0 +1,20 @@
+{
+ "_rules": "Blind labels by the agent (Claude) from region crops only, without engine text; not human-verified. Text = the legible text inside the crop's main region (partial lines cut by the crop edge ignored). \"\" = no text (icons, pixel art, blur). \"?\" = ambiguous or unreadable; excluded from scoring. IDs 000-029 were 'differ', 030-059 'rapidocr_only', 060-079 'easyocr_only', so the labeller knew the category but not the text.",
+ "000": "ahthestan...", "001": "Viewport Display", "002": "RUINS OF ANDORHAL", "003": "THE CUT",
+ "004": "Bad Arrangement_1#02.35", "005": "img2 is reference of the ID card.", "006": "LINKS IN THE DESCRIPTION!",
+ "007": "Missing Media Files", "008": "?", "009": "1.", "010": "Infinite Voc", "011": "<plain>",
+ "012": "A CLAN NEVER CAUGHT", "013": "A04... A04... A...", "014": "Q-Reference:", "015": "@audio1",
+ "016": "WORKING IN ASEPRITE", "017": "Samples", "018": "Control speech style with metadata and tags",
+ "019": "Source: monkey_...shTest_", "020": "Aviary Ambienc", "021": "Actions", "022": "FENRIS ISLE",
+ "023": "00:14:30:00 00:14:45:00 00:15:00:00", "024": "Inst 1", "025": "cam-3", "026": "",
+ "027": "0% None", "028": "", "029": "GeneratedMater...",
+ "030": "", "031": "Grease Pencil", "032": "WARSON LUMBER C", "033": "A0...", "034": "S", "035": "?",
+ "036": "", "037": "Set", "038": "Coding agent setup", "039": "Lights", "040": "AS A VOICE",
+ "041": "new cams", "042": "TARREN MILL", "043": "A0...", "044": "M S R", "045": "Set Camera",
+ "046": "", "047": "?", "048": "an age by country 2023", "049": "Options", "050": "54",
+ "051": "User Perspective (1) Scene Collection | Cube.004", "052": "AERIE PEAK", "053": "?", "054": "4",
+ "055": "Sitting ph", "056": "", "057": "4.3", "058": "?", "059": "Generate 3D",
+ "060": "?", "061": "", "062": "", "063": "", "064": "", "065": "", "066": "", "067": "", "068": "?",
+ "069": "", "070": "", "071": "", "072": "H", "073": "", "074": "", "075": "Black Bear Diner",
+ "076": "", "077": "No", "078": "?", "079": "x-Tile"
+}

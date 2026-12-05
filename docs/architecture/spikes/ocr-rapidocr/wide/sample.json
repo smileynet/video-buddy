@@ -1,0 +1,1042 @@
+[
+ {
+  "box": [
+   0,
+   574,
+   122,
+   616
+  ],
+  "easyocr": "ahtheslan",
+  "rapidocr": "ahtheslan...",
+  "frame": "Cj1-tg6BNbE/frame_00011250.jpg",
+  "status": "differ",
+  "id": "000"
+ },
+ {
+  "box": [
+   1649,
+   697,
+   1755,
+   714
+  ],
+  "easyocr": "Viewport Display",
+  "rapidocr": "> Viewport Display",
+  "frame": "G2EGrci6E6A/frame_00082665.jpg",
+  "status": "differ",
+  "id": "001"
+ },
+ {
+  "box": [
+   1727,
+   576,
+   1898,
+   638
+  ],
+  "easyocr": "ANDoRH Ac",
+  "rapidocr": "ARNDORHA",
+  "frame": "Igcb3alhVFU/frame_00359575.jpg",
+  "status": "differ",
+  "id": "002"
+ },
+ {
+  "box": [
+   0,
+   0,
+   1919,
+   1079
+  ],
+  "easyocr": "HE",
+  "rapidocr": "THE CUT \u4e00",
+  "frame": "YtULPT1aBWM/frame_00028930.jpg",
+  "status": "differ",
+  "id": "003"
+ },
+ {
+  "box": [
+   683,
+   431,
+   851,
+   449
+  ],
+  "easyocr": "Bad Afta gement_1402.35",
+  "rapidocr": "Bad Arra ngement_1#02.35",
+  "frame": "_gAqfQwHQs4/frame_00185924.jpg",
+  "status": "differ",
+  "id": "004"
+ },
+ {
+  "box": [
+   484,
+   469,
+   825,
+   503
+  ],
+  "easyocr": "img2 is reference of the ID card:",
+  "rapidocr": "img2is reference of the ID card.",
+  "frame": "dRDU8HXVzi8/exact_1380s.jpg",
+  "status": "differ",
+  "id": "005"
+ },
+ {
+  "box": [
+   3,
+   43,
+   714,
+   98
+  ],
+  "easyocr": "LINKS IN THE @ESCRIPTIQNI",
+  "rapidocr": "LINKS IN THE DESCRIPTION!",
+  "frame": "gij7lpQv-qo/frame_00451602.jpg",
+  "status": "differ",
+  "id": "006"
+ },
+ {
+  "box": [
+   1583,
+   89,
+   1732,
+   107
+  ],
+  "easyocr": "Missing Media Files",
+  "rapidocr": "\u00d7 Missing Media Files",
+  "frame": "jHcgp-wG8QI/frame_00936679.jpg",
+  "status": "differ",
+  "id": "007"
+ },
+ {
+  "box": [
+   593,
+   187,
+   648,
+   208
+  ],
+  "easyocr": "Tumip",
+  "rapidocr": "roTumip",
+  "frame": "oiVnIoRoDV0/frame_00617972.jpg",
+  "status": "differ",
+  "id": "008"
+ },
+ {
+  "box": [
+   1882,
+   992,
+   1920,
+   1032
+  ],
+  "easyocr": "10",
+  "rapidocr": "1.",
+  "frame": "x1qwuKq9c4Y/frame_00673565.jpg",
+  "status": "differ",
+  "id": "009"
+ },
+ {
+  "box": [
+   1723,
+   484,
+   1920,
+   532
+  ],
+  "easyocr": "Infinite Voc",
+  "rapidocr": "Infinite Voo",
+  "frame": "Cj1-tg6BNbE/exact_0154s.jpg",
+  "status": "differ",
+  "id": "010"
+ },
+ {
+  "box": [
+   1768,
+   185,
+   1808,
+   199
+  ],
+  "easyocr": "~plain?",
+  "rapidocr": "<plain>",
+  "frame": "G2EGrci6E6A/frame_00845312.jpg",
+  "status": "differ",
+  "id": "011"
+ },
+ {
+  "box": [
+   501,
+   195,
+   977,
+   236
+  ],
+  "easyocr": "CLAN NEVER CAUGHT",
+  "rapidocr": "A CLAN NEVER CAUGHT",
+  "frame": "Igcb3alhVFU/frame_00217981.jpg",
+  "status": "differ",
+  "id": "012"
+ },
+ {
+  "box": [
+   527,
+   730,
+   1052,
+   846
+  ],
+  "easyocr": "A045",
+  "rapidocr": "A04... A04... A..",
+  "frame": "YtULPT1aBWM/frame_00004390.jpg",
+  "status": "differ",
+  "id": "013"
+ },
+ {
+  "box": [
+   19,
+   627,
+   110,
+   644
+  ],
+  "easyocr": "0-Reference:",
+  "rapidocr": "Q-Reference:",
+  "frame": "_gAqfQwHQs4/frame_00627932.jpg",
+  "status": "differ",
+  "id": "014"
+ },
+ {
+  "box": [
+   410,
+   601,
+   455,
+   618
+  ],
+  "easyocr": "coudiol",
+  "rapidocr": "@audio1",
+  "frame": "dRDU8HXVzi8/exact_1290s.jpg",
+  "status": "differ",
+  "id": "015"
+ },
+ {
+  "box": [
+   3,
+   36,
+   518,
+   86
+  ],
+  "easyocr": "WorkING Ik ASEPRITE",
+  "rapidocr": "WORKING IN ASEPRITE",
+  "frame": "gij7lpQv-qo/frame_00054238.jpg",
+  "status": "differ",
+  "id": "016"
+ },
+ {
+  "box": [
+   14,
+   387,
+   93,
+   404
+  ],
+  "easyocr": "Samples",
+  "rapidocr": "\u4e8cSamples",
+  "frame": "jHcgp-wG8QI/frame_00936679.jpg",
+  "status": "differ",
+  "id": "017"
+ },
+ {
+  "box": [
+   1055,
+   497,
+   1182,
+   515
+  ],
+  "easyocr": "Control speech style",
+  "rapidocr": "Control speech style with",
+  "frame": "oiVnIoRoDV0/frame_00131522.jpg",
+  "status": "differ",
+  "id": "018"
+ },
+ {
+  "box": [
+   1732,
+   4,
+   1919,
+   25
+  ],
+  "easyocr": "Source: monkey_. shtest",
+  "rapidocr": "Source: monkey_...shTest",
+  "frame": "x1qwuKq9c4Y/frame_00102818.jpg",
+  "status": "differ",
+  "id": "019"
+ },
+ {
+  "box": [
+   847,
+   296,
+   1025,
+   334
+  ],
+  "easyocr": "Aviary Anit",
+  "rapidocr": "Aviary Anibenc",
+  "frame": "Cj1-tg6BNbE/frame_00025083.jpg",
+  "status": "differ",
+  "id": "020"
+ },
+ {
+  "box": [
+   120,
+   386,
+   166,
+   403
+  ],
+  "easyocr": "Actlong",
+  "rapidocr": "Actions",
+  "frame": "G2EGrci6E6A/exact_0150s.jpg",
+  "status": "differ",
+  "id": "021"
+ },
+ {
+  "box": [
+   45,
+   270,
+   289,
+   298
+  ],
+  "easyocr": "FENRiS ISLE",
+  "rapidocr": "FENRISISLE",
+  "frame": "Igcb3alhVFU/frame_00221707.jpg",
+  "status": "differ",
+  "id": "022"
+ },
+ {
+  "box": [
+   290,
+   243,
+   911,
+   374
+  ],
+  "easyocr": "00.14.45.00",
+  "rapidocr": "00:14:30:00 00:14:45:00 00:15:00:00",
+  "frame": "YtULPT1aBWM/frame_00007390.jpg",
+  "status": "differ",
+  "id": "023"
+ },
+ {
+  "box": [
+   1001,
+   179,
+   1044,
+   200
+  ],
+  "easyocr": "Inst |",
+  "rapidocr": "Inst 1",
+  "frame": "_gAqfQwHQs4/frame_00199956.jpg",
+  "status": "differ",
+  "id": "024"
+ },
+ {
+  "box": [
+   1106,
+   275,
+   1144,
+   292
+  ],
+  "easyocr": "cam-",
+  "rapidocr": "cam-3",
+  "frame": "dRDU8HXVzi8/frame_00154576.jpg",
+  "status": "differ",
+  "id": "025"
+ },
+ {
+  "box": [
+   861,
+   528,
+   1068,
+   664
+  ],
+  "easyocr": "#44",
+  "rapidocr": "\u7279\u7387",
+  "frame": "gij7lpQv-qo/frame_00445650.jpg",
+  "status": "differ",
+  "id": "026"
+ },
+ {
+  "box": [
+   1287,
+   75,
+   1406,
+   92
+  ],
+  "easyocr": "None",
+  "rapidocr": "0% o- None",
+  "frame": "jHcgp-wG8QI/frame_00632324.jpg",
+  "status": "differ",
+  "id": "027"
+ },
+ {
+  "box": [
+   1783,
+   153,
+   1876,
+   181
+  ],
+  "easyocr": "0 + 0",
+  "rapidocr": "+",
+  "frame": "oiVnIoRoDV0/frame_00131522.jpg",
+  "status": "differ",
+  "id": "028"
+ },
+ {
+  "box": [
+   1402,
+   873,
+   1520,
+   889
+  ],
+  "easyocr": "GeneraledMater_",
+  "rapidocr": "GeneratedMater... \u00d7",
+  "frame": "x1qwuKq9c4Y/frame_00438552.jpg",
+  "status": "differ",
+  "id": "029"
+ },
+ {
+  "box": [
+   889,
+   107,
+   925,
+   145
+  ],
+  "easyocr": "",
+  "rapidocr": "\u53e3",
+  "frame": "Cj1-tg6BNbE/exact_0315s.jpg",
+  "status": "rapidocr_only",
+  "id": "030"
+ },
+ {
+  "box": [
+   1028,
+   776,
+   1045,
+   854
+  ],
+  "easyocr": "",
+  "rapidocr": "Grease Pencil",
+  "frame": "G2EGrci6E6A/frame_00807980.jpg",
+  "status": "rapidocr_only",
+  "id": "031"
+ },
+ {
+  "box": [
+   899,
+   40,
+   977,
+   68
+  ],
+  "easyocr": "",
+  "rapidocr": "LUMAESO",
+  "frame": "Igcb3alhVFU/frame_00706109.jpg",
+  "status": "rapidocr_only",
+  "id": "032"
+ },
+ {
+  "box": [
+   770,
+   727,
+   940,
+   841
+  ],
+  "easyocr": "",
+  "rapidocr": "A0O...",
+  "frame": "YtULPT1aBWM/frame_00003890.jpg",
+  "status": "rapidocr_only",
+  "id": "033"
+ },
+ {
+  "box": [
+   359,
+   126,
+   376,
+   147
+  ],
+  "easyocr": "",
+  "rapidocr": "S",
+  "frame": "_gAqfQwHQs4/frame_00403420.jpg",
+  "status": "rapidocr_only",
+  "id": "034"
+ },
+ {
+  "box": [
+   893,
+   413,
+   939,
+   432
+  ],
+  "easyocr": "",
+  "rapidocr": "as Normal",
+  "frame": "dRDU8HXVzi8/exact_0960s.jpg",
+  "status": "rapidocr_only",
+  "id": "035"
+ },
+ {
+  "box": [
+   0,
+   654,
+   159,
+   726
+  ],
+  "easyocr": "",
+  "rapidocr": "W82",
+  "frame": "gij7lpQv-qo/frame_00070402.jpg",
+  "status": "rapidocr_only",
+  "id": "036"
+ },
+ {
+  "box": [
+   1132,
+   760,
+   1162,
+   778
+  ],
+  "easyocr": "",
+  "rapidocr": "Set",
+  "frame": "jHcgp-wG8QI/frame_00821234.jpg",
+  "status": "rapidocr_only",
+  "id": "037"
+ },
+ {
+  "box": [
+   44,
+   563,
+   158,
+   579
+  ],
+  "easyocr": "",
+  "rapidocr": "Coding agent setup",
+  "frame": "oiVnIoRoDV0/frame_00131522.jpg",
+  "status": "rapidocr_only",
+  "id": "038"
+ },
+ {
+  "box": [
+   1621,
+   100,
+   1656,
+   114
+  ],
+  "easyocr": "",
+  "rapidocr": "Lights",
+  "frame": "x1qwuKq9c4Y/frame_00451142.jpg",
+  "status": "rapidocr_only",
+  "id": "039"
+ },
+ {
+  "box": [
+   293,
+   529,
+   1191,
+   769
+  ],
+  "easyocr": "",
+  "rapidocr": "AS AVOICE",
+  "frame": "Cj1-tg6BNbE/frame_00017500.jpg",
+  "status": "rapidocr_only",
+  "id": "040"
+ },
+ {
+  "box": [
+   947,
+   131,
+   987,
+   141
+  ],
+  "easyocr": "",
+  "rapidocr": "new cams",
+  "frame": "G2EGrci6E6A/exact_0960s.jpg",
+  "status": "rapidocr_only",
+  "id": "041"
+ },
+ {
+  "box": [
+   583,
+   338,
+   662,
+   354
+  ],
+  "easyocr": "",
+  "rapidocr": "TARRENMILL",
+  "frame": "Igcb3alhVFU/frame_00311135.jpg",
+  "status": "rapidocr_only",
+  "id": "042"
+ },
+ {
+  "box": [
+   225,
+   712,
+   500,
+   836
+  ],
+  "easyocr": "",
+  "rapidocr": "LAO",
+  "frame": "YtULPT1aBWM/frame_00003890.jpg",
+  "status": "rapidocr_only",
+  "id": "043"
+ },
+ {
+  "box": [
+   362,
+   497,
+   435,
+   515
+  ],
+  "easyocr": "",
+  "rapidocr": "M S R",
+  "frame": "_gAqfQwHQs4/frame_00178908.jpg",
+  "status": "rapidocr_only",
+  "id": "044"
+ },
+ {
+  "box": [
+   1034,
+   308,
+   1095,
+   328
+  ],
+  "easyocr": "",
+  "rapidocr": "Set Camera",
+  "frame": "dRDU8HXVzi8/frame_00154576.jpg",
+  "status": "rapidocr_only",
+  "id": "045"
+ },
+ {
+  "box": [
+   23,
+   830,
+   315,
+   860
+  ],
+  "easyocr": "",
+  "rapidocr": "nnNntnAtA",
+  "frame": "gij7lpQv-qo/frame_00072805.jpg",
+  "status": "rapidocr_only",
+  "id": "046"
+ },
+ {
+  "box": [
+   1553,
+   1040,
+   1576,
+   1062
+  ],
+  "easyocr": "",
+  "rapidocr": "oc",
+  "frame": "jHcgp-wG8QI/frame_00564106.jpg",
+  "status": "rapidocr_only",
+  "id": "047"
+ },
+ {
+  "box": [
+   0,
+   24,
+   282,
+   52
+  ],
+  "easyocr": "",
+  "rapidocr": "an age hv countrv 2023",
+  "frame": "oiVnIoRoDV0/frame_00664815.jpg",
+  "status": "rapidocr_only",
+  "id": "048"
+ },
+ {
+  "box": [
+   1510,
+   58,
+   1557,
+   71
+  ],
+  "easyocr": "",
+  "rapidocr": "Options",
+  "frame": "x1qwuKq9c4Y/frame_00438552.jpg",
+  "status": "rapidocr_only",
+  "id": "049"
+ },
+ {
+  "box": [
+   1261,
+   668,
+   1285,
+   688
+  ],
+  "easyocr": "",
+  "rapidocr": "54",
+  "frame": "Cj1-tg6BNbE/frame_00069250.jpg",
+  "status": "rapidocr_only",
+  "id": "050"
+ },
+ {
+  "box": [
+   740,
+   63,
+   857,
+   78
+  ],
+  "easyocr": "",
+  "rapidocr": "(1) Scene Collection | Cube.004",
+  "frame": "G2EGrci6E6A/exact_0770s.jpg",
+  "status": "rapidocr_only",
+  "id": "051"
+ },
+ {
+  "box": [
+   1061,
+   331,
+   1123,
+   367
+  ],
+  "easyocr": "",
+  "rapidocr": "PERLE",
+  "frame": "Igcb3alhVFU/frame_00247790.jpg",
+  "status": "rapidocr_only",
+  "id": "052"
+ },
+ {
+  "box": [
+   926,
+   656,
+   989,
+   689
+  ],
+  "easyocr": "",
+  "rapidocr": "DSCFS",
+  "frame": "YtULPT1aBWM/frame_00007390.jpg",
+  "status": "rapidocr_only",
+  "id": "053"
+ },
+ {
+  "box": [
+   222,
+   301,
+   269,
+   322
+  ],
+  "easyocr": "",
+  "rapidocr": "0 4",
+  "frame": "_gAqfQwHQs4/frame_00747204.jpg",
+  "status": "rapidocr_only",
+  "id": "054"
+ },
+ {
+  "box": [
+   1453,
+   481,
+   1488,
+   492
+  ],
+  "easyocr": "",
+  "rapidocr": "Sittina",
+  "frame": "dRDU8HXVzi8/frame_01018620.jpg",
+  "status": "rapidocr_only",
+  "id": "055"
+ },
+ {
+  "box": [
+   1453,
+   956,
+   1919,
+   987
+  ],
+  "easyocr": "",
+  "rapidocr": "\u03b3* 0Nn00nnnAA0n00nnnnn00",
+  "frame": "gij7lpQv-qo/frame_00072805.jpg",
+  "status": "rapidocr_only",
+  "id": "056"
+ },
+ {
+  "box": [
+   1114,
+   55,
+   1156,
+   68
+  ],
+  "easyocr": "",
+  "rapidocr": "4. 3",
+  "frame": "jHcgp-wG8QI/frame_00711036.jpg",
+  "status": "rapidocr_only",
+  "id": "057"
+ },
+ {
+  "box": [
+   795,
+   407,
+   809,
+   420
+  ],
+  "easyocr": "",
+  "rapidocr": "Fe",
+  "frame": "oiVnIoRoDV0/frame_00617972.jpg",
+  "status": "rapidocr_only",
+  "id": "058"
+ },
+ {
+  "box": [
+   553,
+   206,
+   585,
+   217
+  ],
+  "easyocr": "",
+  "rapidocr": "amerate 3D",
+  "frame": "x1qwuKq9c4Y/frame_00300062.jpg",
+  "status": "rapidocr_only",
+  "id": "059"
+ },
+ {
+  "box": [
+   1470,
+   96,
+   1717,
+   298
+  ],
+  "easyocr": "MC",
+  "rapidocr": "",
+  "frame": "Cj1-tg6BNbE/frame_00011250.jpg",
+  "status": "easyocr_only",
+  "id": "060"
+ },
+ {
+  "box": [
+   1611,
+   475,
+   1631,
+   497
+  ],
+  "easyocr": "0",
+  "rapidocr": "",
+  "frame": "G2EGrci6E6A/frame_00055999.jpg",
+  "status": "easyocr_only",
+  "id": "061"
+ },
+ {
+  "box": [
+   1679,
+   233,
+   1741,
+   315
+  ],
+  "easyocr": "2",
+  "rapidocr": "",
+  "frame": "Igcb3alhVFU/frame_00739644.jpg",
+  "status": "easyocr_only",
+  "id": "062"
+ },
+ {
+  "box": [
+   577,
+   329,
+   719,
+   417
+  ],
+  "easyocr": "L",
+  "rapidocr": "",
+  "frame": "YtULPT1aBWM/frame_00014510.jpg",
+  "status": "easyocr_only",
+  "id": "063"
+ },
+ {
+  "box": [
+   188,
+   38,
+   220,
+   64
+  ],
+  "easyocr": "6",
+  "rapidocr": "",
+  "frame": "_gAqfQwHQs4/frame_00627932.jpg",
+  "status": "easyocr_only",
+  "id": "064"
+ },
+ {
+  "box": [
+   80,
+   324,
+   110,
+   356
+  ],
+  "easyocr": "0",
+  "rapidocr": "",
+  "frame": "dRDU8HXVzi8/exact_0470s.jpg",
+  "status": "easyocr_only",
+  "id": "065"
+ },
+ {
+  "box": [
+   1674,
+   324,
+   1698,
+   350
+  ],
+  "easyocr": "1",
+  "rapidocr": "",
+  "frame": "gij7lpQv-qo/frame_00072805.jpg",
+  "status": "easyocr_only",
+  "id": "066"
+ },
+ {
+  "box": [
+   778,
+   166,
+   810,
+   194
+  ],
+  "easyocr": "C",
+  "rapidocr": "",
+  "frame": "jHcgp-wG8QI/frame_00821234.jpg",
+  "status": "easyocr_only",
+  "id": "067"
+ },
+ {
+  "box": [
+   809,
+   243,
+   861,
+   261
+  ],
+  "easyocr": "dBisonMe",
+  "rapidocr": "",
+  "frame": "oiVnIoRoDV0/frame_00617972.jpg",
+  "status": "easyocr_only",
+  "id": "068"
+ },
+ {
+  "box": [
+   1373,
+   967,
+   1411,
+   981
+  ],
+  "easyocr": "8 <",
+  "rapidocr": "",
+  "frame": "x1qwuKq9c4Y/frame_00279078.jpg",
+  "status": "easyocr_only",
+  "id": "069"
+ },
+ {
+  "box": [
+   136,
+   96,
+   166,
+   126
+  ],
+  "easyocr": "@",
+  "rapidocr": "",
+  "frame": "Cj1-tg6BNbE/frame_00011250.jpg",
+  "status": "easyocr_only",
+  "id": "070"
+ },
+ {
+  "box": [
+   17,
+   31,
+   43,
+   47
+  ],
+  "easyocr": "Rv",
+  "rapidocr": "",
+  "frame": "G2EGrci6E6A/frame_01042641.jpg",
+  "status": "easyocr_only",
+  "id": "071"
+ },
+ {
+  "box": [
+   1232,
+   692,
+   1278,
+   724
+  ],
+  "easyocr": "H",
+  "rapidocr": "",
+  "frame": "Igcb3alhVFU/frame_00109922.jpg",
+  "status": "easyocr_only",
+  "id": "072"
+ },
+ {
+  "box": [
+   593,
+   327,
+   715,
+   415
+  ],
+  "easyocr": "L",
+  "rapidocr": "",
+  "frame": "YtULPT1aBWM/frame_00012510.jpg",
+  "status": "easyocr_only",
+  "id": "073"
+ },
+ {
+  "box": [
+   186,
+   36,
+   298,
+   64
+  ],
+  "easyocr": "0 #f 8",
+  "rapidocr": "",
+  "frame": "_gAqfQwHQs4/frame_00178908.jpg",
+  "status": "easyocr_only",
+  "id": "074"
+ },
+ {
+  "box": [
+   617,
+   811,
+   651,
+   825
+  ],
+  "easyocr": "Dinef",
+  "rapidocr": "",
+  "frame": "dRDU8HXVzi8/frame_00146650.jpg",
+  "status": "easyocr_only",
+  "id": "075"
+ },
+ {
+  "box": [
+   392,
+   88,
+   546,
+   116
+  ],
+  "easyocr": "\"ntt\"t\"",
+  "rapidocr": "",
+  "frame": "gij7lpQv-qo/frame_00075208.jpg",
+  "status": "easyocr_only",
+  "id": "076"
+ },
+ {
+  "box": [
+   1507,
+   575,
+   1531,
+   589
+  ],
+  "easyocr": "No",
+  "rapidocr": "",
+  "frame": "jHcgp-wG8QI/frame_00831729.jpg",
+  "status": "easyocr_only",
+  "id": "077"
+ },
+ {
+  "box": [
+   353,
+   257,
+   385,
+   271
+  ],
+  "easyocr": "donis",
+  "rapidocr": "",
+  "frame": "oiVnIoRoDV0/frame_00617972.jpg",
+  "status": "easyocr_only",
+  "id": "078"
+ },
+ {
+  "box": [
+   1547,
+   263,
+   1561,
+   285
+  ],
+  "easyocr": "3",
+  "rapidocr": "",
+  "frame": "x1qwuKq9c4Y/frame_00438552.jpg",
+  "status": "easyocr_only",
+  "id": "079"
+ }
+]
