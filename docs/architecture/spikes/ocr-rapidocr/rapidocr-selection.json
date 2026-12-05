@@ -1,0 +1,40 @@
+{
+  "selected": {
+    "scale": 2,
+    "model_type": "small"
+  },
+  "tuning_rank": [
+    {
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "exact": 5,
+      "edits": 20
+    },
+    {
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "exact": 5,
+      "edits": 36
+    },
+    {
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "exact": 1,
+      "edits": 76
+    },
+    {
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "exact": 0,
+      "edits": 81
+    }
+  ]
+}

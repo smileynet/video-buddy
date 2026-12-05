@@ -1,0 +1,1426 @@
+{
+  "engine": "rapidocr",
+  "phase": "tune",
+  "cases": [
+    {
+      "id": "01",
+      "kind": "ui_label",
+      "expected": "WEB APPS",
+      "text": "WEB APPS",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.019208788056857884,
+      "ocr_seconds": 1.0283729779766873,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            494.0,
+            121.0
+          ],
+          "text": "WEB APPS",
+          "confidence": 0.9999
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "kind": "ui_label",
+      "expected": "django",
+      "text": "django",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0007087650010362267,
+      "ocr_seconds": 0.4977235869737342,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            264.0,
+            101.0
+          ],
+          "text": "django",
+          "confidence": 0.99994
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "kind": "ui_label",
+      "expected": "TERMINAL",
+      "text": "TERMINAL",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.00041100895032286644,
+      "ocr_seconds": 0.7326173840556294,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            241.0,
+            59.0
+          ],
+          "text": "TERMINAL",
+          "confidence": 0.99991
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "kind": "code",
+      "expected": ">>> import this",
+      "text": "import this >>>",
+      "exact": false,
+      "edits": 8,
+      "cer": 0.5333333333333333,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.000714491936378181,
+      "ocr_seconds": 1.385893716942519,
+      "raw": [
+        {
+          "box": [
+            111.0,
+            0.0,
+            356.0,
+            76.0
+          ],
+          "text": "import",
+          "confidence": 0.99998
+        },
+        {
+          "box": [
+            343.0,
+            0.0,
+            494.0,
+            76.0
+          ],
+          "text": "this",
+          "confidence": 0.99998
+        },
+        {
+          "box": [
+            0.0,
+            11.0,
+            112.0,
+            72.0
+          ],
+          "text": ">>>",
+          "confidence": 0.98302
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "kind": "ui_label",
+      "expected": "EXPLORER",
+      "text": "EXPLORER",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0003592489520087838,
+      "ocr_seconds": 0.7775149929802865,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            194.0,
+            49.0
+          ],
+          "text": "EXPLORER",
+          "confidence": 0.99992
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "kind": "ui_label",
+      "expected": "hello",
+      "text": "he\u013clo",
+      "exact": false,
+      "edits": 1,
+      "cer": 0.2,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.00035370001569390297,
+      "ocr_seconds": 0.35554813290946186,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            100.0,
+            60.0
+          ],
+          "text": "he\u013clo",
+          "confidence": 0.93269
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "kind": "ui_label",
+      "expected": "OUTLINE",
+      "text": "OUTLINE",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0003365409793332219,
+      "ocr_seconds": 0.8823378559900448,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            189.0,
+            47.0
+          ],
+          "text": "OUTLINE",
+          "confidence": 0.99989
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "kind": "code",
+      "expected": "hello = 'hi mom'",
+      "text": "hello 'hi mom \u0131",
+      "exact": false,
+      "edits": 4,
+      "cer": 0.25,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.00079521001316607,
+      "ocr_seconds": 1.7196073998929933,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            201.0,
+            67.0
+          ],
+          "text": "hello",
+          "confidence": 0.99978
+        },
+        {
+          "box": [
+            261.0,
+            0.0,
+            389.0,
+            67.0
+          ],
+          "text": "'hi",
+          "confidence": 0.99198
+        },
+        {
+          "box": [
+            385.0,
+            6.0,
+            525.0,
+            67.0
+          ],
+          "text": "mom",
+          "confidence": 0.99962
+        },
+        {
+          "box": [
+            508.0,
+            8.0,
+            531.0,
+            35.0
+          ],
+          "text": "\u0131",
+          "confidence": 0.54162
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "kind": "code",
+      "expected": "my_tuple = ('a', 'b')",
+      "text": "_tuple my a",
+      "exact": false,
+      "edits": 13,
+      "cer": 0.6190476190476191,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0009459400316700339,
+      "ocr_seconds": 0.8679268850246444,
+      "raw": [
+        {
+          "box": [
+            71.0,
+            0.0,
+            289.0,
+            72.0
+          ],
+          "text": "_tuple",
+          "confidence": 0.99895
+        },
+        {
+          "box": [
+            0.0,
+            11.0,
+            89.0,
+            72.0
+          ],
+          "text": "my",
+          "confidence": 0.99971
+        },
+        {
+          "box": [
+            423.0,
+            11.0,
+            484.0,
+            66.0
+          ],
+          "text": "a",
+          "confidence": 0.99171
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "kind": "code",
+      "expected": "my_list = [1,2,3]",
+      "text": "list [1 2 my.",
+      "exact": false,
+      "edits": 10,
+      "cer": 0.5882352941176471,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0008073640055954456,
+      "ocr_seconds": 0.8899201070889831,
+      "raw": [
+        {
+          "box": [
+            95.0,
+            0.0,
+            254.0,
+            67.0
+          ],
+          "text": "list",
+          "confidence": 0.99884
+        },
+        {
+          "box": [
+            335.0,
+            1.0,
+            413.0,
+            67.0
+          ],
+          "text": "[1",
+          "confidence": 0.9918
+        },
+        {
+          "box": [
+            420.0,
+            7.0,
+            477.0,
+            67.0
+          ],
+          "text": "2",
+          "confidence": 0.99971
+        },
+        {
+          "box": [
+            0.0,
+            14.0,
+            80.0,
+            67.0
+          ],
+          "text": "my.",
+          "confidence": 0.9446
+        }
+      ]
+    },
+    {
+      "id": "01",
+      "kind": "ui_label",
+      "expected": "WEB APPS",
+      "text": "WEB APPS",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.004738584044389427,
+      "ocr_seconds": 0.7473805680638179,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            989.0,
+            243.0
+          ],
+          "text": "WEB APPS",
+          "confidence": 0.9999
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "kind": "ui_label",
+      "expected": "django",
+      "text": "django",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0022788220085203648,
+      "ocr_seconds": 0.47860820998903364,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            529.0,
+            203.0
+          ],
+          "text": "django",
+          "confidence": 0.99994
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "kind": "ui_label",
+      "expected": "TERMINAL",
+      "text": "TERMINAL",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0015115400310605764,
+      "ocr_seconds": 0.7572035860503092,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            483.0,
+            119.0
+          ],
+          "text": "TERMINAL",
+          "confidence": 0.99991
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "kind": "code",
+      "expected": ">>> import this",
+      "text": "import this >>>",
+      "exact": false,
+      "edits": 8,
+      "cer": 0.5333333333333333,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.002890328993089497,
+      "ocr_seconds": 1.1842514420859516,
+      "raw": [
+        {
+          "box": [
+            224.0,
+            0.0,
+            714.0,
+            153.0
+          ],
+          "text": "import",
+          "confidence": 0.99997
+        },
+        {
+          "box": [
+            687.0,
+            0.0,
+            989.0,
+            153.0
+          ],
+          "text": "this",
+          "confidence": 0.99998
+        },
+        {
+          "box": [
+            0.0,
+            20.0,
+            224.0,
+            145.0
+          ],
+          "text": ">>>",
+          "confidence": 0.99071
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "kind": "ui_label",
+      "expected": "EXPLORER",
+      "text": "EXPLORER",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0009532499825581908,
+      "ocr_seconds": 0.7124171010218561,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            389.0,
+            99.0
+          ],
+          "text": "EXPLORER",
+          "confidence": 0.99986
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "kind": "ui_label",
+      "expected": "hello",
+      "text": "he\u013clo",
+      "exact": false,
+      "edits": 1,
+      "cer": 0.2,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0008746189996600151,
+      "ocr_seconds": 0.30578322790097445,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            201.0,
+            121.0
+          ],
+          "text": "he\u013clo",
+          "confidence": 0.92645
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "kind": "ui_label",
+      "expected": "OUTLINE",
+      "text": "OUTLINE",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.0017078539822250605,
+      "ocr_seconds": 0.7242543590255082,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            379.0,
+            95.0
+          ],
+          "text": "OUTLINE",
+          "confidence": 0.99986
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "kind": "code",
+      "expected": "hello = 'hi mom'",
+      "text": "hello 'hi mom \u0131 \u4e8c",
+      "exact": false,
+      "edits": 6,
+      "cer": 0.375,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.00409295700956136,
+      "ocr_seconds": 1.4541951050050557,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            400.0,
+            135.0
+          ],
+          "text": "hello",
+          "confidence": 0.99966
+        },
+        {
+          "box": [
+            521.0,
+            0.0,
+            780.0,
+            135.0
+          ],
+          "text": "'hi",
+          "confidence": 0.99173
+        },
+        {
+          "box": [
+            771.0,
+            9.0,
+            1050.0,
+            135.0
+          ],
+          "text": "mom",
+          "confidence": 0.99954
+        },
+        {
+          "box": [
+            1016.0,
+            15.0,
+            1062.0,
+            71.0
+          ],
+          "text": "\u0131",
+          "confidence": 0.55479
+        },
+        {
+          "box": [
+            406.0,
+            41.0,
+            488.0,
+            117.0
+          ],
+          "text": "\u4e8c",
+          "confidence": 0.56495
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "kind": "code",
+      "expected": "my_tuple = ('a', 'b')",
+      "text": "my_tuple ('a', 'b')",
+      "exact": false,
+      "edits": 2,
+      "cer": 0.09523809523809523,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.003917395020835102,
+      "ocr_seconds": 0.7405703659169376,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            585.0,
+            144.0
+          ],
+          "text": "my_tuple",
+          "confidence": 0.9988
+        },
+        {
+          "box": [
+            682.0,
+            0.0,
+            1108.0,
+            144.0
+          ],
+          "text": "('a',",
+          "confidence": 0.95159
+        },
+        {
+          "box": [
+            1124.0,
+            0.0,
+            1429.0,
+            144.0
+          ],
+          "text": "'b')",
+          "confidence": 0.94395
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "kind": "code",
+      "expected": "my_list = [1,2,3]",
+      "text": "my_list t =\u00b7[1,2,3]",
+      "exact": false,
+      "edits": 3,
+      "cer": 0.17647058823529413,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "small"
+      },
+      "preprocessing_seconds": 0.003055367968045175,
+      "ocr_seconds": 0.7282913469243795,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            523.0,
+            134.0
+          ],
+          "text": "my_list",
+          "confidence": 0.99955
+        },
+        {
+          "box": [
+            421.0,
+            0.0,
+            1149.0,
+            134.0
+          ],
+          "text": "t =\u00b7[1,2,3]",
+          "confidence": 0.90276
+        }
+      ]
+    },
+    {
+      "id": "01",
+      "kind": "ui_label",
+      "expected": "WEB APPS",
+      "text": "WEB 3 APPS",
+      "exact": false,
+      "edits": 2,
+      "cer": 0.25,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0012989700771868229,
+      "ocr_seconds": 41.17522406403441,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            247.0,
+            121.0
+          ],
+          "text": "WEB",
+          "confidence": 0.99999
+        },
+        {
+          "box": [
+            179.0,
+            0.0,
+            494.0,
+            121.0
+          ],
+          "text": "3 APPS",
+          "confidence": 0.92177
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "kind": "ui_label",
+      "expected": "django",
+      "text": "jang X",
+      "exact": false,
+      "edits": 3,
+      "cer": 0.5,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0007043640362098813,
+      "ocr_seconds": 6.441240282962099,
+      "raw": [
+        {
+          "box": [
+            57.0,
+            0.0,
+            188.0,
+            99.0
+          ],
+          "text": "jang",
+          "confidence": 0.99546
+        },
+        {
+          "box": [
+            142.0,
+            67.0,
+            174.0,
+            100.0
+          ],
+          "text": "X",
+          "confidence": 0.56333
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "kind": "ui_label",
+      "expected": "TERMINAL",
+      "text": "",
+      "exact": false,
+      "edits": 8,
+      "cer": 1.0,
+      "empty": true,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.000412174966186285,
+      "ocr_seconds": 8.280697674956173,
+      "raw": []
+    },
+    {
+      "id": "04",
+      "kind": "code",
+      "expected": ">>> import this",
+      "text": "",
+      "exact": false,
+      "edits": 15,
+      "cer": 1.0,
+      "empty": true,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0006839439738541842,
+      "ocr_seconds": 14.081220061983913,
+      "raw": []
+    },
+    {
+      "id": "05",
+      "kind": "ui_label",
+      "expected": "EXPLORER",
+      "text": "EXPL LORE E R",
+      "exact": false,
+      "edits": 5,
+      "cer": 0.625,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.00037738902028650045,
+      "ocr_seconds": 9.38329538994003,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            85.0,
+            49.0
+          ],
+          "text": "EXPL",
+          "confidence": 0.99998
+        },
+        {
+          "box": [
+            77.0,
+            0.0,
+            162.0,
+            49.0
+          ],
+          "text": "LORE",
+          "confidence": 0.99765
+        },
+        {
+          "box": [
+            141.0,
+            5.0,
+            168.0,
+            44.0
+          ],
+          "text": "E",
+          "confidence": 0.99075
+        },
+        {
+          "box": [
+            160.0,
+            5.0,
+            191.0,
+            46.0
+          ],
+          "text": "R",
+          "confidence": 0.99998
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "kind": "ui_label",
+      "expected": "hello",
+      "text": "h e",
+      "exact": false,
+      "edits": 4,
+      "cer": 0.8,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.00030159694142639637,
+      "ocr_seconds": 4.441216856939718,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            10.0,
+            30.0,
+            55.0
+          ],
+          "text": "h",
+          "confidence": 0.5619
+        },
+        {
+          "box": [
+            20.0,
+            11.0,
+            54.0,
+            56.0
+          ],
+          "text": "e",
+          "confidence": 0.99975
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "kind": "ui_label",
+      "expected": "OUTLINE",
+      "text": "O LINE U E",
+      "exact": false,
+      "edits": 6,
+      "cer": 0.8571428571428571,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0003414918901398778,
+      "ocr_seconds": 9.53997603605967,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            45.0,
+            47.0
+          ],
+          "text": "O",
+          "confidence": 0.89226
+        },
+        {
+          "box": [
+            84.0,
+            0.0,
+            166.0,
+            47.0
+          ],
+          "text": "LINE",
+          "confidence": 0.99974
+        },
+        {
+          "box": [
+            27.0,
+            3.0,
+            74.0,
+            43.0
+          ],
+          "text": "U",
+          "confidence": 0.99872
+        },
+        {
+          "box": [
+            152.0,
+            5.0,
+            178.0,
+            41.0
+          ],
+          "text": "E",
+          "confidence": 0.99961
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "kind": "code",
+      "expected": "hello = 'hi mom'",
+      "text": "",
+      "exact": false,
+      "edits": 16,
+      "cer": 1.0,
+      "empty": true,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.001021898933686316,
+      "ocr_seconds": 17.197652672068216,
+      "raw": []
+    },
+    {
+      "id": "09",
+      "kind": "code",
+      "expected": "my_tuple = ('a', 'b')",
+      "text": "my_tuple b a",
+      "exact": false,
+      "edits": 10,
+      "cer": 0.47619047619047616,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0009104439523071051,
+      "ocr_seconds": 9.464162219082937,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            292.0,
+            72.0
+          ],
+          "text": "my_tuple",
+          "confidence": 0.99995
+        },
+        {
+          "box": [
+            576.0,
+            0.0,
+            662.0,
+            72.0
+          ],
+          "text": "b",
+          "confidence": 0.94465
+        },
+        {
+          "box": [
+            432.0,
+            11.0,
+            479.0,
+            66.0
+          ],
+          "text": "a",
+          "confidence": 0.99425
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "kind": "code",
+      "expected": "my_list = [1,2,3]",
+      "text": "list my \u4e8c",
+      "exact": false,
+      "edits": 12,
+      "cer": 0.7058823529411765,
+      "empty": false,
+      "config": {
+        "scale": 1,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0008271960541605949,
+      "ocr_seconds": 9.580146991065703,
+      "raw": [
+        {
+          "box": [
+            99.0,
+            0.0,
+            248.0,
+            67.0
+          ],
+          "text": "list",
+          "confidence": 0.99984
+        },
+        {
+          "box": [
+            1.0,
+            12.0,
+            81.0,
+            67.0
+          ],
+          "text": "my",
+          "confidence": 1.0
+        },
+        {
+          "box": [
+            272.0,
+            26.0,
+            306.0,
+            50.0
+          ],
+          "text": "\u4e8c",
+          "confidence": 0.61978
+        }
+      ]
+    },
+    {
+      "id": "01",
+      "kind": "ui_label",
+      "expected": "WEB APPS",
+      "text": "WEB B APPS",
+      "exact": false,
+      "edits": 2,
+      "cer": 0.25,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.004707739921286702,
+      "ocr_seconds": 8.708592742099427,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            497.0,
+            243.0
+          ],
+          "text": "WEB",
+          "confidence": 0.99999
+        },
+        {
+          "box": [
+            348.0,
+            0.0,
+            989.0,
+            243.0
+          ],
+          "text": "B APPS",
+          "confidence": 0.98697
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "kind": "ui_label",
+      "expected": "django",
+      "text": "o",
+      "exact": false,
+      "edits": 5,
+      "cer": 0.8333333333333334,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0022674419451504946,
+      "ocr_seconds": 5.622344980947673,
+      "raw": [
+        {
+          "box": [
+            393.0,
+            1.0,
+            529.0,
+            181.0
+          ],
+          "text": "o",
+          "confidence": 0.86045
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "kind": "ui_label",
+      "expected": "TERMINAL",
+      "text": "",
+      "exact": false,
+      "edits": 8,
+      "cer": 1.0,
+      "empty": true,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0012827529571950436,
+      "ocr_seconds": 8.30513876490295,
+      "raw": []
+    },
+    {
+      "id": "04",
+      "kind": "code",
+      "expected": ">>> import this",
+      "text": ">>>",
+      "exact": false,
+      "edits": 12,
+      "cer": 0.8,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0028338199481368065,
+      "ocr_seconds": 13.48006273410283,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            18.0,
+            225.0,
+            153.0
+          ],
+          "text": ">>>",
+          "confidence": 0.99196
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "kind": "ui_label",
+      "expected": "EXPLORER",
+      "text": "",
+      "exact": false,
+      "edits": 8,
+      "cer": 1.0,
+      "empty": true,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0009633870795369148,
+      "ocr_seconds": 8.17296607105527,
+      "raw": []
+    },
+    {
+      "id": "06",
+      "kind": "ui_label",
+      "expected": "hello",
+      "text": "hello",
+      "exact": true,
+      "edits": 0,
+      "cer": 0.0,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0006795490626245737,
+      "ocr_seconds": 4.062102316063829,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            201.0,
+            121.0
+          ],
+          "text": "hello",
+          "confidence": 0.9648
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "kind": "ui_label",
+      "expected": "OUTLINE",
+      "text": "I",
+      "exact": false,
+      "edits": 6,
+      "cer": 0.8571428571428571,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0009074229747056961,
+      "ocr_seconds": 8.560440647997893,
+      "raw": [
+        {
+          "box": [
+            135.0,
+            44.0,
+            168.0,
+            77.0
+          ],
+          "text": "I",
+          "confidence": 0.69295
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "kind": "code",
+      "expected": "hello = 'hi mom'",
+      "text": "",
+      "exact": false,
+      "edits": 16,
+      "cer": 1.0,
+      "empty": true,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.0028657160000875592,
+      "ocr_seconds": 16.169144571060315,
+      "raw": []
+    },
+    {
+      "id": "09",
+      "kind": "code",
+      "expected": "my_tuple = ('a', 'b')",
+      "text": "my_tuple a",
+      "exact": false,
+      "edits": 11,
+      "cer": 0.5238095238095238,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.004022817010991275,
+      "ocr_seconds": 8.677596403984353,
+      "raw": [
+        {
+          "box": [
+            0.0,
+            0.0,
+            586.0,
+            144.0
+          ],
+          "text": "my_tuple",
+          "confidence": 0.99996
+        },
+        {
+          "box": [
+            859.0,
+            19.0,
+            970.0,
+            135.0
+          ],
+          "text": "a",
+          "confidence": 0.99745
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "kind": "code",
+      "expected": "my_list = [1,2,3]",
+      "text": "list [1,2,3] my",
+      "exact": false,
+      "edits": 8,
+      "cer": 0.47058823529411764,
+      "empty": false,
+      "config": {
+        "scale": 2,
+        "model_type": "medium"
+      },
+      "preprocessing_seconds": 0.003042366006411612,
+      "ocr_seconds": 9.064187517971732,
+      "raw": [
+        {
+          "box": [
+            196.0,
+            0.0,
+            498.0,
+            134.0
+          ],
+          "text": "list",
+          "confidence": 0.99981
+        },
+        {
+          "box": [
+            658.0,
+            0.0,
+            1149.0,
+            134.0
+          ],
+          "text": "[1,2,3]",
+          "confidence": 0.99964
+        },
+        {
+          "box": [
+            0.0,
+            13.0,
+            165.0,
+            134.0
+          ],
+          "text": "my",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ],
+  "frames": [],
+  "load_seconds": {
+    "small": 0.01264398091007024,
+    "medium": 0.012735983007587492
+  },
+  "run_seconds": 237.486255757045
+}
