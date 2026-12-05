@@ -2,7 +2,14 @@
 
 Research date: 2026-12-04. Question: how can mise help this project manage dependencies, alongside or instead of uv, on Windows 11 with an RTX 5070?
 
-**Bottom line.** mise can usefully pin and supply the *toolchain around* the Python project (uv itself, ffmpeg, yt-dlp, possibly Tesseract), load `.env.local` privately, and give named tasks. It cannot fix the CUDA torch problem: that is entirely uv's job (`[[tool.uv.index]]` + `[tool.uv.sources]` in `pyproject.toml`, recorded in `uv.lock`). mise should not manage Python packages and should not replace `uv.lock`.
+**Bottom line.** mise can usefully pin and supply the *toolchain around* the Python project (uv itself, ffmpeg, yt-dlp, possibly Tesseract), load `.env.local` privately, and give named tasks. Pinning uv is now the strongest reason to adopt it (see the 2026-12-05 update). mise cannot select CUDA torch builds: that is entirely uv's job (`[[tool.uv.index]]` + `[tool.uv.sources]` in `pyproject.toml`, recorded in `uv.lock`). mise should not manage Python packages and should not replace `uv.lock`.
+
+## Update 2026-12-05
+
+Two facts changed after the research date. Findings below are kept as researched; sections that no longer apply to the app are marked.
+
+- **The app no longer depends on torch.** Commit 85e382a (ticket 62, ADR 0012) replaced EasyOCR with CPU RapidOCR (`rapidocr` + `onnxruntime` in core dependencies) and removed the `gpu-ocr` extra and the ticket-67 cuDNN override. Whisper GPU detection moved from torch to CTranslate2. Observed in `uv.lock` at d0d5785: no `torch`, `torchvision`, `easyocr` or `nvidia-cudnn-cu13` entries. Current extras: `ocr-cpu`, `diarization` (sherpa-onnx), `dev`. Option A was applied on 2026-12-04 (later as Windows-only cu130 with torch 2.12) and then dropped when rebasing onto 85e382a. Section 5 and Option A now apply only to separate GPU worker projects, such as the pyannote worker in ticket 65 (AGENTS.md: engines with conflicting torch pins get their own uv worker project).
+- **`uv.lock` now needs a recent uv.** The lock is at `revision = 5`. Observed 2026-12-05: relocking with uv 0.11.21 (the PATH fallback, see Local observations) rewrote it to `revision = 3`; `mise exec uv@0.13.10 -- uv lock` kept revision 5. An agent that runs a plain `uv lock` today can therefore produce a noisy, downgraded lockfile diff. This makes pinning uv (F1.7, G1, Option B) a concrete fix, not a tidy-up.
 
 ## Method and source versions
 
@@ -44,7 +51,7 @@ Research date: 2026-12-04. Question: how can mise help this project manage depen
 
 **F1.7 (high), uv as a mise tool.** Registry entry `registry/uv.toml`: `backends = ["aqua:astral-sh/uv", "pipx:uv"]`, `detect = ["uv.lock"]`. Source: https://github.com/jdx/mise/blob/main/registry/uv.toml (commit eb4f5c8bd, 2026-12-04). Pinning `uv` in a project `mise.toml` is the one Python-side thing mise clearly adds: today the repo's uv version is whatever happens to be first on PATH (observed: 0.11.21 via shim fallback, 0.11.12 elsewhere, 0.13.10 installed but inactive).
 
-**F1.8 (medium), experimental auto-sync.** "To have mise run `uv sync` when `pyproject.toml` or `uv.lock` changes, use the experimental `mise deps`" with "keep `python.uv_venv_auto` at `"source"`, set `experimental = true` under `[settings]`". Source: https://mise.jdx.dev/mise-cookbook/python.html. Not recommended here: this project chooses extras per machine (`gpu-ocr`, `ocr-cpu`, ...), and an automatic plain `uv sync` would remove extras.
+**F1.8 (medium), experimental auto-sync.** "To have mise run `uv sync` when `pyproject.toml` or `uv.lock` changes, use the experimental `mise deps`" with "keep `python.uv_venv_auto` at `"source"`, set `experimental = true` under `[settings]`". Source: https://mise.jdx.dev/mise-cookbook/python.html. Not recommended here: this project chooses extras per machine (`ocr-cpu`, `diarization`, `dev`; `gpu-ocr` at research time), and an automatic plain `uv sync` would remove extras.
 
 ### 2. System binaries on Windows
 
@@ -87,9 +94,11 @@ Research date: 2026-12-04. Question: how can mise help this project manage depen
 
 **F4.3 (high), env in tasks and redaction.** "Project-wide environment variables from `[env]` reach every task." and tasks run "from the config root by default". Source: https://mise.jdx.dev/tasks/toml-tasks.html. Task output is redacted (F3.2), which makes `mise run` a slightly safer wrapper for credentialed CLI calls than raw `uv run`, though the child still sees real values.
 
-**F4.4 (medium), fit.** Tasks complement rather than replace the CLI contract: AGENTS.md mandates `uv run video-buddy --json ...`; a task like `mise run ingest -- <url>` would only wrap it. The clearer wins are `test`, `lint`, `precommit`, and a `sync-gpu` task that encodes the right extras (`uv sync --extra gpu-ocr --extra dev`). `sources`/`outputs` skipping ("mise skips the task while its outputs are up to date") is of little use for these.
+**F4.4 (medium), fit.** Tasks complement rather than replace the CLI contract: AGENTS.md mandates `uv run video-buddy --json ...`; a task like `mise run ingest -- <url>` would only wrap it. The clearer wins are `test`, `lint`, `precommit`, and a `sync` task that encodes the right extras (now `uv sync --extra dev --extra diarization`; `--extra gpu-ocr` at research time). `sources`/`outputs` skipping ("mise skips the task while its outputs are up to date") is of little use for these.
 
 ### 5. CUDA torch (RTX 5070, cu128): uv's job, not mise's
+
+> **Superseded for the app (2026-12-05).** The app lock no longer contains torch (see Update). These findings still hold for any uv worker project that needs CUDA torch on Windows. Applying them on 2026-12-04 to 2026-12-05 confirmed F5.2: an explicit cu130 index with `sys_platform == 'win32'` sources gave torch 2.12.1+cu130 with CUDA available on the RTX 5070. It also showed that `torch` must be a direct dependency (Couldn't verify #1).
 
 **F5.1 (high), root cause.** "PyTorch would be installed from PyPI, which hosts CPU-only wheels for Windows and macOS, and GPU-accelerated wheels on Linux". Source: `docs/guides/integration/pytorch.md`, https://docs.astral.sh/uv/guides/integration/pytorch/ (main, 2026-12-03). Matches the observed `uv.lock` (torch 2.8.0 from `pypi.org/simple`).
 
@@ -121,12 +130,13 @@ explicit = true
 - **G3 (high), shim cost.** "Shims resolve the environment each time a command runs, so a loop that calls a shim pays that cost on every call." Fix: "Run it as `mise exec -- bash benchmark.sh` to resolve the environment once." Source: https://mise.jdx.dev/dev-tools/shims.html. Relevant to digest batches that shell out to `yt-dlp`/`ffmpeg` per video if those become mise shims.
 - **G4 (high), GUI/editor processes.** "On Windows, editors and other GUI programs do not read $PROFILE." Source: shims page. Activation via `mise activate pwsh` in `$PROFILE` won't reach VS Code tasks or agent harness processes; those see only shims and the user `Path`.
 - **G5 (high), `.venv` auto-activation surprise.** "In a shell with mise activated, `python` resolves to `.venv/bin/python` at the next prompt." Source: cookbook. Combined with F1.4, a mise-pinned `python` plus uv-created `.venv` gives two interpreters with different packages; `python -m video_buddy` would silently use whichever activation won.
-- **G6 (medium), extras drift.** `uv_venv_auto = "create|source"` creates a bare `.venv` if missing; experimental `mise deps` runs `uv sync` on change; both can produce an environment without `gpu-ocr`/`ocr-cpu`. Prefer `"source"`.
+- **G6 (medium), extras drift.** `uv_venv_auto = "create|source"` creates a bare `.venv` if missing; experimental `mise deps` runs `uv sync` on change; both can produce an environment without the extras a machine needs (`ocr-cpu`, `diarization`, `dev`). Prefer `"source"`.
+- **G8 (high, observed 2026-12-05), lockfile revision downgrade.** An older uv rewrites a newer lockfile's `revision` (5 → 3 with 0.11.21) on `uv lock`. With the shim falling back to whatever uv is on PATH (G1), the lock format depends on which machine or harness ran the command.
 - **G7 (medium), trust.** Project `mise.toml` must be trusted (`mise trust`) before `[env]`/venv activation apply (F1.1); untrusted configs fail closed, which can look like "credentials missing".
 
 ## Couldn't verify
 
-- **Whether `[tool.uv.sources]` index pinning applies to a *transitive* `torch`** (here pulled by `easyocr`, not a direct dependency). Tried: uv indexes, dependencies and PyTorch guides (page text and raw markdown grep for "transitive"/"direct"); a web search. All uv examples list `torch` in the project's own dependencies; no page states the transitive rule. Safe route: add `torch` (and `torchvision`, which easyocr also needs) explicitly to the `gpu-ocr` extra, then confirm with `uv lock` that `uv.lock` shows `source = { registry = "https://download.pytorch.org/whl/cu128" }` for torch.
+- **Whether `[tool.uv.sources]` index pinning applies to a *transitive* `torch`** (here pulled by `easyocr`, not a direct dependency). Tried: uv indexes, dependencies and PyTorch guides (page text and raw markdown grep for "transitive"/"direct"); a web search. All uv examples list `torch` in the project's own dependencies; no page states the transitive rule. Safe route: add `torch` (and `torchvision`, which easyocr also needs) explicitly to the `gpu-ocr` extra, then confirm with `uv lock` that `uv.lock` shows `source = { registry = "https://download.pytorch.org/whl/cu128" }` for torch. *(2026-12-05: the safe route was taken and worked; the transitive rule itself remains untested. Moot for the app now that torch is gone.)*
 - **`conda:tesseract` on Windows actually working with pytesseract** (bundled tessdata, launcher-wrapped binary path discovery). Only package availability was observed.
 - **yt-dlp github backend picks `yt-dlp.exe` on Windows** (no install run, by instruction).
 - **`redactions` top-level setting exact text**: only the secrets page's description ("a top-level `redactions` array with `*` wildcards") was obtained; the settings reference section was not reached.
@@ -136,7 +146,7 @@ explicit = true
 ## Prior art for this project (options to accept or reject)
 
 ### What only uv can do
-- Select CUDA torch for `uv sync`/`uv.lock` (F5.2–F5.4).
+- Select CUDA torch for `uv sync`/`uv.lock` (F5.2–F5.4); now relevant to GPU worker projects only.
 - Lock Python dependencies (`uv.lock`), choose extras, create `.venv`.
 - Update the in-venv `yt-dlp` package.
 
@@ -146,7 +156,9 @@ explicit = true
 - Named tasks for test/lint/sync.
 - Activate the existing `.venv` (`python.uv_venv_auto = "source"`).
 
-### Option A: uv-only torch fix (recommended regardless of mise)
+### Option A: uv-only torch fix (superseded for the app)
+
+*Status 2026-12-05:* applied, then dropped when the app moved to CPU RapidOCR (see Update). Keep as the starting point for a GPU worker project that needs CUDA torch on Windows. Linux PyPI torch already ships CUDA builds, so gate the index on `sys_platform == 'win32'` only, and use the current CUDA index (cu130 for torch 2.12 at the time of the update).
 
 Tradeoffs: fixes GPU OCR on Windows/Linux and records it in `uv.lock`; adds a second index; macOS falls back to PyPI CPU torch via the marker; pins torch to what cu128 publishes. Sketch (to verify, F5.2 and Couldn't verify #1):
 
@@ -170,7 +182,7 @@ Not recommended: `UV_TORCH_BACKEND`/`--torch-backend` for the project venv (pip-
 
 ### Option B: minimal project `mise.toml`
 
-Tradeoffs: pins uv (ends the shim-fallback ambiguity, G1) and gives tasks plus private env loading; costs a new config file, `mise trust` per checkout, and agents must avoid `mise env`/`mise exec` output with secrets. Does not pin Python (uv keeps ownership, F1.4).
+Tradeoffs: pins uv (ends the shim-fallback ambiguity, G1, and the lockfile revision downgrade, G8) and gives tasks plus private env loading; costs a new config file, `mise trust` per checkout, and agents must avoid `mise env`/`mise exec` output with secrets. Does not pin Python (uv keeps ownership, F1.4).
 
 ```toml
 [tools]
@@ -190,18 +202,17 @@ run = "uv run pytest"
 [tasks.lint]
 run = "uv run ruff check ."
 [tasks.precommit]
-# pre-commit is not a project dependency and was not on PATH (observed 2026-12-04);
-# `uvx pre-commit` or a mise `pipx:pre-commit` tool would be needed.
-run = "uvx pre-commit run --files"
-[tasks.sync-gpu]
-run = "uv sync --extra gpu-ocr --extra dev"
+# pre-commit is in the `dev` extra
+run = "uv run pre-commit run --files"
+[tasks.sync]
+run = "uv sync --extra dev --extra diarization"
 ```
 
 Single-command `run` lines keep behaviour identical across `cmd /c` (default), the user's overridden global shell, and pwsh (F4.1). If adopted, AGENTS.md's credential section would need a line forbidding `mise env` and noting that redaction is output-only (F3.2).
 
 ### Option C: keep the status quo, document only
 
-Tradeoffs: zero new tooling; keeps winget ffmpeg/yt-dlp and the system Tesseract; uv version stays whatever is first on PATH. Cheapest; leaves G1 (silent uv fallback) and the CPU torch issue (unless Option A is taken) in place.
+Tradeoffs: zero new tooling; keeps winget ffmpeg/yt-dlp and the system Tesseract; uv version stays whatever is first on PATH. Cheapest; leaves G1 (silent uv fallback) and G8 (lockfile revision downgrade) in place.
 
 ### Option D: mise for remote workers only
 
