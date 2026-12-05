@@ -37,9 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--compute-type", default="float16", choices=["float16", "float32", "int8"]
     )
-    parser.add_argument(
-        "--mode", default="verbatim", choices=["verbatim", "intended"]
-    )
+    parser.add_argument("--mode", default="verbatim", choices=["verbatim", "intended"])
     args = parser.parse_args(argv)
 
     audio_path = Path(args.audio_path)
@@ -54,8 +52,19 @@ def main(argv: list[str] | None = None) -> int:
         wav_path = audio_path.with_suffix(".wav")
         try:
             subprocess.run(
-                ["ffmpeg", "-i", str(audio_path), "-ar", "16000", "-ac", "1", str(wav_path), "-y"],
-                check=True, capture_output=True,
+                [
+                    "ffmpeg",
+                    "-i",
+                    str(audio_path),
+                    "-ar",
+                    "16000",
+                    "-ac",
+                    "1",
+                    str(wav_path),
+                    "-y",
+                ],
+                check=True,
+                capture_output=True,
             )
             audio_path = wav_path
         except (subprocess.SubprocessError, FileNotFoundError) as exc:
@@ -70,9 +79,7 @@ def main(argv: list[str] | None = None) -> int:
         model = CrisperWhisperModel(
             args.model, device=device, compute_type=args.compute_type
         )
-        result = model.transcribe(
-            str(audio_path), mode=args.mode, word_timestamps=True
-        )
+        result = model.transcribe(str(audio_path), mode=args.mode, word_timestamps=True)
         processing_time = time.time() - start
     except Exception as error:
         print(f"Error: {error}", file=sys.stderr)
@@ -105,21 +112,27 @@ def _format_v2(result, model_name: str, mode: str, processing_time: float) -> di
             is_sentence_end = w["text"].rstrip().endswith((".", "?", "!"))
             duration = w["end"] - seg_start
             if (is_sentence_end and duration > 3.0) or duration > 10.0:
-                segments.append({
+                segments.append(
+                    {
+                        "start": seg_start,
+                        "duration": round(w["end"] - seg_start, 3),
+                        "text": " ".join(sw["text"] for sw in seg_words).strip(),
+                        "words": seg_words,
+                    }
+                )
+                seg_words = []
+                seg_start = (
+                    words[words.index(w) + 1]["start"] if w != words[-1] else w["end"]
+                )
+        if seg_words:
+            segments.append(
+                {
                     "start": seg_start,
-                    "duration": round(w["end"] - seg_start, 3),
+                    "duration": round(seg_words[-1]["end"] - seg_start, 3),
                     "text": " ".join(sw["text"] for sw in seg_words).strip(),
                     "words": seg_words,
-                })
-                seg_words = []
-                seg_start = words[words.index(w) + 1]["start"] if w != words[-1] else w["end"]
-        if seg_words:
-            segments.append({
-                "start": seg_start,
-                "duration": round(seg_words[-1]["end"] - seg_start, 3),
-                "text": " ".join(sw["text"] for sw in seg_words).strip(),
-                "words": seg_words,
-            })
+                }
+            )
 
     return {
         "schema_version": "2.0",

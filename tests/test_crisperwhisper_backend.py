@@ -25,9 +25,7 @@ def _make_config(**kwargs) -> SshBackendConfig:
 
 class TestSshBackendConfig:
     def test_remote_crisperwhisper_python_from_config(self) -> None:
-        config = _make_config(
-            crisperwhisper_python="/custom/path/python3"
-        )
+        config = _make_config(crisperwhisper_python="/custom/path/python3")
         assert config.remote_crisperwhisper_python == "/custom/path/python3"
 
     def test_remote_crisperwhisper_python_default(self) -> None:
@@ -137,9 +135,7 @@ class TestRegistryBuildsCrisperwhisperPython:
         registry = build_registry(entries)
         backend = registry.get("test")
         assert backend is not None
-        assert (
-            backend.config.crisperwhisper_python == "/custom/venv/bin/python3"
-        )
+        assert backend.config.crisperwhisper_python == "/custom/venv/bin/python3"
 
     def test_registry_handles_missing_crisperwhisper_python(self) -> None:
         from video_buddy.compute.registry import build_registry

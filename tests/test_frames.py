@@ -154,12 +154,7 @@ def test_frames_command_writes_metadata(
 
     monkeypatch.setattr(
         "video_buddy.cli.capture_video_frames",
-        lambda video_id,
-        media_dir,
-        max_frames,
-        cookies_from_browser=None,
-        ffmpeg_bin=None,
-        scene_detection_max_duration_s=600: {
+        lambda video_id, media_dir, max_frames, cookies_from_browser=None, ffmpeg_bin=None, scene_detection_max_duration_s=600: {
             "video_id": video_id,
             "total_extracted": 2,
             "total_selected": 1,
@@ -181,12 +176,9 @@ def test_frames_command_writes_metadata(
     )
     monkeypatch.setattr(
         "video_buddy.cli.apply_ocr_to_metadata",
-        lambda media_dir,
-        metadata,
-        ocr_mode,
-        engine=None,
-        model_dir=None,
-        tesseract_cmd=None: metadata,
+        lambda media_dir, metadata, ocr_mode, engine=None, model_dir=None, tesseract_cmd=None: (
+            metadata
+        ),
     )
 
     exit_code = main(

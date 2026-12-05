@@ -25,7 +25,10 @@ class SshBackendConfig:
 
     @property
     def remote_crisperwhisper_python(self) -> str:
-        return self.crisperwhisper_python or f"{self.worker_root}/.venvs/crisperwhisper/bin/python3"
+        return (
+            self.crisperwhisper_python
+            or f"{self.worker_root}/.venvs/crisperwhisper/bin/python3"
+        )
 
 
 @dataclass(frozen=True, slots=True)

@@ -19,7 +19,9 @@ def _make_backend(name: str, priority: int, capabilities: tuple, available: bool
         crisperwhisper_python="/venv/bin/python3",
     )
     backend = SshBackend(config)
-    backend.probe = MagicMock(return_value=ProbeResult(name, available, "ready" if available else "offline"))
+    backend.probe = MagicMock(
+        return_value=ProbeResult(name, available, "ready" if available else "offline")
+    )
     return backend
 
 
@@ -28,8 +30,12 @@ class TestFindCapable:
         _probe_cache.clear()
 
     def test_returns_highest_priority_available(self) -> None:
-        low = _make_backend("low", priority=10, capabilities=("crisperwhisper",), available=True)
-        high = _make_backend("high", priority=20, capabilities=("crisperwhisper",), available=True)
+        low = _make_backend(
+            "low", priority=10, capabilities=("crisperwhisper",), available=True
+        )
+        high = _make_backend(
+            "high", priority=20, capabilities=("crisperwhisper",), available=True
+        )
         registry = BackendRegistry(ssh_backends=(low, high))
 
         result = registry.find_capable("crisperwhisper")
@@ -38,8 +44,12 @@ class TestFindCapable:
         assert result.config.name == "high"
 
     def test_skips_unavailable_backend(self) -> None:
-        offline = _make_backend("offline", priority=30, capabilities=("crisperwhisper",), available=False)
-        online = _make_backend("online", priority=10, capabilities=("crisperwhisper",), available=True)
+        offline = _make_backend(
+            "offline", priority=30, capabilities=("crisperwhisper",), available=False
+        )
+        online = _make_backend(
+            "online", priority=10, capabilities=("crisperwhisper",), available=True
+        )
         registry = BackendRegistry(ssh_backends=(offline, online))
 
         result = registry.find_capable("crisperwhisper")
@@ -48,7 +58,9 @@ class TestFindCapable:
         assert result.config.name == "online"
 
     def test_returns_none_when_no_capable_backend(self) -> None:
-        whisper_only = _make_backend("box", priority=10, capabilities=("whisper",), available=True)
+        whisper_only = _make_backend(
+            "box", priority=10, capabilities=("whisper",), available=True
+        )
         registry = BackendRegistry(ssh_backends=(whisper_only,))
 
         result = registry.find_capable("crisperwhisper")
@@ -56,7 +68,9 @@ class TestFindCapable:
         assert result is None
 
     def test_returns_none_when_all_offline(self) -> None:
-        offline = _make_backend("dead", priority=10, capabilities=("crisperwhisper",), available=False)
+        offline = _make_backend(
+            "dead", priority=10, capabilities=("crisperwhisper",), available=False
+        )
         registry = BackendRegistry(ssh_backends=(offline,))
 
         result = registry.find_capable("crisperwhisper")
@@ -64,7 +78,9 @@ class TestFindCapable:
         assert result is None
 
     def test_caches_probe_result(self) -> None:
-        backend = _make_backend("cached", priority=10, capabilities=("crisperwhisper",), available=True)
+        backend = _make_backend(
+            "cached", priority=10, capabilities=("crisperwhisper",), available=True
+        )
         registry = BackendRegistry(ssh_backends=(backend,))
 
         registry.find_capable("crisperwhisper")
