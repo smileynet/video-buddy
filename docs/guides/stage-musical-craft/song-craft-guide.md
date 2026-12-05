@@ -1,5 +1,7 @@
 # Songs and Lyrics for an Animated Stage Musical
 
+[All guides](../index.html) · [Stage musical hub](README.md)
+
 A craft guide to deciding where a show sings, what each song has to do, and how to write lyrics that sing well and move the story. It is for any book musical played on an open stage and seen through one fixed wide frame, with small sprite performers, songs produced as finished generated tracks, spoken recitative carrying the book between them, and short episodes. It is the detailed version of §4 of the general craft guide (`craft-guide.md`). Moves that guide already states are kept here only where this guide adds something, and are marked ↔.
 
 **How to read it.**

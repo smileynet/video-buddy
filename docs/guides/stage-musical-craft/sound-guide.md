@@ -1,5 +1,7 @@
 # Sound for an Animated Stage Musical
 
+[All guides](../index.html) · [Stage musical hub](README.md)
+
 A craft guide to the effects and non-musical voices in a show staged as theatre and drawn as animation: one fixed view through a proscenium, small sprites with few animation frames, songs and spoken recitative made first, and the picture cut to the audio. It covers heightened Foley, ambience and weather, character told through sound, sound in an audio-first workflow, and sound on a fixed stage. It rests on only two videos, an Insider piece on cartoon Foley and the *WALL-E* DVD feature on Ben Burtt, so more of it is marked general craft than in the other guides. Music editing, beat-locked hits, the five transition sounds and sound-led scene changes are already covered in `craft-guide.md` §7 and `editing-process.md`; this guide links to them rather than repeating them.
 
 **How to read it.**

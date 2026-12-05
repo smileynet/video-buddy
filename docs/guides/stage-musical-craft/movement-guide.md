@@ -1,5 +1,7 @@
 # Movement and Choreography in a Fixed Frame
 
+[All guides](../index.html) · [Stage musical hub](README.md)
+
 A craft guide to how bodies, groups and the world move in a show seen through one fixed frame. It is for any musical staged as theatre and drawn as animation: one wide proscenium view with no camera moves, open wings, pixel-art sprites with a small number of animation frames, and songs that set the clock. It covers choreography that carries the lyric, composing movement inside the frame, and making a single pose or gesture read at sprite size. It is the detailed layer under §5 Staging of the general craft guide (`craft-guide.md`), and sits beside `camera-staging.md` (blocking and the camera's job) and `set-design-guide.md` §4 (floors built for bodies). Moves those guides already state are kept here only where this guide adds something, and are marked ↔.
 
 **How to read it.**

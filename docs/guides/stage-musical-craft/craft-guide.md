@@ -1,5 +1,7 @@
 # Core Craft: Writing an Animated Stage Musical
 
+[All guides](../index.html) · [Stage musical hub](README.md)
+
 A general guide to the craft behind every episode: story, character, dialogue, song, staging, design and pacing. It is written for a book musical played on an open theatre stage, seen through one fixed wide frame, drawn as pixel-art sprites, with the music setting the clock. It holds for any scene.
 
 **How the sources are marked:**

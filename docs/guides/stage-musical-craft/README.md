@@ -1,5 +1,7 @@
 # Craft for an animated stage musical
 
+[All guides](../index.html)
+
 Five craft guides for a book musical played on an open-wing theatre stage, seen through one fixed wide frame and drawn as pixel-art sprites, with the songs setting the clock. They teach what good looks like in any such show; examples from one production are labelled *in our show*.
 
 Start with [`craft-guide.md`](craft-guide.md). It covers story, character, dialogue, songs, staging, design and pacing, and ends with the "Before you lock a scene" checklist. The other four are its detailed layers:

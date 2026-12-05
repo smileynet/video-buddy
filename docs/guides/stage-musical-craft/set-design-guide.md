@@ -1,5 +1,7 @@
 # Set Design and Decoration for an Animated Musical Stage
 
+[All guides](../index.html) · [Stage musical hub](README.md)
+
 A craft guide to designing and dressing the places a story happens in. It is for any show staged as theatre and drawn as animation: one fixed view through a proscenium, open wings at the sides, sets changed in front of the audience, and every object painted rather than found. It is the detailed version of §6 of the general craft guide (`craft-guide.md`). Moves that guide already states are kept here only where this guide adds something, and are marked ↔.
 
 **How to read it.**
