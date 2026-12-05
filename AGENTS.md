@@ -131,6 +131,6 @@ Remote execution support exists for:
 
 ## Verification
 
-When code or docs change, run the relevant tests you touched and `pre-commit` on changed files.
+When code or docs change, run the relevant tests you touched and `pre-commit` on changed files (`uv run pre-commit run --files <paths>`; pre-commit is in the `dev` extra).
 
 When validating the user workflow, prefer a real end-to-end `/intake` or `/digest` style run over isolated unit checks.

@@ -21,6 +21,7 @@ dependencies = [
 gpu-ocr = ["easyocr>=1.7"]
 ocr-cpu = ["pytesseract>=0.3.10"]
 dev = [
+    "pre-commit>=4.0",
     "pytest>=8.0.0",
     "ruff>=0.6",
 ]
