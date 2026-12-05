@@ -2,7 +2,7 @@
 
 This is an optional companion to [the guide](../guide.html). It is our own small example, not the creator's file. One Blender script builds a stand-in "painting" of a room corner, projects it back onto grey boxes from the same locked camera with an emission shader, then renders a duplicate camera after a small and a large move.
 
-You need Blender 4.2 or later (tested with 4.5.9 LTS on Linux), with `blender` on your PATH. No add-ons, no GPU and no fSpy: the script makes its own painting, so the projection camera is known exactly.
+You need Blender 4.2 or later (tested with 4.5.9 LTS and 5.2.5 LTS on Linux), with `blender` on your PATH. No add-ons, no GPU and no fSpy: the script makes its own painting, so the projection camera is known exactly.
 
 ## Run it
 
@@ -31,4 +31,4 @@ The cubes start with their own `UVMap`. The script makes the projected map the a
 
 Blender 4.5.9 LTS, Linux, Cycles on CPU, 8 samples, 960×540. A full run took about 35 seconds. The locked-camera render differed from the painting by a mean of 0.42 out of 255 per channel, with a 99th-percentile difference of 4 (measured with Pillow and NumPy). `evidence/projection_contact.jpg` shows all four images and `evidence/large_move.jpg` the failure case.
 
-Not covered: fSpy calibration, real painted layers, flat cards, alpha, animated elements and rendering an animation. No one other than the author has run it.
+Not covered: fSpy calibration, real painted layers, flat cards, alpha, animated elements and rendering an animation. No one other than the author has run it. Re-run with Blender 5.2.5 LTS on 5 December 2026: same output (locked-camera mean difference 0.416/255); 5.2.5 warns that `Material.use_nodes` is expected to be removed in Blender 6.0.

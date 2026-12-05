@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ticket 54 review: 2.5D projection on a real painting</title>
+<style>
+  :root { color-scheme: dark; --bg:#111418; --panel:#1a1f25; --ink:#e6e8eb; --mute:#9aa3ad; --line:#2c333b; --ok:#6fd08c; --warn:#f2c14e; --bad:#ef6f6c; --accent:#7cc4ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 40px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  p, li { max-width: 78ch; }
+  .sub { color: var(--mute); margin: 0 0 16px; }
+  .check { background: var(--panel); border-left: 3px solid var(--accent); padding: 8px 12px; margin: 10px 0; max-width: 80ch; }
+  .check b { color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  figure { margin: 0; background: var(--panel); padding: 8px; border-radius: 6px; }
+  figure img { display: block; max-width: 100%; height: auto; border-radius: 3px; }
+  figcaption { color: var(--mute); font-size: 13px; margin-top: 6px; max-width: 480px; }
+  table { border-collapse: collapse; margin: 10px 0; font-size: 14px; display: block; max-width: 100%; overflow-x: auto; }
+  th, td { border: 1px solid var(--line); padding: 4px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--panel); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+  .moves { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(372px, 100%), 1fr)); gap: 14px; }
+  .moves figure { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px; }
+  .moves figcaption { grid-column: 1 / -1; max-width: none; }
+  .legend span { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin: 0 4px 0 10px; border-radius: 2px; }
+  code { background: #232a31; padding: 0 4px; border-radius: 3px; }
+  nav a { color: var(--accent); margin-right: 12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ticket 54 review: G4's 2.5D projection on a real painting</h1>
+<p class="sub">Run 5 December 2026 in Blender 4.5.9 LTS and 5.2.5 LTS, fSpy importer 1.0.3, Ucupaint 3.0.2. Painting: Vilhelm Hammershøi, <a href="https://commons.wikimedia.org/wiki/File:Interior._Strandgade_30_(SM_2402).png" style="color:var(--accent)">Interior. Strandgade 30</a> (public domain, Wikimedia Commons, 960 × 1150 copy). All images are from the 5.2.5 run unless marked. The full write-up is in <a href="../animation-blender-projection-results.md" style="color:var(--accent)">animation-blender-projection-results.md</a>.</p>
+<nav><a href="#camera">1 Camera</a><a href="#align">2 Alignment</a><a href="#layers">3 Layers</a><a href="#locked">4 Locked view</a><a href="#moves">5 Camera moves</a><a href="#control">6 Why split layers</a><a href="#versions">7 4.5 vs 5.2</a><a href="#anim">8 Animation</a><a href="#ucupaint">9 Ucupaint</a></nav>
+
+<h2 id="camera">1. Camera from vanishing lines</h2>
+<p>The painting is in one-point perspective: the back wall faces the viewer and only the floorboards recede. I picked four floorboard seams by eye, snapped each to the darkest line within 10 px, fitted a straight line to it, and took the least-squares crossing as the vanishing point: <b>(458, 483)</b>, at the woman's head. The seams miss that point by 6 to 31 px horizontally because the boards are painted freehand. From this I wrote a <code>.fspy</code> project file by script (the fSpy app was not used): principal point at the vanishing point, eye height 1.6 m, a 50° angle, and the painting embedded.</p>
+<div class="row">
+  <figure><img src="img/01_vanishing_lines.jpg" width="640" alt="The painting with four red lines along floorboard seams meeting at a green circle on the woman's head"><figcaption>Red: the four fitted seams (A–D). Green circle: the solved vanishing point.</figcaption></figure>
+</div>
+<div class="check"><b>Check:</b> the red lines should sit on visible dark seams between boards and meet near eye level. One-point perspective doesn't fix the focal length, so the 50° angle is my choice, not a measurement. That is also how fSpy's own one-vanishing-point mode works: there you type the focal length in.</div>
+
+<h2 id="align">2. Does the imported camera fit the room?</h2>
+<p>The <code>.fspy</code> was imported with the fSpy add-on's real operator. I then built G4 step 4's blocking shapes by casting rays from that camera through hand-picked painting points: floor, back wall with a doorway hole, inner room, and the two doors as flat planes. Below, those shapes and a 0.5 m floor grid are projected back through the imported camera.</p>
+<div class="row">
+  <figure><img src="img/02_alignment_overlay.jpg" width="640" alt="Painting with a cyan floor grid receding to the vanishing point, purple doorway box, orange left door leaf and red right door outlines"><figcaption>Cyan: 0.5 m floor grid. Purple: doorway, inner floor and inner back wall. Orange: left door leaf. Red: right door.</figcaption></figure>
+  <table>
+    <tr><th>Recovered size</th><th>Value</th><th>Plausible?</th></tr>
+    <tr><td>Back wall distance</td><td class="n">5.94 m</td><td class="ok">yes</td></tr>
+    <tr><td>Doorway width × height</td><td class="n">0.98 × 2.29 m</td><td class="ok">yes (tall old doors)</td></tr>
+    <tr><td>Right door height</td><td class="n">2.34 m</td><td class="ok">close to the doorway</td></tr>
+    <tr><td>Left door leaf width</td><td class="n">1.18 m</td><td class="warn">20% wider than its doorway; my floor point for its free edge is rough</td></tr>
+    <tr><td>Inner room back wall</td><td class="n">9.51 m</td><td>not checkable</td></tr>
+  </table>
+</div>
+<div class="check"><b>Check:</b> grid lines should run along the floorboards, and the outlines should hug the doors and doorway. Sizes scale with the assumed 1.6 m eye height.</div>
+
+<h2 id="layers">3. Step 1, adapted: two doors cut to layers</h2>
+<p>G4 step 1 splits every object that sticks out onto its own transparent layer and paints in what it hid. I cut the two doors with hand-placed four-corner polygons. Instead of painting in what they hid, I filled it with a crude row-by-row mirror of the 40 px to the left. That fill stands in for painting; it is not a paint-over. The chair stays on the wall layer.</p>
+<div class="row">
+  <figure><img src="img/03_layer_door_r.jpg" width="320" alt="Right door alone on a checkerboard"><figcaption>Right door layer (alpha).</figcaption></figure>
+  <figure><img src="img/03_layer_door_l.jpg" width="320" alt="Left door leaf alone on a checkerboard"><figcaption>Left door leaf layer (alpha).</figcaption></figure>
+  <figure><img src="img/03_layer_bg_filled.jpg" width="320" alt="Painting with both doors replaced by streaky mirrored wall and floor"><figcaption>Background with the crude fill where the doors were. Anything a camera move reveals here is "revealed fill" in the tables below.</figcaption></figure>
+</div>
+
+<h2 id="locked">4. Steps 4–5: locked camera reproduces the painting</h2>
+<div class="row">
+  <figure><img src="img/04_painting.jpg" width="480" alt="Original painting"><figcaption>Painting.</figcaption></figure>
+  <figure><img src="img/04_locked_render.jpg" width="480" alt="Cycles render through the locked camera, visually the same as the painting"><figcaption>Cycles render of the projected set through a copy of the imported camera.</figcaption></figure>
+  <figure><img src="img/04_locked_diff_x8.jpg" width="480" alt="Difference image, mostly black with bright outlines on the door edges"><figcaption>Difference × 8. Mean 2.6/255; 1.9% of pixels differ by more than 10, almost all on the door outlines, where my polygons don't exactly match the painted edges. The toy starter scored 0.42/255 (re-run in 5.2.5: 0.416).</figcaption></figure>
+</div>
+
+<h2 id="moves">5. Step 8: how far the copy camera can move</h2>
+<p>The copy camera orbits a pivot in the doorway (1.3 m up) and can also push in toward it. Next to each render is a coverage pass. <span class="legend"><span style="background:#ff0000"></span>red: beyond the painting's edge (stretched edge pixels) <span style="background:#00ff00"></span>green: the crude fill revealed <span style="background:#000"></span>black: a hole <span style="background:#00003a;border:1px solid #444"></span>dark blue: real paint</span></p>
+<table>
+  <tr><th>Move</th><th>Edge smear</th><th>Revealed fill</th><th>Holes</th><th>My read</th></tr>
+  <tr><td>Locked (0°)</td><td class="n">0.13%</td><td class="n">0.72%</td><td class="n">0%</td><td class="ok">matches the painting</td></tr>
+  <tr><td>Orbit −4°</td><td class="n">2.36%</td><td class="n">3.25%</td><td class="n">0%</td><td class="warn">holds in the middle; frame edges smear</td></tr>
+  <tr><td>Orbit +4°</td><td class="n">3.27%</td><td class="n">1.59%</td><td class="n">0%</td><td class="warn">same</td></tr>
+  <tr><td>Orbit −8°</td><td class="n">4.44%</td><td class="n">5.76%</td><td class="n">0%</td><td class="warn">right door starts reading as a card</td></tr>
+  <tr><td>Orbit +8°</td><td class="n">6.67%</td><td class="n">2.48%</td><td class="n">0%</td><td class="warn">same</td></tr>
+  <tr><td>Orbit −15°</td><td class="n">7.79%</td><td class="n">8.32%</td><td class="n">0.52%</td><td class="bad">breaks</td></tr>
+  <tr><td>Orbit +15°</td><td class="n">10.97%</td><td class="n">5.08%</td><td class="n">1.44%</td><td class="bad">breaks</td></tr>
+  <tr><td>Starter's small move: 6°, push to 0.92</td><td class="n">0%</td><td class="n">2.56%</td><td class="n">0%</td><td class="ok">holds</td></tr>
+  <tr><td>Starter's large move: 35°, push to 0.80</td><td class="n">13.22%</td><td class="n">12.86%</td><td class="n">2.29%</td><td class="bad">breaks</td></tr>
+  <tr><td>Dolly in 15%</td><td class="n">0%</td><td class="n">2.19%</td><td class="n">0%</td><td class="ok">holds</td></tr>
+  <tr><td>Dolly in 30%</td><td class="n">0%</td><td class="n">7.11%</td><td class="n">0%</td><td class="warn">holds only if the area behind the doors is really painted</td></tr>
+</table>
+<div class="check"><b>Finding:</b> the starter's limits carry over: about 6° with a push-in holds and 35° breaks. What's new on a real painting: an orbit <em>without</em> a push-in already smears the frame edges at 4°, because the painting ends exactly at the frame. A push-in of about 8% hides that. Revealed fill, not geometry, is what limits dollies; a real paint-over (step 1) would raise that limit.</div>
+<div class="moves">
+  <figure><img src="img/05_move_orbit_-4.jpg" width="360" alt="Render after a 4 degree orbit left"><img src="img/05_cover_orbit_-4.jpg" width="96" alt="Coverage pass for 4 degrees left"><figcaption>Orbit −4°</figcaption></figure>
+  <figure><img src="img/05_move_orbit_+4.jpg" width="360" alt="Render after a 4 degree orbit right"><img src="img/05_cover_orbit_+4.jpg" width="96" alt="Coverage pass for 4 degrees right"><figcaption>Orbit +4°</figcaption></figure>
+  <figure><img src="img/05_move_orbit_-8.jpg" width="360" alt="Render after an 8 degree orbit left"><img src="img/05_cover_orbit_-8.jpg" width="96" alt="Coverage pass for 8 degrees left"><figcaption>Orbit −8°</figcaption></figure>
+  <figure><img src="img/05_move_orbit_+8.jpg" width="360" alt="Render after an 8 degree orbit right"><img src="img/05_cover_orbit_+8.jpg" width="96" alt="Coverage pass for 8 degrees right"><figcaption>Orbit +8°</figcaption></figure>
+  <figure><img src="img/05_move_orbit_-15.jpg" width="360" alt="Render after a 15 degree orbit left with stretched edges"><img src="img/05_cover_orbit_-15.jpg" width="96" alt="Coverage pass for 15 degrees left"><figcaption>Orbit −15°</figcaption></figure>
+  <figure><img src="img/05_move_orbit_+15.jpg" width="360" alt="Render after a 15 degree orbit right with stretched edges"><img src="img/05_cover_orbit_+15.jpg" width="96" alt="Coverage pass for 15 degrees right"><figcaption>Orbit +15°</figcaption></figure>
+  <figure><img src="img/05_move_starter_small_6deg_push0.92.jpg" width="360" alt="Render after the starter's small move"><img src="img/05_cover_starter_small_6deg_push0.92.jpg" width="96" alt="Coverage pass for the starter's small move"><figcaption>Starter's small move (6°, push to 0.92)</figcaption></figure>
+  <figure><img src="img/05_move_starter_large_35deg_push0.80.jpg" width="360" alt="Render after the starter's large move with holes and stretching"><img src="img/05_cover_starter_large_35deg_push0.80.jpg" width="96" alt="Coverage pass for the starter's large move"><figcaption>Starter's large move (35°, push to 0.80)</figcaption></figure>
+  <figure><img src="img/05_move_dolly_in_15pct.jpg" width="360" alt="Render after a 15 percent dolly in"><img src="img/05_cover_dolly_in_15pct.jpg" width="96" alt="Coverage pass for a 15 percent dolly"><figcaption>Dolly in 15%</figcaption></figure>
+  <figure><img src="img/05_move_dolly_in_30pct.jpg" width="360" alt="Render after a 30 percent dolly in"><img src="img/05_cover_dolly_in_30pct.jpg" width="96" alt="Coverage pass for a 30 percent dolly"><figcaption>Dolly in 30%</figcaption></figure>
+</div>
+
+<h2 id="control">6. Why step 1 matters: the same move without split layers</h2>
+<p>Control run: the unsplit painting projected onto the same shapes. The doors' paint also lands on the wall behind them, so a move shows each door twice.</p>
+<div class="row">
+  <figure><img src="img/05_move_orbit_+8.jpg" width="360" alt="Split-layer render at plus 8 degrees"><figcaption>Split layers, +8°.</figcaption></figure>
+  <figure><img src="img/06_unsplit_orbit_+8.jpg" width="360" alt="Unsplit render at plus 8 degrees showing a ghost copy of the left door on the wall"><figcaption>Unsplit, +8°: a second, ghost left door appears on the doorway jamb.</figcaption></figure>
+  <figure><img src="img/06_unsplit_orbit_-8.jpg" width="360" alt="Unsplit render at minus 8 degrees showing a door ghost"><figcaption>Unsplit, −8°.</figcaption></figure>
+</div>
+
+<h2 id="versions">7. Blender 4.5.9 vs 5.2.5</h2>
+<p>The same script ran in both versions. The imported camera was identical (angle 50°, lens 38.60 mm, shift 0.0193 / −0.0799, same matrix). Every coverage figure was identical, and the beauty renders differ by at most 2/255 except where the large move shows holes.</p>
+<div class="row">
+  <figure><img src="img/07_diff_45_vs_52_large_x4.jpg" width="360" alt="Difference between versions, black except where holes are"><figcaption>|4.5 − 5.2| × 4 for the 35° move. On the first 5.2 run, holes were grey rather than black.</figcaption></figure>
+  <div style="max-width:60ch">
+    <p><b>Version difference found:</b> in 5.2.5, a new World gets a node tree with a grey Background, and setting <code>world.color</code> no longer changes the render. Holes therefore show grey (63/255) instead of black, which could hide them on a quick look. I fixed the script by setting the Background node, and both versions then matched. 5.2.5 also warns that <code>Material.use_nodes</code> will be removed in Blender 6.0; the guide's starter uses it and still runs in 5.2.5 (locked match 0.416/255).</p>
+  </div>
+</div>
+
+<h2 id="anim">8. Step 7: one animated element</h2>
+<p>An 8° orbit back and forth while the left door leaf swings up to 12° on its hinge. The leaf keeps its paint because its UVs were projected once, before it moved. The fill behind it shows as it opens.</p>
+<figure style="display:inline-block"><img src="img/08_orbit_and_door.webp" width="480" alt="Animated loop: the camera sways left and right while the left door leaf swings slightly"><figcaption>36 frames at half resolution, Blender 5.2.5.</figcaption></figure>
+
+<h2 id="ucupaint">9. Step 6: Ucupaint Emission + Alpha</h2>
+<p>For each door I ran Ucupaint's own operators, as the creator does through its panel: <code>wm.y_quick_ypaint_node_setup</code> (type Emission, Alpha on), then <code>wm.y_open_existing_data_as_layer</code> with the door PNG on the projected UV map. Both returned FINISHED in both Blender versions. The resulting material has the nodes shown at source frame 7:17, a Mix Shader of Transparent BSDF and Emission, plus the Ucupaint group:</p>
+<table>
+  <tr><th>Material</th><th>Nodes</th><th>Ucupaint group</th><th>Channels</th><th>Layers</th></tr>
+  <tr><td>door_r</td><td>Output, Mix Shader, Transparent BSDF, Emission, Group</td><td>Ucupaint door_r</td><td>Color, Alpha</td><td>door_r.png</td></tr>
+  <tr><td>door_l</td><td>same</td><td>Ucupaint door_l</td><td>Color, Alpha</td><td>door_l.png</td></tr>
+</table>
+<div class="check"><b>Not tested:</b> the Ucupaint and fSpy panels themselves (all runs were headless), and the fSpy calibration app (the <code>.fspy</code> was written by script). Steps 2 (flats) and step 1's paint-over were not done.</div>
+</main>
+</body>
+</html>

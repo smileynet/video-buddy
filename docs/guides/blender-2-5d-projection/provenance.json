@@ -129,13 +129,25 @@
       "check": "headless Chromium render of guide.html",
       "environment": "Playwright chromium-headless-shell 1255, 1280x900 and 390x844, 2026-12-02",
       "result": "no broken images, no console errors, no horizontal overflow, 30 details elements, Enter toggles a disclosure, all in-page anchors resolve, local sibling links exist"
+    },
+    {
+      "check": "starter/projected_set.py end to end",
+      "environment": "Linux, Blender 5.2.5 LTS --factory-startup, 2026-12-05",
+      "result": "4 PNGs; locked-camera mean abs diff 0.416/255; DeprecationWarning Material.use_nodes (removal expected in 6.0)"
+    },
+    {
+      "check": "ticket 54: G4 steps 3-8 on a real painting (Hammershoi, Interior. Strandgade 30, Wikimedia Commons, public domain)",
+      "environment": "Linux, Blender 4.5.9 LTS and 5.2.5 LTS headless; fSpy-Blender importer 1.0.3; Ucupaint 3.0.2; Cycles CPU 32 samples; 2026-12-05",
+      "result": "script-written .fspy imported via fspy_blender.import_project with identical cameras in both versions; Ucupaint quick setup (Emission, Alpha) + open image as layer FINISHED in both, building Mix(Transparent, Emission); locked render vs painting mean abs diff 2.58/255; 6 deg + push 0.92 holds, 35 deg + push 0.80 breaks, bare orbits smear frame edges from 4 deg; 5.2.5 new World ignores world.color (grey background)",
+      "record": "docs/architecture/spikes/animation-blender-projection-results.md"
     }
   ],
   "not_executed": [
-    "fSpy app",
-    "fSpy-Blender importer install/import (attempt not run: blocked by session permission policy)",
-    "Ucupaint",
-    "Moho",
-    "real painting end to end"
+    "fSpy app (ticket 54 wrote the .fspy by script)",
+    "Blenspy",
+    "fSpy import menu and Ucupaint panel UI (runs were headless)",
+    "step 1 paint-over of hidden areas (a rough mirror fill stood in)",
+    "step 2 flats",
+    "Moho"
   ]
 }
