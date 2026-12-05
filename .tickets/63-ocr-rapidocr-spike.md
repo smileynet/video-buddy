@@ -1,7 +1,7 @@
 ---
 id: "63"
 title: "Compare RapidOCR (PP-OCRv6) with EasyOCR and Tesseract on held-out code frames"
-status: open
+status: in_progress
 blocked_by: []
 spec: "apply-build"
 priority: medium
