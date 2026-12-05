@@ -27,7 +27,7 @@ Ticket **44 follow-up exploration open**: [concept-linked research and multi-sou
 | 44 | Explore concept-linked research and multi-source learning guides | open |
 | 18 | Compare Markdown and adjacent-evidence review for blocked steps | in_progress |
 | 45 | Publish the Claude Code learning guide as rich HTML | open |
-| 46 | Preserve exact learner returns and qualified UI evidence in reusable guide guidance | open |
+| 46 | Preserve exact learner returns and qualified UI evidence in reusable guide guidance | in_progress |
 | 61 | Relabel the animation guides' claims from the media-helper spike results | open |
 | 54 | Run the 2.5D projection guide with real fSpy, Ucupaint and a real painting | in_progress |
 | 56 | Trial G3's review checklist with a fresh reader | ✅ done |

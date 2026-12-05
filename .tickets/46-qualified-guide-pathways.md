@@ -1,7 +1,7 @@
 ---
 id: "46"
 title: "Preserve exact learner returns and qualified UI evidence in reusable guide guidance"
-status: open
+status: in_progress
 blocked_by: []
 validation_criteria:
   - "Portable video-guide guidance covers task entry, shared answers, source detours and named return paths"
