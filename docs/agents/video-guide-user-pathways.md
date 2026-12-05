@@ -25,3 +25,13 @@ Separate the opening's roles visually: “Where this fits” gives category and 
 Try, Check and If stuck blocks are expandable help: the closed summary remains a useful immediate action, criterion or recovery step. Opening reveals concrete topic-specific instructions and troubleshooting. Readers can use the summaries alone or expand the part they need; keyboard operation and A/B topic/open-state continuity remain available within the page.
 
 For practical lessons, follow the learner’s job from useful input to usable result. Checks help inspect the work; recovery supplies a next adjustment. Written answers, ratings and explanations are optional unless assessment is the requested experience. Keep review-study forms visibly separate from the lesson.
+
+## Detours, shared answers and exact returns
+
+Use these patterns when a guide has detours or answers that several topics need. A short linear lesson needs none of them.
+
+- **Task-led entry:** open on the reader's task and its first action ("Export a clean take: start at Step 1"), then the whole approach. A table of contents is navigation, not the entry.
+- **Shared answers:** when several topics rely on the same answer (a command, setting, definition or recovery step), give it one stable name and anchor and link to it rather than copying it. The reader should recognise it as the same answer wherever they meet it, and a correction happens once.
+- **Source detours:** a link out to a source moment, reference or optional branch says where it goes and why. The detour ends with a named return to the exact origin: "Back to Step 3: Check the export", not "Back". When a shared answer is reached from several topics, return to the one the reader came from, or name each origin.
+- **Keep the lesson the lesson:** optional builds sit beside the teaching, not inside it. Research logs, provenance receipts and evidence management stay behind maintainer references; the learner path carries only the label a reader needs ("In the video", "Added starting point").
+- **Say what survives:** state whether position, open panels and entered work survive returning, reload or closing. Promise only what the page does.

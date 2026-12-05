@@ -45,6 +45,24 @@ When current documentation or user constraints conflict with the source, disting
 
 Use separate gates: **ready to read** means authoring checks pass; **ready to try** means usable instructions, prerequisites, checks and recovery are present; **executed under stated conditions** names the observed component or end-to-end result. State partial readiness plainly: “Local generation tested; joining/export still to build.” Human learning and task success require separate observation. A written plan alone does not establish execution readiness.
 
+## Capabilities and evidence records
+
+Before promising any verification, establish what this session can actually do: whether a browser may open the guide (some tools refuse `file://` pages), whether commands may run, and whether a person is available to try it. Promise only checks inside those limits, and record a refusal as a blocker rather than working around it.
+
+Record four kinds of evidence separately, and never let one stand in for another:
+
+- **Artifact checks:** machine checks of the files: pages parse, links and anchors resolve, local assets exist, pre-commit passes.
+- **UI observations:** what an agent or person saw in a real browser, with viewport and browser named: "At 390 px wide in Chromium, the Try/Check/If stuck summaries stay visible with panels closed."
+- **Human functionality reports:** a person's report that something worked: "The user reports the disclosures open on their phone." This is a report of function, not of learning.
+- **Learner outcomes:** observed understanding or task success from someone using the guide for its job. These need a deliberate observation, and most guides have none.
+
+Examples of honest status lines:
+
+- Blocked tool: "Browser preview of `file://` pages was refused in this session; the layout is authored, not inspected."
+- Blocked execution: "The command is transcribed from the source at 12:04; it was not run here because no API key was available."
+- Human report: "The user confirmed the guide opens and the links work; no learning task was observed."
+- Unvalidated learning: "No reader has used this guide for its task yet; whether it teaches well is unknown."
+
 ## Wording and information hierarchy
 
 Write as a knowledgeable colleague helping the reader try something. Lead with the useful action: “Start with one paragraph”, “Try this adjustment”, “Check the export”. Use plain words, readable dates and short paragraphs. Explain a product on first mention. Keep status truthful in a brief relevant note; do not repeatedly open sections with lists of work that was not performed.
@@ -74,6 +92,8 @@ Keep important uncertainty next to the affected instruction; consolidate general
 - Learning checks assess understanding/application. Implementation checks belong to the relevant walkthrough or optional example; optional depth supports rather than interrupts the teaching.
 - Source, researched additions, target adaptations and actual execution remain distinct.
 - Comparison views use identical canonical content; copy improvements are not attributed to one layout.
+- Answers that several topics need have one named home; detours end in a named return to the exact origin.
+- The status note separates artifact checks, UI observations, human functionality reports and learner outcomes, and names any blocked tool.
 
 ## Navigation and recovery check
 
@@ -81,7 +101,7 @@ Keep the immediate “If this check fails…” action beside each required chec
 
 Optional branches state purpose, requirements, effort/cost, exact readiness and one next action. Return to the originating topic without losing current work when supported; state actual persistence limits. A new-tab companion preserves an open original page, not reload/crash recovery.
 
-Check ten-minute understanding, one bounded attempt, failed-step recovery, local-only constraints, command lookup and missing-program cases. Record authoring checks separately from observed reader outcomes.
+Check ten-minute understanding, one bounded attempt, failed-step recovery, local-only constraints, command lookup and missing-program cases. Where the guide has detours, follow each one out and back: the return link names the exact origin, and a shared answer reached from two topics returns to each correctly. Record authoring checks separately from observed reader outcomes.
 
 ## Visual teaching and a skimmable path
 
