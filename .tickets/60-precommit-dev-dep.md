@@ -1,7 +1,7 @@
 ---
 id: "60"
 title: "Make pre-commit available from the project environment"
-status: open
+status: in_progress
 blocked_by: []
 priority: low
 validation_criteria:
