@@ -23,7 +23,6 @@ from .fetch.youtube import extract_video_id, fetch_video
 from .frames.capture import capture_video_frames, write_frames_metadata
 from .frames.ocr import apply_ocr_to_metadata
 from .models import (
-    gpu_path_available,
     inspect_cache,
     install_selectors,
     parse_selector_args,
@@ -86,7 +85,7 @@ def build_parser() -> argparse.ArgumentParser:
     frames_parser = subparsers.add_parser(
         "frames", help="Capture representative frames and optionally OCR them."
     )
-    _add_workspace_args(frames_parser, include_backend=True)
+    _add_workspace_args(frames_parser)
     frames_parser.add_argument("video_ids", nargs="*", help="Fetched video ids.")
     frames_parser.add_argument(
         "--video-json", help="Capture frames from a workspace-external video JSON file."
@@ -97,7 +96,7 @@ def build_parser() -> argparse.ArgumentParser:
     frames_parser.add_argument("--ocr", choices=["auto", "off"], help="OCR mode.")
     frames_parser.add_argument(
         "--engine",
-        choices=["easyocr", "tesseract"],
+        choices=["rapidocr", "tesseract"],
         help="Force a specific OCR engine.",
     )
     frames_parser.set_defaults(handler=_handle_frames)
@@ -186,7 +185,7 @@ def build_parser() -> argparse.ArgumentParser:
     ingest_parser.add_argument("--ocr", choices=["auto", "off"], help="OCR mode.")
     ingest_parser.add_argument(
         "--engine",
-        choices=["easyocr", "tesseract"],
+        choices=["rapidocr", "tesseract"],
         help="Force a specific OCR engine.",
     )
     ingest_parser.add_argument(
@@ -401,10 +400,6 @@ def _handle_init(args: argparse.Namespace) -> int:
     if not args.no_models:
         report = install_selectors(selectors, model_cache=workspace.model_cache)
         _print_install_report(report)
-        note = _gpu_ocr_fallback_note(selectors)
-        if note:
-            warnings.append(note)
-            _note(args, note)
     _emit_success(
         args,
         verb="init",
@@ -455,7 +450,6 @@ def _handle_frames(args: argparse.Namespace) -> int:
     cfg = context.config.frames
     tool_cfg = context.config.tools
     outputs = []
-    backend = _resolve_backend(args, context)
     for video_id, video_json_path in _transcribe_targets(args, context.workspace):
         payload = json.loads(video_json_path.read_text(encoding="utf-8"))
         cookies = (
@@ -473,7 +467,7 @@ def _handle_frames(args: argparse.Namespace) -> int:
             ffmpeg_bin=tool_cfg.ffmpeg,
             scene_detection_max_duration_s=cfg.scene_detection_max_duration_s,
         )
-        metadata = _apply_ocr(args, context, backend, video_id, metadata)
+        metadata = _apply_ocr(args, context, video_id, metadata)
         metadata_path = context.workspace.frames_meta(video_id)
         write_frames_metadata(metadata_path, metadata)
         outputs.append({"scope": video_id, "path": str(metadata_path)})
@@ -630,9 +624,7 @@ def _handle_ingest(args: argparse.Namespace) -> int:
                 ffmpeg_bin=context.config.tools.ffmpeg,
                 scene_detection_max_duration_s=context.config.frames.scene_detection_max_duration_s,
             )
-            metadata = _apply_ocr(
-                args, context, _resolve_backend(args, context), video_id, metadata
-            )
+            metadata = _apply_ocr(args, context, video_id, metadata)
             metadata_path = context.workspace.frames_meta(video_id)
             write_frames_metadata(metadata_path, metadata)
             steps.append(
@@ -799,7 +791,6 @@ def _handle_models_list(args: argparse.Namespace) -> int:
             "path": str(context.workspace.model_cache),
             "warnings": [],
             "whisper_models": list(report.whisper_models),
-            "easyocr_en_cached": report.easyocr_en_cached,
         },
     )
     return 0
@@ -810,15 +801,11 @@ def _handle_models_install(args: argparse.Namespace) -> int:
     selectors = parse_selector_args(args.selectors)
     report = install_selectors(selectors, model_cache=context.workspace.model_cache)
     _print_install_report(report)
-    warnings = [note for note in [_gpu_ocr_fallback_note(selectors)] if note]
-    for note in warnings:
-        _note(args, note)
     _emit_success(
         args,
         verb="models.install",
         scope=str(context.workspace.model_cache),
         path=str(context.workspace.model_cache),
-        warnings=warnings,
     )
     return 0
 
@@ -1154,62 +1141,24 @@ def _transcribe_path(
 def _apply_ocr(
     args: argparse.Namespace,
     context: ResolvedContext,
-    backend,
     video_id: str,
     metadata: dict,
 ) -> dict:
     ocr_mode = args.ocr or context.config.frames.ocr
     if ocr_mode == "off":
         return metadata
-    if backend is None:
-        return apply_ocr_to_metadata(
-            context.workspace.media_for(video_id),
-            metadata,
-            ocr_mode=ocr_mode,
-            engine=args.engine,
-            model_dir=context.workspace.model_cache / "easyocr",
-            tesseract_cmd=context.config.tools.tesseract,
-        )
-    frame_names = [
-        str(frame.get("filename"))
-        for frame in metadata.get("frames", [])
-        if isinstance(frame, dict) and frame.get("should_ocr") and frame.get("filename")
-    ]
-    if not frame_names:
-        return metadata
-    if args.engine == "tesseract":
-        return apply_ocr_to_metadata(
-            context.workspace.media_for(video_id),
-            metadata,
-            ocr_mode=ocr_mode,
-            engine="tesseract",
-            model_dir=context.workspace.model_cache / "easyocr",
-            tesseract_cmd=context.config.tools.tesseract,
-        )
-    results = backend.run_easyocr(context.workspace.media_for(video_id), frame_names)
-    for frame in metadata.get("frames", []):
-        if not isinstance(frame, dict):
-            continue
-        result = results.get(str(frame.get("filename")))
-        if not result:
-            continue
-        frame["ocr_text"] = str(result.get("text", "")).strip()
-        frame["ocr_confidence"] = round(float(result.get("confidence", 0.0)), 3)
-        frame["ocr_engine"] = f"{backend.name}:easyocr"
-    return metadata
-
-
-def _gpu_ocr_fallback_note(selectors: list[str] | None) -> str | None:
-    if selectors is not None or gpu_path_available():
-        return None
-    return "EasyOCR unavailable; default model install skipped easyocr-en and OCR will fall back to remote EasyOCR or local Tesseract."
+    return apply_ocr_to_metadata(
+        context.workspace.media_for(video_id),
+        metadata,
+        ocr_mode=ocr_mode,
+        engine=args.engine,
+        tesseract_cmd=context.config.tools.tesseract,
+    )
 
 
 def _print_install_report(report) -> None:
     if report.whisper_models:
         print(f"installed_whisper={','.join(report.whisper_models)}", file=sys.stderr)
-    if report.easyocr_en:
-        print("installed_easyocr_en=yes", file=sys.stderr)
     if report.tesseract_required:
         print("tesseract_requirement=manual-install-system-binary", file=sys.stderr)
 

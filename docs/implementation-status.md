@@ -21,7 +21,7 @@ This document is the implementation-facing companion to `SPEC.md`. `SPEC.md` cap
 - `models list`
 - `models install`
 - `models remove`
-- Whisper cache and EasyOCR cache paths wired into runtime use
+- Whisper cache path wired into runtime use; OCR models ship in the `rapidocr` package
 
 ### Fetch / transcribe / frames / correlate / render / finalize
 - YouTube fetch

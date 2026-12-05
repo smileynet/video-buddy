@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -13,7 +15,7 @@ from video_buddy.frames.capture import (
     parse_timestamp_ms,
     select_frames,
 )
-from video_buddy.frames.ocr import apply_ocr_to_metadata
+from video_buddy.frames.ocr import apply_ocr_to_metadata, run_rapidocr
 
 
 def test_parse_and_format_timestamp() -> None:
@@ -115,7 +117,7 @@ def test_apply_ocr_to_metadata_off_leaves_frames_untouched() -> None:
     }
 
 
-def test_apply_ocr_to_metadata_auto_prefers_tesseract_when_easyocr_missing(
+def test_apply_ocr_to_metadata_auto_prefers_tesseract_when_rapidocr_missing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     metadata = {
@@ -123,7 +125,7 @@ def test_apply_ocr_to_metadata_auto_prefers_tesseract_when_easyocr_missing(
             {"filename": "frame_00001000.jpg", "should_ocr": True},
         ]
     }
-    monkeypatch.setattr("video_buddy.frames.ocr.easyocr_available", lambda: False)
+    monkeypatch.setattr("video_buddy.frames.ocr.rapidocr_available", lambda: False)
     monkeypatch.setattr(
         "video_buddy.frames.ocr.tesseract_available",
         lambda tesseract_cmd=None: True,
@@ -139,6 +141,47 @@ def test_apply_ocr_to_metadata_auto_prefers_tesseract_when_easyocr_missing(
 
     assert updated["frames"][0]["ocr_text"] == "hello"
     assert updated["frames"][0]["ocr_engine"] == "tesseract"
+
+
+def test_run_rapidocr_drops_low_score_and_letterless_boxes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class FakeOutput:
+        txts = ("Grease Pencil", "nnNntnAtA", "\u53e3", "4", "W82")
+        scores = (0.98, 0.53, 0.86, 1.0, 0.85)
+
+    class FakeEngine:
+        def __init__(self, params):
+            self.params = params
+
+        def __call__(self, path):
+            return FakeOutput()
+
+    fake = types.ModuleType("rapidocr")
+    fake.RapidOCR = FakeEngine
+    fake.EngineType = types.SimpleNamespace(ONNXRUNTIME="onnxruntime")
+    fake.ModelType = types.SimpleNamespace(SMALL="small")
+    fake.OCRVersion = types.SimpleNamespace(PPOCRV6="PP-OCRv6")
+    monkeypatch.setitem(sys.modules, "rapidocr", fake)
+
+    results = run_rapidocr(tmp_path, [{"filename": "frame.jpg"}])
+
+    assert results["frame.jpg"]["text"] == "Grease Pencil 4 W82"
+    assert results["frame.jpg"]["confidence"] == round((0.98 + 1.0 + 0.85) / 3, 3)
+
+
+def test_run_rapidocr_reads_rendered_text(tmp_path: Path) -> None:
+    from PIL import Image, ImageDraw, ImageFont
+
+    image = Image.new("RGB", (640, 160), "white")
+    ImageDraw.Draw(image).text(
+        (20, 50), "Set Camera", fill="black", font=ImageFont.load_default(size=48)
+    )
+    image.save(tmp_path / "frame.jpg")
+
+    results = run_rapidocr(tmp_path, [{"filename": "frame.jpg"}])
+
+    assert results["frame.jpg"]["text"].replace(" ", "") == "SetCamera"
 
 
 def test_frames_command_writes_metadata(

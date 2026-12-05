@@ -8,8 +8,10 @@ license = { text = "MIT" }
 dependencies = [
     "faster-whisper>=1.0.0",
     "imagehash>=4.3",
+    "onnxruntime>=1.20",
     "Pillow>=10.0",
     "pymupdf4llm>=0.0.17",
+    "rapidocr>=3.10",
     "requests>=2.31.0",
     "scenedetect>=0.6",
     "trafilatura>=2.0.0",
@@ -18,7 +20,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-gpu-ocr = ["easyocr>=1.7"]
 ocr-cpu = ["pytesseract>=0.3.10"]
 dev = [
     "pre-commit>=4.0",
@@ -39,9 +40,3 @@ packages = ["src/video_buddy"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-
-[tool.uv]
-# torch 2.12 pins cuDNN 9.20.0.48, whose wheel lacks libcudnn_engines_tensor_ir;
-# cuDNN then loads a system copy of a different version and fails with
-# CUDNN_STATUS_SUBLIBRARY_VERSION_MISMATCH (ticket 67). 9.29 ships the library.
-override-dependencies = ["nvidia-cudnn-cu13==9.29.0.40; sys_platform == 'linux'"]

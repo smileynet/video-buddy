@@ -5,7 +5,7 @@
 This repo is intended to be used through an agent. The human gives you a source or a batch, and you drive the CLI.
 
 Before either workflow:
-1. Ensure the Python environment exists (`uv sync`, with `--extra gpu-ocr` when available and useful).
+1. Ensure the Python environment exists (`uv sync`; OCR is CPU RapidOCR in the base install).
 2. Ensure the workspace exists. If `./vb-workspace/` is missing, run `uv run video-buddy init`.
 
 ## `/intake` end to end
@@ -126,7 +126,6 @@ Implemented now:
 
 Remote execution support exists for:
 - Whisper via configured SSH backends
-- EasyOCR via configured SSH backends
 - CrisperWhisper via configured SSH backends (requires `crisperwhisper` capability)
 
 ## Verification

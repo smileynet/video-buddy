@@ -21,7 +21,6 @@ BUNDLES: dict[str, tuple[str, ...]] = {
     "recommended-gpu": ("base", "small", "large-v3-turbo"),
     "whisper-core": ("base", "small"),
     "whisper-all": ("base", "small", "large-v3-turbo"),
-    "easyocr-en": (),
     "cpu-only": ("base", "small"),
 }
 
@@ -29,7 +28,6 @@ BUNDLES: dict[str, tuple[str, ...]] = {
 @dataclass(frozen=True, slots=True)
 class ModelSelection:
     whisper_models: tuple[str, ...]
-    needs_easyocr_en: bool = False
     needs_tesseract: bool = False
 
 
@@ -44,15 +42,11 @@ def resolve_model_selection(
 ) -> ModelSelection:
     ordered = selectors or [default_bundle(gpu_path_available=gpu_path_available)]
     models: list[str] = []
-    needs_easyocr_en = False
     needs_tesseract = False
 
     for selector in ordered:
         token = selector.strip()
         if not token:
-            continue
-        if token == "easyocr-en":
-            needs_easyocr_en = True
             continue
         if token == "cpu-only":
             needs_tesseract = True
@@ -69,7 +63,6 @@ def resolve_model_selection(
 
     return ModelSelection(
         whisper_models=tuple(models),
-        needs_easyocr_en=needs_easyocr_en,
         needs_tesseract=needs_tesseract,
     )
 

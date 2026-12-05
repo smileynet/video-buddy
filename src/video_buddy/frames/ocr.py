@@ -1,18 +1,13 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import shutil
 from pathlib import Path
 
 
-def easyocr_available() -> bool:
-    if importlib.util.find_spec("easyocr") is None:
-        return False
-    if importlib.util.find_spec("torch") is None:
-        return False
-    import torch
-
-    return bool(torch.cuda.is_available())
+def rapidocr_available() -> bool:
+    return importlib.util.find_spec("rapidocr") is not None
 
 
 def tesseract_available(tesseract_cmd: str | None = None) -> bool:
@@ -27,7 +22,6 @@ def apply_ocr_to_metadata(
     *,
     ocr_mode: str = "auto",
     engine: str | None = None,
-    model_dir: Path | None = None,
     tesseract_cmd: str | None = None,
 ) -> dict:
     if ocr_mode == "off":
@@ -53,18 +47,18 @@ def apply_ocr_to_metadata(
             )
         results = run_tesseract(media_dir, eligible, tesseract_cmd=tesseract_cmd)
         engine_used = "tesseract"
-    elif engine == "easyocr":
-        if not easyocr_available():
+    elif engine == "rapidocr":
+        if not rapidocr_available():
             raise RuntimeError(
-                "EasyOCR requested but unavailable. Install the gpu-ocr extra on a CUDA-capable machine."
+                "RapidOCR requested but unavailable. Reinstall the repo dependencies and retry."
             )
-        results = run_easyocr(media_dir, eligible, model_dir=model_dir)
-        engine_used = "easyocr"
+        results = run_rapidocr(media_dir, eligible)
+        engine_used = "rapidocr"
     else:
-        if easyocr_available():
+        if rapidocr_available():
             try:
-                results = run_easyocr(media_dir, eligible, model_dir=model_dir)
-                engine_used = "easyocr"
+                results = run_rapidocr(media_dir, eligible)
+                engine_used = "rapidocr"
             except Exception:
                 if not tesseract_available(tesseract_cmd):
                     raise
@@ -77,14 +71,14 @@ def apply_ocr_to_metadata(
             engine_used = "tesseract"
         else:
             raise RuntimeError(
-                "No OCR engine available. Install the gpu-ocr extra, install the ocr-cpu extra with the system tesseract binary, or rerun with --ocr off."
+                "No OCR engine available. Reinstall the repo dependencies, install the ocr-cpu extra with the system tesseract binary, or rerun with --ocr off."
             )
 
     _apply_results(metadata, results, engine=engine_used)
 
     if (
         engine is None
-        and engine_used == "easyocr"
+        and engine_used == "rapidocr"
         and tesseract_available(tesseract_cmd)
     ):
         blank = [frame for frame in eligible if not _frame_text(frame)]
@@ -95,31 +89,35 @@ def apply_ocr_to_metadata(
     return metadata
 
 
-def run_easyocr(
-    media_dir: Path,
-    frames: list[dict],
-    *,
-    model_dir: Path | None = None,
-) -> dict[str, dict]:
-    from easyocr import Reader
+# Settings and filter from docs/architecture/spikes/ocr-rapidocr-wide-results.md:
+# RapidOCR reads icons and textures as low-score or letterless boxes.
+_MIN_BOX_SCORE = 0.6
+_HAS_ALNUM = re.compile(r"[A-Za-z0-9]")
 
-    reader = Reader(
-        ["en"],
-        gpu=True,
-        model_storage_directory=str(model_dir) if model_dir is not None else None,
-        download_enabled=True,
-        verbose=False,
-    )
+
+def run_rapidocr(media_dir: Path, frames: list[dict]) -> dict[str, dict]:
+    from rapidocr import EngineType, ModelType, OCRVersion, RapidOCR
+
+    params = {"Global.use_cls": False, "Global.log_level": "error"}
+    for part in ("Det", "Rec"):
+        params[f"{part}.engine_type"] = EngineType.ONNXRUNTIME
+        params[f"{part}.ocr_version"] = OCRVersion.PPOCRV6
+        params[f"{part}.model_type"] = ModelType.SMALL
+    engine = RapidOCR(params=params)
     results = {}
     for frame in frames:
-        frame_path = media_dir / str(frame["filename"])
-        detections = reader.readtext(str(frame_path))
-        valid = [item for item in detections if item[2] > 0.3]
-        text = " ".join(item[1] for item in valid)
-        confidence = sum(item[2] for item in valid) / len(valid) if valid else 0.0
+        output = engine(str(media_dir / str(frame["filename"])))
+        texts = output.txts or ()
+        scores = output.scores or ()
+        kept = [
+            (text, float(score))
+            for text, score in zip(texts, scores, strict=True)
+            if score >= _MIN_BOX_SCORE and _HAS_ALNUM.search(text)
+        ]
+        confidence = sum(score for _, score in kept) / len(kept) if kept else 0.0
         results[str(frame["filename"])] = {
-            "text": text.strip(),
-            "confidence": round(float(confidence), 3),
+            "text": " ".join(text for text, _ in kept).strip(),
+            "confidence": round(confidence, 3),
         }
     return results
 

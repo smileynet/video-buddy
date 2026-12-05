@@ -13,23 +13,22 @@ video-buddy is distributed as a git clone, **not** as a PyPI package. The agent 
 ```bash
 git clone https://github.com/<owner>/video-buddy.git
 cd video-buddy
-uv sync --extra gpu-ocr
+uv sync
 uv run video-buddy --help                 # verify
 ```
 
 Optional extras:
-- `[gpu-ocr]` — easyocr for GPU-accelerated OCR
 - `[ocr-cpu]` — pytesseract (system `tesseract` binary required at runtime)
 
 WhisperX is not an app extra: its torch and Hugging Face pins conflict with the rest of the install. `--whisper-engine whisperx` falls back to faster-whisper unless WhisperX is importable.
 
-Whisper is part of the base install. GPU OCR is genuinely optional: without `[gpu-ocr]`, video-buddy falls back to remote EasyOCR (if configured) or local Tesseract, which is slower and usually lower quality on code-heavy frames.
+Whisper and OCR are both part of the base install. OCR runs RapidOCR (PP-OCRv6 small) on the CPU, about 1.2 s per frame, with no GPU or model download needed; its models ship in the `rapidocr` package. If RapidOCR fails, video-buddy falls back to local Tesseract when `[ocr-cpu]` and the `tesseract` binary are present. `--engine rapidocr` or `--engine tesseract` forces one. See ADR 0012.
 
 If no OCR engine is available at all, `frames` fails with an actionable error and tells you how to disable OCR intentionally via `[frames].ocr = "off"` or `--ocr off`.
 
 When OCR is off, frame capture still runs and the rendered note still embeds frame images. The tool omits OCR text, skips OCR-based code matching, and still preserves repo links explicitly mentioned in the video description.
 
-If you want the leanest possible install and are intentionally opting out of the strong-default model flow, omit `[gpu-ocr]` and use `video-buddy init --no-models`.
+If you want the leanest possible install and are intentionally opting out of the strong-default model flow, use `video-buddy init --no-models`.
 
 For PATH-global access without venv activation:
 
@@ -37,7 +36,7 @@ For PATH-global access without venv activation:
 uv tool install --from . video-buddy
 ```
 
-To upgrade: `git pull && uv sync --extra gpu-ocr`.
+To upgrade: `git pull && uv sync`.
 
 ## What video-buddy is
 
@@ -59,12 +58,12 @@ Articles and papers share one note template — no separate paper notes.
 |---|---|
 | Single-URL `ingest` | YouTube + articles + papers |
 | Batch `digest` | YouTube-only triage flow (per-video summaries + grouped report) |
-| Frame capture + OCR | Local GPU EasyOCR if available, automatic Tesseract fallback, SSH backend for offload, explicit `ocr=off` bypass |
+| Frame capture + OCR | Local CPU RapidOCR, automatic Tesseract fallback, explicit `ocr=off` bypass |
 | Repo correlation | Auto-extracts GitHub URLs from video descriptions; matches OCR'd filenames and identifiers against cloned repo files |
 | Concept extraction | Cross-linked concept notes from agent-produced concept JSON |
 | Claude Code integration | Reference skill + `/intake` and `/digest` commands |
 | Optional Obsidian template | Opt-in for `[[wiki-link]]` users |
-| SSH compute backends | Declare GPU hosts in TOML to offload Whisper/EasyOCR |
+| SSH compute backends | Declare GPU hosts in TOML to offload Whisper |
 
 ## CLI verbs
 
@@ -115,7 +114,7 @@ vb-workspace/
 ```
 
 **Heavy regenerable caches live outside the workspace** in `$XDG_CACHE_HOME/video-buddy/` (`~/.cache/video-buddy/` on Linux):
-- `models/` — Whisper + EasyOCR models (shared across all workspaces on this machine)
+- `models/` — Whisper models (shared across all workspaces on this machine)
 - `repos/` — GitHub clones for repo correlation
 
 This keeps the workspace small and portable. To get a fully self-contained workspace, override `model_cache` and `repo_clone_root` in `.video-buddy.toml`.
@@ -134,10 +133,10 @@ Every path is configurable. `--workspace <path>` is the universal flag; per-dire
 `video-buddy init` pre-downloads the curated recommended sets so first-use ingest is never blocked on a multi-minute download:
 
 - `recommended-cpu` — `base` and `small`
-- `recommended-gpu` — `base`, `small`, and `large-v3-turbo`; selected when the GPU OCR path is in play
-- With no explicit bundle, `init` and `models install` pick `recommended-gpu` when a GPU-capable backend is detected and the GPU path is available; otherwise they pick `recommended-cpu`.
+- `recommended-gpu` — `base`, `small`, and `large-v3-turbo`; selected when a CUDA GPU is available for Whisper
+- With no explicit bundle, `init` and `models install` pick `recommended-gpu` when CTranslate2 reports a CUDA device; otherwise they pick `recommended-cpu`.
 - Whisper remains part of the core install because transcription is core.
-- **EasyOCR:** English language pack (~64 MB). This installs when `[gpu-ocr]` is present; otherwise init tells you OCR will fall back to remote EasyOCR (if configured) or local Tesseract.
+- **OCR:** nothing to install; RapidOCR's models ship in the package.
 Default model selection is hardware-aware: CPU defaults to `base`; GPU defaults to `large-v3-turbo`.
 
 Named bundles shipped in v1:
@@ -145,14 +144,13 @@ Named bundles shipped in v1:
 - `recommended-gpu` — `base`, `small`, and `large-v3-turbo`
 - `whisper-core` — `base` and `small`
 - `whisper-all` — `base`, `small`, and `large-v3-turbo`
-- `easyocr-en` — EasyOCR English language pack
 - `cpu-only` — `whisper-core` plus the local Tesseract path (`[ocr-cpu]`)
 
 These live in `$XDG_CACHE_HOME/video-buddy/models/`, shared across all workspaces.
 
 **Opt-out paths:**
 - `video-buddy init --no-models` — skip the install; rely on auto-download at first use of each model
-- `video-buddy init --models recommended-cpu,easyocr-en` — install a named bundle plus an explicit model, or `--models base,small` for raw names. Non-bundled models like `large-v3-turbo` stay available by raw name
+- `video-buddy init --models recommended-cpu,large-v3-turbo` — install a named bundle plus an explicit model, or `--models base,small` for raw names. Non-bundled models like `large-v3-turbo` stay available by raw name
 - `video-buddy models remove medium large-v3` — reclaim disk later
 - `video-buddy models install recommended-gpu` — add a named bundle post-init
 
@@ -162,7 +160,7 @@ PyTorch CUDA is **not** managed by `init` — that's your Python environment dec
 
 ## Compute backends
 
-By default, all work runs locally. To offload Whisper / EasyOCR to a different machine you own (e.g. a homelab GPU box), declare it in `.video-buddy.toml`:
+By default, all work runs locally. To offload Whisper to a different machine you own (e.g. a homelab GPU box), declare it in `.video-buddy.toml`:
 
 ```toml
 [[compute]]
@@ -171,7 +169,7 @@ type         = "ssh"
 priority     = 10
 host         = "user@gpu-box.lan"
 worker_root  = "~/video-buddy-worker"
-capabilities = ["whisper", "easyocr", "gpu"]
+capabilities = ["whisper", "gpu"]
 ssh_opts     = ["-o", "ConnectTimeout=8"]
 ```
 
@@ -200,8 +198,8 @@ ssh_opts = ["-i", "~/.ssh/homelab_ed25519", "-J", "jumphost"]
 ```
 $ video-buddy backends
 NAME       TYPE   CAPABILITIES         PRIORITY  STATUS
-local      local  whisper,easyocr,gpu  0         ready (cuda available)
-homelab    ssh    whisper,easyocr,gpu  10        unreachable (ssh: connect timeout)
+local      local  whisper,gpu  0         ready (cuda available)
+homelab    ssh    whisper,gpu  10        unreachable (ssh: connect timeout)
 ```
 
 ## System dependencies you install yourself
@@ -213,7 +211,7 @@ These are binaries video-buddy expects on PATH:
 - `node` — only when using `--cookies-from-browser` for members-only YouTube content
 - `tesseract` — only when the local OCR fallback path is active
 
-NVIDIA GPU + CUDA is optional but accelerates Whisper and EasyOCR substantially.
+NVIDIA GPU + CUDA is optional but accelerates Whisper substantially. OCR runs on the CPU.
 
 ## Members-only / age-gated YouTube content
 
@@ -246,3 +244,4 @@ _Decision provenance:_
 - _Q9 (compute backend semantics: lazy probe, explicit deploy verb, ssh defaults) → § 5.2 SPEC, ADR 0005 + ADR 0009_
 - _Mid-Q9 directive (strong-default model install) → ADR 0004_
 - _Follow-up packaging decision (Whisper core, GPU OCR optional with explicit tradeoff messaging) → ADR 0010_
+- _OCR engine: CPU RapidOCR in the base install, EasyOCR removed → ADR 0012_

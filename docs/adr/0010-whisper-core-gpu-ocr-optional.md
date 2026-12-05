@@ -1,5 +1,7 @@
 # 0010 — Whisper in base install; GPU OCR remains optional
 
+**Superseded in part (2026-12-05):** the OCR half of this decision is replaced by [ADR 0012](0012-cpu-rapidocr-full-frame-ocr.md). EasyOCR and the `[gpu-ocr]` extra are gone; full-frame OCR is CPU RapidOCR in the base install.
+
 **Context.** `video-buddy init` pre-installs models by default. That makes install shape matter: if the package is missing the libraries needed to use those models, the default workflow breaks or becomes confusing. The question was whether `faster-whisper` and `easyocr` should both remain optional extras, or whether one belongs in the base dependency set.
 
 Three alternatives existed:

@@ -12,7 +12,7 @@ def test_build_registry_filters_ssh_entries() -> None:
                 "priority": 10,
                 "host": "user@gpu-box.lan",
                 "worker_root": "~/video-buddy-worker",
-                "capabilities": ["whisper", "easyocr", "gpu"],
+                "capabilities": ["whisper", "gpu"],
             },
             {"name": "other", "type": "local"},
         ]

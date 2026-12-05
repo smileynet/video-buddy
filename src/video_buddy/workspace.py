@@ -165,7 +165,7 @@ def annotated_config(workspace: Workspace) -> str:
             "# priority = 10",
             '# host = "user@gpu-box.lan"',
             '# worker_root = "~/video-buddy-worker"',
-            '# capabilities = ["whisper", "easyocr", "gpu"]',
+            '# capabilities = ["whisper", "gpu"]',
             '# ssh_opts = ["-o", "ConnectTimeout=8", "-o", "BatchMode=yes"]',
             "",
         ]

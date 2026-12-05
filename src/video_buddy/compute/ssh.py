@@ -57,10 +57,6 @@ class SshBackend:
             checks.append(
                 f"{shlex.quote(self.config.remote_python)} -c {shlex.quote('import faster_whisper, ctranslate2')}"
             )
-        if "easyocr" in self.config.capabilities:
-            checks.append(
-                f"{shlex.quote(self.config.remote_python)} -c {shlex.quote('import easyocr')}"
-            )
         if "gpu" in self.config.capabilities:
             checks.append("command -v nvidia-smi >/dev/null 2>&1")
         if "crisperwhisper" in self.config.capabilities:
@@ -78,11 +74,6 @@ class SshBackend:
     def deploy(self, *, workers_dir: Path) -> ProbeResult:
         self._ssh(
             [f"mkdir -p {shlex.quote(self.config.worker_root)}"], timeout=30, shell=True
-        )
-        self._scp_to(
-            workers_dir / "ocr_worker.py",
-            f"{self.config.worker_root}/ocr_worker.py",
-            timeout=60,
         )
         self._scp_to(
             workers_dir / "transcribe_worker.py",
@@ -155,24 +146,6 @@ class SshBackend:
                 local_output = local_tmp / "transcript.json"
                 self._scp_from(remote_output, local_output, timeout=120)
                 return json.loads(local_output.read_text(encoding="utf-8"))
-            finally:
-                self._cleanup_remote_dir(remote_dir)
-
-    def run_easyocr(self, frames_dir: Path, frame_names: list[str]) -> dict[str, dict]:
-        with tempfile.TemporaryDirectory(prefix="video-buddy-ssh-") as tmp:
-            remote_dir = self._make_remote_tempdir("video-buddy-ocr")
-            try:
-                for name in frame_names:
-                    self._scp_to(frames_dir / name, f"{remote_dir}/{name}", timeout=120)
-                command = (
-                    f"{shlex.quote(self.config.remote_python)} "
-                    f"{shlex.quote(self.config.worker_root + '/ocr_worker.py')} "
-                    f"{shlex.quote(remote_dir)}"
-                )
-                self._ssh([command], timeout=1200, shell=True)
-                local_results = Path(tmp) / "results.json"
-                self._scp_from(f"{remote_dir}/results.json", local_results, timeout=120)
-                return json.loads(local_results.read_text(encoding="utf-8"))
             finally:
                 self._cleanup_remote_dir(remote_dir)
 

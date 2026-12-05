@@ -11,7 +11,7 @@ Install the repo:
 ```bash
 git clone https://github.com/smileynet/video-buddy.git
 cd video-buddy
-uv sync --extra gpu-ocr
+uv sync
 ```
 
 Then use it through Claude Code:
@@ -49,9 +49,9 @@ Required:
 - `git`
 
 Optional:
-- `tesseract` for CPU OCR fallback
+- `tesseract` for the OCR fallback (OCR itself runs on the CPU with RapidOCR, no GPU needed)
 - `node` when using browser-cookie passthrough for restricted YouTube videos
-- a CUDA-capable GPU if you want local GPU Whisper/EasyOCR performance
+- a CUDA-capable GPU if you want faster local Whisper transcription
 
 ## How to work with the agent
 
