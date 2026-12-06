@@ -133,3 +133,7 @@ Remote execution support exists for:
 When code or docs change, run the relevant tests you touched and `pre-commit` on changed files (`uv run pre-commit run --files <paths>`; pre-commit is in the `dev` extra).
 
 When validating the user workflow, prefer a real end-to-end `/intake` or `/digest` style run over isolated unit checks.
+
+## Committing
+
+Finish every task with a commit and a push. Once verification passes, commit the files the task changed (Conventional Commits, e.g. `docs(guides): ...`), then push to `origin`. If the push is rejected, rebase on the remote branch and push again.
