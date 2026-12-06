@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch your first game on Steam · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.jump-nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-valve{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-prac{background:#473517;border-color:#b38840;color:#ffe6b5}
+.p-craft{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-date{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+code{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.context{background:#13243a;border:1px solid #3a5878;border-left:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0;font-size:1.15rem}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.timeline{list-style:none;padding:0;margin:16px 0 4px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;counter-reset:stage}
+.timeline li{background:#112036;border:1px solid #354e73;border-top:4px solid #7da4ff;border-radius:10px;padding:10px 11px;margin:0;font-size:.84rem;line-height:1.45}
+.timeline li:nth-child(2){border-top-color:#69cfbe}
+.timeline li:nth-child(3){border-top-color:#c8a3eb}
+.timeline li:nth-child(4){border-top-color:#e6bd70}
+.timeline li:nth-child(5){border-top-color:#f09a9a}
+.timeline li:nth-child(6){border-top-color:#8eafff}
+.timeline li:nth-child(7){border-top-color:#96e4ca}
+.timeline strong{display:block;color:#edf5ff;font-size:.9rem}
+.timeline .when{display:block;font-size:.74rem;font-weight:700;color:#a7bed9;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.timeline a{text-decoration:none}
+.timeline a:hover{text-decoration:underline}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .valve{border-top:3px solid #4d87c9}
+.contrast .prac{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast p{margin:.3em 0;font-size:.93rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.t-valve{background:#173d66;border:1px solid #4d87c9;color:#dceeff}
+.t-prac{background:#473517;border:1px solid #b38840;color:#ffe6b5}
+.t-ours{background:#34264f;border:1px solid #8b6bc4;color:#eadcff}
+.t-date{background:#174a3f;border:1px solid #449c85;color:#cbf5e6}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.status td:first-child{white-space:nowrap}
+@media(max-width:900px){.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}table{min-width:560px}}
+@media(max-width:480px){.timeline{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Selling a game</p>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#plan">1 · Plan</a>
+<a href="#page">2 · Store page</a>
+<a href="#wishlists">3 · Wishlists</a>
+<a href="#tests">4 · Demos &amp; festivals</a>
+<a href="#pricing">5 · Price &amp; languages</a>
+<a href="#launch">6 · Launch</a>
+<a href="#after">7 · After launch</a>
+<a href="#disagree">Where sources disagree</a>
+<a href="#handy">Keep handy</a>
+<a href="#sources">Sources and checks</a>
+</nav>
+</header>
+<main>
+
+<p class="eyebrow">Concept guide and plan · first Steam release, December 2026</p>
+<h1>Launch your first game on Steam: from a store page to the months after release</h1>
+<p class="lead">You'll know what to do at each stage of a first Steam release and in what order: plan, put up the store page, gather wishlists, test with players, set prices and languages, pick a launch date, and keep the game alive afterwards. You'll also know which advice comes from Valve, which is a practitioner's estimate, and where they disagree.</p>
+
+<div class="pills">
+<span class="pill p-valve">Valve (Steamworks talks, 2016–2026)</span>
+<span class="pill p-prac">Chris Zukowski (How To Market A Game, 2020–2026)</span>
+<span class="pill p-craft">GDC talks: page, art, trailers, press, budget</span>
+<span class="pill p-date">Dates checked 6 December 2026</span>
+</div>
+
+<section class="box context" aria-labelledby="fits-heading">
+<h2 id="fits-heading">Where this fits</h2>
+<p>This guide is for a small team or a solo developer releasing a first paid game on Steam. It covers the business and marketing side, not making the game. It draws on 32 videos: 15 from Valve (its Steamworks channel and a GDC 2026 talk by Valve staff), 12 featuring marketing consultant Chris Zukowski (his channel, his GDC talks and interviews), and 5 GDC talks by people who make capsule art, trailers, messaging, press campaigns and marketing budgets.</p>
+<p><strong>Two kinds of claim run through it, and they're labelled:</strong></p>
+<ul>
+<li><span class="tag t-valve">Valve</span> What Valve says about how Steam works. It's authoritative about the rules, but older talks can be out of date, so each one carries its year.</li>
+<li><span class="tag t-prac">Practitioner</span> Numbers and rules of thumb from people who study many games (mostly Zukowski's surveys and scrapes). They're useful benchmarks, not Steam rules, and they move from year to year.</li>
+<li><span class="tag t-ours">Our application</span> Steps, checklists and framing we added to turn the advice into actions.</li>
+</ul>
+<div class="caution"><strong>Steam Next Fest changed on 30 November 2026.</strong> Valve cancelled the February 2027 Next Fest, citing a review backlog and a flood of submissions. The next one is planned for June 2027, and games registered for February were deregistered (<a href="https://www.gamedeveloper.com/pc/valve-cancels-february-2027-steam-next-fest-to-make-improvements">Game Developer</a>; Zukowski's reaction: <a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=100s">1:40</a>). Older advice that says "launch after the next Next Fest" now means waiting until at least June 2027. <a href="#tests">Section 4</a> covers what to do instead.</div>
+</section>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>Valve's core message, repeated from 2016 to 2026, is that <strong>Steam can't be bought or gamed. It amplifies interest players already show</strong>, measured mostly by what they buy and wishlist (<a href="https://www.youtube.com/watch?v=qkmAqBvUBOw&amp;t=875s">Steam Visibility 2023, 14:35</a>). So the work is: make it obvious what your game is, bring people to the store page early so they wishlist it, give them something to play, and concentrate your effort into a few bursts (demo, launch, big updates, discounts) when Steam can pass that interest on to more players.</p>
+<ol class="timeline" aria-label="Stages of a first Steam launch, in order">
+<li><span class="when">1–2 years out</span><strong><a href="#plan">1 · Plan</a></strong>Genre, scope, success goal, budget order.</li>
+<li><span class="when">6+ months out</span><strong><a href="#page">2 · Store page</a></strong>Coming Soon page: capsule, screenshots, trailer, tags.</li>
+<li><span class="when">From page to launch</span><strong><a href="#wishlists">3 · Wishlists</a></strong>Bring players from off Steam; measure what works.</li>
+<li><span class="when">3–12 months out</span><strong><a href="#tests">4 · Demos &amp; festivals</a></strong>Playtest, then demo, then festivals.</li>
+<li><span class="when">2–3 months out</span><strong><a href="#pricing">5 · Price &amp; languages</a></strong>Base price, regional prices, store page translations.</li>
+<li><span class="when">Launch day and week</span><strong><a href="#launch">6 · Launch</a></strong>Date set ~2 months ahead; one big push.</li>
+<li><span class="when">First 3 months+</span><strong><a href="#after">7 · After launch</a></strong>Fixes, updates as events, discounts, daily deals.</li>
+</ol>
+<p style="font-size:.86rem;color:#b8cee6">The lead times are practitioner rules of thumb gathered from the sections below; Valve gives no fixed schedule. A game can move through the stages faster, but skipping one usually costs wishlists.</p>
+</section>
+
+<div class="start"><strong>First action:</strong> find three successful games on Steam that are in your genre and close to your price. Write down the tags they share, their prices, and what their capsule and first screenshot show. This "genre neighbourhood" decides your tags (<a href="#page">section 2</a>), your price (<a href="#pricing">section 5</a>) and what your page needs to beat. It takes about 20 minutes. <span class="tag t-ours">our framing</span> of advice from <a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=1420s">Steam Page Makeovers 23:40</a> and <a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=1730s">Zukowski 28:50</a>.</div>
+
+<!-- ===================================================== 1 PLAN -->
+<h2 id="plan">1 · Plan: decide what success means before you market anything</h2>
+<p><strong>Takeaway: pick a game you can finish in a genre that sells, set a realistic success goal, and spend money in a fixed order, starting with the store page.</strong></p>
+
+<h3>Define success and check the market</h3>
+<p><span class="tag t-valve">Valve</span> Steam 101 opens with goals: decide what success looks like, who owns marketing and community, and how long your money lasts, before launch week (<a href="https://www.youtube.com/watch?v=eok0W1nKjM0&amp;t=198s">Steam 101, 3:18</a>). Valve won't predict sales by genre or price; successful developers advised building "the game you can afford" with a small core and a padded schedule (<a href="https://www.youtube.com/watch?v=FCJDgvhXg3c&amp;t=1517s">Steam 201, 25:17</a>).</p>
+<p><span class="tag t-valve">Valve, 2026</span> Release volume is high, but the number of products earning $100,000 or more a year rose from about 3,000 in 2020 to about 5,800 in 2025 (<a href="https://www.youtube.com/watch?v=h1ivZzEyNFY&amp;t=492s">Steam Platform 2026, 8:12</a>). $100,000 is a huge success for some teams and a failure for others, so set your own number.</p>
+<p><span class="tag t-prac">Practitioner</span> Revenue is extremely top-heavy: by third-party estimates (VG Insights), only about 296 of 2025's releases grossed $800,000 or more (<a href="https://www.youtube.com/watch?v=cUqVBzc_mhc&amp;t=142s">How To Market A Game, 2:22</a>). Those are gross figures, before Steam's share, refunds and tax. Zukowski's advice for first games: don't make an RPG, study small successful games in strategy, idle, horror and simulation (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=1404s">GDC 2026 interview, 23:24</a>), and test ideas cheaply with small itch.io jam games before building one (<a href="https://www.youtube.com/watch?v=NjNbIHHu9Z0&amp;t=1457s">Code Monkey Q&amp;A, 24:17</a>).</p>
+
+<h3>Spend money in this order</h3>
+<p><span class="tag t-prac">Practitioner</span> Thomas Reisenegger's budget talk (GDC 2024) gives a priority list instead of a percentage (<a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE&amp;t=486s">8:06</a>). Fund each step before the next:</p>
+<ol>
+<li>Contact with the platform (Steam, consoles) and its deadlines.</li>
+<li>The store page: capsule art, trailers, localization.</li>
+<li>A marketing plan with event and showcase deadlines in it.</li>
+<li>Online showcases (try free editorial slots first).</li>
+<li>Social media and community, part-time.</li>
+<li>Free outreach to content creators, then press.</li>
+<li>Events, then paid creators, then paid ads, last.</li>
+</ol>
+<p>His point: marketing multiplies interest the game already earns; it can't create it (<a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE&amp;t=438s">7:18</a>). Valve's Steam 201 says the same: make the game "obviously fun" and describable in one phrase (<a href="https://www.youtube.com/watch?v=FCJDgvhXg3c&amp;t=1914s">31:54</a>).</p>
+
+<h3>Decide on Early Access now</h3>
+<p><span class="tag t-valve">Valve, 2025</span> Early Access is a way of setting expectations, "not a marketing tool" (<a href="https://www.youtube.com/watch?v=qNYkK1tEK-c&amp;t=104s">Early Access talk, 1:44</a>). Three consequences matter for planning:</p>
+<ul>
+<li>Early Access games don't appear in New &amp; Trending until 1.0, so the 1.0 release is your New &amp; Trending moment (<a href="https://www.youtube.com/watch?v=qNYkK1tEK-c&amp;t=127s">2:07</a>).</li>
+<li>Next Fest takes only unreleased games, so an Early Access release gives up Next Fest (<a href="https://www.youtube.com/watch?v=Px2Zsvag29c&amp;t=209s">Zukowski 2025, 3:29</a>).</li>
+<li>The polish bar has risen: Early Access is "not a place to throw out a prototype" (<a href="https://www.youtube.com/watch?v=qNYkK1tEK-c&amp;t=441s">7:21</a>). It's common, though: 28% of 2024's top 100 releases used it (<a href="https://www.youtube.com/watch?v=qNYkK1tEK-c&amp;t=253s">4:13</a>).</li>
+</ul>
+
+<details class="reading-block action"><summary><strong>Try:</strong> write a one-page launch plan<span class="hint">Our planning template from the advice above</span></summary><div class="body">
+<ol>
+<li><strong>Success goal:</strong> a number (copies, revenue or reviews) and the date you'll judge it.</li>
+<li><strong>Genre neighbourhood:</strong> the three games from the first action, with their tags and prices.</li>
+<li><strong>Early Access or full release</strong>, with one sentence on why.</li>
+<li><strong>Budget</strong> in the order above, stopping where the money runs out.</li>
+<li><strong>Calendar:</strong> store page date, first playtest, demo, festivals you'll apply to, target launch window.</li>
+</ol>
+<p><span class="tag t-ours">our application</span></p>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the store page is the first paid item, and the calendar has at least six months between page and launch<span class="hint">If not, see "If stuck"</span></summary><div class="body">
+<p>Zukowski recommends at least six months of store page time, ideally one to two years (<a href="https://www.youtube.com/watch?v=XKNSPoFKVro&amp;t=350s">2026, 5:50</a>). <span class="tag t-prac">Practitioner</span> Valve only says to start early (<a href="https://www.youtube.com/watch?v=FzteDkGu10E&amp;t=398s">GDC 2024, 6:38</a>).</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the game launches in under six months and nothing is public yet<span class="hint">Shrink the plan; don't skip the page</span></summary><div class="body">
+<p>Put up the Coming Soon page this week with what you have; Valve says time spent in Coming Soon isn't tracked or penalised (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=314s">Next Fest Q&amp;A 2026, 5:14</a>). Then consider moving the date: Valve's store review takes 3–5 business days and is slower near events (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=2197s">36:37</a>), and developers reported a much longer queue in late 2026 (see <a href="#launch">section 6</a>).</p>
+</div></details>
+
+<!-- ===================================================== 2 PAGE -->
+<h2 id="page">2 · Steam page and assets: make the genre obvious in seconds</h2>
+<p><strong>Takeaway: shoppers decide fast, from the small capsule, the first screenshots and the tags. Every asset should say what kind of game this is and what the player does.</strong></p>
+<p><span class="tag t-prac">Practitioner</span> In Zukowski's 2020 study of 15 shoppers, people spent about 90 seconds on a page, looking at the hover preview, screenshots, tags, short description and negative reviews, and skipping the long description (<a href="https://www.youtube.com/watch?v=UJiv14uPOac&amp;t=1349s">Empathizing with Steam, 22:29</a>). <span class="tag t-valve">Valve</span> Steam 101 calls capsule art the chief marketing asset and says trailers are judged in the first 5–10 seconds, often without sound (<a href="https://www.youtube.com/watch?v=eok0W1nKjM0&amp;t=692s">11:32</a>, <a href="https://www.youtube.com/watch?v=eok0W1nKjM0&amp;t=880s">14:40</a>).</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Asset</th><th scope="col">What it must do</th><th scope="col">Concrete rules</th><th scope="col">Video</th></tr></thead>
+<tbody>
+<tr><td><strong>Message</strong> (write first)</td><td>Say what the player feels and does, in one line plus two or three sentences.</td><td>Feelings, not a feature list. Don't pitch "X meets Y". Use it as a check that the page matches the game.</td><td><a href="https://www.youtube.com/watch?v=vH40oLUJ-d8&amp;t=175s">Trebella &amp; Lieu 2:55</a>, <a href="https://www.youtube.com/watch?v=vH40oLUJ-d8&amp;t=471s">7:51</a></td></tr>
+<tr><td><strong>Small capsule</strong></td><td>Be readable at the smallest size and show the genre.</td><td>Original art made for that size, not the 16:9 art shrunk. Two or three elements plus the logo; text or logo alone underperforms. No screenshot capsules; no all-caps block fonts.</td><td><a href="https://www.youtube.com/watch?v=V5jpY0ArRFY&amp;t=944s">Van Lepp 15:44</a>, <a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=443s">Makeovers 7:23</a></td></tr>
+<tr><td><strong>Screenshots</strong></td><td>Show what the player does. The first four appear in the hover preview.</td><td>Keep the interface visible; it tells genre fans what kind of game it is. No two shots alike.</td><td><a href="https://www.youtube.com/watch?v=FzteDkGu10E&amp;t=687s">Valve GDC 2024 11:27</a>, <a href="https://www.youtube.com/watch?v=UJiv14uPOac&amp;t=830s">Zukowski 13:50</a></td></tr>
+<tr><td><strong>Store trailer</strong></td><td>Show gameplay at once.</td><td>Gameplay in the first seconds; logo at the end or not at all; HUD off; one or two calls to action on the end slate. Keep cinematic trailers for YouTube.</td><td><a href="https://www.youtube.com/watch?v=FzteDkGu10E&amp;t=522s">Valve 8:42</a>, <a href="https://www.youtube.com/watch?v=QWd7F0z1W_Y&amp;t=1437s">Lieu 23:57</a></td></tr>
+<tr><td><strong>Short description</strong></td><td>Name the genre and the verbs.</td><td>What you do, how you lose, how time works; not lore or mood. Written in the game's tone.</td><td><a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=954s">Makeovers 15:54</a>, <a href="https://www.youtube.com/watch?v=UJiv14uPOac&amp;t=1229s">Zukowski 20:29</a></td></tr>
+<tr><td><strong>Tags</strong></td><td>Put the game in front of people who like its genre.</td><td>Copy the tags shared by the top three games in your genre. The first five should name the genre; "Indie" says nothing.</td><td><a href="https://www.youtube.com/watch?v=qkmAqBvUBOw&amp;t=703s">Valve 2023 11:43</a>, <a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=1420s">Makeovers 23:40</a></td></tr>
+<tr><td><strong>About section</strong></td><td>Back up the screenshots.</td><td>Short text broken up with GIFs, one consistent art direction.</td><td><a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=655s">Makeovers 10:55</a></td></tr>
+<tr><td><strong>Library assets</strong></td><td>Look right in players' libraries and event posts.</td><td>Vertical capsule, text-free hero image, transparent logo; a cover image per event.</td><td><a href="https://www.youtube.com/watch?v=MSFVlGbJ5k4&amp;t=1215s">Valve Events 20:15</a></td></tr>
+</tbody></table></div>
+
+<h3>Hire a capsule artist, or not?</h3>
+<p>Sources differ in emphasis. <span class="tag t-valve">Valve, 2016</span> Steam 101 says a small team can make great capsule art without hiring a firm (<a href="https://www.youtube.com/watch?v=eok0W1nKjM0&amp;t=709s">11:49</a>). <span class="tag t-prac">Practitioner</span> Later talks say to hire an illustrator for the capsule: about $500–1,000 in 2021 (<a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=614s">Makeovers 10:14</a>), $500–5,000 in 2024 (<a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE&amp;t=626s">Reisenegger 10:26</a>), and "don't skimp" (<a href="https://www.youtube.com/watch?v=V5jpY0ArRFY&amp;t=1180s">Van Lepp 19:40</a>). Zukowski adds: no AI art on the page (<a href="https://www.youtube.com/watch?v=NjNbIHHu9Z0&amp;t=264s">Code Monkey Q&amp;A 4:24</a>). If you do commission, get the source file and every size you need (<a href="https://www.youtube.com/watch?v=V5jpY0ArRFY&amp;t=1317s">21:57</a>). Both sides agree on the test: legible at the smallest size, consistent everywhere.</p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> the stranger test on your page<span class="hint">Valve's most common first-timer fix</span></summary><div class="body">
+<ol>
+<li>Show someone outside the project only your small capsule for two seconds. Ask: what kind of game is it?</li>
+<li>Show the first four screenshots. Ask: what do you do in this game?</li>
+<li>Play the first 10 seconds of the trailer with the sound off. Ask the same.</li>
+<li>Write down their words. Anything that differs from your message is a fix.</li>
+</ol>
+<p>Valve says an untested store page is the most common first-timer mistake it sees (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=217s">Next Fest Q&amp;A 2026, 3:37</a>). <span class="tag t-ours">our sequence</span></p>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the stranger named your genre from the capsule and a verb from the screenshots<span class="hint">And your tags match your three neighbours</span></summary><div class="body">
+<p>After a capsule or tag change, compare wishlists per day for a quiet week before and after (no marketing beats in either). Van Lepp's Blue Fire capsule refresh went from about 9 to 25 wishlists a day in such a comparison (<a href="https://www.youtube.com/watch?v=V5jpY0ArRFY&amp;t=1645s">27:25</a>); that's one publisher's before-and-after, not a controlled test. Keep a diary of what you changed and when (<a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=1770s">Makeovers 29:30</a>).</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the game mixes genres and no capsule reads clearly<span class="hint">Lead with the trunk genre</span></summary><div class="body">
+<p>Pick the genre most of your players come from and make the capsule, first screenshot and first tags say that; let later screenshots show the twist (<a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=1281s">Makeovers 21:21</a>). Genre clarity beats a unique hook on the page; save the hook for the trailer and message (<a href="https://www.youtube.com/watch?v=UJiv14uPOac&amp;t=1632s">Zukowski 27:12</a>).</p>
+</div></details>
+
+<!-- ===================================================== 3 WISHLISTS -->
+<h2 id="wishlists">3 · Build wishlists and an audience</h2>
+<p><strong>Takeaway: wishlists matter because Steam emails wishlisters at launch and at discounts of 20% or more. Bring people to the page from outside Steam, and measure which efforts add wishlists.</strong></p>
+
+<h3>What wishlists do, according to Valve</h3>
+<ul>
+<li><span class="tag t-valve">Valve, 2020</span> There's no wishlist count that unlocks featuring (<a href="https://www.youtube.com/watch?v=AVo9fVPcls0&amp;t=47s">Approaching Wishlists 0:47</a>).</li>
+<li>Wishlists pay off through the launch email and emails for discounts of 20% or more (<a href="https://www.youtube.com/watch?v=AVo9fVPcls0&amp;t=98s">1:38</a>).</li>
+<li>Daily wishlist data tells you which marketing actions worked, and wishlists by country tell you which languages to add (<a href="https://www.youtube.com/watch?v=AVo9fVPcls0&amp;t=129s">2:09</a>, <a href="https://www.youtube.com/watch?v=AVo9fVPcls0&amp;t=171s">2:51</a>).</li>
+<li><span class="tag t-valve">Valve, 2023</span> Wishlist count is not a general visibility input; it counts in the Popular Upcoming list (<a href="https://www.youtube.com/watch?v=qkmAqBvUBOw&amp;t=1194s">Steam Visibility 19:54</a>). Practitioners say a newer "personal calendar" now plays that role (<a href="#launch">section 6</a>).</li>
+</ul>
+
+<h3>Bring momentum from outside Steam</h3>
+<p><span class="tag t-valve">Valve, 2024</span> Market off Steam (Discord, streamers, social media, other stores) and send everyone to the Coming Soon page, your home base (<a href="https://www.youtube.com/watch?v=FzteDkGu10E&amp;t=460s">GDC 2024, 7:40</a>). <span class="tag t-prac">Practitioner</span> The channels that show up most often in the sources:</p>
+<ul>
+<li><strong>Third-party Steam festivals</strong> (genre or regional events hosted on Steam): apply to them as a habit. Genre-focused ones work better; Zukowski values a wishlist at about $1–1.50 when deciding whether to pay an entry fee (<a href="https://www.youtube.com/watch?v=F4-7GMMeIYc&amp;t=1565s">26:05</a>, <a href="https://www.youtube.com/watch?v=F4-7GMMeIYc&amp;t=1801s">30:01</a>).</li>
+<li><strong>Online showcases</strong>: try free editorial slots first; paid mid-tier slots cost roughly $2,000–10,000 (<a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE&amp;t=959s">Reisenegger 15:59</a>).</li>
+<li><strong>Content creators</strong>: make the game easy to stream (windowed mode, room for a facecam, hideable usernames) (<a href="https://www.youtube.com/watch?v=X3FPHVBOuks&amp;t=1563s">ICO Partners 26:03</a>).</li>
+<li><strong>Press</strong>: a 10-second pitch with a GIF, phrased as a headline, in a short personal email (<a href="https://www.youtube.com/watch?v=X3FPHVBOuks&amp;t=680s">11:20</a>, <a href="https://www.youtube.com/watch?v=X3FPHVBOuks&amp;t=1303s">21:43</a>). Zukowski uses press mainly for previews and trailer hosting (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=1192s">GDC 2026 interview 19:52</a>).</li>
+<li><strong>Paid ads</strong>: last. Reisenegger's benchmark is about $1–2 per wishlist (<a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE&amp;t=1450s">24:10</a>), and Zukowski warns that wishlists bought with ads convert to sales worse than others (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=775s">12:55</a>).</li>
+<li><strong>A channel you own</strong> (newsletter, website) alongside Steam, because platforms change (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=1221s">Zukowski podcast 20:21</a>).</li>
+</ul>
+<p><span class="tag t-prac">Practitioner, 2020</span> Zukowski's diary study of shoppers found friends drove up to half of purchases and Twitter drove none (<a href="https://www.youtube.com/watch?v=UJiv14uPOac&amp;t=3024s">50:24</a>). The sample was seven people, so treat it as a nudge toward word of mouth, not a rule.</p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> tag every link you share with UTM parameters<span class="hint">So Steam tells you which channel brought wishlists</span></summary><div class="body">
+<ol>
+<li>Ask whoever runs the Steamworks account to give the marketing person the "View Marketing Traffic Data" permission (<a href="https://www.youtube.com/watch?v=K-qmYY69kqI&amp;t=88s">UTM Quick Tip 1:28</a>).</li>
+<li>Build one link per channel (trailer description, each social account, press kit, each creator) with Steam's UTM link format (<a href="https://www.youtube.com/watch?v=K-qmYY69kqI&amp;t=253s">4:13</a>).</li>
+<li>Click each link once to test it; data appears after a delay and only above a minimum number of visits (<a href="https://www.youtube.com/watch?v=K-qmYY69kqI&amp;t=288s">4:48</a>).</li>
+</ol>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> you can say which of your last three marketing actions added the most wishlists<span class="hint">From UTM data or the daily wishlist graph</span></summary><div class="body">
+<p>Judge by wishlists, not page visits (<a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=1770s">Makeovers 29:30</a>). UTM data counts wishlists only from logged-in visitors and can't follow people across devices, so treat it as a lower bound (<a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE&amp;t=1841s">Reisenegger 30:41</a>).</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> wishlists are flat whatever you post<span class="hint">Fix the page before buying more traffic</span></summary><div class="body">
+<p>Run the stranger test in <a href="#page">section 2</a> again: if visitors don't wishlist, more visitors won't help. Then try something that puts the game in players' hands (a Playtest or demo, <a href="#tests">section 4</a>) instead of more posts. Zukowski's 2026 rule for whether an idea can be marketed at all: if a few small jam versions get little traffic, change the idea (<a href="https://www.youtube.com/watch?v=NjNbIHHu9Z0&amp;t=1457s">24:17</a>).</p>
+</div></details>
+
+<!-- ===================================================== 4 TESTS -->
+<h2 id="tests">4 · Demos, playtests and festivals, now that February's Next Fest is gone</h2>
+<p><strong>Takeaway: test in stages (friends, closed beta, Steam Playtest), launch a demo only when it's good, put it in front of festivals, and treat Next Fest as an optional final step, not the plan.</strong></p>
+
+<h3>The test ladder</h3>
+<p><span class="tag t-valve">Valve, 2025</span> Valve describes four phases (<a href="https://www.youtube.com/watch?v=f68bG6YF410&amp;t=174s">Testing talk 2:54</a>):</p>
+<ol>
+<li><strong>Internal</strong>: team members get the game through Developer Autogrant.</li>
+<li><strong>Closed beta</strong>: Release Override keys. One pool of 2,500 such keys covers testers, press, creators and crowdfunding backers, and testers keep the game after launch unless you revoke the keys (<a href="https://www.youtube.com/watch?v=f68bG6YF410&amp;t=376s">6:16</a>).</li>
+<li><strong>Steam Playtest</strong>: a free, separate app for scale, with sign-up pools, country filters and up to 50,000 keys. It can't be sold and has no user reviews (<a href="https://www.youtube.com/watch?v=f68bG6YF410&amp;t=489s">8:09</a>, <a href="https://www.youtube.com/watch?v=f68bG6YF410&amp;t=892s">14:52</a>).</li>
+<li><strong>After launch</strong>: Playtest as a public test server for big updates (<a href="https://www.youtube.com/watch?v=f68bG6YF410&amp;t=1065s">17:45</a>).</li>
+</ol>
+<p>Announce the game before any outside test, because tests leak (<a href="https://www.youtube.com/watch?v=f68bG6YF410&amp;t=436s">7:16</a>), and leave time between the last test and launch to act on what you learn (<a href="https://www.youtube.com/watch?v=f68bG6YF410&amp;t=120s">2:00</a>). Ship controller support and Steam Cloud saves in tests and the demo (<a href="https://www.youtube.com/watch?v=h1ivZzEyNFY&amp;t=1444s">Steam Platform 2026, 24:04</a>).</p>
+
+<h3>Demo: the main wishlist engine, with one shot at the front page</h3>
+<p><span class="tag t-prac">Practitioner</span> Zukowski's 2025 and 2026 data make the demo the centre of pre-launch marketing (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=354s">GDC 2025, 5:54</a>). A demo's release is its single chance at the New &amp; Trending Free list (he estimates about 90–100 concurrent players are needed), while Playtests can run many times, so use Playtest first and release the demo when it's ready (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=3306s">podcast 55:06</a>, <a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=553s">GDC 2025 9:13</a>). Launch it alongside a festival or showcase and the "demo is live" email to wishlisters (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=660s">11:00</a>); Valve says that email must go out within 14 days of the demo's release (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=2530s">Next Fest Q&amp;A 42:10</a>).</p>
+<p>Only about 17% of demo players wishlist, and that's normal; most wishlists come from people who never play (<a href="https://www.youtube.com/watch?v=Px2Zsvag29c&amp;t=1115s">2025 data 18:35</a>). A separate demo store page gets its own reviews and showed no wishlist difference (<a href="https://www.youtube.com/watch?v=Px2Zsvag29c&amp;t=889s">14:49</a>).</p>
+
+<h3>Next Fest after the cancellation</h3>
+<div class="contrast">
+<div class="valve"><strong>Valve: Next Fest can be powerful</strong>
+<p><span class="tag t-valve">Valve</span> Valve's 2024 audience talk presents Next Fest as a strong way to gather pre-launch wishlists (<a href="https://www.youtube.com/watch?v=FzteDkGu10E&amp;t=1031s">17:11</a>). Its 2026 Q&amp;A says there's no wishlist minimum, the first 48 hours are random (filtered by language), then placement is personalised by plays and wishlists, and your chosen category weighs heavily (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=591s">9:51</a>, <a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=3060s">51:00</a>). Each game can take part once (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=2636s">43:56</a>).</p></div>
+<div class="prac"><strong>Zukowski: Next Fest is a filter, not a boost</strong>
+<p><span class="tag t-prac">Practitioner, Dec 2026</span> In his survey of 181 games from October 2026, the median game gained 630 wishlists (average 2,000), and wishlists going in predicted wishlists coming out (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=1509s">25:09</a>, <a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=619s">10:19</a>). He sees no launch momentum from it (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=918s">15:18</a>) and calls it the algorithm testing whether players like you (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=2477s">podcast 41:17</a>).</p></div>
+</div>
+<p><strong>What to do now</strong> <span class="tag t-date">as of 6 Dec 2026</span>:</p>
+<ul>
+<li>Enter only one Next Fest, the last before launch, and only with a demo that already works on players (<a href="https://www.youtube.com/watch?v=lB_6lOWBMJU&amp;t=1640s">Oct 2026 analysis 27:20</a>).</li>
+<li>Zukowski's rule after the cancellation: wait for June 2027 only if you can reach about 10,000 wishlists by then (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=1153s">19:13</a>). Otherwise, plan around third-party festivals and the personal calendar (<a href="#launch">section 6</a>), which still run.</li>
+<li>Expect the June format to change; Valve signalled changes, so re-check the rules before registering.</li>
+<li>Genre matters a lot: crafting, building, strategy, simulation and RPG demos drew the most players in October 2026; platformers and puzzle games rarely did (<a href="https://www.youtube.com/watch?v=lB_6lOWBMJU&amp;t=1750s">29:10</a>).</li>
+</ul>
+
+<details class="reading-block action"><summary><strong>Try:</strong> plan a demo launch in four beats<span class="hint">Our sequence from Valve's and Zukowski's advice</span></summary><div class="body">
+<ol>
+<li>Run at least one Steam Playtest round and fix what it shows.</li>
+<li>Pick a festival, showcase or creator wave to release the demo alongside.</li>
+<li>Release the demo a day or two before that event (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=1815s">Valve Q&amp;A 30:15</a>) and send the "demo is live" email.</li>
+<li>Line up creators, press and any ad spend for the first two days (<a href="https://www.youtube.com/watch?v=Px2Zsvag29c&amp;t=1037s">17:17</a>).</li>
+</ol>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the demo is stable, short and representative, and Playtest keys and beta keys have a revocation plan<span class="hint">"Not for me" from a player is a fine outcome</span></summary><div class="body">
+<p>Valve's demo advice: representative but not everything, clean and stable, with a fallback for multiplayer (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=1634s">Q&amp;A 27:14</a>). Plan revocation of each Release Override batch before you send it (<a href="https://www.youtube.com/watch?v=V0tRQgNiQMo&amp;t=230s">Keys Quick Tip 3:50</a>).</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> you'd planned to launch right after the February 2027 Next Fest<span class="hint">Choose between June and an earlier launch</span></summary><div class="body">
+<p>Zukowski's decision rule <span class="tag t-prac">Practitioner</span>: with about 3,000 wishlists and a ready game, launch in January–March 2027 using the personal calendar, and set the date about two months ahead (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=1045s">17:25</a>, <a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=964s">16:04</a>). Wait for June 2027 only if you can reach about 10,000. Don't rush out a launch in December or crunch over the holidays (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=1334s">22:14</a>). Meanwhile apply to third-party festivals; Zukowski's tool lists them with deadlines (<a href="https://www.youtube.com/watch?v=F4-7GMMeIYc&amp;t=332s">5:32</a>).</p>
+</div></details>
+
+<!-- ===================================================== 5 PRICING -->
+<h2 id="pricing">5 · Price and languages</h2>
+<p><strong>Takeaway: price near the top of your genre neighbourhood, set every regional price on purpose, leave room for discounts, and translate the store page in the order your wishlists point to.</strong></p>
+
+<h3>Base price</h3>
+<p><span class="tag t-prac">Practitioner</span> Zukowski prices by "neighbourhood": play the top games in your genre and price range, then price at their average plus about 20% (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=603s">GDC 2026 interview 10:03</a>), or be the most expensive in the neighbourhood (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=1730s">podcast, Nov 2026, 28:50</a>). Cheap isn't safe: in his scrape, only 12% of $2.99 idle/incremental games reached 50 reviews (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=2155s">35:55</a>). <span class="tag t-valve">Valve</span> Valve doesn't recommend a price; Steam 101 only warns against offers that need explaining.</p>
+
+<h3>Regional prices and discount headroom</h3>
+<p><span class="tag t-valve">Valve, 2026</span> You set a price in each of 37 currencies. Steamworks offers three conversion methods (exchange rate, purchasing power, and a mixed method that also weighs local entertainment prices), and they can differ a lot: a $5.99 game comes out at £4.05, £4.45 or £5.29 depending on the method (<a href="https://www.youtube.com/watch?v=bKiuS0Iysdo&amp;t=107s">Pricing tools 1:47</a>, <a href="https://www.youtube.com/watch?v=bKiuS0Iysdo&amp;t=166s">2:46</a>). A tooltip shows how deep you can discount before hitting the price floor: only 84% on a $2.99 game (<a href="https://www.youtube.com/watch?v=bKiuS0Iysdo&amp;t=315s">5:15</a>). Prices go through a review, so submit them early (<a href="https://www.youtube.com/watch?v=bKiuS0Iysdo&amp;t=631s">10:31</a>).</p>
+
+<h3>Languages</h3>
+<p><span class="tag t-valve">Valve</span> Localization is a direct visibility input (<a href="https://www.youtube.com/watch?v=qkmAqBvUBOw&amp;t=1327s">2023, 22:07</a>), and two-thirds of Steam players don't use English (<a href="https://www.youtube.com/watch?v=h1ivZzEyNFY&amp;t=1594s">2026, 26:34</a>). Choose languages from your wishlists by country. <span class="tag t-prac">Practitioner</span> Zukowski: translate the store page first, starting with Simplified Chinese, Japanese and Korean (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=305s">5:05</a>). Reisenegger's 2024 costs: about $0.06–0.21 per word, 8–10 languages for a larger premium indie (<a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE&amp;t=838s">13:58</a>). Only list languages the game actually supports (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=993s">Valve Q&amp;A 16:33</a>).</p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> set your price sheet<span class="hint">About an hour in Steamworks</span></summary><div class="body">
+<ol>
+<li>Write the prices of your three neighbourhood games and pick a base price at or above their average.</li>
+<li>In the pricing tool, compare the three conversion methods for your main markets and pick one; adjust any currency where your research disagrees.</li>
+<li>Read the maximum-discount tooltip and confirm the base price leaves room for a launch discount and later sales.</li>
+<li>Submit for review with automatic publishing on your chosen date.</li>
+</ol>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> a 20% discount and a later 40–50% sale are both possible above the floor<span class="hint">20% triggers the wishlist email</span></summary><div class="body">
+<p>The 20% figure comes from Valve's wishlist email rule (<a href="https://www.youtube.com/watch?v=AVo9fVPcls0&amp;t=98s">1:38</a>). The 40–50% sale is <span class="tag t-ours">our</span> example of headroom, not a source rule.</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> you can't afford many translations<span class="hint">Start with the store page in your top wishlist languages</span></summary><div class="body">
+<p>Translate the store page text only (short, cheap), in the two or three languages with the most wishlists, and add game translations after launch based on sales data, as Steam 201's developers did (<a href="https://www.youtube.com/watch?v=FCJDgvhXg3c&amp;t=1740s">29:00</a>).</p>
+</div></details>
+
+<!-- ===================================================== 6 LAUNCH -->
+<h2 id="launch">6 · Launch: pick a quiet date, set it early, push hard for a week</h2>
+<p><strong>Takeaway: set the date about two months ahead, away from big sales and crowded weeks, submit everything early, and concentrate all your marketing into launch week. The first few days decide most of what happens next.</strong></p>
+
+<h3>Choosing the date</h3>
+<ul>
+<li><span class="tag t-valve">Valve, 2016</span> Check the Coming Soon list and major release calendars 3–6 months out; avoid major Steam sales and big industry events; non-standard days can work (<a href="https://www.youtube.com/watch?v=FCJDgvhXg3c&amp;t=711s">Steam 201, 11:51</a>, <a href="https://www.youtube.com/watch?v=FCJDgvhXg3c&amp;t=862s">14:22</a>). Developers' rule of thumb was at least four weeks from a seasonal sale.</li>
+<li><span class="tag t-prac">Practitioner, Jul–Dec 2026</span> Zukowski says a personal calendar on Steam (upcoming releases shown to likely buyers) has replaced Popular Upcoming as the main pre-launch exposure. It gives roughly two months of pre-launch visibility, so set your release date about two months ahead (<a href="https://www.youtube.com/watch?v=NjNbIHHu9Z0&amp;t=798s">Code Monkey Q&amp;A 13:18</a>). It weighs wishlist count and recent growth; about 3,000 wishlists can be enough with momentum (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=2994s">podcast 49:54</a>). Valve hasn't published these mechanics, so check Steamworks documentation.</li>
+<li><span class="tag t-prac">Practitioner, Dec 2026</span> January–March is the emptiest launch window in his data; with February's Next Fest gone, expect June–September 2027 to be crowded (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=964s">16:04</a>, <a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=1382s">23:02</a>).</li>
+<li><span class="tag t-valve">Valve, 2016</span> Most digital sales concentrate in the last two to three weeks before launch, and one developer dropped pre-orders to protect week one (<a href="https://www.youtube.com/watch?v=FCJDgvhXg3c&amp;t=837s">13:57</a>).</li>
+</ul>
+
+<h3>Lead times</h3>
+<p><span class="tag t-valve">Valve, Aug 2026</span> Store and build review takes 3–5 business days, slower near events; failing once or twice is normal (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=2197s">36:37</a>). <span class="tag t-prac">Practitioner, Dec 2026</span> Developers' crowd-sourced reports put the best case at about 58 days from identity verification to an approved demo in late 2026 (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=306s">5:06</a>). This is the backlog Valve cited when cancelling Next Fest, and it may shrink as Valve hires. Build slack in.</p>
+
+<h3>What launch triggers, and what to watch</h3>
+<p><span class="tag t-valve">Valve, 2024</span> Releasing sends the wishlist email and puts the game in the new release queue, discovery queues, and New &amp; Trending on the main page and genre hubs (<a href="https://www.youtube.com/watch?v=FzteDkGu10E&amp;t=1058s">GDC 2024 17:38</a>). Ranked lists are relative to whatever else is releasing; there's no fixed number that guarantees a spot (<a href="https://www.youtube.com/watch?v=oKo9DtLZl-8&amp;t=874s">Front Page 14:34</a>).</p>
+<p><span class="tag t-prac">Practitioner, 2025</span> Zukowski's launch benchmarks: the discovery queue brings about 45% of traffic (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=1193s">19:53</a>); 74% of breakout games break out within three months (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=1361s">22:41</a>); fewer than 250 reviews in the first month is a warning sign (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=1403s">23:23</a>). He also suggests a supporter-pack DLC on day one (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=909s">15:09</a>) and launching on Steam first, porting to consoles only after about $150,000 (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=1083s">18:03</a>).</p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> a launch checklist, eight weeks out<span class="hint">Our checklist from the sources</span></summary><div class="body">
+<ol>
+<li><strong>8+ weeks:</strong> date set and public; store page, build and prices submitted for review; Valve's discount rules re-checked.</li>
+<li><strong>4–6 weeks:</strong> creator and press keys out (Release Override, tagged by batch) (<a href="https://www.youtube.com/watch?v=eok0W1nKjM0&amp;t=1490s">Steam 101 24:50</a>); launch trailer ready.</li>
+<li><strong>1–2 weeks:</strong> launch discount set; launch-day event drafted; supporter pack ready if you're making one.</li>
+<li><strong>Launch week:</strong> every channel points to the store page at once; watch discovery-queue impressions on day 3 compared with day 2 (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=1361s">GDC 2025</a>).</li>
+</ol>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> no major Steam sale or big release within a few weeks of your date<span class="hint">And everything was submitted with time for a second review</span></summary><div class="body">
+<p>Look at the Coming Soon list for your genre in the same week, and Steam's published sale dates in Steamworks. A failed review costs another 3–5 business days at best.</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> wishlists are far below the benchmarks and the date is close<span class="hint">Release or delay?</span></summary><div class="body">
+<p>Zukowski <span class="tag t-prac">Practitioner</span>: if you've already had a demo, festivals and outreach for six months or more and you're still well below about 7,000, release anyway; delay only if you skipped those steps (<a href="https://www.youtube.com/watch?v=NjNbIHHu9Z0&amp;t=1661s">27:41</a>). His later advice drops the fixed 7,000 target in favour of the personal calendar's ~3,000 with momentum (see <a href="#disagree">where sources disagree</a>).</p>
+</div></details>
+
+<!-- ===================================================== 7 AFTER -->
+<h2 id="after">7 · After launch: updates, events, discounts and daily deals</h2>
+<p><strong>Takeaway: launch is the starting line. Fix what the data shows first, announce real updates as Steam Events, pair big updates with a discount, and ask for a daily deal.</strong></p>
+
+<h3>Fix, then announce</h3>
+<p><span class="tag t-valve">Valve</span> Steam 101 ends with "keep calm and update your game" (<a href="https://www.youtube.com/watch?v=eok0W1nKjM0&amp;t=2206s">36:46</a>). Valve's CS:GO talk adds: don't promise features or dates; ship fixes chosen from player data, not just the loudest feedback, then announce them (<a href="https://www.youtube.com/watch?v=9hBTueJGyyo&amp;t=104s">1:44</a>, <a href="https://www.youtube.com/watch?v=9hBTueJGyyo&amp;t=233s">3:53</a>). Its "stay out of the conversation" stance assumes a huge community; a small game usually still needs to talk to players. Read reviews by language: Steam now shows them per language, which surfaces region-specific bugs (<a href="https://www.youtube.com/watch?v=h1ivZzEyNFY&amp;t=712s">Steam Platform 2026, 11:52</a>).</p>
+
+<h3>Use Steam's tools for updates</h3>
+<ul>
+<li><span class="tag t-valve">Valve, 2020</span> Post updates as Steam Events (patch notes, regular update, major update, sale, news, cross-promotion); the type decides where Steam shows them (<a href="https://www.youtube.com/watch?v=MSFVlGbJ5k4&amp;t=586s">Events 9:46</a>).</li>
+<li>Save update visibility rounds for your biggest updates. They reach owners and wishlisters on the front page; the 2020 talk says there are five per game (<a href="https://www.youtube.com/watch?v=MSFVlGbJ5k4&amp;t=361s">6:01</a>, <a href="https://www.youtube.com/watch?v=oKo9DtLZl-8&amp;t=715s">Front Page 11:55</a>). Check the current number in Steamworks.</li>
+<li>Stack a major update: new art, a discount (which triggers the wishlist email), a visibility round and new library art, as Killing Floor 2 did (<a href="https://www.youtube.com/watch?v=MSFVlGbJ5k4&amp;t=735s">12:15</a>). Steam's asset override can swap capsule art for a sale and revert it on schedule (<a href="https://www.youtube.com/watch?v=V5jpY0ArRFY&amp;t=455s">Van Lepp 7:35</a>).</li>
+<li>Set up a developer homepage from game one; followers are told about your next release (<a href="https://www.youtube.com/watch?v=oKo9DtLZl-8&amp;t=790s">Front Page 13:10</a>, <a href="https://www.youtube.com/watch?v=h1ivZzEyNFY&amp;t=1684s">2026 28:04</a>).</li>
+</ul>
+
+<h3>Discounts and daily deals</h3>
+<ul>
+<li><span class="tag t-valve">Valve, 2026</span> Daily deals are now open to small games: six personalised slots a day, invite emails, a self-serve calendar and a request flow in Steamworks. In 2025, 1,500 titles were featured, 69% of them first-timers (<a href="https://www.youtube.com/watch?v=h1ivZzEyNFY&amp;t=1090s">18:10</a>, <a href="https://www.youtube.com/watch?v=h1ivZzEyNFY&amp;t=1230s">20:30</a>). Book one around a news beat: a DLC, new languages, a sequel announcement.</li>
+<li><span class="tag t-prac">Practitioner, 2025</span> Always accept sale-featuring invitations (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=1527s">25:27</a>). His older benchmark for asking for a daily deal (about 100–400 reviews) predates the self-serve flow (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=1451s">24:11</a>).</li>
+<li><span class="tag t-prac">Practitioner, 2020</span> Freshen the page before every sale so it doesn't look abandoned, and lower discounts in steps, because bargain hunters track all-time lows (<a href="https://www.youtube.com/watch?v=UJiv14uPOac&amp;t=2131s">35:31</a>, <a href="https://www.youtube.com/watch?v=UJiv14uPOac&amp;t=2192s">36:32</a>).</li>
+<li><span class="tag t-valve">Valve, 2025</span> After a price increase you can't discount for 30 days (<a href="https://www.youtube.com/watch?v=qNYkK1tEK-c&amp;t=1240s">Early Access 20:40</a>).</li>
+</ul>
+
+<details class="reading-block action"><summary><strong>Try:</strong> plan your first major update as a stacked beat<span class="hint">One update, five Steam touchpoints</span></summary><div class="body">
+<ol>
+<li>Pick the update players asked for most, judged by your data (where players stop, what they review badly).</li>
+<li>Test it on a Playtest branch if it's risky.</li>
+<li>Post it as a "major update" event with a cover image, scheduled for your audience's time zone.</li>
+<li>Spend a visibility round on it and run a discount of at least 20% at the same time.</li>
+<li>Swap in fresh capsule art for the week with the asset override.</li>
+</ol>
+<p><span class="tag t-ours">our sequence</span> from the Events talk and Van Lepp.</p>
+</div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the events dashboard shows impressions and clicks for the update, and wishlists or sales moved that week<span class="hint">Compare with a quiet week</span></summary><div class="body">
+<p>The events dashboard shows which events got seen (<a href="https://www.youtube.com/watch?v=MSFVlGbJ5k4&amp;t=971s">16:11</a>). Don't judge visibility from your own Steam front page: owned games are hidden and most sections are personalised (<a href="https://www.youtube.com/watch?v=oKo9DtLZl-8&amp;t=874s">Front Page</a>).</p>
+</div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the launch was quiet<span class="hint">One focused month, then decide</span></summary><div class="body">
+<p><span class="tag t-valve">Valve, 2023</span> A slow launch can recover; visibility can come in bursts at any time (<a href="https://www.youtube.com/watch?v=qkmAqBvUBOw&amp;t=875s">14:35</a>). <span class="tag t-prac">Practitioner, Nov 2026</span> Zukowski counts about 200 recoveries out of 18,000 releases, and suggests one month of effort (a patch, the demo back up, outreach to a few hundred creators) before moving on to the next game (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=3710s">1:01:50</a>, <a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=3849s">1:04:09</a>).</p>
+</div></details>
+
+<!-- ===================================================== DISAGREE -->
+<h2 id="disagree">Where the sources disagree</h2>
+<p><strong>Takeaway: Valve describes how Steam works and avoids numbers; practitioners turn observations into numbers. Use Valve for the rules and the practitioner figures as rough benchmarks, and expect the figures to change.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Question</th><th scope="col">Valve says</th><th scope="col">Practitioners say</th><th scope="col">How to use both</th></tr></thead>
+<tbody>
+<tr><td><strong>How many wishlists do I need?</strong></td><td>No magic number; lists are relative to what else is releasing (<a href="https://www.youtube.com/watch?v=AVo9fVPcls0&amp;t=47s">2020</a>, <a href="https://www.youtube.com/watch?v=oKo9DtLZl-8&amp;t=874s">2020</a>, <a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=1221s">2026</a>).</td><td>Zukowski's figures moved: about 7,000 for Popular Upcoming (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=982s">Mar 2026</a>, <a href="https://www.youtube.com/watch?v=NjNbIHHu9Z0&amp;t=957s">Jul 2026</a>); about 3,000 with momentum for the personal calendar, and "retire 7,000" (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=2994s">Nov 2026</a>); about 10,000 to be worth waiting for June's Next Fest (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=1153s">Dec 2026</a>).</td><td>No number unlocks anything. Use the practitioner figures to judge whether you're in a strong or weak position, and the newest one first.</td></tr>
+<tr><td><strong>Is Next Fest worth it?</strong></td><td>"Really powerful" for pre-launch wishlists (<a href="https://www.youtube.com/watch?v=FzteDkGu10E&amp;t=1031s">2024</a>); join for feedback or for wishlists, your choice (<a href="https://www.youtube.com/watch?v=5PxdpblUd0s&amp;t=3437s">2026</a>).</td><td>A filter that rewards wishlists you bring; median gain 630; no launch momentum (<a href="https://www.youtube.com/watch?v=IY59mnsl7QI&amp;t=417s">Dec 2026</a>). Smaller festivals can earn more (<a href="https://www.youtube.com/watch?v=Px2Zsvag29c&amp;t=1819s">2025</a>).</td><td>Treat it as optional and enter once, last before launch, with a proven demo. With February 2027 cancelled, don't build the plan around it.</td></tr>
+<tr><td><strong>Do wishlist bursts raise visibility?</strong></td><td>Wishlist count isn't a general visibility input; visibility follows player interest, mostly revenue (<a href="https://www.youtube.com/watch?v=qkmAqBvUBOw&amp;t=1049s">2023</a>).</td><td>Bursts of wishlists act like "curation tokens" that get Steam to show you more (<a href="https://www.youtube.com/watch?v=F4-7GMMeIYc&amp;t=1905s">Mar 2026</a>).</td><td>Both say momentum matters. Concentrate effort into bursts; don't expect any single wishlist count to trigger featuring.</td></tr>
+<tr><td><strong>Launch discount: one week or two?</strong></td><td>The 2025 Early Access talk describes a first-week launch discount (<a href="https://www.youtube.com/watch?v=qNYkK1tEK-c&amp;t=1240s">20:40</a>).</td><td>A launch discount can run two weeks (<a href="https://www.youtube.com/watch?v=WUNygTII6p0&amp;t=1580s">Aug 2025</a>). Zukowski also warns against heavy launch-discount gimmicks for a first indie (<a href="https://www.youtube.com/watch?v=iOt6NuMHlJc&amp;t=1946s">Nov 2026</a>).</td><td>Read the current discount rules in Steamworks before setting it; keep the discount modest.</td></tr>
+<tr><td><strong>Hire a capsule artist?</strong></td><td>You can make great capsule art with a small team; no agency needed (<a href="https://www.youtube.com/watch?v=eok0W1nKjM0&amp;t=709s">2016</a>).</td><td>Hire an illustrator; budget $500–5,000; "don't skimp" (<a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y&amp;t=614s">2021</a>, <a href="https://www.youtube.com/watch?v=V5jpY0ArRFY&amp;t=1180s">2023</a>, <a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE&amp;t=626s">2024</a>).</td><td>If the stranger test fails with your own capsule, the capsule is the first thing to pay for.</td></tr>
+<tr><td><strong>Trade shows and press?</strong></td><td>Local events, meetups and press help build momentum (<a href="https://www.youtube.com/watch?v=qkmAqBvUBOw&amp;t=1377s">2023</a>).</td><td>Don't buy a booth (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=451s">Mar 2026</a>); press matters less than creators and festivals.</td><td>Do the cheap versions (playtests at meetups, press previews) and spend money on the page first.</td></tr>
+<tr><td><strong>Launch on consoles at the same time?</strong></td><td>Plan 1.0 timing with other platforms (<a href="https://www.youtube.com/watch?v=qNYkK1tEK-c&amp;t=1135s">Early Access 2025</a>).</td><td>First-timers: Steam first, port after about $150,000 (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=1083s">Mar 2026</a>).</td><td>For a first game, Steam first is the lower-risk choice.</td></tr>
+</tbody></table></div>
+
+<!-- ===================================================== HANDY -->
+<h2 id="handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need to…</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><td>Know when to put up the store page</td><td>As soon as the core loop and art style are set; at least six months before launch, ideally one to two years (<a href="#plan">section 1</a>).</td></tr>
+<tr><td>Test the page</td><td>Show the capsule, four screenshots and a silent 10-second trailer to a stranger; ask what the game is (<a href="#page">section 2</a>).</td></tr>
+<tr><td>Pick tags</td><td>Copy the shared tags of the top three games in your genre; first five name the genre.</td></tr>
+<tr><td>Know what a wishlist does</td><td>Triggers the launch email and emails for discounts of 20%+. No count unlocks featuring.</td></tr>
+<tr><td>Know a good conversion rate</td><td>Zukowski: 15–20% of wishlists buying is good, 0.5–5% is weak (<a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ&amp;t=729s">12:09</a>). <span class="tag t-prac">Practitioner</span></td></tr>
+<tr><td>Order tests</td><td>Autogrant → Release Override keys (2,500 pool) → Steam Playtest (up to 50,000) → demo (<a href="#tests">section 4</a>).</td></tr>
+<tr><td>Decide about Next Fest</td><td>Optional; once per game; last before launch; next one June 2027 <span class="tag t-date">as of Dec 2026</span>.</td></tr>
+<tr><td>Set a price</td><td>Genre neighbourhood average + ~20%; check discount headroom; submit early (<a href="#pricing">section 5</a>).</td></tr>
+<tr><td>Choose languages</td><td>From wishlists by country; store page first; Zukowski starts with Simplified Chinese, Japanese, Korean.</td></tr>
+<tr><td>Set the launch date</td><td>About two months ahead; away from big sales and events; January–March 2027 is open (<a href="#launch">section 6</a>).</td></tr>
+<tr><td>Read the first month</td><td>Discovery queue is ~45% of traffic; under 250 reviews in month one is a warning sign. <span class="tag t-prac">Practitioner</span></td></tr>
+<tr><td>Ship an update</td><td>Major update event + visibility round + 20%+ discount + fresh art (<a href="#after">section 7</a>).</td></tr>
+<tr><td>Get a daily deal</td><td>Use the self-serve request flow in Steamworks; tie it to a news beat.</td></tr>
+<tr><td>Use keys</td><td>Default Release for sales elsewhere; Release Override for press, creators and betas (never sold); Developer Autogrant for the team (<a href="https://www.youtube.com/watch?v=V0tRQgNiQMo&amp;t=65s">Keys Quick Tip</a>).</td></tr>
+</tbody></table></div>
+
+<!-- ===================================================== SOURCES -->
+<h2 id="sources">Sources and checks</h2>
+<p>All 32 videos were transcribed and broken down by Video Buddy on 6 December 2026. Valve's talks are first, then practitioners.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Video</th><th scope="col">Channel · date</th><th scope="col">Used for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=eok0W1nKjM0">Steam 101: Getting Started with Marketing Features and Tools</a></td><td>Steamworks Development · Nov 2016</td><td>Goals, capsule, trailer, keys, launch mindset</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=FCJDgvhXg3c">Steam 201: Sound Advice from Successful Developers</a></td><td>Steamworks Development · Nov 2016</td><td>Scope, release timing, community, localization</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=MSFVlGbJ5k4">Steam Events &amp; Announcements</a></td><td>Steamworks Development · Feb 2020</td><td>Event types, visibility rounds, library art</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=V0tRQgNiQMo">Quick Tips: 3 Types of Steam Keys</a></td><td>Steamworks Development · Jun 2020</td><td>Key types and revocation</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=AVo9fVPcls0">Quick Tips: Approaching Wishlists</a></td><td>Steamworks Development · Aug 2020</td><td>What wishlists do; no magic number</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=oKo9DtLZl-8">Deep Dive: Steam Front Page</a></td><td>Steamworks Development · Sep 2020</td><td>Front-page sections, relative lists, homepages</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=K-qmYY69kqI">Quick Tips: UTM Analytics on Steam</a></td><td>Steamworks Development · Apr 2021</td><td>Measuring outside traffic</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=9hBTueJGyyo">Let Updates Do the Talking</a></td><td>Steamworks Development · Apr 2021</td><td>Fix-then-announce, data-led fixes</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=qkmAqBvUBOw">Steam Visibility: How Games Get Surfaced to Players</a></td><td>Steamworks Development · Oct 2023</td><td>How visibility works; myths; localization</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=FzteDkGu10E">Developing an audience while developing your game (GDC 2024)</a></td><td>Steamworks Development · May 2024</td><td>Coming Soon page, assets, launch triggers, Next Fest</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=f68bG6YF410">2025 Steam Dev Talks: Testing Your Game on Steam</a></td><td>Steamworks Development · Jul 2025</td><td>Test ladder, key limits, Playtest</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=qNYkK1tEK-c">2025 Steam Dev Talks: Early Access</a></td><td>Steamworks Development · Jul 2025</td><td>Early Access decision, discount rules</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=bKiuS0Iysdo">Updated Pricing Tools and Regional Pricing Methods</a></td><td>Steamworks Development · Mar 2026</td><td>Regional pricing, discount headroom</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=5PxdpblUd0s">August 2026 Next Fest Developer Q&amp;A</a></td><td>Steamworks Development · Aug 2026</td><td>Next Fest mechanics, review times, demo rules</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=h1ivZzEyNFY">Steam Platform 2026 (GDC)</a></td><td>GDC Festival of Gaming · Sep 2026</td><td>Market data, daily deals, reviews by language, advice</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=X3FPHVBOuks">Get Journalists to Cover Your Game</a></td><td>GDC Festival of Gaming · Mar 2017</td><td>Press pitch, headlines, streamer-friendly features</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=QWd7F0z1W_Y">Trailer Made (Derek Lieu)</a></td><td>GDC Festival of Gaming · Jul 2019</td><td>Trailer structure and rules</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=vH40oLUJ-d8">More Feelings, Fewer Features</a></td><td>GDC Festival of Gaming · Jan 2020</td><td>Message and pitch</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=UJiv14uPOac">Empathizing with Steam: How People Shop for Your Game</a> (Chris Zukowski)</td><td>GDC Festival of Gaming · Apr 2020</td><td>Shopper behaviour, page order, sales</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=fATEHq4Zv_Y">30 Minute Steam Page Makeovers</a> (Chris Zukowski)</td><td>GDC Festival of Gaming · Sep 2021</td><td>Capsule, screenshots, description, tags</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=V5jpY0ArRFY">How Great Key Art Can Lead to Doubling Marketing Numbers</a></td><td>GDC Festival of Gaming · Mar 2023</td><td>Capsule rules, asset override, measurement</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=-jM9Tx6AVIE">The Marketing Money Talk</a></td><td>GDC Festival of Gaming · Oct 2024</td><td>Budget order and costs</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=WUNygTII6p0">Marketing Your Game Under the New Steam Rules</a> (Chris Zukowski)</td><td>GDC Festival of Gaming · Aug 2025</td><td>Demos, launch benchmarks, daily deals</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=Px2Zsvag29c">How to win at Steam Next Fest (2025 data)</a></td><td>How To Market A Game · Mar 2025</td><td>Next Fest data, demo conversion, festivals</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=cUqVBzc_mhc">The secret benefit Valve gives to developers</a></td><td>How To Market A Game · Dec 2025</td><td>Revenue distribution (third-party estimate)</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=M3uQrwcJaMQ">GDC 2026 interview with Chris Zukowski</a></td><td>Goddamn Gamecube · Mar 2026</td><td>Localization order, pricing, conversion, consoles</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=F4-7GMMeIYc">Do THIS to get more wishlists</a></td><td>How To Market A Game · Mar 2026</td><td>Third-party festivals, wishlist value</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=NjNbIHHu9Z0">Steam Marketing EXPERT on how to find SUCCESS in 2026</a></td><td>Code Monkey · Jul 2026</td><td>Personal calendar, page timing, release-or-delay</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=lB_6lOWBMJU">Steam Next Fest is cooked!</a></td><td>How To Market A Game · Oct 2026</td><td>October 2026 Next Fest data, genre effect</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=XKNSPoFKVro">I will teach you how to make a great Steam page</a></td><td>How To Market A Game · Nov 2026</td><td>Page lead time</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=iOt6NuMHlJc">Chris Zukowski on Scope Creepers</a></td><td>Scope Creepers podcast · Nov 2026</td><td>Pricing, Playtest vs demo, calendar, quiet launches</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=IY59mnsl7QI">Steam Next Fest Canceled (Thots?)</a></td><td>How To Market A Game · Dec 2026</td><td>Post-cancellation plan, review queue, launch window</td></tr>
+</tbody></table></div>
+
+<details><summary>Labels, transcripts and what was checked</summary>
+<div class="table-wrap"><table class="status">
+<thead><tr><th scope="col">Kind</th><th scope="col">What we did or didn't do</th></tr></thead>
+<tbody>
+<tr><td>Source claims</td><td>Every Valve and practitioner claim comes from the videos, cited by timestamp from the local transcript breakdowns. A handful of figures (42 million peak users, the 2,500 and 50,000 key limits, 14,000 Early Access titles, 12% of $2.99 games, sales clustering in the last weeks, 507 shopping decisions, $1–2 per wishlist from ads) were re-checked against the transcript text. Two videos' YouTube captions were machine translations and were replaced by local Whisper transcripts.</td></tr>
+<tr><td>Researched</td><td>The February 2027 Next Fest cancellation was confirmed in news coverage (Game Developer, PC Gamer) on 6 December 2026. No Steamworks documentation was opened; mechanics described only by practitioners (the personal calendar, review-queue length) are labelled as such.</td></tr>
+<tr><td>Our application</td><td>The first action, the timeline lead times, the Try steps and checklists are our synthesis. Nobody has followed them for a real launch.</td></tr>
+<tr><td>Artifact checks</td><td>HTML parse and relative link and anchor resolution; pre-commit on changed files. See <code>provenance.json</code>.</td></tr>
+<tr><td>Not tested</td><td>Whether the guide helps a first-time developer launch better (no reader outcome); any Steamworks screen or rule as it is today.</td></tr>
+</tbody></table></div>
+</details>
+
+<nav class="suite-footer" aria-label="Guide navigation">
+<a href="../index.html">← All guides</a>
+<a href="#glance">Back to the approach at a glance ↑</a>
+</nav>
+</main>
+</body>
+</html>

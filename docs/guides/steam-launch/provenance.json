@@ -1,0 +1,398 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-06",
+  "role": "standalone guide; synthesises 32 videos (15 Valve, 12 featuring Chris Zukowski, 5 other GDC talks)",
+  "sources": [
+    {
+      "video_id": "eok0W1nKjM0",
+      "url": "https://www.youtube.com/watch?v=eok0W1nKjM0",
+      "title": "Steam 101 - Getting Started with Marketing Features and Tools",
+      "channel": "Steamworks Development",
+      "published": "2016-11-04",
+      "used_in": "goals, capsule, trailer, keys, launch mindset (anchor note)",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "131c46f3b38dd7a97201bbbf2c60cdb109d5efd9752d6c85d87af65811c5f51b",
+      "transcript_json_sha256": "da35ce402fbf2edb11504bc48f3ce30f33921390702b59fb43f515b51ab40067",
+      "breakdown": "vb-workspace/notes/steam-101-getting-started-with-marketing-features-and-tools.md"
+    },
+    {
+      "video_id": "FCJDgvhXg3c",
+      "url": "https://www.youtube.com/watch?v=FCJDgvhXg3c",
+      "title": "Steam 201 - Sound Advice from Successful Developers",
+      "channel": "Steamworks Development",
+      "published": "2016-11-04",
+      "used_in": "scope, release timing, pre-orders, localization from sales data",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "952216d9218de9fbac9a09cd63bdc630eba98f441048fe5fae791c34981dcf9c",
+      "transcript_json_sha256": "c71f23383c26242c16534e3e0701e8a358d973a3417527a0c04646c276c6abe2",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_FCJDgvhXg3c.md"
+    },
+    {
+      "video_id": "MSFVlGbJ5k4",
+      "url": "https://www.youtube.com/watch?v=MSFVlGbJ5k4",
+      "title": "Steam Events & Announcements",
+      "channel": "Steamworks Development",
+      "published": "2020-02-11",
+      "used_in": "event types, update visibility rounds, library art, stacked updates",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "fdb2b2caa2b3412fc63ab31baa7dc0911572a1dbd25e0e96b7ba3878df00ec05",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_MSFVlGbJ5k4.md"
+    },
+    {
+      "video_id": "V0tRQgNiQMo",
+      "url": "https://www.youtube.com/watch?v=V0tRQgNiQMo",
+      "title": "Steamworks Quick Tips - 3 Types of Steam Keys",
+      "channel": "Steamworks Development",
+      "published": "2020-06-11",
+      "used_in": "key types and revocation",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "5a1722faa2d7fad5edd1b177409358eb6600b925223cfbf5aa8c7b0a1b863efa",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_V0tRQgNiQMo.md"
+    },
+    {
+      "video_id": "AVo9fVPcls0",
+      "url": "https://www.youtube.com/watch?v=AVo9fVPcls0",
+      "title": "Steamworks Quick Tips - Approaching Wishlists",
+      "channel": "Steamworks Development",
+      "published": "2020-08-31",
+      "used_in": "what wishlists do; no magic number",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "ed1b6e5df525658c01693273a3ea353ea5b1e3cff48fb110ca0fb4a5788aecd1",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_AVo9fVPcls0.md"
+    },
+    {
+      "video_id": "oKo9DtLZl-8",
+      "url": "https://www.youtube.com/watch?v=oKo9DtLZl-8",
+      "title": "Steamworks Deep Dive - Steam Front Page",
+      "channel": "Steamworks Development",
+      "published": "2020-09-23",
+      "used_in": "relative ranked lists, update rounds, developer homepage",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "8bc7e6d8f25582f4b1244668ffadaba7ae034c03fc7d6d449f393776da39509a",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_oKo9DtLZl-8.md"
+    },
+    {
+      "video_id": "K-qmYY69kqI",
+      "url": "https://www.youtube.com/watch?v=K-qmYY69kqI",
+      "title": "Steamworks Quick Tips - UTM Analytics on Steam",
+      "channel": "Steamworks Development",
+      "published": "2021-04-07",
+      "used_in": "UTM link tracking steps",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "6e09df7ce8443478cd1aca9eddf49e82a9f3f9acac1ca92bc11f615fc8fc1e9a",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_K-qmYY69kqI.md"
+    },
+    {
+      "video_id": "9hBTueJGyyo",
+      "url": "https://www.youtube.com/watch?v=9hBTueJGyyo",
+      "title": "Let Updates Do the Talking",
+      "channel": "Steamworks Development",
+      "published": "2021-04-29",
+      "used_in": "fix-then-announce, data-led fixes",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "18b3fc697f551d14e86ddf81cd64657041906162da7d1153b7700417ced9ea7e",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_9hBTueJGyyo.md"
+    },
+    {
+      "video_id": "qkmAqBvUBOw",
+      "url": "https://www.youtube.com/watch?v=qkmAqBvUBOw",
+      "title": "Steam Visibility: How Games Get Surfaced to Players",
+      "channel": "Steamworks Development",
+      "published": "2023-10-05",
+      "used_in": "how visibility works, wishlist and review myths, localization, momentum",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "32d6c3ca0efc02af4eeedd8a10272fd14230445b984b11e893bfd6528b4896ea",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_qkmAqBvUBOw.md"
+    },
+    {
+      "video_id": "FzteDkGu10E",
+      "url": "https://www.youtube.com/watch?v=FzteDkGu10E",
+      "title": "Best Practices: Developing an audience while developing your game - GDC 2024",
+      "channel": "Steamworks Development",
+      "published": "2024-05-22",
+      "used_in": "Coming Soon page, assets, launch triggers, Next Fest (Valve view)",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "61ead2991f4461eca3a5bb59e767af7b14194649b5be62d9573f8da8b6e54e76",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_FzteDkGu10E.md"
+    },
+    {
+      "video_id": "f68bG6YF410",
+      "url": "https://www.youtube.com/watch?v=f68bG6YF410",
+      "title": "2025 Steam Dev Talks: Testing Your Game on Steam",
+      "channel": "Steamworks Development",
+      "published": "2025-07-02",
+      "used_in": "test ladder, key limits, Playtest",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "4e9f7bac73ed8350538613fbff69570832e08cd21958816c9a73f10d90fc4205",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_f68bG6YF410.md"
+    },
+    {
+      "video_id": "qNYkK1tEK-c",
+      "url": "https://www.youtube.com/watch?v=qNYkK1tEK-c",
+      "title": "2025 Steam Dev Talks: Early Access",
+      "channel": "Steamworks Development",
+      "published": "2025-07-07",
+      "used_in": "Early Access decision, launch discount, 30-day rule",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "e5bc7cf6b2da45d1c089e998db3a6e65610fa6eee1e6265daa2d77bed0ed262d",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_qNYkK1tEK-c.md"
+    },
+    {
+      "video_id": "bKiuS0Iysdo",
+      "url": "https://www.youtube.com/watch?v=bKiuS0Iysdo",
+      "title": "Updated Pricing Tools and Regional Pricing Methods",
+      "channel": "Steamworks Development",
+      "published": "2026-03-27",
+      "used_in": "regional pricing methods, discount headroom, price review",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "8c71706e982796fcac00b5e83acdd1a8ee3822aaff44732f378fd44eb16fc29f",
+      "transcript_json_sha256": "a0fb53f3673f61acd7b7aecd59abbaf747a5742ae3df667009581577e94fc4ae",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_bKiuS0Iysdo.md"
+    },
+    {
+      "video_id": "5PxdpblUd0s",
+      "url": "https://www.youtube.com/watch?v=5PxdpblUd0s",
+      "title": "August 2026 Next Fest Developer Q&A: Featuring registration information, standing out, and more.",
+      "channel": "Steamworks Development",
+      "published": "2026-08-23",
+      "used_in": "Next Fest mechanics, review times, demo rules, untested store page",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "9a89ff237fd8ffab2bfe0660ce51422b0d5415dffabd183e862105eda2e5bb6b",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_5PxdpblUd0s.md"
+    },
+    {
+      "video_id": "h1ivZzEyNFY",
+      "url": "https://www.youtube.com/watch?v=h1ivZzEyNFY",
+      "title": "Steam Platform 2026: How Valve is Helping Game Developers Succeed on PC Gaming",
+      "channel": "GDC Festival of Gaming",
+      "published": "2026-09-08",
+      "used_in": "market data, daily deals, reviews by language, controllers, cloud, localization",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "08e33f81e6947988aa86b087b8ecbd49e4862dd27973fd45342cbb86b8101850",
+      "transcript_json_sha256": "e5a8c37f3f96a65e84e9b06c758122d2a6e14bd4fd1fbb83b8979b846630ed78",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_h1ivZzEyNFY.md"
+    },
+    {
+      "video_id": "X3FPHVBOuks",
+      "url": "https://www.youtube.com/watch?v=X3FPHVBOuks",
+      "title": "Get Journalists to Cover Your Game: Lessons from Online Dating, Praying and No Man's Sky",
+      "channel": "GDC Festival of Gaming",
+      "published": "2017-03-27",
+      "used_in": "press pitch, headlines, streamer-friendly features",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "d34d0926d39d33c2ac8d59196bc4e4fd645b8c19339a9a478903a628eb904d2b",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_X3FPHVBOuks.md"
+    },
+    {
+      "video_id": "QWd7F0z1W_Y",
+      "url": "https://www.youtube.com/watch?v=QWd7F0z1W_Y",
+      "title": "Trailer Made: What Makes a Successful and Memorable Game Trailer",
+      "channel": "GDC Festival of Gaming",
+      "published": "2019-07-23",
+      "used_in": "trailer rules",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "af4d76fd8dd97cc4d5dc4c9052fc08035cb3365cdca19ebd890c021460eda3ef",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_QWd7F0z1W_Y.md"
+    },
+    {
+      "video_id": "vH40oLUJ-d8",
+      "url": "https://www.youtube.com/watch?v=vH40oLUJ-d8",
+      "title": "More Feelings, Fewer Features: Showcasing Your Indie Game Through Messaging and Video",
+      "channel": "GDC Festival of Gaming",
+      "published": "2020-01-20",
+      "used_in": "message and pitch",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "fa5ea117c356b8cfe690ac5d4a4bbf70cbe6951cdba13f9ce057927d2899563c",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_vH40oLUJ-d8.md"
+    },
+    {
+      "video_id": "UJiv14uPOac",
+      "url": "https://www.youtube.com/watch?v=UJiv14uPOac",
+      "title": "Empathizing with Steam: How People Shop for Your Game",
+      "channel": "GDC Festival of Gaming",
+      "published": "2020-04-03",
+      "used_in": "shopper behaviour, page order, sale tactics",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "ff8042368e41fd907bac5fc60e06c91e28d0c2f965b73029e9e82c717d84a390",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_UJiv14uPOac.md"
+    },
+    {
+      "video_id": "fATEHq4Zv_Y",
+      "url": "https://www.youtube.com/watch?v=fATEHq4Zv_Y",
+      "title": "30 Minute Steam Page Makeovers",
+      "channel": "GDC Festival of Gaming",
+      "published": "2021-09-10",
+      "used_in": "capsule, screenshots, description, tags, measuring",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "d6e8c7501498c25793206bac3d51f44985fe4e3d8f68c8e3721da8c143d20940",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_fATEHq4Zv_Y.md"
+    },
+    {
+      "video_id": "V5jpY0ArRFY",
+      "url": "https://www.youtube.com/watch?v=V5jpY0ArRFY",
+      "title": "How Great Key Art Can Lead to Doubling Marketing Numbers",
+      "channel": "GDC Festival of Gaming",
+      "published": "2023-03-01",
+      "used_in": "capsule rules, asset override, before/after measurement",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "2f2bb5b2cf90ff9e1265d410c730c4a255674d764370dc32a238b081689f162d",
+      "transcript_json_sha256": "d0071b19cb80a8ff0038aeb64a18daa72c25e552f7f9b16c6284f78f0220c6a8",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_V5jpY0ArRFY.md"
+    },
+    {
+      "video_id": "-jM9Tx6AVIE",
+      "url": "https://www.youtube.com/watch?v=-jM9Tx6AVIE",
+      "title": "The Marketing Money Talk: How to Budget Your Indie Game's Promotion Campaign",
+      "channel": "GDC Festival of Gaming",
+      "published": "2024-10-14",
+      "used_in": "budget order and costs",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "ddfef68d6929c41b855580c2ab49e657a0755ab3afad23a0f31a5a06151fa082",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_-jM9Tx6AVIE.md"
+    },
+    {
+      "video_id": "WUNygTII6p0",
+      "url": "https://www.youtube.com/watch?v=WUNygTII6p0",
+      "title": "Marketing Your Game Under the New Steam Rules",
+      "channel": "GDC Festival of Gaming",
+      "published": "2025-08-22",
+      "used_in": "demos, launch benchmarks, daily deals, two-week launch discount",
+      "transcript": "YouTube captions",
+      "source_json_sha256": "484f571a93e22401bb881a0e8a20d743b0b92ec5f9106f76821c9a6fbf4d2259",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_WUNygTII6p0.md"
+    },
+    {
+      "video_id": "Px2Zsvag29c",
+      "url": "https://www.youtube.com/watch?v=Px2Zsvag29c",
+      "title": "How to win at Steam Next Fest (2025 data)",
+      "channel": "How To Market A Game",
+      "published": "2025-03-27",
+      "used_in": "Next Fest data, demo conversion, smaller festivals",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "e9413b840176685d1401ce112d4b84a25301ef3c9f1b9baaddb1b9804d4939cb",
+      "transcript_json_sha256": "6024edb16781f0c0c88d7be4750356744981cd206e9af4fea885261b6f527f52",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_Px2Zsvag29c.md"
+    },
+    {
+      "video_id": "cUqVBzc_mhc",
+      "url": "https://www.youtube.com/watch?v=cUqVBzc_mhc",
+      "title": "The secret benefit Valve gives to developers",
+      "channel": "How To Market A Game",
+      "published": "2025-12-18",
+      "used_in": "revenue distribution (third-party estimate)",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "751a94b6fc1c62bdb2724b5aa8187d576a9a0c4a8ff25839ecc8d09ff366c4d8",
+      "transcript_json_sha256": "a3460375f5dcc32b849d767ceca0f94d054c7a6fa68fb46167bbe1fc190fa3c2",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_cUqVBzc_mhc.md"
+    },
+    {
+      "video_id": "M3uQrwcJaMQ",
+      "url": "https://www.youtube.com/watch?v=M3uQrwcJaMQ",
+      "title": "GDC2026: Interview with Chris Zukowski - How To Market A Game",
+      "channel": "Goddamn Gamecube",
+      "published": "2026-03-10",
+      "used_in": "localization order, pricing, conversion, booths, consoles",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "74d963c65e311cbb231b9b09610333698e30c9843c480c56aa6fb90b82565baa",
+      "transcript_json_sha256": "24308946f43fe12684f4d248ef82488c2aa4675cc4823ae993191f632db9c732",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_M3uQrwcJaMQ.md"
+    },
+    {
+      "video_id": "F4-7GMMeIYc",
+      "url": "https://www.youtube.com/watch?v=F4-7GMMeIYc",
+      "title": "Do THIS to get more wishlists",
+      "channel": "How To Market A Game",
+      "published": "2026-03-27",
+      "used_in": "third-party festivals, wishlist value, curation-token view",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "4a213de26b3e66f84891108ec0d48e742ef606f67b046419ec628c4272d4a79b",
+      "transcript_json_sha256": "710e415bb8cce4391d52e788c72095f70058b29c65b21395c48761038ee0013d",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_F4-7GMMeIYc.md"
+    },
+    {
+      "video_id": "NjNbIHHu9Z0",
+      "url": "https://www.youtube.com/watch?v=NjNbIHHu9Z0",
+      "title": "Steam Marketing EXPERT on how to find SUCCESS in 2026!",
+      "channel": "Code Monkey",
+      "published": "2026-07-07",
+      "used_in": "personal calendar, page timing, AI art, release-or-delay",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "8c870d08bed38188d4e20b21c522b263464c7530be1c4d8db79d30d6213bae10",
+      "transcript_json_sha256": "e0d3a1e2bbbb96ef9d2d2a3adddc8ec0848cd9784c635a33e8df29389ee914f2",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_NjNbIHHu9Z0.md"
+    },
+    {
+      "video_id": "lB_6lOWBMJU",
+      "url": "https://www.youtube.com/watch?v=lB_6lOWBMJU",
+      "title": "Steam Next Fest is cooked! It's the slop right? It is cooked slop?",
+      "channel": "How To Market A Game",
+      "published": "2026-10-23",
+      "used_in": "October 2026 Next Fest data, genre effect",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "adbb4e9da62abb5174cede46924ac5a58817957d0766c23135dcf70a5548758e",
+      "transcript_json_sha256": "ec0be36cb56518694fb904876ab7b2a3e253fed0b2fcfa10e43e416319655605",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_lB_6lOWBMJU.md"
+    },
+    {
+      "video_id": "XKNSPoFKVro",
+      "url": "https://www.youtube.com/watch?v=XKNSPoFKVro",
+      "title": "I will teach you how to make a great Steam page",
+      "channel": "How To Market A Game",
+      "published": "2026-11-13",
+      "used_in": "store page lead time",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "fb250bc888c34176f222768b28c1375d65f249b95dd702071576fb703e515977",
+      "transcript_json_sha256": "730d2b0be8f8fd8735652c02f2f390ae419910f4d192bd356d955a3ef8c665e4",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_XKNSPoFKVro.md"
+    },
+    {
+      "video_id": "iOt6NuMHlJc",
+      "url": "https://www.youtube.com/watch?v=iOt6NuMHlJc",
+      "title": "Chris Zukowski: On AI, Future of Indie Games, Steam Marketing | Scope Creepers a Game Dev Podcast",
+      "channel": "Scope Creepers: A Game Dev Podcast",
+      "published": "2026-11-23",
+      "used_in": "pricing, Playtest vs demo, calendar, Next Fest as filter, quiet launches",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "d178be90c1cef3897c19fda11ef476833854d06345c6f5b582052179588c5792",
+      "transcript_json_sha256": "9ac99fef9283402d31d3e01f3b9609264fb493a51ed63af3571e18dd07ca2476",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_iOt6NuMHlJc.md"
+    },
+    {
+      "video_id": "IY59mnsl7QI",
+      "url": "https://www.youtube.com/watch?v=IY59mnsl7QI",
+      "title": "Steam Next Fest Canceled (Thots?)",
+      "channel": "How To Market A Game",
+      "published": "2026-12-01",
+      "used_in": "post-cancellation plan, review queue, launch window",
+      "transcript": "local Whisper transcript",
+      "source_json_sha256": "0026e0a03b6ec9d214f6dcbb8956b1b724b588eedfe89d6881b4026d2502cc8c",
+      "transcript_json_sha256": "330ec5d9b4e40f519d28479efbbe5a2c8fccb83faf54742b88521e6287c741bf",
+      "breakdown": "vb-workspace/notes/digests/2026-12-06/video_IY59mnsl7QI.md"
+    }
+  ],
+  "researched": [
+    {
+      "claim": "Valve cancelled the February 2027 Steam Next Fest (announced 2026-11-30); next planned June 2027",
+      "checked_against": [
+        "https://www.gamedeveloper.com/pc/valve-cancels-february-2027-steam-next-fest-to-make-improvements",
+        "PC Gamer news coverage"
+      ],
+      "checked": "2026-12-06"
+    }
+  ],
+  "executed": [
+    {
+      "check": "every cited YouTube timestamp compared with transcript text at that time (one citation moved from 11:32 to 11:49 in Steam 101)"
+    },
+    {
+      "check": "HTML parse and relative link/anchor resolution"
+    },
+    {
+      "check": "pre-commit on changed files"
+    }
+  ],
+  "not_tested": [
+    "any reader using the guide to launch a game",
+    "current Steamworks screens, rules and limits (no Steamworks documentation opened)"
+  ]
+}
