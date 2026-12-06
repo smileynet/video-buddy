@@ -1,18 +1,49 @@
 from __future__ import annotations
 
+import functools
 import json
+import os
 from pathlib import Path
+import sys
 import tempfile
 from typing import Any
 
 from ..fetch.yt_dlp_opts import apply_youtube_auth
 
 
-def detect_device() -> str:
+@functools.cache
+def _expose_cuda_wheel_dlls() -> None:
+    """Put the `cuda` extra's nvidia-*-cu12 DLL folders on PATH.
+
+    CTranslate2 loads cublas64_12.dll and the cuDNN 9 sub-libraries by name at
+    run time; Windows does not search site-packages/nvidia/*/bin.
+    """
+    if sys.platform != "win32":
+        return
     try:
+        import nvidia
+    except ImportError:
+        return
+    bin_dirs = [str(d) for root in nvidia.__path__ for d in Path(root).glob("*/bin")]
+    if bin_dirs:
+        os.environ["PATH"] = os.pathsep.join([*bin_dirs, os.environ.get("PATH", "")])
+
+
+def detect_device() -> str:
+    _expose_cuda_wheel_dlls()
+    try:
+        import ctypes
+
         import ctranslate2
 
         if ctranslate2.get_supported_compute_types("cuda"):
+            # A driver alone passes the check above; CTranslate2 fails later,
+            # mid-transcription, if the cuBLAS runtime it loads lazily is missing.
+            # winmode=0 searches PATH like CTranslate2's own loader does.
+            ctypes.CDLL(
+                "cublas64_12.dll" if sys.platform == "win32" else "libcublas.so.12",
+                winmode=0,
+            )
             return "cuda"
     except Exception:
         pass
@@ -55,6 +86,7 @@ def load_model(
     *,
     model_cache: Path | None = None,
 ):
+    _expose_cuda_wheel_dlls()
     from faster_whisper import WhisperModel
 
     model_ref: str | Path = model_name

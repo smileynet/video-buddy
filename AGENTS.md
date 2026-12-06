@@ -5,7 +5,7 @@
 This repo is intended to be used through an agent. The human gives you a source or a batch, and you drive the CLI.
 
 Before either workflow:
-1. Ensure the Python environment exists (`uv sync`; OCR is CPU RapidOCR in the base install).
+1. Ensure the Python environment exists (`uv sync`; OCR is CPU RapidOCR in the base install). On an NVIDIA machine add `--extra cuda` for GPU transcription: it installs the CUDA 12 cuBLAS/cuDNN runtime CTranslate2 needs, independent of any system CUDA toolkit. Without it, `--device auto` falls back to CPU. `uv sync` drops extras you don't name, so repeat the ones in use (e.g. `--extra cuda --extra dev`).
 2. Ensure the workspace exists. If `./vb-workspace/` is missing, run `uv run video-buddy init`.
 
 ## `/intake` end to end

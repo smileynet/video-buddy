@@ -22,6 +22,12 @@ dependencies = [
 [project.optional-dependencies]
 ocr-cpu = ["pytesseract>=0.3.10"]
 diarization = ["sherpa-onnx>=1.12.14"]
+# CTranslate2 (faster-whisper) loads the CUDA 12 cuBLAS and cuDNN 9 runtimes at
+# run time but does not ship them; these wheels do, pinned to Blackwell-capable builds.
+cuda = [
+    "nvidia-cublas-cu12>=12.8; sys_platform == 'win32' or sys_platform == 'linux'",
+    "nvidia-cudnn-cu12>=9.8; sys_platform == 'win32' or sys_platform == 'linux'",
+]
 dev = [
     "pre-commit>=4.0",
     "pytest>=8.0.0",
@@ -37,6 +43,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/video_buddy"]
+
+[tool.uv]
+# Some nvidia-*-cu12 releases ship Linux wheels only; make the lock pick ones with a Windows wheel.
+required-environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

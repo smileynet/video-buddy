@@ -14,6 +14,8 @@ cd video-buddy
 uv sync
 ```
 
+With an NVIDIA GPU, run `uv sync --extra cuda` instead. It installs the CUDA 12 runtime libraries that GPU transcription needs into the project environment, so no system CUDA install is required. Without it, transcription runs on the CPU.
+
 Then use it through Claude Code:
 
 1. Open this repository in Claude Code.

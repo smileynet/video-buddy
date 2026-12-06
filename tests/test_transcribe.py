@@ -10,6 +10,7 @@ from video_buddy.cli import main
 from video_buddy.transcribe.pipeline import (
     default_compute_type,
     default_model_name,
+    detect_device,
     download_audio,
     transcribe_audio,
     transcribe_video_json,
@@ -27,6 +28,18 @@ def test_default_model_name_cpu() -> None:
 
 def test_default_model_name_gpu() -> None:
     assert default_model_name("cuda") == "large-v3-turbo"
+
+
+@patch("ctypes.CDLL", side_effect=OSError("cublas64_12.dll not found"))
+@patch("ctranslate2.get_supported_compute_types", return_value={"float16"})
+def test_detect_device_falls_back_to_cpu_without_cublas(_types, _cdll) -> None:
+    assert detect_device() == "cpu"
+
+
+@patch("ctypes.CDLL")
+@patch("ctranslate2.get_supported_compute_types", return_value={"float16"})
+def test_detect_device_uses_cuda_when_cublas_loads(_types, _cdll) -> None:
+    assert detect_device() == "cuda"
 
 
 @patch("video_buddy.transcribe.pipeline.apply_youtube_auth")
