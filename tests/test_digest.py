@@ -65,6 +65,30 @@ def test_fetch_digest_urls_writes_manifest(tmp_path: Path, monkeypatch) -> None:
     assert manifest["counts"]["succeeded"] == 1
 
 
+def test_empty_caption_list_counts_as_no_captions(tmp_path: Path) -> None:
+    workspace = Workspace.resolve(
+        root=tmp_path / "ws", cwd=tmp_path, xdg_cache_home=tmp_path / "cache"
+    )
+    workspace.ensure_layout()
+    workspace.video_json("FCJDgvhXg3c").write_text(
+        json.dumps({"video_id": "FCJDgvhXg3c", "has_captions": True, "captions": []}),
+        encoding="utf-8",
+    )
+
+    manifest, manifest_path = fetch_digest_urls(
+        ["https://www.youtube.com/watch?v=FCJDgvhXg3c"], workspace=workspace
+    )
+    assert manifest["counts"]["no_captions"] == 1
+
+    manifest, _ = transcribe_manifest(
+        manifest_path,
+        workspace=workspace,
+        transcribe_fn=lambda path: [{"text": "hi", "start": 0, "duration": 1}],
+    )
+    assert manifest["counts"]["transcribed"] == 1
+    assert workspace.transcript_json("FCJDgvhXg3c").is_file()
+
+
 def test_transcribe_manifest_updates_counts(tmp_path: Path) -> None:
     workspace = Workspace.resolve(
         root=tmp_path / "ws", cwd=tmp_path, xdg_cache_home=tmp_path / "cache"

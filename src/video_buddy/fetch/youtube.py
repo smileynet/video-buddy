@@ -170,27 +170,14 @@ def fetch_captions(
 
     subtitles = info.get("subtitles") or {}
     auto_captions = info.get("automatic_captions") or {}
-    caption_url = None
-
-    for lang in ["en", "en-US", "en-GB"]:
-        if lang in subtitles:
-            for fmt in subtitles[lang]:
-                if fmt.get("ext") == "vtt":
-                    caption_url = fmt.get("url")
-                    break
-            if caption_url:
-                break
-
-    if not caption_url:
-        for lang in ["en", "en-US", "en-GB", "en-orig"]:
-            if lang in auto_captions:
-                for fmt in auto_captions[lang]:
-                    if fmt.get("ext") == "vtt":
-                        caption_url = fmt.get("url")
-                        break
-                if caption_url:
-                    break
-
+    # Uploaded tracks can carry a name suffix (e.g. "en-ehkg1hFWq8A"), so fall
+    # back to any "en-" key; auto-caption "en-xx" keys are machine translations.
+    manual_langs = ["en", "en-US", "en-GB"] + sorted(
+        lang for lang in subtitles if lang.startswith("en-")
+    )
+    caption_url = _first_vtt_url(subtitles, manual_langs) or _first_vtt_url(
+        auto_captions, ["en", "en-US", "en-GB", "en-orig"]
+    )
     if not caption_url:
         return [], False
 
@@ -201,7 +188,20 @@ def fetch_captions(
         print(f"Warning: Failed to fetch captions: {exc}", file=sys.stderr)
         return [], False
 
-    return parse_vtt(response.text), True
+    captions = parse_vtt(response.text)
+    return captions, bool(captions)
+
+
+def _first_vtt_url(tracks: dict, langs: list[str]) -> str | None:
+    for lang in langs:
+        for fmt in tracks.get(lang) or []:
+            # Long videos list an HLS playlist of VTT segments first; a single
+            # request returns the #EXTM3U index, which has no cues.
+            if fmt.get("ext") == "vtt" and not str(
+                fmt.get("protocol") or ""
+            ).startswith("m3u8"):
+                return fmt.get("url")
+    return None
 
 
 def extract_source_repos(

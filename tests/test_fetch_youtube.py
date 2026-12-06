@@ -128,6 +128,72 @@ class TestFetchCaptions:
         assert has_captions is False
         mock_get.assert_not_called()
 
+    @patch("video_buddy.fetch.youtube._captions_session.get")
+    def test_skips_hls_playlist_and_finds_suffixed_manual_track(
+        self,
+        mock_get: Mock,
+    ) -> None:
+        # Shape yt-dlp returned for FCJDgvhXg3c on 2026-12-06.
+        mock_ydl = Mock()
+        mock_ydl.extract_info.return_value = {
+            "subtitles": {
+                "en-ehkg1hFWq8A": [
+                    {"ext": "json3", "url": "https://caption/manual.json3"},
+                    {"ext": "vtt", "url": "https://caption/manual.vtt"},
+                ]
+            },
+            "automatic_captions": {
+                "en": [
+                    {
+                        "ext": "vtt",
+                        "protocol": "m3u8_native",
+                        "url": "https://caption/auto.m3u8",
+                    },
+                    {"ext": "vtt", "url": "https://caption/auto.vtt"},
+                ]
+            },
+        }
+        mock_cls = MagicMock()
+        mock_cls.return_value.__enter__.return_value = mock_ydl
+        mock_get.return_value = Mock(
+            text="WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nHello\n",
+            raise_for_status=Mock(),
+        )
+
+        with patch("video_buddy.fetch.youtube.yt_dlp", Mock(YoutubeDL=mock_cls)):
+            captions, has_captions = fetch_captions(
+                "https://www.youtube.com/watch?v=FCJDgvhXg3c"
+            )
+
+        assert has_captions is True
+        assert mock_get.call_args.args[0] == "https://caption/manual.vtt"
+
+    @patch("video_buddy.fetch.youtube._captions_session.get")
+    def test_track_without_cues_means_no_captions(
+        self,
+        mock_get: Mock,
+    ) -> None:
+        mock_ydl = Mock()
+        mock_ydl.extract_info.return_value = {
+            "subtitles": {},
+            "automatic_captions": {
+                "en": [{"ext": "vtt", "url": "https://caption/auto.vtt"}]
+            },
+        }
+        mock_cls = MagicMock()
+        mock_cls.return_value.__enter__.return_value = mock_ydl
+        mock_get.return_value = Mock(
+            text="#EXTM3U\n#EXT-X-VERSION:3\n", raise_for_status=Mock()
+        )
+
+        with patch("video_buddy.fetch.youtube.yt_dlp", Mock(YoutubeDL=mock_cls)):
+            captions, has_captions = fetch_captions(
+                "https://www.youtube.com/watch?v=FCJDgvhXg3c"
+            )
+
+        assert captions == []
+        assert has_captions is False
+
 
 class TestExtractSourceRepos:
     def test_extracts_deduped_repo_roots(self) -> None:

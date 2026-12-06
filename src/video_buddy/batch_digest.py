@@ -107,7 +107,8 @@ def fetch_digest_urls(
                 "view_count": data.get("view_count"),
                 "upload_date": data.get("upload_date", ""),
                 "description_snippet": snippet(data.get("description")),
-                "has_captions": data.get("has_captions", False),
+                # Older cached fetches can say has_captions with an empty list.
+                "has_captions": bool(data.get("has_captions") and data.get("captions")),
                 "already_in_notes": bool(list(workspace.notes.glob(f"**/*{vid}*.md"))),
                 "paths": {
                     "video_json": str(workspace.video_json(vid)),
