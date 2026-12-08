@@ -49,6 +49,13 @@
     "pages_inspected": ["index.html", "texturing-workflows-hub/guide.html", "T1-T5"],
     "results": "0 console errors from page assets (only expected 404 on /favicon.ico); 0 horizontal overflow closed or open across all 7 pages; 0 unwrapped wide tables; 0 SVG overflow or text overlaps; all 65 disclosures start collapsed (openInitially=0); keyboard focus/toggle and in-page anchors verified; all 32 evidence JPEGs load on disclosure expansion/scroll; body contrast >= 7.74, code contrast 13.39, summary contrast >= 10.46 (summary body font 17px)."
   },
+  "review_ui_observations": {
+    "checked": "2026-12-07",
+    "tool": "Chrome DevTools MCP over http://SharkTank.local:8085/guides/texturing-workflows-hub/review.html",
+    "viewports": ["1280x800 (desktop)", "390x844 (mobile, touch, 2x DPR)"],
+    "pages_inspected": ["texturing-workflows-hub/review.html", "texturing-workflows-hub/guide.html"],
+    "results": "HTTP 200 over mDNS SharkTank.local:8085 with 0 page-asset console errors; 0px horizontal overflow across all 4 ARIA tabs at desktop (-15px) and mobile 390x844 (0px); 0 unwrapped tables; ArrowRight/Home keyboard tab switch, radio/textarea state retention across tabs, Copy answers fallback output (6 questions), Reset to recommended, all 8 evidence frame JPEGs (960x540 natural size on disclosure expand), and guide.html -> review.html link (HTTP 200) verified; body contrast 17.08, link contrast 10.75."
+  },
   "audit": {
     "checked": "2026-12-07",
     "scope": "Independent read-only adversarial audit (Tier 1) of index.html + 6 guides against video-guide/SKILL.md, video-guide-user-pathways.md, video-guide-authoring.md, workspace notes, digest breakdowns, and .references/ repos.",

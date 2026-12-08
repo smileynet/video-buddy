@@ -13,6 +13,7 @@ It provides a shared workflow map (inline SVG + text description), choose-by-goa
 ## Files
 
 - `guide.html`: offline dark-themed hub page sharing one suite navigation bar across all six pages.
+- `review.html`: interactive owner review & decisions page (overview, 6 pre-selected decisions with LAN-safe copy export, full materials/corpus tables, and separated validation evidence).
 - `provenance.json`: source list, summarized repository compatibility checks, and verification records.
 - `validation-report.md`: suite-wide validation summary separating Artifact checks, UI observations, Executed technical trials, and the Tier 5 human-trial checklist.
 

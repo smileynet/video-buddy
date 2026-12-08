@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review &amp; Decisions · 3D Texturing &amp; Materials Suite · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:1040px;margin:auto;padding:24px}
+header{padding-bottom:8px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:28px;margin:12px auto 52px}
+h1{font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.16;color:#edf5ff;margin:.2em 0 .4em}
+h2{font-size:1.3rem;line-height:1.3;margin:1.7em 0 .6em;padding-top:14px;border-top:2px solid #446796;color:#edf5ff}
+h3{font-size:1.03rem;line-height:1.35;color:#edf5ff;margin:0 0 6px}
+p,li{max-width:76ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+code{background:#0b192b;color:#c9e3ff;padding:2px 6px;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 8px}
+.lead{font-size:1.04rem;color:#d6e7ff;margin:.3em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.83rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tabs button{font:inherit;font-size:.93rem;font-weight:600;padding:10px 15px;border-radius:10px;border:1px solid #3c5f87;background:#13263e;color:#dce9fa;cursor:pointer}
+.tabs button:hover{background:#1c3656}
+.tabs button[aria-selected="true"]{background:#7fb8ff;border-color:#98c7ff;color:#081628}
+.tabpanel[hidden]{display:none}
+.needs-you{background:linear-gradient(135deg,#1b3559,#132640);border:1px solid #5984b8;border-left:5px solid #87bdff;border-radius:12px;padding:18px 20px;margin:0 0 22px}
+.needs-you h2{margin:0 0 8px;padding:0;border:0;font-size:1.2rem}
+.ask-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ask-chip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0e1e33;border:1px solid #3c5c85;border-radius:9px;padding:10px 12px;font-size:.9rem}
+.ask-chip button{flex:0 0 auto;font:inherit;font-size:.83rem;font-weight:700;padding:6px 11px;border-radius:8px;border:1px solid #6b9dd8;background:#1e3f68;color:#edf5ff;cursor:pointer}
+.ask-chip button:hover{background:#295287}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:15px 16px}
+.card p{margin:.35em 0;font-size:.92rem}
+.stat{font-size:1.55rem;font-weight:800;color:#93c5ff;line-height:1.2;margin-bottom:4px}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:middle}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.lbl.warn{background:#472226;border-color:#b85d67;color:#ffd9dd}
+.decision-card{background:#0e1d31;border:1px solid #385882;border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.decision-card h3{margin:0 0 6px;font-size:1.08rem}
+.d-impact{margin:0 0 12px;color:#b8cee6;font-size:.92rem}
+.d-reason{background:#132a46;border-left:3px solid #6bd2b4;padding:8px 12px;border-radius:6px;margin:0 0 12px;font-size:.9rem;color:#d6eee7}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:8px 0;border:1px solid #2e4b70;border-radius:9px;background:#11243c;cursor:pointer}
+.opt:has(input:checked){border-color:#7cb7ff;background:#173255}
+.opt input{margin-top:4px;accent-color:#87bdff;flex:0 0 auto}
+.opt-title{font-weight:600;color:#edf5ff}
+.opt-detail{display:block;font-size:.87rem;color:#bdd1ea;margin-top:2px}
+.note-label{display:block;font-size:.86rem;font-weight:600;color:#b8cee6;margin:12px 0 5px}
+.note-box,.export-box{width:100%;font:inherit;font-size:.92rem;color:#edf5ff;background:#091422;border:1px solid #3a5b84;border-radius:8px;padding:10px 12px;min-height:68px;resize:vertical}
+.export-bar{background:#142845;border:1px solid #4c77ad;border-radius:12px;padding:18px 20px;margin-top:20px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-primary{font:inherit;font-weight:700;padding:10px 18px;border-radius:9px;border:1px solid #8ac2ff;background:#7fb8ff;color:#081628;cursor:pointer}
+.btn-primary:hover{background:#97c7ff}
+.btn-secondary{font:inherit;font-weight:600;padding:10px 14px;border-radius:9px;border:1px solid #3f628c;background:#13263e;color:#dce9fa;cursor:pointer}
+.btn-secondary:hover{background:#1b3556}
+.copy-status{font-size:.9rem;color:#cbf5e6;font-weight:600}
+.export-box{min-height:190px;margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.89rem}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0c1a2d}
+details{background:#0e1d31;border:1px solid #355275;border-radius:10px;margin:14px 0}
+summary{padding:12px 16px;font-weight:700;color:#edf5ff;cursor:pointer}
+summary:hover{background:#152a45}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 16px}
+.gallery figure{margin:0;background:#11233a;border:1px solid #36557b;border-radius:9px;padding:10px}
+.gallery img{display:block;width:100%;height:auto;border-radius:6px}
+.gallery figcaption{font-size:.82rem;color:#b8cee6;margin-top:7px;line-height:1.4}
+@media(max-width:760px){header,main{padding:16px}main{margin:10px}.cards,.three,.ask-chips,.gallery{grid-template-columns:1fr}.tabs{display:grid;grid-template-columns:1fr 1fr}table{min-width:540px}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../../guides/index.html">All guides</a> · <a href="guide.html">3D texturing &amp; materials hub</a> · Owner review</p>
+<ul class="suite-nav" aria-label="3D texturing and materials suite">
+<li><a href="guide.html">Start · Guide map</a></li>
+<li><a href="review.html" aria-current="page">Review &amp; decisions</a></li>
+<li><a href="../blender-fast-trim-mapping/guide.html">T1 · Fast trim mapping</a></li>
+<li><a href="../material-maker-stylized-tiles/guide.html">T2 · Stylized tiles</a></li>
+<li><a href="../material-maker-to-blender-and-godot/guide.html">T3 · MM PBR &amp; export</a></li>
+<li><a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready trims</a></li>
+<li><a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D</a></li>
+</ul>
+<h1>Review all materials &amp; open decisions</h1>
+<p class="lead">Everything shipped in the <strong>3D texturing &amp; materials</strong> suite (6 HTML guides, 16 processed videos, 7 audited open-source repos, and 4 validation tiers) alongside <strong>6 decisions</strong> ready for your call.</p>
+<nav class="tabs" role="tablist" aria-label="Review sections">
+<button type="button" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>
+<button type="button" role="tab" id="tab-decisions" aria-controls="decisions" aria-selected="false" tabindex="-1">Decisions (6)</button>
+<button type="button" role="tab" id="tab-materials" aria-controls="materials" aria-selected="false" tabindex="-1">Materials &amp; guides</button>
+<button type="button" role="tab" id="tab-validation" aria-controls="validation" aria-selected="false" tabindex="-1">Validation &amp; frames</button>
+</nav>
+</header>
+
+<main>
+<section id="overview" class="tabpanel" role="tabpanel" aria-labelledby="tab-overview">
+<div class="needs-you">
+<h2>Needs you · 6 open decisions</h2>
+<p style="margin:0">Every recommendation below is pre-selected in the <strong>Decisions</strong> tab. Pick an item to review or override, then copy your answers back to chat.</p>
+<div class="ask-chips">
+<div class="ask-chip"><span><strong>1.</strong> Which guide runs the first Tier 5 human trial? <span class="lbl open">T2 rec</span></span><button type="button" data-goto-decision="tier5-human-trial">Decide</button></div>
+<div class="ask-chip"><span><strong>2.</strong> Install free Material Maker v1.8 GUI binary? <span class="lbl open">Install MIT</span></span><button type="button" data-goto-decision="material-maker-binary">Decide</button></div>
+<div class="ask-chip"><span><strong>3.</strong> Build runnable <code>.ptex</code> / <code>.blend</code> companions? <span class="lbl open">Defer rec</span></span><button type="button" data-goto-decision="worked-example-companions">Decide</button></div>
+<div class="ask-chip"><span><strong>4.</strong> Move <code>First action</code> to top + add detour returns? <span class="lbl open">Keep rec</span></span><button type="button" data-goto-decision="layout-and-return-cues">Decide</button></div>
+<div class="ask-chip"><span><strong>5.</strong> Visually enrich the 5 transcript-only videos? <span class="lbl open">Keep rec</span></span><button type="button" data-goto-decision="enrich-remaining-digest">Decide</button></div>
+<div class="ask-chip"><span><strong>6.</strong> Next workstream after this suite? <span class="lbl open">Ship &amp; move on</span></span><button type="button" data-goto-decision="next-workstream">Decide</button></div>
+</div>
+</div>
+
+<h2>What is ready to inspect</h2>
+<div class="cards three">
+<div class="card">
+<div class="stat">6 HTML Guides</div>
+<h3>Hub + T1 through T5</h3>
+<p>All linked from the main catalog and checked for balanced HTML, cross-links, and 32 verified evidence JPEGs.</p>
+<p><a href="guide.html">Open Guide Map</a></p>
+</div>
+<div class="card">
+<div class="stat">16 Videos · 7 Repos</div>
+<h3>Corpus &amp; Blender 5.x Audit</h3>
+<p>2 finalized intake notes + 14 digested tutorials (9 frame-enriched, 5 transcript-verified; 2 cut) plus 7 cloned GitHub repos audited.</p>
+<p><a href="#materials" data-switch-tab="materials">Browse Materials</a></p>
+</div>
+<div class="card">
+<div class="stat">Tiers 1–4 Passed</div>
+<h3>Browser, Blender &amp; MM/Godot</h3>
+<p>Chrome DevTools (<code>1280×800</code> &amp; <code>390×844</code>), Blender <code>5.2.5 LTS</code> Cycles/add-on trials, and Material Maker <code>1.8</code> / Godot <code>4.7.1</code> checks passed.</p>
+<p><a href="#validation" data-switch-tab="validation">Inspect Evidence</a></p>
+</div>
+</div>
+
+<h2>Quick reading &amp; test order</h2>
+<ol>
+<li>Skim the <a href="guide.html">Hub guide map</a> to verify how T1–T5 fit together.</li>
+<li>Pick one guide in <strong>Materials &amp; guides</strong> (or run a 15-minute stopwatch test in Blender/Material Maker per the Tier 5 checklist).</li>
+<li>Open <strong>Decisions (6)</strong>, adjust any choice, and hit <strong>Copy answers for chat</strong> (uses a selectable text fallback over HTTP LAN so copying always works on phone or desktop).</li>
+</ol>
+</section>
+
+<section id="decisions" class="tabpanel" role="tabpanel" aria-labelledby="tab-decisions" hidden>
+<h2 style="margin-top:0;padding-top:0;border:0">Open decisions · pre-selected with recommendations</h2>
+<p>Changes stay in memory as you switch tabs (reloading resets to defaults). Click <strong>Copy answers for chat</strong> at the bottom when finished—the formatted response also appears in the selectable box below for phone/LAN browsers.</p>
+
+<form id="decisions-form">
+<fieldset class="decision-card" id="card-tier5-human-trial" data-decision-id="tier5-human-trial" data-question="Which guide should we run the 15-20 minute Tier 5 human trial on first?">
+<h3 style="border:0;margin:0 0 6px;padding:0">1 · First Tier 5 human stopwatch trial</h3>
+<p class="d-impact">Automated validation cannot measure human comprehension or interactive GUI polish; only buffered Material Maker graphs remain unrun in GUI here.</p>
+<p class="d-reason"><strong>Why T2 is recommended:</strong> Material Maker's <code>Slope Blur</code> and buffered <code>Classic Kuwahara</code> failed direct Godot CLI startup (<code>gen_buffer</code> needs an active renderer), making a human GUI test of T2 the highest-signal check.</p>
+<label class="opt"><input type="radio" name="d-tier5-human-trial" value="t2-mm-gui" data-label="Run Tier 5 human trial on T2 (Material Maker stylized tiles in GUI)" checked><span><span class="opt-title">Run Tier 5 trial on T2 (Material Maker GUI)</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Exercises buffered Multi Warp / Slope Blur / Classic Kuwahara + Step 5 PBR export end-to-end.</span></span></label>
+<label class="opt"><input type="radio" name="d-tier5-human-trial" value="t4-blender-trim" data-label="Run Tier 5 human trial on T4 (Game-ready trim sheets in Blender GUI)"><span><span class="opt-title">Run Tier 5 trial on T4 (Blender GUI baking)</span><span class="opt-detail">Validates interactive Cycles baking, Mio3 UV / DreamUV UX, and live viewport instructions.</span></span></label>
+<label class="opt"><input type="radio" name="d-tier5-human-trial" value="t1-concept-trim" data-label="Run Tier 5 human trial on T1 (10-minute concept trim mapping)"><span><span class="opt-title">Run Tier 5 trial on T1 (10-min concept trim)</span><span class="opt-detail">Fastest sanity check of vanilla Blender Project from View + radial Correct UVs step.</span></span></label>
+<label class="opt"><input type="radio" name="d-tier5-human-trial" value="skip-tier5" data-label="Defer Tier 5 human trials for now"><span><span class="opt-title">Defer Tier 5 trials for now</span><span class="opt-detail">Accept Tiers 1–4 validation as sufficient until you actually need the guides on a real asset.</span></span></label>
+<label class="note-label" for="note-tier5-human-trial">Additional context or another answer</label>
+<textarea class="note-box" id="note-tier5-human-trial" placeholder="Optional: note what you tried or pick multiple guides..."></textarea>
+</fieldset>
+
+<fieldset class="decision-card" id="card-material-maker-binary" data-decision-id="material-maker-binary" data-question="Should we install standalone Material Maker v1.8 binary for full GUI graph & buffered export verification?">
+<h3 style="border:0;margin:0 0 6px;padding:0">2 · Standalone Material Maker v1.8 installation</h3>
+<p class="d-impact">Right now Material Maker is only present as source in <code>.references/material-maker</code> launched via Godot <code>4.7.1</code>.</p>
+<p class="d-reason"><strong>Why free MIT binary is recommended:</strong> Installing the prebuilt Windows MIT release avoids Godot CLI buffer-initialization limits and lets you test Steps 2–4 interactively in minutes.</p>
+<label class="opt"><input type="radio" name="d-material-maker-binary" value="install-mm-free" data-label="Install free MIT standalone Material Maker v1.8 from itch.io / GitHub" checked><span><span class="opt-title">Install free MIT standalone binary (itch.io / GitHub)</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Zero cost ($0 MIT); enables interactive Node Library search, Reference pane, and full buffered Kuwahara exports.</span></span></label>
+<label class="opt"><input type="radio" name="d-material-maker-binary" value="stay-godot-source" data-label="Keep using .references/material-maker via Godot 4.7.1 without separate install"><span><span class="opt-title">Keep current Godot 4.7.1 source checkout only</span><span class="opt-detail">Zero extra installs; buffered CLI nodes stay documented as GUI-only caveats.</span></span></label>
+<label class="opt"><input type="radio" name="d-material-maker-binary" value="buy-steam" data-label="Install via Steam build (~$13)"><span><span class="opt-title">Use Steam build (~$13)</span><span class="opt-detail">Same codebase with automatic updates and cloud library convenience if desired.</span></span></label>
+<label class="note-label" for="note-material-maker-binary">Additional context or another answer</label>
+<textarea class="note-box" id="note-material-maker-binary" placeholder="Optional: e.g., already installed in a custom path..."></textarea>
+</fieldset>
+
+<fieldset class="decision-card" id="card-worked-example-companions" data-decision-id="worked-example-companions" data-question="Should we author runnable .ptex / .blend worked-example companion files for the guides?">
+<h3 style="border:0;margin:0 0 6px;padding:0">3 · Runnable <code>.ptex</code> &amp; <code>.blend</code> worked-example files</h3>
+<p class="d-impact">Every guide ends with a cleanly separated "Optional worked example (proposed)" that currently uses prose instructions rather than committed binary files.</p>
+<p class="d-reason"><strong>Why deferring binary companions is recommended:</strong> Committing binary <code>.blend</code> files bloats Git history; prose exercises stay clean unless a human trial shows someone needs downloadable starter files.</p>
+<label class="opt"><input type="radio" name="d-worked-example-companions" value="keep-text-only" data-label="Keep worked examples prose-only until real usage warrants starter files" checked><span><span class="opt-title">Keep worked examples prose-only</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Zero Git bloat; keeps lessons lightweight per repository-artifact-hygiene rules.</span></span></label>
+<label class="opt"><input type="radio" name="d-worked-example-companions" value="mm-ptex-only" data-label="Commit a runnable JSON deadlock_tiles.ptex companion for T2/T3 only"><span><span class="opt-title">Add text-only JSON <code>deadlock_tiles.ptex</code> for T2/T3</span><span class="opt-detail">Small ASCII JSON graph reproducing NoPoly's tiles + Step 5 PBR export (none of MM's 43 examples use Kuwahara).</span></span></label>
+<label class="opt"><input type="radio" name="d-worked-example-companions" value="full-trial-companions" data-label="Build runnable worked-example companions across T1-T5"><span><span class="opt-title">Build runnable companions across T1–T5</span><span class="opt-detail">Higher authoring/maintenance cost; produces verified renders/bakes for every guide.</span></span></label>
+<label class="note-label" for="note-worked-example-companions">Additional context or another answer</label>
+<textarea class="note-box" id="note-worked-example-companions" placeholder="Optional notes..."></textarea>
+</fieldset>
+
+<fieldset class="decision-card" id="card-layout-and-return-cues" data-decision-id="layout-and-return-cues" data-question="Align First action placement across T1/T2/T4/T5 (below header pills like T3) and add explicit detour return cues?">
+<h3 style="border:0;margin:0 0 6px;padding:0">4 · Structural polish (<code>First action</code> order &amp; return links)</h3>
+<p class="d-impact">Tier 1 audit noted T3 puts <code>First action</code> immediately below pills, whereas T1/T2/T4/T5 place it below intro/routes/diagram (~90 lines down), and cross-guide detours rely on top nav/Back.</p>
+<p class="d-reason"><strong>Why keeping current order is recommended:</strong> On T1/T2/T4/T5, reading the 30-second scope warning before hitting Blender/Material Maker prevents common beginner traps (like baking metallic=1 black or using TexTools on 5.x); Chrome UI tests passed cleanly.</p>
+<label class="opt"><input type="radio" name="d-layout-and-return-cues" value="keep-current-layout" data-label="Keep current section ordering and suite nav links as validated" checked><span><span class="opt-title">Keep current layout</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Avoids further churning verified HTML unless human readers stumble.</span></span></label>
+<label class="opt"><input type="radio" name="d-layout-and-return-cues" value="promote-first-action" data-label="Move First action right below pills on T1/T2/T4/T5 and add explicit detour return links"><span><span class="opt-title">Standardize <code>First action</code> on top + return links</span><span class="opt-detail">Makes all five tutorial pages structurally identical to T3 with explicit return anchors from T4#uv-foundation and T2#step-3.</span></span></label>
+<label class="note-label" for="note-layout-and-return-cues">Additional context or another answer</label>
+<textarea class="note-box" id="note-layout-and-return-cues" placeholder="Optional notes..."></textarea>
+</fieldset>
+
+<fieldset class="decision-card" id="card-enrich-remaining-digest" data-decision-id="enrich-remaining-digest" data-question="Visually extract & inspect frames for the remaining 5 transcript-only digest videos?">
+<h3 style="border:0;margin:0 0 6px;padding:0">5 · Visual enrichment of 5 remaining digest videos</h3>
+<p class="d-impact">Of 14 kept digest videos, 9 are visually enriched and 5 remain transcript-verified (<code>9mQMGIa96wg</code> Paint Filter, <code>XleO7DBm1Us</code> UV Unwrap, <code>t4Srg_WdvLY</code> T0038, <code>S7jgUOKQidI</code> MM 1.7, <code>sny8ot97Ixc</code> Blender Bros paid workflow).</p>
+<p class="d-reason"><strong>Why keeping transcript-only is recommended:</strong> None of the 5 hold unverified node sliders essential to T1–T5, and we already verified Unity normals (<code>sny8ot97Ixc</code>) and Compositor nodes (<code>9mQMGIa96wg</code>) directly in repo/Blender source.</p>
+<label class="opt"><input type="radio" name="d-enrich-remaining-digest" value="keep-transcript-only" data-label="Keep the 5 supporting digest videos transcript-verified" checked><span><span class="opt-title">Keep transcript-only (zero extra frame work)</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Sufficient coverage with zero extra workspace disk/CPU cost.</span></span></label>
+<label class="opt"><input type="radio" name="d-enrich-remaining-digest" value="enrich-two-key" data-label="Visually enrich 9mQMGIa96wg (Compositor Paint Filter) and XleO7DBm1Us (Pack Islands margin) only"><span><span class="opt-title">Enrich 2 key gap videos (<code>9mQMGIa96wg</code> &amp; <code>XleO7DBm1Us</code>)</span><span class="opt-detail">Confirms Paint Filter foreground/background Compositor wiring frames and exact Pack Islands margin on screen.</span></span></label>
+<label class="opt"><input type="radio" name="d-enrich-remaining-digest" value="enrich-all-five" data-label="Enrich all 5 remaining kept digest videos"><span><span class="opt-title">Enrich all 5 remaining videos</span><span class="opt-detail">Maximum completeness across the full 14-video digest archive.</span></span></label>
+<label class="note-label" for="note-enrich-remaining-digest">Additional context or another answer</label>
+<textarea class="note-box" id="note-enrich-remaining-digest" placeholder="Optional notes..."></textarea>
+</fieldset>
+
+<fieldset class="decision-card" id="card-next-workstream" data-decision-id="next-workstream" data-question="What should follow once this texturing suite review closes?">
+<h3 style="border:0;margin:0 0 6px;padding:0">6 · Next workstream</h3>
+<p class="d-impact">Determines whether we treat this texturing suite as finished reference material or launch another adjacent pipeline wave.</p>
+<p class="d-reason"><strong>Why ship-and-pause is recommended:</strong> All 6 guides are validated, committed, and ready to use on real models; only launch a new research wave when you have a concrete next asset goal.</p>
+<label class="opt"><input type="radio" name="d-next-workstream" value="use-and-pause" data-label="Treat texturing suite as complete and move on to active asset/code work" checked><span><span class="opt-title">Complete suite &amp; move on</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Archive/keep guides live; return only if Tier 5 human test turns up a snag.</span></span></label>
+<label class="opt"><input type="radio" name="d-next-workstream" value="next-guide-wave" data-label="Start an adjacent guide wave (e.g., Godot 4 stylized shaders, cel/outline lighting, or rigging)"><span><span class="opt-title">Start next tutorial/guide wave</span><span class="opt-detail">Specify target topic in notes below (Godot 4 stylized shaders, rigging, lighting, etc.).</span></span></label>
+<label class="opt"><input type="radio" name="d-next-workstream" value="project-pipeline" data-label="Apply T2/T3/T4 rules directly to a game project's asset pipeline"><span><span class="opt-title">Apply directly to a project pipeline</span><span class="opt-detail">Translate Material Maker ORM presets, Blender 5.2 bake templates, and Godot import defaults into project tooling.</span></span></label>
+<label class="note-label" for="note-next-workstream">Additional context or another answer</label>
+<textarea class="note-box" id="note-next-workstream" placeholder="Optional: e.g., target next topic or repo..."></textarea>
+</fieldset>
+
+<div class="export-bar">
+<div class="btn-row">
+<button type="button" class="btn-primary" id="copy-answers">Copy answers for chat</button>
+<button type="button" class="btn-secondary" id="reset-answers">Reset to recommended</button>
+<span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+</div>
+<label class="note-label" for="export-output" id="export-label" hidden>Formatted decision summary (select &amp; copy if clipboard was unavailable over plain LAN HTTP)</label>
+<textarea class="export-box" id="export-output" readonly hidden></textarea>
+</div>
+</form>
+</section>
+
+<section id="materials" class="tabpanel" role="tabpanel" aria-labelledby="tab-materials" hidden>
+<h2 style="margin-top:0;padding-top:0;border:0">1 · Guide suite &amp; workspace artifacts</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Artifact</th><th scope="col">Role</th><th scope="col">Inspect</th></tr></thead>
+<tbody>
+<tr><td><strong>Hub · Guide map</strong></td><td>Workflow SVG, goal router, Blender 5.x tool matrix, validation status table</td><td><a href="guide.html">guide.html</a> · <a href="provenance.json">provenance</a> · <a href="README.md">README</a></td></tr>
+<tr><td><strong>T1 · Concept trim mapping</strong></td><td>One-sheet minimal shader discipline, texture-driven cuts, cylinder radial trick</td><td><a href="../blender-fast-trim-mapping/guide.html">guide.html</a> · <a href="../blender-fast-trim-mapping/provenance.json">provenance</a></td></tr>
+<tr><td><strong>T2 · Stylized tiles (Material Maker)</strong></td><td><code>Bricks 8×8</code>, dual <code>Multi Warp</code> + <code>Tones Step</code>, 3× Kuwahara, <code>Checkerboard 4×4</code> + Step 5 PBR</td><td><a href="../material-maker-stylized-tiles/guide.html">guide.html</a> · <a href="../material-maker-stylized-tiles/provenance.json">provenance</a></td></tr>
+<tr><td><strong>T3 · Material Maker to Blender &amp; Godot</strong></td><td>Height hub, green <code>Fill</code>, Roughness/Emission clamping, OpenGL/DirectX, PNG+EXR &amp; <code>.tres</code></td><td><a href="../material-maker-to-blender-and-godot/guide.html">guide.html</a> · <a href="../material-maker-to-blender-and-godot/provenance.json">provenance</a></td></tr>
+<tr><td><strong>T4 · Game-ready trim sheets</strong></td><td>4-step clean UV workflow, <code>2×2</code> beveled trim modeling, Cycles baking &amp; black-bake debugging</td><td><a href="../blender-game-ready-trim-sheets/guide.html">guide.html</a> · <a href="../blender-game-ready-trim-sheets/provenance.json">provenance</a></td></tr>
+<tr><td><strong>T5 · Painterly 3D in Blender</strong></td><td>Ucupaint PBR + unlit <code>Edge Detect</code> + <code>Quick Edit</code>, Blender 5.2+ Shader Kuwahara, Compositor/SourceIO</td><td><a href="../blender-painterly-texturing/guide.html">guide.html</a> · <a href="../blender-painterly-texturing/provenance.json">provenance</a></td></tr>
+<tr><td><strong>Validation report &amp; research memos</strong></td><td>4-tier validation summary + Stage 1/2 planning &amp; 7-repo audit memos</td><td><a href="validation-report.md">validation-report.md</a> · <a href="../../agents/research/texturing-workflows-guides-proposal-2026-12.md">proposal</a> · <a href="../../agents/research/texturing-prior-art-and-digest-2026-12.md">prior-art &amp; digest</a></td></tr>
+</tbody>
+</table></div>
+
+<h2>2 · Audited prior-art repositories (<code>.references/</code>)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Repo (Commit · Version)</th><th scope="col">License</th><th scope="col">Blender 5.2.5 / Runtime verdict</th></tr></thead>
+<tbody>
+<tr><td><code>RodZill4/material-maker</code> (<code>8ab66fa</code> · v1.8.0.0)</td><td>MIT</td><td><span class="lbl tested">shader CLI verified</span> Godot <code>4.7.1</code> exports PNG+EXR (<code>Blender</code>) and <code>ORMMaterial3D</code> (<code>Godot 4 ORM</code>); <code>gen_buffer</code> needs GUI.</td></tr>
+<tr><td><code>ucupumar/ucupaint</code> (<code>64f829b</code> · v3.0.2)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 bake verified</span> Registered + <code>y_bake_to_layer(AO)</code> completed (4.03s) when given <code>VIEW_3D</code> <code>space_data</code>.</td></tr>
+<tr><td><code>mio3io/mio3_uv</code> (<code>5a1a212</code> · v2.2.0)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 ops verified</span> Registered; <code>mio3_texel_density_get</code> &amp; <code>mio3_orient</code> succeeded (<code>{'FINISHED'}</code>).</td></tr>
+<tr><td><code>leukbaars/DreamUV</code> (<code>aecc2b5</code>)</td><td>CC0</td><td><span class="lbl tested">5.2.5 registered</span> 27 <code>view3d.dreamuv_*</code> ops registered (5.0+ only; <code>boxmap</code> w/o ref hits upstream <code>self</code> bug).</td></tr>
+<tr><td><code>mrven/Blender-Texel-Density-Checker</code> (<code>3737a8c</code> · v2026.1.1)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 op verified</span> Registered; <code>object.texel_density_check</code> computed density cleanly.</td></tr>
+<tr><td><code>franMarz/TexTools-Blender</code> (<code>89cb4cf</code> · v1.6.2)</td><td>GPL-3.0+</td><td><span class="lbl warn">broken on 5.x</span> Removed <code>MLoopUV.select</code>, <code>Scene.node_tree</code>, hardcoded <code>inputs[20]</code>; Python 3.13 syntax warnings.</td></tr>
+<tr><td><code>REDxEYE/SourceIO</code> (<code>cc9f7af</code> · v6.1.0)</td><td>MIT</td><td><span class="lbl">study-only</span> Static check of <em>Deadlock</em> <code>citadel_overlay.vfx</code> channel packing; no asset extraction run.</td></tr>
+</tbody>
+</table></div>
+
+<h2>3 · Complete 16-video corpus status</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Channel &amp; title</th><th scope="col">State</th><th scope="col">Guide</th></tr></thead>
+<tbody>
+<tr><td><code>Oz2alwiACy0</code></td><td>Technouveau™ — <em>It's not difficult unless you make it difficult (T0047)</em> (12:12)</td><td><span class="lbl tested">Finalized + 6 frames</span></td><td>T1 (anchor)</td></tr>
+<tr><td><code>XfMCpjomkSM</code></td><td>NoPoly — <em>Making Deadlock Style Textures In Material Maker</em> (7:22)</td><td><span class="lbl tested">Finalized + 4 frames</span></td><td>T2 (anchor)</td></tr>
+<tr><td><code>8GkZK29U-1A</code></td><td>NoPoly — <em>How to make stylized stone tiles in Material Maker</em> (13:17)</td><td><span class="lbl tested">Enriched + 2 frames</span></td><td>T2 (bridge)</td></tr>
+<tr><td><code>eNmRe2I8SiI</code></td><td>unfa🇺🇦 — <em>User interface and making your first glorious material - MM 1.6</em> (31:22)</td><td><span class="lbl tested">Enriched + 3 frames</span></td><td>T3</td></tr>
+<tr><td><code>yKQRfrxJRLM</code></td><td>Pavel Oliva Art — <em>Create your first material in Material Maker</em> (31:55)</td><td><span class="lbl tested">Enriched + 3 frames</span></td><td>T3</td></tr>
+<tr><td><code>JEEnCCququM</code></td><td>NoPoly — <em>Stylized Brick Material Maker Tutorial</em> (21:23)</td><td><span class="lbl tested">Enriched + 2 frames</span></td><td>T3</td></tr>
+<tr><td><code>ga89MuH_ubk</code></td><td>NoPoly — <em>How to Make Game Assets in BLENDER With Trim Sheets!</em> (8:58)</td><td><span class="lbl tested">Enriched + 3 frames</span></td><td>T4</td></tr>
+<tr><td><code>F-UqAcw7Uqw</code></td><td>Markom3D — <em>Make your Own DECALS/TRIM SHEETS in Blender</em> (29:25)</td><td><span class="lbl tested">Enriched + 3 frames</span></td><td>T4</td></tr>
+<tr><td><code>i89WJ-ap4C4</code></td><td>Ryan King Art — <em>Ucupaint for Beginners!</em> (44:40)</td><td><span class="lbl tested">Enriched + 2 frames</span></td><td>T5</td></tr>
+<tr><td><code>5nwoGU_ZmhY</code></td><td>Craft Reaper — <em>Complete Guide of Hand Painting Game Assets in Ucupaint</em> (34:46)</td><td><span class="lbl tested">Enriched + 2 frames</span></td><td>T5</td></tr>
+<tr><td><code>AVf8bPOulkI</code></td><td>SouthernShotty — <em>This Material Makes Any Texture Painterly</em> (25:00)</td><td><span class="lbl tested">Enriched + 2 frames</span></td><td>T5, T2</td></tr>
+<tr><td><code>t4Srg_WdvLY</code></td><td>Technouveau™ — <em>Quickest Texture Mapping Method - T0038</em> (7:17)</td><td><span class="lbl">Transcript sufficient</span></td><td>T1</td></tr>
+<tr><td><code>S7jgUOKQidI</code></td><td>Gamefromscratch — <em>Material Maker 1.7</em> (8:23)</td><td><span class="lbl">Transcript sufficient</span></td><td>T2</td></tr>
+<tr><td><code>XleO7DBm1Us</code></td><td>On Mars 3D — <em>Blender 4.0: How to UV Unwrap Anything</em> (7:36)</td><td><span class="lbl">Transcript sufficient</span></td><td>T4</td></tr>
+<tr><td><code>sny8ot97Ixc</code></td><td>Josh (Blender Bros) — <em>Trim Sheets: A Complete Tutorial</em> (49:25)</td><td><span class="lbl">Transcript comparison</span></td><td>T4 (Unity norm fixed)</td></tr>
+<tr><td><code>9mQMGIa96wg</code></td><td>SouthernShotty — <em>NEW Painterly Filter in Blender is AMAZING!</em> (16:08)</td><td><span class="lbl">Transcript branch</span></td><td>T5 Sec 4</td></tr>
+<tr><td><code>LslnUbZAzMU</code></td><td>Technouveau™ — <em>Afterburners in Blender 3D</em> (17:38)</td><td><span class="lbl warn">Cut</span></td><td>Off-scope VFX plume</td></tr>
+<tr><td><code>qH54N1Di4Ak</code></td><td>Bread For Today — <em>Arcane Look in Blender</em> (5:39)</td><td><span class="lbl warn">Cut</span></td><td>Music-only captions</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="validation" class="tabpanel" role="tabpanel" aria-labelledby="tab-validation" hidden>
+<h2 style="margin-top:0;padding-top:0;border:0">Validation by evidence class (separated)</h2>
+<div class="cards">
+<div class="card">
+<h3><span class="lbl tested">Tier 1 Passed</span> Artifact &amp; pedagogy audit</h3>
+<p>All 7 HTML pages (<code>index.html</code> + Hub + T1–T5) have balanced tags, zero markdown leaks, 100% resolving relative/cross-guide <code>#</code> links, <code>pre-commit</code> clean, and 32/32 evidence JPEGs under 1 MB with verified SHA-256 checksums. Adversarial audit findings (Unity <code>+Y</code> normals, T2 swatch/mask polarity, <code>_occlusion.exr</code>, <code>43</code> <code>.ptex</code> count, T3 install/flags, T5 Ucupaint setup) were fixed cleanly.</p>
+</div>
+<div class="card">
+<h3><span class="lbl tested">Tier 2 Passed</span> Real Chrome DevTools UI</h3>
+<p>Inspected desktop (<code>1280×800</code>) and mobile (<code>390×844</code>, <code>mobile, touch</code>) across all 7 pages plus post-edit reloads: <code>0</code> asset console errors, <code>0</code> horizontal overflow (closed or open), <code>0</code> SVG overlap/overflow, <code>65/65</code> T1–T5 disclosures closed on initial load, keyboard focus &amp; toggle verified, WCAG contrast <code>&gt;= 7.52</code> (<code>summary</code> <code>17px</code> <code>&gt;= 10.46</code>).</p>
+</div>
+<div class="card">
+<h3><span class="lbl tested">Tiers 3 &amp; 4 Executed</span> Bounded technical trials</h3>
+<p>Blender <code>5.2.5 LTS</code> verified <code>edge_slide.correct_uv</code>, AO+Noise shader Cycles render (<code>17557</code> B), Cycles <code>Diffuse</code> black-bake pitfall (<code>Metallic=1</code> → <code>0.0</code> black vs. <code>0</code> → <code>0.8941</code>), <code>mio3_uv</code>, <code>texel_density</code>, <code>DreamUV</code>, <code>ucupaint</code> AO layer bake (<code>4.03s</code>), Shader <code>Closure</code> / <code>GeometryNodeRepeatInput</code>, and <code>CompositorNodeKuwahara</code>. Material Maker <code>1.8</code> + Godot <code>4.7.1</code> exported shader-only PNG+EXR cleanly into Blender <code>5.2.5</code> &amp; <code>ORMMaterial3D</code> into Godot <code>4.7.1</code> (caveat: <code>gen_buffer</code> CLI needs interactive GUI).</p>
+</div>
+<div class="card">
+<h3><span class="lbl open">Tier 5 Open</span> Human &amp; learner outcomes</h3>
+<p>No human has run a timed stopwatch usability pass yet. See <a href="validation-report.md">validation-report.md</a> Section 4 (15–20 minute skim + first <code>Try</code>/<code>Do</code> protocol) and pick your preferred first target in <strong>Decisions (6)</strong>.</p>
+</div>
+</div>
+
+<details>
+<summary>Evidence frame sampler (8 inspected keyframes across T1–T5 · click to expand)</summary>
+<div class="gallery">
+<figure><img src="../blender-fast-trim-mapping/evidence/loop-cut-correct-uvs-1023.jpg" alt="T1 Loop Cut and Slide Correct UVs checkbox frame from Oz2alwiACy0 at 10:23" width="960" height="540" loading="lazy"><figcaption><strong>T1 (<code>Oz2alwiACy0</code> 10:23):</strong> <code>Loop Cut and Slide → Correct UVs</code> panel verified against frame.</figcaption></figure>
+<figure><img src="../blender-fast-trim-mapping/evidence/radial-disc-result-1038.jpg" alt="T1 Radial disc UV result from Oz2alwiACy0 at 10:38" width="960" height="540" loading="lazy"><figcaption><strong>T1 (<code>Oz2alwiACy0</code> 10:38):</strong> Cylinder-to-disc radial panel projection result.</figcaption></figure>
+<figure><img src="../material-maker-stylized-tiles/evidence/slope-blur-kuwahara-0547.jpg" alt="T2 Slope Blur 128x128 to Classic Kuwahara 1024x1024 graph at 5:47" width="960" height="540" loading="lazy"><figcaption><strong>T2 (<code>XfMCpjomkSM</code> 5:47):</strong> <code>Slope Blur 128×128</code> → <code>Invert</code> → <code>Classic Kuwahara</code>.</figcaption></figure>
+<figure><img src="../material-maker-stylized-tiles/evidence/detail-color-blend-0654.jpg" alt="T2 Detail Color Blend stack at 6:54" width="960" height="540" loading="lazy"><figcaption><strong>T2 (<code>XfMCpjomkSM</code> 6:54):</strong> Corrected <code>Layer1–3</code> swatch &amp; opacity order.</figcaption></figure>
+<figure><img src="../material-maker-to-blender-and-godot/evidence/unfa-godot4-orm-import-3058.jpg" alt="T3 Godot 4.7.2.stable importing Material Maker ORM .tres at 30:58" width="960" height="540" loading="lazy"><figcaption><strong>T3 (<code>eNmRe2I8SiI</code> 30:58):</strong> Godot <code>4.7.2.stable</code> ORM <code>.tres</code> import.</figcaption></figure>
+<figure><img src="../blender-game-ready-trim-sheets/evidence/markom-bake-boolean-artifacts-1956.jpg" alt="T4 Markom3D black-bake boolean debug at 19:56" width="960" height="540" loading="lazy"><figcaption><strong>T4 (<code>F-UqAcw7Uqw</code> 19:56):</strong> Live black-bake boolean/normal debug.</figcaption></figure>
+<figure><img src="../blender-painterly-texturing/evidence/craftreaper-shield-edge-detect-1502.jpg" alt="T5 Craft Reaper Ucupaint Edge Detect radius 0.020 at 15:02" width="960" height="540" loading="lazy"><figcaption><strong>T5 (<code>5nwoGU_ZmhY</code> 15:02):</strong> Ucupaint <code>Mask Edge Detect (Radius: 0.020)</code>.</figcaption></figure>
+<figure><img src="../blender-painterly-texturing/evidence/southernshotty-kuwahara-stylize-2448.jpg" alt="T5 SouthernShotty Blender 5.2.0 Stylized_Filter Closure Kuwahara at 24:48" width="960" height="540" loading="lazy"><figcaption><strong>T5 (<code>AVf8bPOulkI</code> 24:48):</strong> Blender <code>5.2.0</code> Shader <code>Closure</code> + <code>Stylized_Filter</code>.</figcaption></figure>
+</div>
+</details>
+</section>
+</main>
+
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+  function activateTab(id, pushHash = true) {
+    tabs.forEach(t => {
+      const active = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach(p => { p.hidden = p.id !== id; });
+    if (pushHash && history.replaceState) {
+      history.replaceState(null, '', '#' + id);
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab.getAttribute('aria-controls')));
+    tab.addEventListener('keydown', e => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        activateTab(next.getAttribute('aria-controls'));
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-switch-tab]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      activateTab(el.dataset.switchTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('[data-goto-decision]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activateTab('decisions', false);
+      const card = document.getElementById('card-' + btn.dataset.gotoDecision);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  function formatAnswers() {
+    const lines = ['Texturing guide suite decisions:'];
+    document.querySelectorAll('.decision-card').forEach((card, i) => {
+      const q = card.dataset.question;
+      const checked = card.querySelector('input[type="radio"]:checked');
+      const note = card.querySelector('textarea').value.trim();
+      const choiceText = checked ? checked.dataset.label : '(none selected)';
+      lines.push(`${i + 1}. **${q}**`);
+      lines.push(`   - Choice: ${choiceText}`);
+      if (note) lines.push(`   - Notes: ${note}`);
+    });
+    return lines.join('\n');
+  }
+
+  const copyBtn = document.getElementById('copy-answers');
+  const resetBtn = document.getElementById('reset-answers');
+  const statusEl = document.getElementById('copy-status');
+  const outBox = document.getElementById('export-output');
+  const outLabel = document.getElementById('export-label');
+
+  copyBtn.addEventListener('click', async () => {
+    const text = formatAnswers();
+    outBox.value = text;
+    outBox.hidden = false;
+    outLabel.hidden = false;
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (_) {}
+    }
+    if (!copied) {
+      outBox.focus();
+      outBox.select();
+      try { copied = document.execCommand('copy'); } catch (_) {}
+    }
+    statusEl.textContent = copied
+      ? 'Copied to clipboard (also shown below).'
+      : 'Formatted below — select & copy into chat.';
+  });
+
+  resetBtn.addEventListener('click', () => {
+    document.getElementById('decisions-form').reset();
+    outBox.hidden = true;
+    outLabel.hidden = true;
+    statusEl.textContent = 'Reset to recommended defaults.';
+  });
+
+  function syncFromHash() {
+    const h = location.hash.replace('#', '');
+    if (!h) return;
+    if (['overview', 'decisions', 'materials', 'validation'].includes(h)) {
+      activateTab(h, false);
+    } else if (h.startsWith('card-')) {
+      activateTab('decisions', false);
+      const card = document.getElementById(h);
+      if (card) card.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  syncFromHash();
+})();
+</script>
+</body>
+</html>
