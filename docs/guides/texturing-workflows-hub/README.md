@@ -1,6 +1,6 @@
 # 3D texturing and materials guides: start here (hub)
 
-Open `guide.html` directly; it needs no server or build step. This hub ties together five guides authored on 2026-12-07 from two finalized source notes (`Oz2alwiACy0`, `XfMCpjomkSM`, both frame-inspected), fourteen digested tutorials (`vb-workspace/notes/digests/digest-2026-12-07.md`, 9 enriched with inspected frames and 5 transcript-verified), and static inspection of seven cloned repositories in `.references/`:
+Open `guide.html` directly; it needs no server or build step. This hub ties together five guides authored on 2026-12-07 from two finalized source notes (`Oz2alwiACy0`, `XfMCpjomkSM`, both frame-inspected), fourteen digested tutorials (`vb-workspace/notes/digests/digest-2026-12-07.md`, all `14/14` visually enriched with inspected frames), and static inspection of seven cloned repositories in `.references/`:
 
 - [`../blender-fast-trim-mapping/`](../blender-fast-trim-mapping/) (T1) — Fast concept trim-sheet mapping in Blender
 - [`../material-maker-stylized-tiles/`](../material-maker-stylized-tiles/) (T2) — *Deadlock*-style painted tile material in Material Maker
@@ -13,7 +13,8 @@ It provides a shared workflow map (inline SVG + text description), choose-by-goa
 ## Files
 
 - `guide.html`: offline dark-themed hub page sharing one suite navigation bar across all six pages.
-- `review.html`: interactive owner review & decisions page (overview, 6 pre-selected decisions with LAN-safe copy export, full materials/corpus tables, and separated validation evidence).
+- `review.html`: interactive owner review & decisions page (overview, LAN-safe copy export, full materials/corpus tables, and separated validation evidence).
+- `tier5-trial-runbook.md`: runnable `15–20 min` Tier 5 human trial checklists (`T2 → T4 → T1`) and structured feedback capture template.
 - `provenance.json`: source list, summarized repository compatibility checks, and verification records.
 - `validation-report.md`: suite-wide validation summary separating Artifact checks, UI observations, Executed technical trials, and the Tier 5 human-trial checklist.
 

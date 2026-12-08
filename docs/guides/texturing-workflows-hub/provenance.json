@@ -40,6 +40,12 @@
       "command": "uv run pre-commit run --files across docs/guides/index.html, docs/agents/research/texturing-prior-art-and-digest-2026-12.md, and all 6 suite directories (including validation-report.md)",
       "env": "Windows 11, 2026-12-07",
       "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets)"
+    },
+    {
+      "check": "Standalone Material Maker 1.8 install & Windows export smoke test",
+      "command": "gh release download 1.8 --repo RodZill4/material-maker + material_maker.exe --export-material tests on .references/material-maker/material_maker/examples/stylized_wall.ptex (512px)",
+      "env": "Windows 11, RTX 5070 Vulkan 1.4.357 Forward+, Godot Engine v4.7.2.stable.official.ed1daf0bf, 2026-12-07",
+      "result": "Installed to %LOCALAPPDATA%\\Programs\\MaterialMaker\\1.8\\material_maker.exe (156,983,328 bytes) with CLI shim at ~/.local/bin/material_maker.cmd. --help exited 0. -t Blender (Godot consumed -t always-on-top) exported Godot/Godot 4 ORM maps (_albedo.png, _heightmap.png, _normal.png, _orm.png, .tres) exit 0 in ~6-9s; --headless and direct --target Blender / --target Unity/Standard exited -1073741819 (0xC0000005). T2 Trial 1 uses GUI File > Export Material > Blender; Proposal 19 Spike 1 covers CLI fix/wrapper."
     }
   ],
   "ui_observations": {
@@ -53,8 +59,8 @@
     "checked": "2026-12-07",
     "tool": "Chrome DevTools MCP over http://SharkTank.local:8085/guides/texturing-workflows-hub/review.html",
     "viewports": ["1280x800 (desktop)", "390x844 (mobile, touch, 2x DPR)"],
-    "pages_inspected": ["texturing-workflows-hub/review.html", "texturing-workflows-hub/guide.html"],
-    "results": "HTTP 200 over mDNS SharkTank.local:8085 with 0 page-asset console errors; 0px horizontal overflow across all 4 ARIA tabs at desktop (-15px) and mobile 390x844 (0px); 0 unwrapped tables; ArrowRight/Home keyboard tab switch, radio/textarea state retention across tabs, Copy answers fallback output (6 questions), Reset to recommended, all 8 evidence frame JPEGs (960x540 natural size on disclosure expand), and guide.html -> review.html link (HTTP 200) verified; body contrast 17.08, link contrast 10.75."
+    "pages_inspected": ["texturing-workflows-hub/review.html"],
+    "results": "HTTP 200 over mDNS SharkTank.local:8085 with 0 console messages; <=0px horizontal overflow across all 4 ARIA tabs at desktop (-15px) and mobile 390x844 (0px); 0 unwrapped tables; ArrowRight/Home keyboard tab switch, Phase 2 radio/textarea state retention across tabs, Copy answers formatting (3 questions), Reset to recommended, 20/20 relative URLs returning HTTP 200 (including tier5-trial-runbook.md and texturing-companions-and-media-helper-proposal-2026-12.md), and all 8/8 evidence JPEGs (960x540) verified."
   },
   "audit": {
     "checked": "2026-12-07",
@@ -67,8 +73,8 @@
     ]
   },
   "not_tested": [
-    "full interactive GUI authoring of the proposed T1-T5 worked examples (Material Maker GUI for buffered nodes and Blender Texture Paint / Node Wrangler Ctrl+Shift+T)",
-    "live store-page pricing check for commercial products",
+    "full interactive GUI authoring of the proposed T1-T5 worked examples (runnable T2 -> T4 -> T1 checklist staged in tier5-trial-runbook.md)",
+    "live store-page pricing check for commercial products (Steam CDN$ 17.99 / -10% CDN$ 16.19 observed in S7jgUOKQidI frame 5:06; spoken ~$13 USD estimate)",
     "human functionality reports and observed learner outcomes (any reader completing tasks with the guides)"
   ]
 }

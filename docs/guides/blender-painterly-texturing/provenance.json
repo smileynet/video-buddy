@@ -53,7 +53,7 @@
   "source_gaps": [
     "i89WJ-ap4C4 Bake All Channels, Save As All, and Enable Baked Outside steps (41:37-44:40) fall past the last extracted keyframe (41:25) and rely on source captions.",
     "5nwoGU_ZmhY Emission / Linear Color Blending checkboxes, Alpha Lock toggle, and RGB Curves / final bake export (31:56-34:46) were not captured in the extracted keyframes (which end at 30:19) and rely on source captions.",
-    "9mQMGIa96wg has no extracted keyframes yet (Visual Notes and Source Code remain unprocessed in its digest breakdown); exact on-screen Foreground/BG Paint Filter values remain transcript-verified."
+    "9mQMGIa96wg: 15 keyframes inspected in vb-workspace/notes/digests/2026-12-07/video_9mQMGIa96wg.md (confirmed Blender 5.2.0 b, ID_Eyes AOV underscore, Background scene label, Accidental Colors slider label, Foreground Size 10 / Simplification 4.000 / Accidental Colors 0.050 / Pooling 0.250 / Sharpness 0.600 / #floor(frame/8)); tuned Background values, cropped edge-halo values, and the 30 px Blur node fell outside those 15 keyframes."
   ],
   "researched": [
     {

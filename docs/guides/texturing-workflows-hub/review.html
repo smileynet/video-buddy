@@ -91,11 +91,11 @@ summary:hover{background:#152a45}
 <li><a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready trims</a></li>
 <li><a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D</a></li>
 </ul>
-<h1>Review all materials &amp; open decisions</h1>
-<p class="lead">Everything shipped in the <strong>3D texturing &amp; materials</strong> suite (6 HTML guides, 16 processed videos, 7 audited open-source repos, and 4 validation tiers) alongside <strong>6 decisions</strong> ready for your call.</p>
+<h1>Review materials, trial runbook &amp; Phase 2 decisions</h1>
+<p class="lead">Everything shipped in the <strong>3D texturing &amp; materials</strong> suite (6 HTML guides, all <strong>14/14</strong> kept digest videos visually enriched, <strong>Material Maker 1.8</strong> installed, Tier 5 runbook ready) plus <strong>3 Phase 2 decisions</strong> to kick off your companion repo and game pipeline.</p>
 <nav class="tabs" role="tablist" aria-label="Review sections">
 <button type="button" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>
-<button type="button" role="tab" id="tab-decisions" aria-controls="decisions" aria-selected="false" tabindex="-1">Decisions (6)</button>
+<button type="button" role="tab" id="tab-decisions" aria-controls="decisions" aria-selected="false" tabindex="-1">Decisions (3)</button>
 <button type="button" role="tab" id="tab-materials" aria-controls="materials" aria-selected="false" tabindex="-1">Materials &amp; guides</button>
 <button type="button" role="tab" id="tab-validation" aria-controls="validation" aria-selected="false" tabindex="-1">Validation &amp; frames</button>
 </nav>
@@ -104,117 +104,93 @@ summary:hover{background:#152a45}
 <main>
 <section id="overview" class="tabpanel" role="tabpanel" aria-labelledby="tab-overview">
 <div class="needs-you">
-<h2>Needs you · 6 open decisions</h2>
-<p style="margin:0">Every recommendation below is pre-selected in the <strong>Decisions</strong> tab. Pick an item to review or override, then copy your answers back to chat.</p>
+<h2>Phase 1 complete · 3 Phase 2 decisions needed next</h2>
+<p style="margin:0">All 6 Phase 1 actions are now executed or staged (summary below). Pick your preferences for the 3 next-phase approvals below, run the <strong>Tier 5 trials</strong>, and paste your exported answers back to chat.</p>
 <div class="ask-chips">
-<div class="ask-chip"><span><strong>1.</strong> Which guide runs the first Tier 5 human trial? <span class="lbl open">T2 rec</span></span><button type="button" data-goto-decision="tier5-human-trial">Decide</button></div>
-<div class="ask-chip"><span><strong>2.</strong> Install free Material Maker v1.8 GUI binary? <span class="lbl open">Install MIT</span></span><button type="button" data-goto-decision="material-maker-binary">Decide</button></div>
-<div class="ask-chip"><span><strong>3.</strong> Build runnable <code>.ptex</code> / <code>.blend</code> companions? <span class="lbl open">Defer rec</span></span><button type="button" data-goto-decision="worked-example-companions">Decide</button></div>
-<div class="ask-chip"><span><strong>4.</strong> Move <code>First action</code> to top + add detour returns? <span class="lbl open">Keep rec</span></span><button type="button" data-goto-decision="layout-and-return-cues">Decide</button></div>
-<div class="ask-chip"><span><strong>5.</strong> Visually enrich the 5 transcript-only videos? <span class="lbl open">Keep rec</span></span><button type="button" data-goto-decision="enrich-remaining-digest">Decide</button></div>
-<div class="ask-chip"><span><strong>6.</strong> Next workstream after this suite? <span class="lbl open">Ship &amp; move on</span></span><button type="button" data-goto-decision="next-workstream">Decide</button></div>
+<div class="ask-chip"><span><strong>1.</strong> Companion repo home for T1–T5? <span class="lbl open">New repo rec</span></span><button type="button" data-goto-decision="companion-repo">Decide</button></div>
+<div class="ask-chip"><span><strong>2.</strong> First <code>media-helper</code> spikes to run? <span class="lbl open">Spike 2 → 1 → 3</span></span><button type="button" data-goto-decision="mh-spike-priority">Decide</button></div>
+<div class="ask-chip"><span><strong>3.</strong> Target game project, renderer &amp; px/m? <span class="lbl open">Needs input</span></span><button type="button" data-goto-decision="target-game">Decide</button></div>
 </div>
 </div>
+
+<h2>Phase 1 outcomes (from your review answers)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Decision</th><th scope="col">Status &amp; deliverable</th><th scope="col">Inspect</th></tr></thead>
+<tbody>
+<tr><td><strong>1 · Tier 5 trials (<code>T2 → T4 → T1</code>)</strong></td><td><span class="lbl open">Ready for human run</span> Machine readiness verified (Blender <code>5.2.5</code> + <code>mio3_uv</code>/<code>ucupaint</code>/<code>texel_density_checker</code> installed; <code>DreamUV</code> optional).</td><td><a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a></td></tr>
+<tr><td><strong>2 · Install Material Maker <code>1.8</code></strong></td><td><span class="lbl tested">Installed &amp; smoke-tested</span> Windows MIT release installed + CLI shim wired; RTX 5070 Vulkan export tested (CLI bug logged).</td><td><a href="#validation" data-switch-tab="validation">Validation tab</a></td></tr>
+<tr><td><strong>3 &amp; 6 · Companion repo &amp; <code>media-helper</code> proposal</strong></td><td><span class="lbl tested">Proposed (no external edits)</span> Companion repo layout + 5 bounded <code>media-helper</code> spikes drafted cleanly.</td><td><a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">Proposal doc</a></td></tr>
+<tr><td><strong>4 · Keep layout &amp; return cues</strong></td><td><span class="lbl tested">Preserved</span> Section ordering on T1–T5 left untouched as validated.</td><td><a href="guide.html">Guide map</a></td></tr>
+<tr><td><strong>5 · Enrich remaining 5 digest videos</strong></td><td><span class="lbl tested">14/14 kept enriched</span> Visual frames &amp; OCR processed for <code>9mQMGIa96wg</code>, <code>S7jgUOKQidI</code>, <code>sny8ot97Ixc</code>, <code>t4Srg_WdvLY</code>, <code>XleO7DBm1Us</code>; T1 &amp; T5 updated with exact frame identifiers.</td><td><a href="#materials" data-switch-tab="materials">Corpus table</a></td></tr>
+</tbody>
+</table></div>
 
 <h2>What is ready to inspect</h2>
 <div class="cards three">
 <div class="card">
-<div class="stat">6 HTML Guides</div>
-<h3>Hub + T1 through T5</h3>
-<p>All linked from the main catalog and checked for balanced HTML, cross-links, and 32 verified evidence JPEGs.</p>
-<p><a href="guide.html">Open Guide Map</a></p>
+<div class="stat">6 HTML + 2 Plans</div>
+<h3>Guides, Runbook &amp; Proposal</h3>
+<p>Hub + T1–T5 guides linked alongside the runnable Tier 5 <code>T2 → T4 → T1</code> checklist and companion/<code>media-helper</code> Proposal 19.</p>
+<p><a href="tier5-trial-runbook.md">Open Tier 5 Runbook</a></p>
 </div>
 <div class="card">
-<div class="stat">16 Videos · 7 Repos</div>
-<h3>Corpus &amp; Blender 5.x Audit</h3>
-<p>2 finalized intake notes + 14 digested tutorials (9 frame-enriched, 5 transcript-verified; 2 cut) plus 7 cloned GitHub repos audited.</p>
+<div class="stat">14/14 Enriched</div>
+<h3>Corpus &amp; 7 Audited Repos</h3>
+<p>2 finalized intake notes + all 14 kept digest tutorials now have extracted &amp; visually inspected keyframes (2 cut) plus 7 audited repos.</p>
 <p><a href="#materials" data-switch-tab="materials">Browse Materials</a></p>
 </div>
 <div class="card">
-<div class="stat">Tiers 1–4 Passed</div>
-<h3>Browser, Blender &amp; MM/Godot</h3>
-<p>Chrome DevTools (<code>1280×800</code> &amp; <code>390×844</code>), Blender <code>5.2.5 LTS</code> Cycles/add-on trials, and Material Maker <code>1.8</code> / Godot <code>4.7.1</code> checks passed.</p>
-<p><a href="#validation" data-switch-tab="validation">Inspect Evidence</a></p>
+<div class="stat">MM 1.8 Installed</div>
+<h3>Local Stack + Smoke Tests</h3>
+<p>Material Maker <code>1.8</code>, Blender <code>5.2.5 LTS</code>, and Godot <code>4.7.1</code> are verified on this workstation; Tier 5 human stopwatch trials are ready to run.</p>
+<p><a href="#validation" data-switch-tab="validation">Inspect Validation</a></p>
 </div>
 </div>
 
-<h2>Quick reading &amp; test order</h2>
+<h2>Recommended next actions</h2>
 <ol>
-<li>Skim the <a href="guide.html">Hub guide map</a> to verify how T1–T5 fit together.</li>
-<li>Pick one guide in <strong>Materials &amp; guides</strong> (or run a 15-minute stopwatch test in Blender/Material Maker per the Tier 5 checklist).</li>
-<li>Open <strong>Decisions (6)</strong>, adjust any choice, and hit <strong>Copy answers for chat</strong> (uses a selectable text fallback over HTTP LAN so copying always works on phone or desktop).</li>
+<li>Run the 15–20 minute stopwatch checks in <a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a> (<code>T2 → T4 → T1</code>) and paste back its feedback capture template.</li>
+<li>Read <a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">the companion repo &amp; media-helper proposal</a> to review the 5 bounded technical spikes.</li>
+<li>Open <strong>Decisions (3)</strong>, confirm where the companion repo should live, pick your spike order, and name the target game repo + texel density before clicking <strong>Copy answers for chat</strong>.</li>
 </ol>
 </section>
 
 <section id="decisions" class="tabpanel" role="tabpanel" aria-labelledby="tab-decisions" hidden>
-<h2 style="margin-top:0;padding-top:0;border:0">Open decisions · pre-selected with recommendations</h2>
-<p>Changes stay in memory as you switch tabs (reloading resets to defaults). Click <strong>Copy answers for chat</strong> at the bottom when finished—the formatted response also appears in the selectable box below for phone/LAN browsers.</p>
+<h2 style="margin-top:0;padding-top:0;border:0">Phase 2 decisions · companion repo, spikes &amp; game pipeline</h2>
+<p>Choices stay in memory as you switch tabs (reloading resets to defaults). Click <strong>Copy answers for chat</strong> at the bottom when finished—the formatted response also appears in the selectable box below for phone/LAN browsers.</p>
 
 <form id="decisions-form">
-<fieldset class="decision-card" id="card-tier5-human-trial" data-decision-id="tier5-human-trial" data-question="Which guide should we run the 15-20 minute Tier 5 human trial on first?">
-<h3 style="border:0;margin:0 0 6px;padding:0">1 · First Tier 5 human stopwatch trial</h3>
-<p class="d-impact">Automated validation cannot measure human comprehension or interactive GUI polish; only buffered Material Maker graphs remain unrun in GUI here.</p>
-<p class="d-reason"><strong>Why T2 is recommended:</strong> Material Maker's <code>Slope Blur</code> and buffered <code>Classic Kuwahara</code> failed direct Godot CLI startup (<code>gen_buffer</code> needs an active renderer), making a human GUI test of T2 the highest-signal check.</p>
-<label class="opt"><input type="radio" name="d-tier5-human-trial" value="t2-mm-gui" data-label="Run Tier 5 human trial on T2 (Material Maker stylized tiles in GUI)" checked><span><span class="opt-title">Run Tier 5 trial on T2 (Material Maker GUI)</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Exercises buffered Multi Warp / Slope Blur / Classic Kuwahara + Step 5 PBR export end-to-end.</span></span></label>
-<label class="opt"><input type="radio" name="d-tier5-human-trial" value="t4-blender-trim" data-label="Run Tier 5 human trial on T4 (Game-ready trim sheets in Blender GUI)"><span><span class="opt-title">Run Tier 5 trial on T4 (Blender GUI baking)</span><span class="opt-detail">Validates interactive Cycles baking, Mio3 UV / DreamUV UX, and live viewport instructions.</span></span></label>
-<label class="opt"><input type="radio" name="d-tier5-human-trial" value="t1-concept-trim" data-label="Run Tier 5 human trial on T1 (10-minute concept trim mapping)"><span><span class="opt-title">Run Tier 5 trial on T1 (10-min concept trim)</span><span class="opt-detail">Fastest sanity check of vanilla Blender Project from View + radial Correct UVs step.</span></span></label>
-<label class="opt"><input type="radio" name="d-tier5-human-trial" value="skip-tier5" data-label="Defer Tier 5 human trials for now"><span><span class="opt-title">Defer Tier 5 trials for now</span><span class="opt-detail">Accept Tiers 1–4 validation as sufficient until you actually need the guides on a real asset.</span></span></label>
-<label class="note-label" for="note-tier5-human-trial">Additional context or another answer</label>
-<textarea class="note-box" id="note-tier5-human-trial" placeholder="Optional: note what you tried or pick multiple guides..."></textarea>
+<fieldset class="decision-card" id="card-companion-repo" data-decision-id="companion-repo" data-question="Where should the T1-T5 worked-example companions and Tier 5 trial results live?">
+<h3 style="border:0;margin:0 0 6px;padding:0">1 · Companion repository home for T1–T5 &amp; trial artifacts</h3>
+<p class="d-impact">Separating runnable <code>.ptex</code>/<code>.blend</code>/2K bakes and Tier 5 screenshots from <code>d:\code\video-buddy</code> (guides) and <code>d:\code\media-helper</code> (CLI/skills) prevents LFS bloat on contributors.</p>
+<p class="d-reason"><strong>Why dedicated companion repo + graduation is recommended:</strong> Keeps binary 2K bakes and trial outputs cleanly isolated under path-scoped Git LFS (per <code>media-helper/docs/cleanup-and-lfs.md</code>), while proven <code>bpy</code> helpers graduate cleanly into <code>media-helper</code>.</p>
+<label class="opt"><input type="radio" name="d-companion-repo" value="new-companion-repo" data-label="Create dedicated d:\code\texturing-companions repo (with selective graduation to media-helper)" checked><span><span class="opt-title">Create dedicated <code>d:\code\texturing-companions</code> repo (Hybrid)</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Initialized with <code>mh init --lfs</code>; holds T1–T5 companions + Tier 5 results while graduating clean scripts to <code>media-helper</code>.</span></span></label>
+<label class="opt"><input type="radio" name="d-companion-repo" value="existing-sibling-repo" data-label="Host T1-T5 companions inside an existing sibling repo (3d-pipeline, asset-production, or shader-library)"><span><span class="opt-title">Use an existing sibling repo (<code>3d-pipeline</code> / <code>asset-production</code> / <code>shader-library</code>)</span><span class="opt-detail">Zero new GitHub repo needed; specify which folder/repo in the notes box below.</span></span></label>
+<label class="opt"><input type="radio" name="d-companion-repo" value="media-helper-examples" data-label="Put minimal script-only companions directly into d:\code\media-helper\examples\"><span><span class="opt-title">Script-only subset directly in <code>media-helper/examples/</code></span><span class="opt-detail">Skips heavyweight <code>.blend</code> / 2K bakes and commits only lightweight <code>bpy</code> + ASCII JSON <code>.ptex</code> generators.</span></span></label>
+<label class="note-label" for="note-companion-repo">Repo name, GitHub remote preference, or folder path</label>
+<textarea class="note-box" id="note-companion-repo" placeholder="Optional: e.g., use d:\code\3d-pipeline\texturing-companions or create private GitHub repo..."></textarea>
 </fieldset>
 
-<fieldset class="decision-card" id="card-material-maker-binary" data-decision-id="material-maker-binary" data-question="Should we install standalone Material Maker v1.8 binary for full GUI graph & buffered export verification?">
-<h3 style="border:0;margin:0 0 6px;padding:0">2 · Standalone Material Maker v1.8 installation</h3>
-<p class="d-impact">Right now Material Maker is only present as source in <code>.references/material-maker</code> launched via Godot <code>4.7.1</code>.</p>
-<p class="d-reason"><strong>Why free MIT binary is recommended:</strong> Installing the prebuilt Windows MIT release avoids Godot CLI buffer-initialization limits and lets you test Steps 2–4 interactively in minutes.</p>
-<label class="opt"><input type="radio" name="d-material-maker-binary" value="install-mm-free" data-label="Install free MIT standalone Material Maker v1.8 from itch.io / GitHub" checked><span><span class="opt-title">Install free MIT standalone binary (itch.io / GitHub)</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Zero cost ($0 MIT); enables interactive Node Library search, Reference pane, and full buffered Kuwahara exports.</span></span></label>
-<label class="opt"><input type="radio" name="d-material-maker-binary" value="stay-godot-source" data-label="Keep using .references/material-maker via Godot 4.7.1 without separate install"><span><span class="opt-title">Keep current Godot 4.7.1 source checkout only</span><span class="opt-detail">Zero extra installs; buffered CLI nodes stay documented as GUI-only caveats.</span></span></label>
-<label class="opt"><input type="radio" name="d-material-maker-binary" value="buy-steam" data-label="Install via Steam build (~$13)"><span><span class="opt-title">Use Steam build (~$13)</span><span class="opt-detail">Same codebase with automatic updates and cloud library convenience if desired.</span></span></label>
-<label class="note-label" for="note-material-maker-binary">Additional context or another answer</label>
-<textarea class="note-box" id="note-material-maker-binary" placeholder="Optional: e.g., already installed in a custom path..."></textarea>
+<fieldset class="decision-card" id="card-mh-spike-priority" data-decision-id="mh-spike-priority" data-question="Which media-helper Proposal 19 spikes and updates should execute first?">
+<h3 style="border:0;margin:0 0 6px;padding:0">2 · <code>media-helper</code> Proposal 19 spike priority</h3>
+<p class="d-impact">Proposal 19 defines five bounded spikes before editing <code>d:\code\media-helper</code>: (1) Material Maker <code>1.8</code> CLI + EXR/ORM wiring, (2) per-surface texel density in <code>inspect_mesh.py</code>, (3) Cycles trim baker, (4) Godot <code>4.7.1</code> ORM/<code>COLOR_0</code> smoke, (5) painterly variation check.</p>
+<p class="d-reason"><strong>Why Spike 2 → Spike 1 → Spike 3 is recommended:</strong> Putting per-surface texel density into <code>inspect_mesh.py</code> immediately catches real-time game asset bugs, while Spike 1 solves the empirical <code>0xC0000005</code> Windows MM CLI crash before automating asset pipelines.</p>
+<label class="opt"><input type="radio" name="d-mh-spike-priority" value="spike-2-1-3" data-label="Start Proposal 19 in media-helper with Spike 2 (texel density) -> Spike 1 (MM CLI/ORM) -> Spike 3 (trim baker)" checked><span><span class="opt-title">Approve Proposal 19 &amp; run Spikes 2 → 1 → 3 first</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Delivers texel-density checks in <code>inspect_mesh.py</code>, Material Maker export/material wiring, and Cycles trim baking before Godot/painterly spikes.</span></span></label>
+<label class="opt"><input type="radio" name="d-mh-spike-priority" value="all-5-spikes" data-label="Approve Proposal 19 and schedule all 5 spikes (including Godot 4.7.1 ORM & painterly checks)"><span><span class="opt-title">Run all 5 Proposal 19 spikes (1 through 5)</span><span class="opt-detail">Includes automated Godot <code>4.7.1</code> headless round-trips and Blender <code>5.2</code> painterly QA checks right away.</span></span></label>
+<label class="opt"><input type="radio" name="d-mh-spike-priority" value="wait-for-tier5" data-label="Wait until Tier 5 human trials (T2/T4/T1) finish before drafting Proposal 19 tickets in media-helper"><span><span class="opt-title">Wait for Tier 5 trial results before touching <code>media-helper</code></span><span class="opt-detail">Captures real human friction points first so spikes reflect both CLI bugs and authoring ergonomics.</span></span></label>
+<label class="note-label" for="note-mh-spike-priority">Specific spikes, constraints, or CLI names to adjust</label>
+<textarea class="note-box" id="note-mh-spike-priority" placeholder="Optional notes..."></textarea>
 </fieldset>
 
-<fieldset class="decision-card" id="card-worked-example-companions" data-decision-id="worked-example-companions" data-question="Should we author runnable .ptex / .blend worked-example companion files for the guides?">
-<h3 style="border:0;margin:0 0 6px;padding:0">3 · Runnable <code>.ptex</code> &amp; <code>.blend</code> worked-example files</h3>
-<p class="d-impact">Every guide ends with a cleanly separated "Optional worked example (proposed)" that currently uses prose instructions rather than committed binary files.</p>
-<p class="d-reason"><strong>Why deferring binary companions is recommended:</strong> Committing binary <code>.blend</code> files bloats Git history; prose exercises stay clean unless a human trial shows someone needs downloadable starter files.</p>
-<label class="opt"><input type="radio" name="d-worked-example-companions" value="keep-text-only" data-label="Keep worked examples prose-only until real usage warrants starter files" checked><span><span class="opt-title">Keep worked examples prose-only</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Zero Git bloat; keeps lessons lightweight per repository-artifact-hygiene rules.</span></span></label>
-<label class="opt"><input type="radio" name="d-worked-example-companions" value="mm-ptex-only" data-label="Commit a runnable JSON deadlock_tiles.ptex companion for T2/T3 only"><span><span class="opt-title">Add text-only JSON <code>deadlock_tiles.ptex</code> for T2/T3</span><span class="opt-detail">Small ASCII JSON graph reproducing NoPoly's tiles + Step 5 PBR export (none of MM's 43 examples use Kuwahara).</span></span></label>
-<label class="opt"><input type="radio" name="d-worked-example-companions" value="full-trial-companions" data-label="Build runnable worked-example companions across T1-T5"><span><span class="opt-title">Build runnable companions across T1–T5</span><span class="opt-detail">Higher authoring/maintenance cost; produces verified renders/bakes for every guide.</span></span></label>
-<label class="note-label" for="note-worked-example-companions">Additional context or another answer</label>
-<textarea class="note-box" id="note-worked-example-companions" placeholder="Optional notes..."></textarea>
-</fieldset>
-
-<fieldset class="decision-card" id="card-layout-and-return-cues" data-decision-id="layout-and-return-cues" data-question="Align First action placement across T1/T2/T4/T5 (below header pills like T3) and add explicit detour return cues?">
-<h3 style="border:0;margin:0 0 6px;padding:0">4 · Structural polish (<code>First action</code> order &amp; return links)</h3>
-<p class="d-impact">Tier 1 audit noted T3 puts <code>First action</code> immediately below pills, whereas T1/T2/T4/T5 place it below intro/routes/diagram (~90 lines down), and cross-guide detours rely on top nav/Back.</p>
-<p class="d-reason"><strong>Why keeping current order is recommended:</strong> On T1/T2/T4/T5, reading the 30-second scope warning before hitting Blender/Material Maker prevents common beginner traps (like baking metallic=1 black or using TexTools on 5.x); Chrome UI tests passed cleanly.</p>
-<label class="opt"><input type="radio" name="d-layout-and-return-cues" value="keep-current-layout" data-label="Keep current section ordering and suite nav links as validated" checked><span><span class="opt-title">Keep current layout</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Avoids further churning verified HTML unless human readers stumble.</span></span></label>
-<label class="opt"><input type="radio" name="d-layout-and-return-cues" value="promote-first-action" data-label="Move First action right below pills on T1/T2/T4/T5 and add explicit detour return links"><span><span class="opt-title">Standardize <code>First action</code> on top + return links</span><span class="opt-detail">Makes all five tutorial pages structurally identical to T3 with explicit return anchors from T4#uv-foundation and T2#step-3.</span></span></label>
-<label class="note-label" for="note-layout-and-return-cues">Additional context or another answer</label>
-<textarea class="note-box" id="note-layout-and-return-cues" placeholder="Optional notes..."></textarea>
-</fieldset>
-
-<fieldset class="decision-card" id="card-enrich-remaining-digest" data-decision-id="enrich-remaining-digest" data-question="Visually extract & inspect frames for the remaining 5 transcript-only digest videos?">
-<h3 style="border:0;margin:0 0 6px;padding:0">5 · Visual enrichment of 5 remaining digest videos</h3>
-<p class="d-impact">Of 14 kept digest videos, 9 are visually enriched and 5 remain transcript-verified (<code>9mQMGIa96wg</code> Paint Filter, <code>XleO7DBm1Us</code> UV Unwrap, <code>t4Srg_WdvLY</code> T0038, <code>S7jgUOKQidI</code> MM 1.7, <code>sny8ot97Ixc</code> Blender Bros paid workflow).</p>
-<p class="d-reason"><strong>Why keeping transcript-only is recommended:</strong> None of the 5 hold unverified node sliders essential to T1–T5, and we already verified Unity normals (<code>sny8ot97Ixc</code>) and Compositor nodes (<code>9mQMGIa96wg</code>) directly in repo/Blender source.</p>
-<label class="opt"><input type="radio" name="d-enrich-remaining-digest" value="keep-transcript-only" data-label="Keep the 5 supporting digest videos transcript-verified" checked><span><span class="opt-title">Keep transcript-only (zero extra frame work)</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Sufficient coverage with zero extra workspace disk/CPU cost.</span></span></label>
-<label class="opt"><input type="radio" name="d-enrich-remaining-digest" value="enrich-two-key" data-label="Visually enrich 9mQMGIa96wg (Compositor Paint Filter) and XleO7DBm1Us (Pack Islands margin) only"><span><span class="opt-title">Enrich 2 key gap videos (<code>9mQMGIa96wg</code> &amp; <code>XleO7DBm1Us</code>)</span><span class="opt-detail">Confirms Paint Filter foreground/background Compositor wiring frames and exact Pack Islands margin on screen.</span></span></label>
-<label class="opt"><input type="radio" name="d-enrich-remaining-digest" value="enrich-all-five" data-label="Enrich all 5 remaining kept digest videos"><span><span class="opt-title">Enrich all 5 remaining videos</span><span class="opt-detail">Maximum completeness across the full 14-video digest archive.</span></span></label>
-<label class="note-label" for="note-enrich-remaining-digest">Additional context or another answer</label>
-<textarea class="note-box" id="note-enrich-remaining-digest" placeholder="Optional notes..."></textarea>
-</fieldset>
-
-<fieldset class="decision-card" id="card-next-workstream" data-decision-id="next-workstream" data-question="What should follow once this texturing suite review closes?">
-<h3 style="border:0;margin:0 0 6px;padding:0">6 · Next workstream</h3>
-<p class="d-impact">Determines whether we treat this texturing suite as finished reference material or launch another adjacent pipeline wave.</p>
-<p class="d-reason"><strong>Why ship-and-pause is recommended:</strong> All 6 guides are validated, committed, and ready to use on real models; only launch a new research wave when you have a concrete next asset goal.</p>
-<label class="opt"><input type="radio" name="d-next-workstream" value="use-and-pause" data-label="Treat texturing suite as complete and move on to active asset/code work" checked><span><span class="opt-title">Complete suite &amp; move on</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Archive/keep guides live; return only if Tier 5 human test turns up a snag.</span></span></label>
-<label class="opt"><input type="radio" name="d-next-workstream" value="next-guide-wave" data-label="Start an adjacent guide wave (e.g., Godot 4 stylized shaders, cel/outline lighting, or rigging)"><span><span class="opt-title">Start next tutorial/guide wave</span><span class="opt-detail">Specify target topic in notes below (Godot 4 stylized shaders, rigging, lighting, etc.).</span></span></label>
-<label class="opt"><input type="radio" name="d-next-workstream" value="project-pipeline" data-label="Apply T2/T3/T4 rules directly to a game project's asset pipeline"><span><span class="opt-title">Apply directly to a project pipeline</span><span class="opt-detail">Translate Material Maker ORM presets, Blender 5.2 bake templates, and Godot import defaults into project tooling.</span></span></label>
-<label class="note-label" for="note-next-workstream">Additional context or another answer</label>
-<textarea class="note-box" id="note-next-workstream" placeholder="Optional: e.g., target next topic or repo..."></textarea>
+<fieldset class="decision-card" id="card-target-game" data-decision-id="target-game" data-question="Which game project, target renderer, and texel density should receive the T2/T3/T4 pipeline rules?">
+<h3 style="border:0;margin:0 0 6px;padding:0">3 · Target game project, renderer &amp; texel density budget</h3>
+<p class="d-impact">Decision 6 selects applying T2/T3/T4 rules to a real game project's asset pipeline. Knowing the repo, engine renderer, and density target avoids wiring incompatible normal conventions (<code>+Y</code> vs <code>-Y</code>) or wrong sRGB vertex colors.</p>
+<p class="d-reason"><strong>Why locking engine + px/m first is recommended:</strong> As <code>game-prop-texturing.md</code> showed in Godot <code>4.7.1</code>, Forward+ and Compatibility handle linear/sRGB vertex color differently, and Unity/Godot/Unreal expect specific normal/ORM channel layouts.</p>
+<label class="opt"><input type="radio" name="d-target-game" value="specify-in-notes" data-label="Apply T2/T3/T4 to the local game project named in notes below" checked><span><span class="opt-title">Specify target game repo &amp; engine settings in notes below</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Name the <code>d:\code\...</code> project, engine (Godot 4.7.1 Forward+ / Compatibility, Unity, Unreal, Three.js), and target density (e.g., <code>256 px/m</code>).</span></span></label>
+<label class="opt"><input type="radio" name="d-target-game" value="godot-256" data-label="Default testbed: Godot 4.7.1 Forward+ with 256 px/m trim density and _orm.png packing"><span><span class="opt-title">Use Godot <code>4.7.1</code> Forward+ (<code>256 px/m</code>, <code>_orm.png</code>) reference baseline first</span><span class="opt-detail">Build and prove the full MM → Blender → Godot pipeline in the companion repo before applying to a production game repo.</span></span></label>
+<label class="opt"><input type="radio" name="d-target-game" value="hold-game-apply" data-label="Hold target-game integration until companion repo and Proposal 19 spikes pass"><span><span class="opt-title">Hold game integration until companions &amp; spikes pass</span><span class="opt-detail">Complete Tier 5 trials and <code>media-helper</code> Spikes 1–4 before modifying any game repository.</span></span></label>
+<label class="note-label" for="note-target-game">Game repo path, renderer, normal convention, and px/m target</label>
+<textarea class="note-box" id="note-target-game" placeholder="Required if specifying a repo: e.g., d:\code\my-game, Godot 4.7.1 Forward+, 256 px/m, OpenGL +Y normals..."></textarea>
 </fieldset>
 
 <div class="export-bar">
@@ -230,35 +206,37 @@ summary:hover{background:#152a45}
 </section>
 
 <section id="materials" class="tabpanel" role="tabpanel" aria-labelledby="tab-materials" hidden>
-<h2 style="margin-top:0;padding-top:0;border:0">1 · Guide suite &amp; workspace artifacts</h2>
+<h2 style="margin-top:0;padding-top:0;border:0">1 · Guide suite, runbook &amp; proposal artifacts</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Artifact</th><th scope="col">Role</th><th scope="col">Inspect</th></tr></thead>
 <tbody>
 <tr><td><strong>Hub · Guide map</strong></td><td>Workflow SVG, goal router, Blender 5.x tool matrix, validation status table</td><td><a href="guide.html">guide.html</a> · <a href="provenance.json">provenance</a> · <a href="README.md">README</a></td></tr>
-<tr><td><strong>T1 · Concept trim mapping</strong></td><td>One-sheet minimal shader discipline, texture-driven cuts, cylinder radial trick</td><td><a href="../blender-fast-trim-mapping/guide.html">guide.html</a> · <a href="../blender-fast-trim-mapping/provenance.json">provenance</a></td></tr>
+<tr><td><strong>Tier 5 · Trial Runbook (<code>T2 → T4 → T1</code>)</strong></td><td>Runnable 15–20 min GUI stopwatch checklists + workstation readiness + paste-back template</td><td><a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a></td></tr>
+<tr><td><strong>Companions &amp; <code>media-helper</code> Proposal 19</strong></td><td>Companion repo architecture, 4-tier storage, T1–T5 manifests, and 5 bounded CLI/skill spikes</td><td><a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">Proposal 19 &amp; companion repo doc</a></td></tr>
+<tr><td><strong>T1 · Concept trim mapping</strong></td><td>One-sheet minimal shader discipline, texture-driven cuts, cylinder radial trick (prequel frames inspected)</td><td><a href="../blender-fast-trim-mapping/guide.html">guide.html</a> · <a href="../blender-fast-trim-mapping/provenance.json">provenance</a></td></tr>
 <tr><td><strong>T2 · Stylized tiles (Material Maker)</strong></td><td><code>Bricks 8×8</code>, dual <code>Multi Warp</code> + <code>Tones Step</code>, 3× Kuwahara, <code>Checkerboard 4×4</code> + Step 5 PBR</td><td><a href="../material-maker-stylized-tiles/guide.html">guide.html</a> · <a href="../material-maker-stylized-tiles/provenance.json">provenance</a></td></tr>
 <tr><td><strong>T3 · Material Maker to Blender &amp; Godot</strong></td><td>Height hub, green <code>Fill</code>, Roughness/Emission clamping, OpenGL/DirectX, PNG+EXR &amp; <code>.tres</code></td><td><a href="../material-maker-to-blender-and-godot/guide.html">guide.html</a> · <a href="../material-maker-to-blender-and-godot/provenance.json">provenance</a></td></tr>
 <tr><td><strong>T4 · Game-ready trim sheets</strong></td><td>4-step clean UV workflow, <code>2×2</code> beveled trim modeling, Cycles baking &amp; black-bake debugging</td><td><a href="../blender-game-ready-trim-sheets/guide.html">guide.html</a> · <a href="../blender-game-ready-trim-sheets/provenance.json">provenance</a></td></tr>
-<tr><td><strong>T5 · Painterly 3D in Blender</strong></td><td>Ucupaint PBR + unlit <code>Edge Detect</code> + <code>Quick Edit</code>, Blender 5.2+ Shader Kuwahara, Compositor/SourceIO</td><td><a href="../blender-painterly-texturing/guide.html">guide.html</a> · <a href="../blender-painterly-texturing/provenance.json">provenance</a></td></tr>
+<tr><td><strong>T5 · Painterly 3D in Blender</strong></td><td>Ucupaint PBR + unlit <code>Edge Detect</code> + <code>Quick Edit</code>, Blender 5.2+ Shader Kuwahara, Compositor <code>Paint Filter</code> (<code>ID_Eyes</code> / <code>Background</code> verified)</td><td><a href="../blender-painterly-texturing/guide.html">guide.html</a> · <a href="../blender-painterly-texturing/provenance.json">provenance</a></td></tr>
 <tr><td><strong>Validation report &amp; research memos</strong></td><td>4-tier validation summary + Stage 1/2 planning &amp; 7-repo audit memos</td><td><a href="validation-report.md">validation-report.md</a> · <a href="../../agents/research/texturing-workflows-guides-proposal-2026-12.md">proposal</a> · <a href="../../agents/research/texturing-prior-art-and-digest-2026-12.md">prior-art &amp; digest</a></td></tr>
 </tbody>
 </table></div>
 
-<h2>2 · Audited prior-art repositories (<code>.references/</code>)</h2>
+<h2>2 · Audited prior-art repositories (<code>.references/</code>) &amp; local installs</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Repo (Commit · Version)</th><th scope="col">License</th><th scope="col">Blender 5.2.5 / Runtime verdict</th></tr></thead>
 <tbody>
-<tr><td><code>RodZill4/material-maker</code> (<code>8ab66fa</code> · v1.8.0.0)</td><td>MIT</td><td><span class="lbl tested">shader CLI verified</span> Godot <code>4.7.1</code> exports PNG+EXR (<code>Blender</code>) and <code>ORMMaterial3D</code> (<code>Godot 4 ORM</code>); <code>gen_buffer</code> needs GUI.</td></tr>
-<tr><td><code>ucupumar/ucupaint</code> (<code>64f829b</code> · v3.0.2)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 bake verified</span> Registered + <code>y_bake_to_layer(AO)</code> completed (4.03s) when given <code>VIEW_3D</code> <code>space_data</code>.</td></tr>
-<tr><td><code>mio3io/mio3_uv</code> (<code>5a1a212</code> · v2.2.0)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 ops verified</span> Registered; <code>mio3_texel_density_get</code> &amp; <code>mio3_orient</code> succeeded (<code>{'FINISHED'}</code>).</td></tr>
-<tr><td><code>leukbaars/DreamUV</code> (<code>aecc2b5</code>)</td><td>CC0</td><td><span class="lbl tested">5.2.5 registered</span> 27 <code>view3d.dreamuv_*</code> ops registered (5.0+ only; <code>boxmap</code> w/o ref hits upstream <code>self</code> bug).</td></tr>
-<tr><td><code>mrven/Blender-Texel-Density-Checker</code> (<code>3737a8c</code> · v2026.1.1)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 op verified</span> Registered; <code>object.texel_density_check</code> computed density cleanly.</td></tr>
-<tr><td><code>franMarz/TexTools-Blender</code> (<code>89cb4cf</code> · v1.6.2)</td><td>GPL-3.0+</td><td><span class="lbl warn">broken on 5.x</span> Removed <code>MLoopUV.select</code>, <code>Scene.node_tree</code>, hardcoded <code>inputs[20]</code>; Python 3.13 syntax warnings.</td></tr>
+<tr><td><code>RodZill4/material-maker</code> (<code>8ab66fa</code> · v1.8.0.0)</td><td>MIT</td><td><span class="lbl tested">1.8 binary installed</span> Installed at <code>%LOCALAPPDATA%\Programs\MaterialMaker\1.8</code>; RTX 5070 Vulkan export works for <code>Godot 4 ORM</code>, while <code>--headless</code> &amp; <code>--target Blender</code> hit <code>0xC0000005</code> CLI crash (use GUI export for T2; automate fix in Spike 1).</td></tr>
+<tr><td><code>ucupumar/ucupaint</code> (<code>64f829b</code> · v3.0.2)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 installed &amp; verified</span> Installed in Blender <code>5.2</code> extensions; <code>y_bake_to_layer(AO)</code> succeeded (4.03s) with <code>VIEW_3D</code> <code>space_data</code>.</td></tr>
+<tr><td><code>mio3io/mio3_uv</code> (<code>5a1a212</code> · v2.2.0)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 installed &amp; verified</span> Installed in Blender <code>5.2</code> extensions; <code>mio3_texel_density_get</code> &amp; <code>mio3_orient</code> succeeded (<code>{'FINISHED'}</code>).</td></tr>
+<tr><td><code>leukbaars/DreamUV</code> (<code>aecc2b5</code>)</td><td>CC0</td><td><span class="lbl tested">5.2.5 registered</span> Tested headless in <code>5.2.5</code> (not in user <code>5.2</code> extensions yet; optional for T1 alongside built-in <code>U</code> &amp; <code>mio3_uv</code>).</td></tr>
+<tr><td><code>mrven/Blender-Texel-Density-Checker</code> (<code>3737a8c</code> · v2026.1.1)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 installed &amp; verified</span> Installed in Blender <code>5.2</code> user_default extensions; <code>object.texel_density_check</code> verified.</td></tr>
+<tr><td><code>franMarz/TexTools-Blender</code> (<code>89cb4cf</code> · v1.6.2)</td><td>GPL-3.0+</td><td><span class="lbl warn">broken on 5.x</span> Legacy copy sits in <code>scripts\addons\TexTools-Blender-master</code> — keep disabled (broken <code>MLoopUV.select</code>, <code>Scene.node_tree</code>, <code>inputs[20]</code>).</td></tr>
 <tr><td><code>REDxEYE/SourceIO</code> (<code>cc9f7af</code> · v6.1.0)</td><td>MIT</td><td><span class="lbl">study-only</span> Static check of <em>Deadlock</em> <code>citadel_overlay.vfx</code> channel packing; no asset extraction run.</td></tr>
 </tbody>
 </table></div>
 
-<h2>3 · Complete 16-video corpus status</h2>
+<h2>3 · Complete 16-video corpus status (14/14 kept enriched)</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Channel &amp; title</th><th scope="col">State</th><th scope="col">Guide</th></tr></thead>
 <tbody>
@@ -273,11 +251,11 @@ summary:hover{background:#152a45}
 <tr><td><code>i89WJ-ap4C4</code></td><td>Ryan King Art — <em>Ucupaint for Beginners!</em> (44:40)</td><td><span class="lbl tested">Enriched + 2 frames</span></td><td>T5</td></tr>
 <tr><td><code>5nwoGU_ZmhY</code></td><td>Craft Reaper — <em>Complete Guide of Hand Painting Game Assets in Ucupaint</em> (34:46)</td><td><span class="lbl tested">Enriched + 2 frames</span></td><td>T5</td></tr>
 <tr><td><code>AVf8bPOulkI</code></td><td>SouthernShotty — <em>This Material Makes Any Texture Painterly</em> (25:00)</td><td><span class="lbl tested">Enriched + 2 frames</span></td><td>T5, T2</td></tr>
-<tr><td><code>t4Srg_WdvLY</code></td><td>Technouveau™ — <em>Quickest Texture Mapping Method - T0038</em> (7:17)</td><td><span class="lbl">Transcript sufficient</span></td><td>T1</td></tr>
-<tr><td><code>S7jgUOKQidI</code></td><td>Gamefromscratch — <em>Material Maker 1.7</em> (8:23)</td><td><span class="lbl">Transcript sufficient</span></td><td>T2</td></tr>
-<tr><td><code>XleO7DBm1Us</code></td><td>On Mars 3D — <em>Blender 4.0: How to UV Unwrap Anything</em> (7:36)</td><td><span class="lbl">Transcript sufficient</span></td><td>T4</td></tr>
-<tr><td><code>sny8ot97Ixc</code></td><td>Josh (Blender Bros) — <em>Trim Sheets: A Complete Tutorial</em> (49:25)</td><td><span class="lbl">Transcript comparison</span></td><td>T4 (Unity norm fixed)</td></tr>
-<tr><td><code>9mQMGIa96wg</code></td><td>SouthernShotty — <em>NEW Painterly Filter in Blender is AMAZING!</em> (16:08)</td><td><span class="lbl">Transcript branch</span></td><td>T5 Sec 4</td></tr>
+<tr><td><code>t4Srg_WdvLY</code></td><td>Technouveau™ — <em>Quickest Texture Mapping Method - T0038</em> (7:17)</td><td><span class="lbl tested">Enriched + 15 frames</span></td><td>T1</td></tr>
+<tr><td><code>S7jgUOKQidI</code></td><td>Gamefromscratch — <em>Material Maker 1.7</em> (8:23)</td><td><span class="lbl tested">Enriched + 15 frames</span></td><td>T2 (CDN$/USD note)</td></tr>
+<tr><td><code>XleO7DBm1Us</code></td><td>On Mars 3D — <em>Blender 4.0: How to UV Unwrap Anything</em> (7:36)</td><td><span class="lbl tested">Enriched + 15 frames</span></td><td>T4</td></tr>
+<tr><td><code>sny8ot97Ixc</code></td><td>Josh (Blender Bros) — <em>Trim Sheets: A Complete Tutorial</em> (49:25)</td><td><span class="lbl tested">Enriched + 15 frames</span></td><td>T4 (2m×2m grid confirmed)</td></tr>
+<tr><td><code>9mQMGIa96wg</code></td><td>SouthernShotty — <em>NEW Painterly Filter in Blender is AMAZING!</em> (16:08)</td><td><span class="lbl tested">Enriched + 15 frames</span></td><td>T5 Sec 4 (<code>ID_Eyes</code> / <code>Background</code> fixed)</td></tr>
 <tr><td><code>LslnUbZAzMU</code></td><td>Technouveau™ — <em>Afterburners in Blender 3D</em> (17:38)</td><td><span class="lbl warn">Cut</span></td><td>Off-scope VFX plume</td></tr>
 <tr><td><code>qH54N1Di4Ak</code></td><td>Bread For Today — <em>Arcane Look in Blender</em> (5:39)</td><td><span class="lbl warn">Cut</span></td><td>Music-only captions</td></tr>
 </tbody>
@@ -289,19 +267,19 @@ summary:hover{background:#152a45}
 <div class="cards">
 <div class="card">
 <h3><span class="lbl tested">Tier 1 Passed</span> Artifact &amp; pedagogy audit</h3>
-<p>All 7 HTML pages (<code>index.html</code> + Hub + T1–T5) have balanced tags, zero markdown leaks, 100% resolving relative/cross-guide <code>#</code> links, <code>pre-commit</code> clean, and 32/32 evidence JPEGs under 1 MB with verified SHA-256 checksums. Adversarial audit findings (Unity <code>+Y</code> normals, T2 swatch/mask polarity, <code>_occlusion.exr</code>, <code>43</code> <code>.ptex</code> count, T3 install/flags, T5 Ucupaint setup) were fixed cleanly.</p>
+<p>All 8 HTML files (<code>index.html</code>, Hub, <code>review.html</code>, T1–T5) have balanced tags, zero markdown leaks, 100% resolving links/fragments, <code>pre-commit</code> clean, and 32/32 evidence JPEGs under 1 MB with verified SHA-256 checksums. All <code>14/14</code> kept digest videos now have inspected visual frames.</p>
 </div>
 <div class="card">
 <h3><span class="lbl tested">Tier 2 Passed</span> Real Chrome DevTools UI</h3>
-<p>Inspected desktop (<code>1280×800</code>) and mobile (<code>390×844</code>, <code>mobile, touch</code>) across all 7 pages plus post-edit reloads: <code>0</code> asset console errors, <code>0</code> horizontal overflow (closed or open), <code>0</code> SVG overlap/overflow, <code>65/65</code> T1–T5 disclosures closed on initial load, keyboard focus &amp; toggle verified, WCAG contrast <code>&gt;= 7.52</code> (<code>summary</code> <code>17px</code> <code>&gt;= 10.46</code>).</p>
+<p>Inspected desktop (<code>1280×800</code>) and mobile (<code>390×844</code>, <code>mobile, touch</code>) across the full suite + <code>review.html</code> over mDNS <code>SharkTank.local:8085</code>: <code>0</code> asset console errors, <code>&lt;= 0px</code> horizontal overflow across all tabs/pages, WCAG contrast passes, and interactive decision export verified.</p>
 </div>
 <div class="card">
-<h3><span class="lbl tested">Tiers 3 &amp; 4 Executed</span> Bounded technical trials</h3>
-<p>Blender <code>5.2.5 LTS</code> verified <code>edge_slide.correct_uv</code>, AO+Noise shader Cycles render (<code>17557</code> B), Cycles <code>Diffuse</code> black-bake pitfall (<code>Metallic=1</code> → <code>0.0</code> black vs. <code>0</code> → <code>0.8941</code>), <code>mio3_uv</code>, <code>texel_density</code>, <code>DreamUV</code>, <code>ucupaint</code> AO layer bake (<code>4.03s</code>), Shader <code>Closure</code> / <code>GeometryNodeRepeatInput</code>, and <code>CompositorNodeKuwahara</code>. Material Maker <code>1.8</code> + Godot <code>4.7.1</code> exported shader-only PNG+EXR cleanly into Blender <code>5.2.5</code> &amp; <code>ORMMaterial3D</code> into Godot <code>4.7.1</code> (caveat: <code>gen_buffer</code> CLI needs interactive GUI).</p>
+<h3><span class="lbl tested">Tiers 3 &amp; 4 Executed</span> Bounded technical &amp; binary checks</h3>
+<p>Blender <code>5.2.5 LTS</code> verified Cycles black-bake rules, <code>edge_slide.correct_uv</code>, <code>mio3_uv</code>, <code>texel_density</code>, <code>DreamUV</code>, <code>ucupaint</code> AO bake, Shader <code>Closure</code>, and <code>CompositorNodeKuwahara</code>. Standalone Material Maker <code>1.8</code> (<code>Godot 4.7.2</code>) exported <code>stylized_wall.ptex</code> to <code>Godot 4 ORM</code> on RTX 5070 Vulkan Forward+, while empirically exposing a <code>0xC0000005</code> crash under <code>--headless</code> and CLI <code>--target Blender</code> (tracked for Proposal 19 Spike 1).</p>
 </div>
 <div class="card">
-<h3><span class="lbl open">Tier 5 Open</span> Human &amp; learner outcomes</h3>
-<p>No human has run a timed stopwatch usability pass yet. See <a href="validation-report.md">validation-report.md</a> Section 4 (15–20 minute skim + first <code>Try</code>/<code>Do</code> protocol) and pick your preferred first target in <strong>Decisions (6)</strong>.</p>
+<h3><span class="lbl open">Tier 5 Staged</span> Human trials (<code>T2 → T4 → T1</code>)</h3>
+<p>No human trial has executed yet. Use the workstation-checked 15–20 minute checklists and copy-paste feedback capture template in <a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a> to run <code>T2 → T4 → T1</code> and record results honestly.</p>
 </div>
 </div>
 
