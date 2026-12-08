@@ -1,0 +1,174 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-07",
+  "sources": [
+    {
+      "video_id": "eNmRe2I8SiI",
+      "url": "https://www.youtube.com/watch?v=eNmRe2I8SiI",
+      "title": "User interface and making your first glorious material - Material Maker 1.6 tutorial",
+      "channel": "unfa🇺🇦",
+      "published": "2026-09-11",
+      "duration_seconds": 1882,
+      "role": "UI orientation, Shift+Right-Click Reroute hub, Math Clamp (0-1) grain, Normal Map preview, and Godot 4.7.2.stable ORM/.tres import; three frames used",
+      "source_json_sha256": "cef8a8b853a80ba37147790cdc00f7a41cff1591022a0e41933c379b8e5dd5d9",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_eNmRe2I8SiI.md"
+    },
+    {
+      "video_id": "yKQRfrxJRLM",
+      "url": "https://www.youtube.com/watch?v=yKQRfrxJRLM",
+      "title": "Create your first material in Material Maker",
+      "channel": "Pavel Oliva Art",
+      "published": "2022-09-03",
+      "duration_seconds": 1915,
+      "role": "Height-first Substance-style PBR graph, Static PBR Material Displace + Tessellation, Smooth Curvature 2 Roughness branch, pure-black-masked Emission, and OpenGL/DirectX normal Convert notes; three frames used",
+      "source_json_sha256": "8f8b1db9703caeed9f06b288e05d95b0c235350cca171d2fb2f04069e71348a3",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_yKQRfrxJRLM.md"
+    },
+    {
+      "video_id": "JEEnCCququM",
+      "url": "https://www.youtube.com/watch?v=JEEnCCququM",
+      "title": "Stylized Brick Material Maker Tutorial",
+      "channel": "NoPoly",
+      "published": "2026-08-06",
+      "duration_seconds": 1283,
+      "role": "Bricks green Fill socket -> Fill to Gradient, Reroute -> Normal/HBAO/Invert->Depth, blurred Fill to Random Gray, and Smooth Curvature edge highlights; two frames used",
+      "source_json_sha256": "ef99843285c407f50d69c5171496513470cf818ff99f7eb47396ec709bdc9835",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_JEEnCCququM.md"
+    }
+  ],
+  "caption_provenance": "All three source videos carry YouTube captions recovered by CLI (transcript_source: captions; no standalone transcript_<id>.json files). Verified caption/ASR corrections against inspected frames: eNmRe2I8SiI ('Pex' -> '.ptex', 'OM' -> 'ORM', 'T-RES' -> '.tres', 'dinoiser' -> 'Denoiser'); yKQRfrxJRLM ('mocap'/'smoke up' -> 'Mockup', 'polarized' -> 'Colorize', 'multivar' -> 'Multi Warp', 'desolate' -> 'Tessellate', 'Lift: 1.0' -> 'Width: 1' on Tones Range, Scale Y: 256 on Anisotropic Noise); JEEnCCququM ('filter gradient' -> 'Fill to Gradient', 'Mortar: 0.9'/'Roundness: 0.9' -> 'Mortar: 0.09' and 'Round: 0.09').",
+  "source_gaps": [
+    "yKQRfrxJRLM was recorded in September 2022 (before Material Maker 1.7/1.8) and its Export/Convert node demonstration (29:15-31:20) occurs after the latest extracted keyframe (28:29); export targets and normal Convert behavior are verified directly against RodZill4/material-maker v1.8.0.0 source files.",
+    "eNmRe2I8SiI mentions Blender export layout differences only briefly without showing Blender; Blender PNG+EXR outputs and Node Wrangler Ctrl+Shift+T setup are verified from material.mmg and doc/export.rst.",
+    "JEEnCCququM leaves Roughness and Metallic unwired and ends after mentioning File -> Export Material."
+  ],
+  "researched": [
+    {
+      "claim": "Material Maker v1.8.0.0 Static PBR Material (material.mmg) Blender profile exports raw maps only: PNG (_albedo.png, _normal.png, _emission.png) and EXR (_rough.exr, _metal.exr, _displace.exr, _sss.exr, _occlusion.exr), with no .blend file or shader node tree (vestigial export_extension='tres' key at line 35 writes no file). doc/export.rst recommends Blender's Node Wrangler Add Principled Texture Setup (Ctrl+Shift+T).",
+      "urls": [
+        "https://github.com/RodZill4/material-maker"
+      ],
+      "basis": "Static inspection of .references/material-maker/addons/material_maker/nodes/material.mmg (lines 34-85) and .references/material-maker/material_maker/doc/export.rst (lines 13-22), commit 8ab66fa (config/actual_release='1.8', MIT)",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "Godot/Godot 4 ORM and Godot/Godot 4 Standard export 8-bit PNGs (packing R=AO, G=Roughness, B=Metallic into _orm.png) plus .tres (ORMMaterial3D format=3 or StandardMaterial3D template format=2 at material.mmg:605). Dynamic (material_dynamic.mmg) and 3D (material_3d.mmg) materials export Godot/Unity/Unreal shaders only, with no Blender or GLTF profiles.",
+      "urls": [
+        "https://github.com/RodZill4/material-maker"
+      ],
+      "basis": "Static inspection of .references/material-maker/addons/material_maker/nodes/material.mmg (lines 454-676), material_dynamic.mmg, and material_3d.mmg (commit 8ab66fa)",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "GLTF/Plane exports ASCII .gltf bound to a hardcoded 2x2m plane mesh (no binary .glb exporter in v1.8) and omits displacement and SSS maps.",
+      "urls": [
+        "https://github.com/RodZill4/material-maker"
+      ],
+      "basis": "Static inspection of .references/material-maker/addons/material_maker/nodes/material.mmg (lines 87-333, commit 8ab66fa)",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "Normal Map outputs an internal yellowish encoding; material.mmg outputs 3 and 7 convert to OpenGL (+Y) for Blender, GLTF/Plane, Godot, and Unity, while output 10 converts to DirectX (-Y) for Unreal Engine 4/5. Filter/Normal Map/Convert (normal_map_convert.mmg) exposes From/To OpenGL and From/To DirectX for manual Export/Preview2D use; node_filter_normal_map.rst recommends disabling Buffer before exporting static materials.",
+      "urls": [
+        "https://github.com/RodZill4/material-maker"
+      ],
+      "basis": "Static inspection of material.mmg, normal_map_convert.mmg, material_maker/library/base.json, and material_maker/doc/node_filter_normal_map.rst (commit 8ab66fa)",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "Headless CLI (parse_args.gd) supports --export/--export-material, -t/--target (fuzzy-matched via String.similarity()), -o/--output-dir, --output-file (%f, %N, %A, %n, %a), --size <int> (default 2048), wildcard *.ptex paths, and website:<id> assets.",
+      "urls": [
+        "https://github.com/RodZill4/material-maker"
+      ],
+      "basis": "Static inspection of .references/material-maker/parse_args.gd (commit 8ab66fa)",
+      "checked": "2026-12-07"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse, tag balance, internal fragment and relative evidence link resolution",
+      "command": "python html.parser verification script over docs/guides/material-maker-to-blender-and-godot/guide.html",
+      "env": "Windows 11, Python 3, 2026-12-07",
+      "result": "49 hrefs, 8 local image srcs; open/close tags balanced (0 errors, 0 unclosed); 0 non-YouTube external CSS/JS/font/link references; 0 missing #fragment ids; all 8 evidence images embedded and present with matching byte sizes and SHA-256; existing relative hrefs resolve (../index.html, ../blender-fast-trim-mapping/guide.html, ../material-maker-stylized-tiles/guide.html, ../material-maker-to-blender-and-godot/guide.html); planned sibling suite guide paths (../texturing-workflows-hub/guide.html, T4-T5) linked per shared suite contract"
+    },
+    {
+      "check": "pre-commit",
+      "command": "uv run pre-commit run --files docs/guides/material-maker-to-blender-and-godot/guide.html docs/guides/material-maker-to-blender-and-godot/README.md docs/guides/material-maker-to-blender-and-godot/provenance.json docs/guides/material-maker-to-blender-and-godot/evidence/*",
+      "env": "Windows 11, 2026-12-07",
+      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+    }
+  ],
+  "not_tested": [
+    "Material Maker v1.8 GUI or headless --export CLI execution",
+    "Blender Node Wrangler Ctrl+Shift+T import of exported PNG/EXR maps or the optional worked example",
+    "Godot 4 runtime import check in this session (Godot 4.7.2.stable behavior is observed in eNmRe2I8SiI at 30:58)",
+    "browser viewport inspection at desktop or mobile widths",
+    "use by a reader"
+  ],
+  "files": [
+    {
+      "path": "evidence/unfa-pbr-wiring-normal-1623.jpg",
+      "source_video": "eNmRe2I8SiI",
+      "source_seconds": 983.432,
+      "bytes": 88478,
+      "sha256": "ab2dbd1d4d9cf78e68289314fc4c3365fafdb2e07f01c9454ee15d36fb81d0dc",
+      "role": "CLI-selected source frame; visually inspected: Simple Edge Detect driving Albedo, Metallic (1.00), inverted Roughness (0.46), and Sobel Normal Map (1024x1024) showing internal yellowish encoding in Preview2D"
+    },
+    {
+      "path": "evidence/unfa-math-clamp-grain-2759.jpg",
+      "source_video": "eNmRe2I8SiI",
+      "source_seconds": 1679.834,
+      "bytes": 78795,
+      "sha256": "f28204b35f36e1850178146b0ec129f9b82ab4e810b4ec0cf75d6e4b4d503988",
+      "role": "CLI-selected source frame; visually inspected: Math (A+B, Clamp checked) + Pattern (Sine 256.0) scaled by 0.50 breaking up dark regions without blowing out 1.0 metallic ridges"
+    },
+    {
+      "path": "evidence/unfa-godot4-orm-import-3058.jpg",
+      "source_video": "eNmRe2I8SiI",
+      "source_seconds": 1858.64,
+      "bytes": 106182,
+      "sha256": "bd5c16bf95533df1909785f021a10653bdc4acbae0e0b6d8ca0ac339b4398da0",
+      "role": "CLI-selected source frame; visually inspected: Godot 4.7.2.stable importing blah.tres, blah_albedo.png, blah_normal.png, and blah_orm.png with VRAM compression and roughness limiter log"
+    },
+    {
+      "path": "evidence/oliva-layout-anisotropic-mockup-0637.jpg",
+      "source_video": "yKQRfrxJRLM",
+      "source_seconds": 397.383,
+      "bytes": 42155,
+      "sha256": "125d439ca33792201e39b0d58df1a1eb1c9c8509f73946d586073088a4bdbf57",
+      "role": "CLI-selected source frame; visually inspected: Anisotropic Noise (4 x 256) + Mockup utility node + Static PBR Material Displace on brick Cylinder"
+    },
+    {
+      "path": "evidence/oliva-albedo-emission-hbao-2401.jpg",
+      "source_video": "yKQRfrxJRLM",
+      "source_seconds": 1441.113,
+      "bytes": 67567,
+      "sha256": "f9fc05a7206ac15f508e022cb845365c294b7e1547ca12924cda25a1311cf62a",
+      "role": "CLI-selected source frame; visually inspected: Tones Range + inverted HBAO masking Albedo and pure-black-stopped Emission Colorize ramps"
+    },
+    {
+      "path": "evidence/oliva-roughness-curvature-graph-2829.jpg",
+      "source_video": "yKQRfrxJRLM",
+      "source_seconds": 1709.227,
+      "bytes": 76135,
+      "sha256": "b1f55e4d3240576de845f8875c9cfba5045f7f1dfeba95e9d302c149f6bb4a60",
+      "role": "CLI-selected source frame; visually inspected: dedicated Roughness branch via inverted Smooth Curvature 2 (Strength 2.5, Radius 1.11) + molten mask Overlay (0.9)"
+    },
+    {
+      "path": "evidence/nopoly-brick-fill-to-gradient-0804.jpg",
+      "source_video": "JEEnCCququM",
+      "source_seconds": 484.232,
+      "bytes": 41068,
+      "sha256": "5ae51c01923fa8d9d3e49813ab62bbcd87e9506808db679fa8964bcded8e4e33",
+      "role": "CLI-selected source frame; visually inspected: green Brick Fill socket -> Fill to Gradient + Reroute -> Normal, HBAO, and Invert (Depth)"
+    },
+    {
+      "path": "evidence/nopoly-brick-curvature-color-1956.jpg",
+      "source_video": "JEEnCCququM",
+      "source_seconds": 1196.149,
+      "bytes": 49430,
+      "sha256": "8753935593aae06952fdca70a3c72136c0e458bc1b4928f1e6fa261548b006a0",
+      "role": "CLI-selected source frame; visually inspected: per-brick Fill to Random Gray (via blurred mask) and height-driven Smooth Curvature edge highlights"
+    }
+  ]
+}

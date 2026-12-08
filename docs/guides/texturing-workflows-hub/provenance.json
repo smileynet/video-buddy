@@ -1,0 +1,50 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-07",
+  "role": "hub; summarizes T1-T5 and static repository inspection",
+  "guides": [
+    "../blender-fast-trim-mapping/provenance.json",
+    "../material-maker-stylized-tiles/provenance.json",
+    "../material-maker-to-blender-and-godot/provenance.json",
+    "../blender-game-ready-trim-sheets/provenance.json",
+    "../blender-painterly-texturing/provenance.json"
+  ],
+  "sources": [
+    {"video_id": "Oz2alwiACy0", "url": "https://www.youtube.com/watch?v=Oz2alwiACy0", "channel": "Technouveau™", "used_in": ["T1"]},
+    {"video_id": "t4Srg_WdvLY", "url": "https://www.youtube.com/watch?v=t4Srg_WdvLY", "channel": "Technouveau™", "used_in": ["T1"]},
+    {"video_id": "XfMCpjomkSM", "url": "https://www.youtube.com/watch?v=XfMCpjomkSM", "channel": "NoPoly", "used_in": ["T2"]},
+    {"video_id": "8GkZK29U-1A", "url": "https://www.youtube.com/watch?v=8GkZK29U-1A", "channel": "NoPoly", "used_in": ["T2"]},
+    {"video_id": "S7jgUOKQidI", "url": "https://www.youtube.com/watch?v=S7jgUOKQidI", "channel": "Gamefromscratch", "used_in": ["T2"]},
+    {"video_id": "eNmRe2I8SiI", "url": "https://www.youtube.com/watch?v=eNmRe2I8SiI", "channel": "unfa🇺🇦", "used_in": ["T3"]},
+    {"video_id": "yKQRfrxJRLM", "url": "https://www.youtube.com/watch?v=yKQRfrxJRLM", "channel": "Pavel Oliva Art", "used_in": ["T3"]},
+    {"video_id": "JEEnCCququM", "url": "https://www.youtube.com/watch?v=JEEnCCququM", "channel": "NoPoly", "used_in": ["T3"]},
+    {"video_id": "ga89MuH_ubk", "url": "https://www.youtube.com/watch?v=ga89MuH_ubk", "channel": "NoPoly", "used_in": ["T4"]},
+    {"video_id": "F-UqAcw7Uqw", "url": "https://www.youtube.com/watch?v=F-UqAcw7Uqw", "channel": "Markom3D", "used_in": ["T4"]},
+    {"video_id": "XleO7DBm1Us", "url": "https://www.youtube.com/watch?v=XleO7DBm1Us", "channel": "On Mars 3D", "used_in": ["T4"]},
+    {"video_id": "sny8ot97Ixc", "url": "https://www.youtube.com/watch?v=sny8ot97Ixc", "channel": "Josh - Blender Bros", "used_in": ["T4"]},
+    {"video_id": "i89WJ-ap4C4", "url": "https://www.youtube.com/watch?v=i89WJ-ap4C4", "channel": "Ryan King Art", "used_in": ["T5"]},
+    {"video_id": "5nwoGU_ZmhY", "url": "https://www.youtube.com/watch?v=5nwoGU_ZmhY", "channel": "Craft Reaper", "used_in": ["T5"]},
+    {"video_id": "AVf8bPOulkI", "url": "https://www.youtube.com/watch?v=AVf8bPOulkI", "channel": "SouthernShotty", "used_in": ["T5", "T2"]},
+    {"video_id": "9mQMGIa96wg", "url": "https://www.youtube.com/watch?v=9mQMGIa96wg", "channel": "SouthernShotty", "used_in": ["T5"]}
+  ],
+  "status_table_basis": "each guide's provenance.json and docs/agents/research/texturing-prior-art-and-digest-2026-12.md, checked 2026-12-07",
+  "executed": [
+    {
+      "check": "Cross-suite HTML parse, tag balance, relative link/fragment resolution, and evidence SHA-256 verification",
+      "command": "python html.parser + hashlib verification script over docs/guides/index.html, texturing-workflows-hub/guide.html, T1-T5 guide.html, and all 6 provenance.json files",
+      "env": "Windows 11, Python 3, 2026-12-07",
+      "result": "7 HTML pages parsed with 0 errors and balanced tags; all relative hrefs, #fragments, and cross-page fragments resolved; 32/32 evidence JPEGs under 1024 KB with matching bytes and SHA-256"
+    },
+    {
+      "check": "pre-commit",
+      "command": "uv run pre-commit run --files across docs/guides/index.html, docs/agents/research/texturing-prior-art-and-digest-2026-12.md, and all 6 new guide suite directories",
+      "env": "Windows 11, 2026-12-07",
+      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets)"
+    }
+  ],
+  "not_tested": [
+    "live execution in Blender 5.x or Material Maker v1.8",
+    "browser rendering at desktop or mobile widths",
+    "any reader using the guides"
+  ]
+}

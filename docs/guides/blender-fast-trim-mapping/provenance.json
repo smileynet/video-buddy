@@ -1,0 +1,131 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-07",
+  "sources": [
+    {
+      "video_id": "Oz2alwiACy0",
+      "url": "https://www.youtube.com/watch?v=Oz2alwiACy0",
+      "title": "It's not difficult unless you make it difficult - Tutorial - T0047",
+      "channel": "Technouveau™",
+      "published": "2026-12-07",
+      "duration_seconds": 732,
+      "role": "primary teaching source; quotes and timestamps from captions; six frames inspected and embedded",
+      "source_json_sha256": "8598fc3785fe939aa43784b64ef0115371e486aa4732e907511ca27dafbf681a",
+      "transcript_json_sha256": "717e50e0b6e11b50348208ff2157effba0386f5a474a5548f844a69f7d77a435",
+      "finalized_note": "vb-workspace/notes/it-s-not-difficult-unless-you-make-it-difficult-tutorial-t0047.md"
+    },
+    {
+      "video_id": "t4Srg_WdvLY",
+      "url": "https://www.youtube.com/watch?v=t4Srg_WdvLY",
+      "title": "The Quickest Texture Mapping Method in Blender 3D - Process - T0038",
+      "channel": "Technouveau™",
+      "published": "2025-10-08",
+      "duration_seconds": 437,
+      "role": "companion prequel source; Numpad 5 ortho grab -> 2D editor -> Project from View livery loop",
+      "source_json_sha256": "f6c1eda870e541cf0214705a49fc2c7c3828683fe7a359bdb37e5dbe2d0b973e",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_t4Srg_WdvLY.md"
+    }
+  ],
+  "caption_provenance": "Source-supplied YouTube captions recovered by CLI (has_captions true for both videos); not independent human listening. Verified caption errors against inspected frames: 'quick face attributes' -> 'Correct UVs' (Oz2alwiACy0 10:00 vs 10:23 frame); 'Technobo'/'Technobuffalo' -> 'Technouveau', 'planner' -> 'planar' (t4Srg_WdvLY).",
+  "source_gaps": [
+    "Hull Shader Factors custom node group internals are never expanded in Oz2alwiACy0; free built-in Ambient Occlusion + Noise Texture recipe supplied as researched guidance.",
+    "ZT-800_MKI (technouveau.net) and BMS Modelshop Greebles Assetpack are paid creator assets; guide notes free CC0 texture alternatives and proposes an unexecuted primitive sci-fi probe."
+  ],
+  "researched": [
+    {
+      "claim": "DreamUV (aecc2b5, CC0) provides viewport trim-sheet tools in VIEW_3D > UI > DreamUV; commit aecc2b5 (2026-04-16) migrated core selection calls unconditionally to Blender 5.0 uv_select_vert, so master supports Blender 5.0+ and breaks on 4.x (DUV_UVBoxwrap.py unmigrated and disabled).",
+      "urls": [
+        "https://github.com/leukbaars/DreamUV"
+      ],
+      "basis": "Static inspection of cloned repository in .references/DreamUV (commit aecc2b5), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "Mio3 UV (5a1a212, v2.2.0, GPL-3.0-or-later) targets Blender 5.0+ (blender_version_min = '5.0.0'; use v1.5 for 4.x) and exposes IMAGE_EDITOR > UI > Mio3 straightening/gridify/rectify/align operators.",
+      "urls": [
+        "https://github.com/mio3io/mio3_uv"
+      ],
+      "basis": "Static inspection of cloned repository in .references/mio3_uv (commit 5a1a212), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "TexTools-Blender (89cb4cf, v1.6.2, GPL-3.0-or-later) breaks on Blender 5.0-5.3 due to removed MLoopUV.select/select_edge, removed Scene.node_tree, and hardcoded bsdf_node.inputs[20].",
+      "urls": [
+        "https://github.com/franMarz/TexTools-Blender"
+      ],
+      "basis": "Static inspection of cloned repository in .references/TexTools-Blender (commit 89cb4cf), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse, tag balance, internal fragment and relative evidence link resolution",
+      "command": "python html.parser verification script over docs/guides/blender-fast-trim-mapping/guide.html",
+      "env": "Windows 11, Python 3, 2026-12-07",
+      "result": "80 hrefs, 6 local image srcs; open/close tags balanced (0 remaining); 0 external CSS/JS/font references; 0 missing #fragment ids; all 6 evidence images exist with matching SHA-256; 2 existing relative hrefs resolve (../index.html, ../blender-fast-trim-mapping/guide.html); 5 planned sibling suite guide paths (../texturing-workflows-hub/guide.html, T2-T5) linked per shared suite contract"
+    },
+    {
+      "check": "pre-commit",
+      "command": "uv run pre-commit run --files docs/guides/blender-fast-trim-mapping/guide.html docs/guides/blender-fast-trim-mapping/README.md docs/guides/blender-fast-trim-mapping/provenance.json docs/guides/blender-fast-trim-mapping/evidence/*",
+      "env": "Windows 11, 2026-12-07",
+      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+    }
+  ],
+  "not_tested": [
+    "Blender 5.x runtime execution of the guide's Try steps, AO/noise node recipe, or proposed primitive sci-fi probe",
+    "DreamUV or Mio3 UV installation and runtime execution in Blender 5.x for this guide",
+    "live store-page pricing check for paid alternatives (DECALmachine, Zen UV, BMS Modelshop Greebles, Substance 3D Painter)",
+    "browser viewport inspection at desktop or mobile widths",
+    "use by a reader"
+  ],
+  "files": [
+    {
+      "path": "evidence/hull-shader-factors-0129.jpg",
+      "source_video": "Oz2alwiACy0",
+      "source_seconds": 89.66,
+      "bytes": 81450,
+      "sha256": "cdd26a0f449022cd9bbc33d5224f3126aa7d85878938b9e9d7bcc27d3611d313",
+      "role": "CLI-selected source frame; visually inspected: Hull Shader Factors wired to Principled BSDF and ~9-material list on ZT-800_MKI"
+    },
+    {
+      "path": "evidence/texture-driven-cutouts-0538.jpg",
+      "source_video": "Oz2alwiACy0",
+      "source_seconds": 338.511,
+      "bytes": 81839,
+      "sha256": "7e330fc3409631d4d82e77ff346bda567c6f8d0b573f2e3a4bda2c69ec68ec5f",
+      "role": "CLI-selected source frame; visually inspected: armor plate cutouts aligned to trim-sheet wear and panel seams"
+    },
+    {
+      "path": "evidence/trim-sheet-uv-editor-0918.jpg",
+      "source_video": "Oz2alwiACy0",
+      "source_seconds": 558.086,
+      "bytes": 91232,
+      "sha256": "103f3b451c8e51edf96d006d275517ff1d1e0b26649bf37f4fcafa9e34b2cf30",
+      "role": "CLI-selected source frame; visually inspected: Steel_Sheeting_Classic_Space_01.jpg hybrid horizontal/vertical strips and vents/hatches in UV Editor"
+    },
+    {
+      "path": "evidence/loop-cut-correct-uvs-1023.jpg",
+      "source_video": "Oz2alwiACy0",
+      "source_seconds": 623.959,
+      "bytes": 85875,
+      "sha256": "e84da675b5029b2493be1e29c04505cb7ea80c5a78950e54e25cdf9f6fc5dab5",
+      "role": "CLI-selected source frame; visually inspected: Loop Cut and Slide operator panel showing Correct UVs checkbox on radial disc"
+    },
+    {
+      "path": "evidence/radial-disc-result-1038.jpg",
+      "source_video": "Oz2alwiACy0",
+      "source_seconds": 638.597,
+      "bytes": 75385,
+      "sha256": "40dd1473d8b2f846ba923491dac51aa8f03cf00a089a79d974b3eb656f111c16",
+      "role": "CLI-selected source frame; visually inspected: flattened disc with radial rectangular hull plating mapped from Steel_Sheeting_Classic_Space_01.jpg"
+    },
+    {
+      "path": "evidence/final-ship-closeup-1159.jpg",
+      "source_video": "Oz2alwiACy0",
+      "source_seconds": 719.108,
+      "bytes": 102189,
+      "sha256": "c97ed7025c58dce2046528bc84054b0d1869d00701f3dd4510d8a9f6a920fdd5",
+      "role": "CLI-selected source frame; visually inspected: close-up render of final ZT-800_MKI hull read"
+    }
+  ]
+}

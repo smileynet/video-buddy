@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game-Ready Trim Sheets and Clean UVs in Blender · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+kbd{background:#0b192b;border:1px solid #3c5f87;border-radius:4px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:#e6f1ff}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.contrast p{margin:.35em 0 0;font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#c3ddff}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · 3D texturing &amp; materials</p>
+<ul class="suite-nav" aria-label="3D texturing and materials guides">
+<li><a href="../texturing-workflows-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../blender-fast-trim-mapping/guide.html">T1 · Fast Blender trim mapping</a></li>
+<li><a href="../material-maker-stylized-tiles/guide.html">T2 · Material Maker stylized tiles</a></li>
+<li><a href="../material-maker-to-blender-and-godot/guide.html">T3 · Material Maker to Blender &amp; Godot</a></li>
+<li><a href="../blender-game-ready-trim-sheets/guide.html" aria-current="page">T4 · Game-ready Blender trim sheets</a></li>
+<li><a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D in Blender</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#routes">Routes &amp; Blender 5.x</a>
+<a href="#glance">At a glance</a>
+<a href="#uv-foundation">1 · Clean UVs</a>
+<a href="#model-trim">2 · Model trim &amp; decals</a>
+<a href="#cycles-bake">3 · Bake &amp; debug</a>
+<a href="#apply-pack">4 · Slice &amp; align</a>
+<a href="#handy">Keep handy</a>
+<a href="#worked-example">Optional example</a>
+<a href="#sources">Sources &amp; checks</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">Guide T4 · game-ready trim sheets, decals &amp; clean UVs</p>
+<h1>Game-Ready Trim Sheets and Clean UVs in Blender</h1>
+<p class="lead">Upgrade from <a href="../blender-fast-trim-mapping/guide.html">T1</a>’s quick overlapping concept projections to clean, distortion-checked UVs, beveled tileable trim sheets, baked Cycles PBR maps, and floating decal cards ready for Godot, Unreal, or Unity.</p>
+
+<div class="pills">
+<span class="pill p-v6">Core sources: NoPoly (ga89MuH_ubk) + Markom3D (F-UqAcw7Uqw) + On Mars 3D (XleO7DBm1Us)</span>
+<span class="pill p-pro">Free route: Vanilla Blender 5.x + DreamUV / Mio3 UV / Texel Density Checker</span>
+<span class="pill p-cost">Optional paid comparison: Blender Bros (sny8ot97Ixc)</span>
+</div>
+
+<div class="caution">
+<strong>Read before starting:</strong>
+<ul>
+<li><strong>Scope &amp; engine fit:</strong> Baked normal and AO decal cards keep polygon counts low, but they do <strong>not</strong> create true parallax depth (unlike paid shader tools such as <code>DECALmachine</code>), and matching weathered base surfaces requires manual tinting (<a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=870s">Markom3D 14:30</a>, <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1357s">22:37</a>).</li>
+<li><strong>Frame vs. transcript boundary:</strong> All 6 embedded screenshots come from <code>ga89MuH_ubk</code> (modeling &amp; UV application) and <code>F-UqAcw7Uqw</code> (modeling &amp; pre-fix Cycles artifacts). The Cycles Bake settings panel in <code>ga89MuH_ubk</code> (<a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=276s">4:36–7:00</a>) and post-bake decal slicing in <code>F-UqAcw7Uqw</code> (<a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1357s">22:37–29:25</a>) were not in the extracted keyframe sets and rely on source captions.</li>
+<li><strong>Execution status:</strong> Authored from source transcripts, 6 visually inspected frames, and static inspection of cloned Blender add-on repositories on 2026-12-07. No Blender runtime bake, browser layout preview, or learner usability test has been run for this guide yet.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<h2 id="fits-title">Where this fits · Concept projection vs. game-ready trim &amp; decal sheets</h2>
+<p>In <a href="../blender-fast-trim-mapping/guide.html">T1</a>, you kept UVs messy and overlapping so a single sheet could test ship proportions fast. Once a model moves into production for Godot, Unreal, or Unity, every UV shell needs controlled texel density, clean normal-map depth, and predictable map channels.</p>
+<div class="contrast">
+<div class="good">
+<strong>Game-ready trim &amp; decal sheets (this guide, T4)</strong>
+<p><strong>Goal:</strong> Distortion-checked UVs, <code>45°</code>-beveled strip geometry baked cleanly into <code>2048×2048</code> PBR maps, consistent texel density across modular walls, and zero unintended overlap on unique bake or lightmap slots.</p>
+</div>
+<div class="bad">
+<strong>Concept-only projection (<a href="../blender-fast-trim-mapping/guide.html">T1</a>) vs. texture atlases</strong>
+<p><strong>Goal:</strong> T1 prioritizes blockout speed with overlapping projections. Meanwhile, a <strong>texture atlas</strong> fits simple low-poly props, whereas a <strong>trim sheet</strong> preserves rich normal/roughness/AO detail across huge environments (like a 100 m stone wall) without 20k–50k tris per panel (<a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=81s">NoPoly 1:21</a>).</p>
+</div>
+</div>
+</section>
+
+<h2 id="routes">Routes &amp; Blender 5.x add-on compatibility</h2>
+<p class="takeaway">You can model, bake, unwrap, and export game-ready trim sheets for $0 using vanilla Blender plus three verified Blender 5.x open-source add-ons—and skip TexTools-Blender, which breaks on Blender 5.0–5.3.</p>
+<p><strong>Recommended free starting point (Blender 5.x):</strong> Start with <strong>Vanilla Blender</strong> (built-in <code>Bool Tool</code> extension, <code>Node Wrangler</code>, Cycles <code>Selected to Active</code>, <code>Average Island Scale</code>, and <code>Pack Islands</code>). When you want dedicated trim-sheet placement, UV straightening, and texel-density enforcement on Blender 5.0–5.3, add these free open-source tools checked against their source repositories on 2026-12-07 <span class="tag docs">Static repo check</span>:</p>
+<ul>
+<li><strong><a href="https://github.com/leukbaars/DreamUV">DreamUV</a></strong> (commit <code>aecc2b5</code>, <strong>CC0</strong>, free): Viewport trim-sheet and hotspot mapping in <code>VIEW_3D &gt; UI &gt; DreamUV</code> (<code>uvtrim</code>, <code>hotspotter</code>, <code>uvboxmap</code>, <code>uvmovetoedge</code>). <strong>Version rule:</strong> commit <code>aecc2b5</code> (2026-04-16) migrated selection calls unconditionally to Blender 5.0’s <code>uv_select_vert</code>, so current <code>master</code> supports <strong>Blender 5.0+ only</strong> and breaks on 4.x (<code>DUV_UVBoxwrap.py</code> remains unmigrated and disabled).</li>
+<li><strong><a href="https://github.com/mio3io/mio3_uv">Mio3 UV</a></strong> (commit <code>5a1a212</code>, <code>v2.2.0</code>, <strong>GPL-3.0-or-later</strong>, free): Straightening and trim alignment in <code>IMAGE_EDITOR &gt; UI &gt; Mio3</code> (<code>Straight</code>, <code>Gridify</code>, <code>Rectify</code>, <code>Align Edges</code>, plus texel density and checker-map inspection). <strong>Version rule:</strong> <code>v2.2.0</code> declares <code>blender_version_min = "5.0.0"</code>; use <code>v1.5</code> if you are still on Blender 4.x.</li>
+<li><strong><a href="https://github.com/mrven/Blender-Texel-Density-Checker">Texel Density Checker</a></strong> (commit <code>3737a8c</code>, <code>v2026.1.1</code>, <strong>GPL-3.0-or-later</strong>, free): Explicit <code>version &lt; (5, 0, 0)</code> compatibility branch supporting Blender 3.0–5.x for measuring, setting, and copying uniform texel density across modular kits.</li>
+</ul>
+
+<div class="caution">
+<strong>Blender 5.x breakage warning — do not install TexTools-Blender on Blender 5.0–5.3:</strong>
+<p style="margin:.4em 0 0">Static inspection of <a href="https://github.com/franMarz/TexTools-Blender"><code>TexTools-Blender</code></a> (<code>89cb4cf</code>, v1.6.2) confirms it breaks on Blender 5.0–5.3: core UV selection calls rely on removed <code>MLoopUV.select</code> / <code>select_edge</code> properties, curvature baking references removed <code>Scene.node_tree</code>, and normal preview hardcodes <code>bsdf_node.inputs[20]</code> (invalid since Blender 4.0). Do <strong>not</strong> install it on Blender 5.x—use <strong>Mio3 UV</strong> + <strong>Texel Density Checker</strong> + <strong>ucupaint</strong> (<code>wm.y_bake_to_layer</code>, see <a href="../blender-painterly-texturing/guide.html">T5</a>) instead.</p>
+</div>
+
+<details>
+<summary>Compare paid &amp; external routes (Blender Bros HardOPS/BoxCutter/Substance vs. free Blender)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Tools</th><th scope="col">Blender 5.x &amp; cost</th><th scope="col">When to pick it</th></tr></thead>
+<tbody>
+<tr><td><strong>Free Blender 5.x core</strong> (Recommended)</td><td>Vanilla Cycles + <code>Bool Tool</code> + <code>Node Wrangler</code> + <code>DreamUV</code> + <code>Mio3 UV</code> + <code>Texel Density Checker</code></td><td>$0, GPL / CC0; confirmed Blender 5.0–5.3 compatible by source check</td><td>You want full PBR trim/decal baking and game-ready UV tools with zero licenses</td></tr>
+<tr><td><strong>Hybrid BoxCutter + Cycles</strong> (<code>ga89MuH_ubk</code> on screen)</td><td>Paid <code>BoxCutter 7.20.8</code> for modeling + free vanilla Cycles for baking</td><td>BoxCutter is commercial (live price not checked); baking is built in</td><td>You already own BoxCutter for fast array/grid cutters, or swap in free <code>Bool Tool</code> (Section 2)</td></tr>
+<tr><td><strong>Paid external PBR suite</strong> (<code>sny8ot97Ixc</code>)</td><td><code>HardOPS</code> + <code>Boxcutter</code> + free <code>GrabDoc</code> baker + <code>Substance 3D Painter</code></td><td>Commercial subscription/license (live prices not checked); 2021 video uses <code>MixRGB</code> (now <code>Mix</code> Color)</td><td>You want Substance smart-mask weathering and 4K Curvature baking on top of Blender geometry</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Free add-on compatibility checked by static inspection on 2026-12-07; live store pricing for paid products was not checked in this session.</p>
+</details>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p>Three rules tie clean game-ready trim sheets together: <strong>control UV distortion before detailing, slope every baked groove wall so orthographic rays can see it, and keep bake targets clean of unapplied booleans or inverted normals.</strong> You establish distortion-free UV habits first (<code>XleO7DBm1Us</code>), model beveled <code>2×2</code> strips and recessed decals below <code>Z=0</code> (<code>ga89MuH_ubk</code>, <code>F-UqAcw7Uqw</code>), bake PBR channels in Cycles with two critical Metallic/Black-bake fixes, and slice or snap UVs onto modular meshes at matched texel density.</p>
+<figure>
+<svg viewBox="0 0 900 205" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="flow-title">Four-stage game-ready trim sheet and UV pipeline in Blender</title>
+<desc id="flow-desc">Stage 1: Clean 4-step UV foundation using Apply Scale, Project from View, Mark Seam, and Unwrap verified with UV Grid and Display Stretch. Stage 2: Model tileable 2x2 trim strips and Z-recessed decals with 45-degree bevels and Bool Tool. Stage 3: Bake Diffuse (Metallic=0), Emit Metallic, Roughness, Normal, AO, and Alpha in Cycles while fixing unapplied booleans and inverted normals. Stage 4: Slice cards with GG edge slide, snap with Face Project or Shrinkwrap, and straighten/match texel density with Mio3 UV, DreamUV, and Texel Density Checker.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<rect width="900" height="205" rx="12" fill="#0b1829"/>
+<g font-family="system-ui,sans-serif" fill="#edf5ff">
+<rect x="14" y="34" width="194" height="106" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/>
+<text x="111" y="64" text-anchor="middle" font-weight="700" font-size="14">1 · Clean 4-step UVs</text>
+<text x="111" y="86" text-anchor="middle" font-size="12" fill="#b8cee6">Apply Scale → Reset →</text>
+<text x="111" y="104" text-anchor="middle" font-size="12" fill="#b8cee6">Seams → UV Grid &amp;</text>
+<text x="111" y="122" text-anchor="middle" font-size="12" fill="#b8cee6">Average Island Scale</text>
+
+<rect x="240" y="34" width="196" height="106" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/>
+<text x="338" y="64" text-anchor="middle" font-weight="700" font-size="14">2 · Model trim &amp; decals</text>
+<text x="338" y="86" text-anchor="middle" font-size="12" fill="#b8cee6">2×2 grid bands, 45°</text>
+<text x="338" y="104" text-anchor="middle" font-size="12" fill="#b8cee6">bevels, Bool Tool,</text>
+<text x="338" y="122" text-anchor="middle" font-size="12" fill="#b8cee6">recess below Z=0</text>
+
+<rect x="468" y="34" width="198" height="106" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/>
+<text x="567" y="64" text-anchor="middle" font-weight="700" font-size="14">3 · Bake &amp; debug</text>
+<text x="567" y="86" text-anchor="middle" font-size="12" fill="#b8cee6">Cycles Selected to Active,</text>
+<text x="567" y="104" text-anchor="middle" font-size="12" fill="#b8cee6">Metallic=0 + Emit,</text>
+<text x="567" y="122" text-anchor="middle" font-size="12" fill="#b8cee6">apply bools &amp; Shift+N</text>
+
+<rect x="698" y="34" width="188" height="106" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/>
+<text x="792" y="64" text-anchor="middle" font-weight="700" font-size="14">4 · Slice &amp; align</text>
+<text x="792" y="86" text-anchor="middle" font-size="12" fill="#b8cee6">Viewport Render ref,</text>
+<text x="792" y="104" text-anchor="middle" font-size="12" fill="#b8cee6">GG slice / Shrinkwrap,</text>
+<text x="792" y="122" text-anchor="middle" font-size="12" fill="#b8cee6">Mio3 &amp; DreamUV fit</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M208 87 L236 87"/>
+<path d="M436 87 L464 87"/>
+<path d="M666 87 L694 87"/>
+</g>
+<text x="450" y="178" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#96e4ca">Distortion-checked UVs + sloped high-poly geometry → artifact-free 2K maps → reusable modular game assets</text>
+</svg>
+<figcaption><strong>Our diagram.</strong> Text equivalent: (1) Apply scale, reset UVs, mark seams for low distortion, and pack without rotation → (2) model grid-snapped 2×2 strips and Z-recessed decals with beveled walls → (3) bake PBR passes onto a flat target plane in Cycles after applying booleans and fixing inverted normals → (4) slice decals with <code>GG</code>, snap or shrinkwrap onto meshes, and match texel density.</figcaption>
+</figure>
+
+<ul class="map">
+<li><strong>1 · Clean 4-step UVs</strong><code>Ctrl+A → Scale</code>, <code>Project from View</code> reset, seam placement, <code>UV Grid</code> + <code>Display Stretch</code>, and rotation-locked packing.</li>
+<li><strong>2 · Model trim &amp; decals</strong><code>2×2</code> bands, 45° inward bevels, X overhang / <code>Co-planar</code> seam removal, <code>Bool Tool</code>, and <code>Z=0</code> depth discipline.</li>
+<li><strong>3 · Bake &amp; debug</strong><code>Selected to Active</code> passes (<code>Diffuse</code> <code>Metallic=0</code>, <code>Emit</code> Metallic, <code>Roughness</code>, <code>Normal</code>, <code>AO</code>, Alpha) + live black-bake triage.</li>
+<li><strong>4 · Slice &amp; align</strong><code>Viewport Render Image</code> UV backdrop, <code>GG</code> decal slicing, <code>Face Project</code> + <code>Shrinkwrap</code>, and <code>Mio3 UV</code> / <code>DreamUV</code> / <code>Texel Density Checker</code>.</li>
+</ul>
+</section>
+
+<div class="start"><strong>First action:</strong> open a target prop or modular wall in Blender, press <kbd>Ctrl</kbd>+<kbd>A</kbd> → <strong>Scale</strong>, run <strong>UV → Project from View</strong> to clear messy modeling UVs, and verify distortion with a generated <code>UV Grid</code> before modeling or slicing trim strips.</div>
+
+<h2 id="uv-foundation">1 · Build a distortion-free UV foundation</h2>
+<p class="takeaway">Treat seams as distortion relief, not something to minimize—then verify stretch with a UV Grid and pack U/V-aligned islands without rotation.</p>
+<p>Before mapping a finished trim sheet onto modular game assets—or unwrapping custom low-poly props—On Mars 3D (<code>XleO7DBm1Us</code>) recommends a repeatable four-step vanilla Blender workflow (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=100s">1:40–3:37</a>). Because modern 3D painting and triplanar shaders can blend across seams, forcing zero seams creates stretched triangles that ruin baked maps and mipmaps <span class="tag src">Source</span>:</p>
+<ol>
+<li><strong>Apply Scale (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=107s">1:47</a>):</strong> In Object Mode, press <kbd>Ctrl</kbd>+<kbd>A</kbd> → <strong>Scale</strong> so non-uniform object proportions do not skew the unwrap.</li>
+<li><strong>Clear prior UVs (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=120s">2:00</a>):</strong> Enter the <code>UV Editing</code> workspace, select all faces (<kbd>A</kbd>), and run <strong>UV → Project from View</strong> in the 3D Viewport to wipe old modeling-generated seams and islands.</li>
+<li><strong>Mark Seams (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=148s">2:28</a>):</strong> Switch to Edge mode (<kbd>2</kbd>). Select edge loops with <kbd>Alt</kbd>+Left-Click (<kbd>Alt</kbd>+<kbd>Shift</kbd>+Click for more loops), trace shortest paths with <kbd>Ctrl</kbd>+Click, or test <strong>Select → Select Sharp Edges</strong> on hard-surface models (deselecting unwanted loops), then Right-Click → <strong>Mark Seam</strong>.</li>
+<li><strong>Unwrap &amp; orient (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=191s">3:11–4:13</a>):</strong> Select all faces (<kbd>A</kbd>), Right-Click → <strong>Unwrap</strong>, and orient islands parallel to the U or V axes to prevent diagonal texture aliasing (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=378s">6:18</a>).</li>
+</ol>
+<p>Next, inspect the unwrap two ways (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=253s">4:13–5:28</a>): create a generated <code>UV Grid</code> image in the UV Editor, wire it to <code>Base Color</code>, press <kbd>Ctrl</kbd>+<kbd>T</kbd> (<code>Node Wrangler</code>) and confirm <code>Texture Coordinate → UV</code> (<strong>not</strong> <code>Generated</code>) drives the checker, then turn on <code>Overlays → Display Stretch</code> in the UV Editor (aim for mostly blue with minimal green, avoiding red). Finally, enter Edit Mode on all related objects together, run <strong>UV → Average Island Scale</strong> to equalize texel density, and run <strong>UV → Pack Islands</strong> with <code>Rotation</code> disabled and a small margin (transcribed as “01” at <a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=357s">5:57</a>—use <code>0.01</code>–<code>0.1</code> depending on texture padding; exact typed value unverified without frame inspection) <span class="tag src">Source</span>.</p>
+
+<details class="reading-block action"><summary><strong>Try:</strong> unwrap and stretch-check one modular wall or bevelled prop in four steps<span class="hint">Takes three minutes with zero external add-ons</span></summary><div class="body">
+<ol>
+<li>Select the object, press <kbd>Ctrl</kbd>+<kbd>A</kbd> → <strong>Scale</strong>, tab into Edit Mode, select all faces, and run <kbd>U</kbd> → <strong>Project from View</strong>.</li>
+<li>In Edge mode (<kbd>2</kbd>), mark seams along natural panel breaks or rear corners, select all faces (<kbd>A</kbd>), and run <kbd>U</kbd> → <strong>Unwrap</strong>.</li>
+<li>Create a <code>New</code> image with <code>Generated Type: UV Grid</code>, assign it to <code>Base Color</code>, press <kbd>Ctrl</kbd>+<kbd>T</kbd> with <code>Node Wrangler</code> enabled, verify the <code>UV</code> socket is linked, and enable <code>Display Stretch</code> in UV Editor overlays. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> checker squares stay square on the mesh and Display Stretch shows mostly blue<span class="hint">No red hotspots and no stretched rectangles</span></summary><div class="body">
+<p>Check that grid numbers/letters read cleanly without squishing, and that long strips aren’t forcing adjacent shells to shrink tiny inside the 0–1 UV tile (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=372s">6:12</a>).</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> checker looks tilted or islands still show red/yellow stretch?<span class="hint">Cut long islands shorter and add one relief seam</span></summary><div class="body">
+<p>You can mark seams directly inside the UV Editor (<a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=393s">6:33</a>) or slice overly long trim strips into shorter pieces before packing. If a curved piece still shows yellow/red stretch—like the Mandalorian helmet before/after at <a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=398s">6:38</a>—add a seam behind an edge or bracket rather than forcing a single curved shell flat.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=XleO7DBm1Us&amp;t=100s">On Mars 3D 1:40–7:02</a> (four-step unwrap, UV Grid + Node Wrangler check, Display Stretch, Average Island Scale, and 5 cleanup tips).</p>
+
+<h2 id="model-trim">2 · Model tileable trim strips &amp; decal geometry</h2>
+<p class="takeaway">Snap trim bands to a 2×2 grid, bevel every vertical drop to ~45° so normal rays can read depth, and keep decals recessed below a Z=0 ceiling.</p>
+<p>Both NoPoly (<code>ga89MuH_ubk</code>) and Markom3D (<code>F-UqAcw7Uqw</code>) build high-poly trim and decal sheets on a grid-aligned base plane so downstream UVs snap cleanly to predictable coordinates <span class="tag src">Source</span>:</p>
+<ul>
+<li><strong>Grid-snapped strip layout (<code>ga89MuH_ubk</code> <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=181s">3:01</a>; <code>F-UqAcw7Uqw</code> <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=14s">0:14</a>):</strong> Start from a <code>2×2</code> plane, partition horizontal bands with grid-snapped loop cuts (<kbd>Ctrl</kbd>+<kbd>R</kbd>), rip (<kbd>V</kbd>), run <strong>Separate → Selection</strong> (<kbd>P</kbd>), and apply scale before detailing each band.</li>
+<li><strong>The 45° bevel rule for normal baking:</strong> Orthographic baking rays shoot straight at the sheet—90° vertical walls record zero slope change in a tangent-space normal map. Always bevel or taper recessed edges slightly inward (<kbd>Ctrl</kbd>+<kbd>B</kbd>) so depth transitions bake clearly (<a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=205s">NoPoly 3:25</a>; <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=198s">Markom3D 3:18</a>).</li>
+<li><strong>Seamless horizontal tiling:</strong> Extend continuous horizontal strips past the bake plane’s X borders so baked Ambient Occlusion does not darken at left/right tile edges (<a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=165s">Markom3D 2:45</a>). In <code>sny8ot97Ixc</code> (<a href="https://www.youtube.com/watch?v=sny8ot97Ixc&amp;t=1642s">27:22</a>), Josh also shows selecting outer slab side faces with <kbd>Shift</kbd>+<kbd>G</kbd> → <strong>Co-planar</strong> and deleting them to eliminate outer bevel seams when tiling an arrayed strip—and warns never to boolean-cut completely through the base slab (<a href="https://www.youtube.com/watch?v=sny8ot97Ixc&amp;t=390s">6:30</a>).</li>
+<li><strong><code>Z=0</code> ceiling discipline &amp; shading:</strong> On flat X-Y decal sheets, Markom3D keeps modeled cavities, louvers, and dimples recessed in negative Z below a <code>Z=0</code> ceiling (for example, <code>Plane.002</code> at <code>Z = -0.024513 m</code> and <code>Plane.011</code> louvers at <code>Z = -0.040728 m</code>) so raised geometry doesn’t break alpha masking (<a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=306s">5:06</a>, <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=931s">15:31</a>). Both <code>ga89MuH_ubk</code> and <code>F-UqAcw7Uqw</code> pair booleans with <code>Smooth by Angle (30°)</code>; if beveled large faces show shading gradients, <code>sny8ot97Ixc</code> (<a href="https://www.youtube.com/watch?v=sny8ot97Ixc&amp;t=697s">11:37</a>) recommends a <code>Weighted Normal</code> modifier instead of <code>Harden Normals</code>.</li>
+</ul>
+
+<figure>
+<img src="evidence/nopoly-boxcutter-array-cut-0401.jpg" alt="Blender 4.4.1 Front Orthographic viewport from ga89MuH_ubk showing Cube.005 sci-fi trim bands, BoxCutter 7.20.8 toolbar set to Box, Grid, Non-Destructive, and Array, and Boolean plus Smooth by Angle (30°) modifiers on the right." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=241s">NoPoly 4:01</a>.</strong> <strong>In the video:</strong> <code>ga89MuH_ubk</code> cuts strips upright in <code>Front Orthographic</code> using paid <code>BoxCutter 7.20.8</code> (<code>Box</code>, <code>Grid</code>, <code>Array Count: 3</code>) plus <code>Smooth by Angle (30°)</code>. <strong>For your setup:</strong> replace BoxCutter with built-in <code>Bool Tool</code> (below) and an <code>Array</code> modifier—no paid modeling add-on needed.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/nopoly-trim-camera-preview-0435.jpg" alt="Split Blender view from ga89MuH_ubk showing an orthographic camera framing the complete 2x2 sci-fi trim sheet on the left and 3D perspective on the right: top ribbed trim, dual vents, angled panel frame, yellow/black hazard band, riveted door panel, and bottom dark bevel." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=275s">NoPoly 4:35</a>.</strong> Finished <code>2×2</code> sci-fi trim layout (<code>Cube.003</code>) showing strip variety: continuous horizontal louvers and hazard band alongside wide door panels and chamfered frames.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/markom-boolean-dimple-setup-0752.jpg" alt="Blender 4.4.0 Top Orthographic viewport from F-UqAcw7Uqw showing decal Plane.004 with a recessed circular dimple cut by boolean_Cylinder (Difference, Fast solver) stacked above Smooth by Angle (30°)." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=472s">Markom3D 7:52</a>.</strong> <strong>Free vanilla setup:</strong> <code>Plane.004</code> uses built-in <code>Bool Tool</code> (<kbd>Ctrl</kbd>+<kbd>Numpad -</kbd>) to stack <code>boolean_Cylinder</code> (<code>Difference</code>, <code>Solver: Fast</code>) above <code>Smooth by Angle (30°)</code> on the X-Y plane.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/markom-louver-vent-recess-1531.jpg" alt="Edit Mode close-up from F-UqAcw7Uqw showing angled vent louver slats inside Plane.011 selected in orange and moved downward along Z (median Z = -0.040728 m) below the outer bezel." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=931s">Markom3D 15:31</a>.</strong> Lowering angled vent louvers (<code>Select Linked All</code> + <kbd>G</kbd> <kbd>Z</kbd>, median <code>Z = -0.040728 m</code>) keeps every surface below the <code>Z=0</code> ceiling for clean decal baking.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> block out a 2×2 plane, bevel one groove, and cut a dimple with Bool Tool<span class="hint">Uses only built-in Blender extensions (Preferences → Get Extensions → Bool Tool)</span></summary><div class="body">
+<ol>
+<li>Add a <code>2×2 m</code> Plane, add horizontal loop cuts (<kbd>Ctrl</kbd>+<kbd>R</kbd>), rip (<kbd>V</kbd>), and separate bands (<kbd>P</kbd> → <strong>Selection</strong>). Scale horizontal trim bands slightly wider than <code>2 m</code> on X if you want seamless horizontal AO.</li>
+<li>Inset or extrude a groove slightly downward in Z and bevel its inner corners (<kbd>Ctrl</kbd>+<kbd>B</kbd>) so the walls slope inward near <code>45°</code>.</li>
+<li>Enable <strong>Bool Tool</strong> in Preferences, create a tapered/beveled cylinder cutter overlapping a plate, select the cutter then Shift-select the plate, and press <kbd>Ctrl</kbd>+<kbd>Numpad -</kbd> (auto-difference). Keep all details below <code>Z=0</code> if baking alpha cards. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> in Top/Front Orthographic view, every recessed wall shows angled shading gradients—no sheer 90° cliffs<span class="hint">Check Z coordinates in the N-panel Transform median</span></summary><div class="body">
+<p>Orbit slightly off-axis and check that beveled grooves read smoothly with <code>Smooth by Angle (30°)</code> (or <code>Weighted Normal</code>), and that no cutter or louver sticks above <code>Z=0</code> when building a decal sheet.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> boolean leaves jagged shading or an invisible cutter blocks the viewport?<span class="hint">Check Smooth by Angle order and Bool Tool collection visibility</span></summary><div class="body">
+<p>Keep <code>Smooth by Angle</code> <strong>below</strong> every <code>Boolean</code> modifier in the stack (as visible in both <code>4:01</code> and <code>7:52</code> frames). If <code>Fast</code> boolean solver artifacts appear on coplanar edges, nudge the cutter slightly on Z or switch that modifier to <code>Exact</code>—and remember you will convert/apply booleans before final baking in Section 3.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=181s">NoPoly 3:01–4:04</a>; <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=14s">Markom3D 0:14–16:33</a>; <a href="https://www.youtube.com/watch?v=sny8ot97Ixc&amp;t=1642s">Blender Bros 27:22</a> (<code>Co-planar</code> seam cleanup).</p>
+
+<h2 id="cycles-bake">3 · Bake PBR maps in Cycles &amp; debug black bakes</h2>
+<p class="takeaway">Select the target Image Texture node, select all high-poly sources, Shift-select the flat target plane last, set Metallic to 0 for Diffuse, and apply booleans plus Shift+N before hitting Bake.</p>
+<p>Both NoPoly (<code>ga89MuH_ubk</code>) and Markom3D (<code>F-UqAcw7Uqw</code>) bake <code>2048×2048</code> maps in vanilla <strong>Cycles</strong> using <strong>Selected to Active</strong> onto a single UV-unwrapped target plane positioned slightly in front of (<code>Front Ortho</code>) or slightly below (<code>Top Ortho</code>) the high-poly sheet <span class="tag src">Source</span>:</p>
+<ul>
+<li><strong>Target material &amp; selection order (<a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=295s">NoPoly 4:55–5:55</a>; <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=993s">Markom3D 16:33</a>):</strong> Give the flat target plane a <code>bake</code> material holding <code>2048×2048</code> <code>Image Texture</code> nodes (<code>sRGB</code> for Color; <code>Non-Color</code> for Normal, Roughness, Metallic, and AO). Click the specific target image node you want to overwrite, select all source objects in the 3D Viewport, then <kbd>Shift</kbd>-select the flat target plane <strong>last</strong> (bright orange active outline).</li>
+<li><strong>Two critical Metallic bake workarounds (<code>ga89MuH_ubk</code> <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=323s">5:23–6:40</a>, transcript-verified):</strong>
+  <ol>
+  <li><strong>Diffuse Color:</strong> Disconnect any Metallic input and set <code>Metallic = 0</code> on every source <code>Principled BSDF</code> before baking <code>Diffuse</code> (with <code>Direct</code> and <code>Indirect</code> lighting unchecked), otherwise metallic areas bake pure black.</li>
+  <li><strong>Metallic map:</strong> Restore or build your grayscale metallic mask, plug it directly into <code>Material Output → Surface</code>, select the <code>Non-Color</code> Metallic image node, and set <code>Bake Type: Emit</code>.</li>
+  </ol>
+</li>
+<li><strong>Roughness, Normal, AO &amp; Alpha (<a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1275s">Markom3D 21:15</a>; <a href="https://www.youtube.com/watch?v=sny8ot97Ixc&amp;t=1738s">Blender Bros 28:58</a>):</strong> Bake <code>Roughness</code>, <code>Normal</code> (<code>Margin = 1</code> px reduces edge smear on decals; export/swizzle <code>OpenGL</code> +Y for Blender/Godot or <code>DirectX</code> -Y for Unreal/Unity), and <code>Ambient Occlusion</code> (omitted from <code>ga89MuH_ubk</code>’s walkthrough despite its intro mention). <strong>For your setup (Alpha cards):</strong> <code>F-UqAcw7Uqw</code> uses <code>Bake Type: Transmission</code> (<code>Margin = 1</code>) as an <code>alpha_box</code> mask alongside <code>Z=0</code> depth discipline; a more standard Blender alternative is baking an opacity/alpha mask via <code>Emit</code> (white geometry over a black/transparent backdrop plane) or Material <code>Alpha</code> so you do not rely on shader Transmission rays <span class="tag ours">Our guidance</span>.</li>
+</ul>
+
+<figure>
+<img src="evidence/markom-bake-boolean-artifacts-1956.jpg" alt="Split Blender screen from F-UqAcw7Uqw at 19:56 showing a black-and-white speckled Baked image at top-left (noisy artifacts inside circular cylinder dimples and around a hex bolt) alongside Plane.004 in the viewport with three unapplied boolean_Cylinder modifiers in the modifier stack." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1196s">Markom3D 19:56</a>.</strong> Live Cycles bake triage: speckled black noise inside the dimples comes from three unapplied <code>boolean_Cylinder</code> modifiers on <code>Plane.004</code> (visible at right), while noisy black rings around the hex socket come from inverted normals before running <kbd>Shift</kbd>+<kbd>N</kbd>.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> bake Normal, AO, and Diffuse (with Metallic=0) onto a 2048×2048 target plane<span class="hint">Check selection order before clicking Bake; use Cycles GPU Compute</span></summary><div class="body">
+<ol>
+<li><strong>Pre-flight cleanup:</strong> Duplicate your high-poly sheet to a backup collection if needed, then apply/convert live <code>Boolean</code> modifiers (<strong>Object → Convert → Mesh</strong>) and delete redundant outer cutter faces. Select all source geometry in Edit Mode and press <kbd>Shift</kbd>+<kbd>N</kbd> to fix inverted normals.</li>
+<li>Place a clean UV-unwrapped <code>2×2 m</code> target plane slightly in front of (or below) the sheet, assign a <code>bake</code> material with <code>2048×2048</code> image nodes, and set <code>Extrusion</code> to a small positive value matching your relief depth (<code>ga89MuH_ubk</code> uses <code>0.5</code> on a <code>2×2 m</code> sheet at <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=355s">5:55</a>; tune smaller if adjacent islands cross-hit).</li>
+<li>Set <code>Metallic = 0</code> on source shaders, select the Color image node, select all source objects then <kbd>Shift</kbd>-select the target plane last, and bake <code>Diffuse</code> (<code>Direct</code>/<code>Indirect</code> off). Switch nodes and bake <code>Normal</code> (<code>Non-Color</code>), <code>Roughness</code> (<code>Non-Color</code>), and <code>Ambient Occlusion</code>. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the baked Normal map is clean periwinkle-purple on flat areas and Diffuse shows true base colors<span class="hint">Save every baked image immediately (Image → Save As)—Blender does not auto-save packed bakes</span></summary><div class="body">
+<p>Inspect the Image Editor after each pass. Recesses should show crisp angled normal gradients without black/green speckling inside cylinder dimples, and metallic trim strips should show albedo color rather than solid black.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> bake turns out completely black, speckled, or missing raised parts?<span class="hint">Run Markom3D’s four-point black-bake checklist</span></summary><div class="body">
+<ol>
+<li><strong>Completely black:</strong> Did you select source objects first and <kbd>Shift</kbd>-select the active target plane <em>last</em>? Did you select the target <code>Image Texture</code> node inside the active material? For <code>Diffuse</code>, is <code>Metallic = 0</code> on all sources?</li>
+<li><strong>Speckled inside boolean cuts:</strong> Convert/apply live boolean modifiers (as at <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1196s">19:56</a>) and remove overlapping coplanar faces.</li>
+<li><strong>Black ring noise on sockets/bolts:</strong> Turn on <code>Overlays → Face Orientation</code>—any red face is inside-out. Select all in Edit Mode and press <kbd>Shift</kbd>+<kbd>N</kbd>.</li>
+<li><strong>Flat or clipped reliefs:</strong> Increase Cycles Bake <code>Extrusion</code> slightly (or add a dedicated cage) so rays start cleanly outside the tallest trim detail.</li>
+</ol></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=276s">NoPoly 4:36–7:00</a> (Metallic=0, Emit Metallic, Extrusion=0.5, transcript-verified); <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1160s">Markom3D 19:20–22:36</a> (live black-bake fixes, 128 samples, <code>Margin = 1</code>).</p>
+
+<h2 id="apply-pack">4 · Slice, snap, shrinkwrap &amp; align at matched texel density</h2>
+<p class="takeaway">Render a clean orthographic UV layout backdrop, slice decals with GG edge slides so UVs never warp, and finish curved or multi-object UVs with Mio3 UV, DreamUV, and Texel Density Checker.</p>
+<p>Once your <code>2048×2048</code> maps are baked and wired into a clean <code>Principled BSDF</code> (via <code>Node Wrangler</code> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, plus manually multiplying <code>AO</code> onto <code>Base Color</code> if needed since <code>Ctrl+Shift+T</code> omits AO), you can apply the sheet two ways—trim mapping across modular assets or slicing floating decal cards <span class="tag src">Source</span>:</p>
+<ul>
+<li><strong>UV Editor layout guide (<code>ga89MuH_ubk</code> <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=420s">7:00–7:58</a>):</strong> Align an orthographic camera (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Numpad 0</kbd>, <code>Scale = 2</code>), switch to Material Preview with overlays hidden, and run <strong>View → Viewport Render Image</strong>. Load that crisp render (<code>TrimSheetRender.png</code>) in the UV Editor so you can see exactly which bands your loop-cut wall UVs sit on.</li>
+<li><strong>UV-safe decal card slicing (<code>F-UqAcw7Uqw</code> <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1357s">22:37–29:25</a>):</strong> Wire <code>alpha_box</code> → <code>Alpha</code> and <code>AO</code> → <code>Base Color</code> on your baked sheet plane, add loop cuts (<kbd>Ctrl</kbd>+<kbd>R</kbd>), and press <kbd>G</kbd> <kbd>G</kbd> (<strong>Edge Slide</strong>) to tighten card borders <em>without warping UVs</em>. Rip (<kbd>V</kbd>), separate by loose parts (<kbd>P</kbd>), run <strong>Set Origin → Origin to Geometry</strong>, and lift slightly (<kbd>G</kbd> <kbd>Z</kbd> <code>0.001</code>–<code>0.01</code>).</li>
+<li><strong>Flat snapping, curved shrinkwrap &amp; edge-loop trims (<code>F-UqAcw7Uqw</code> <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1500s">25:00–29:25</a>):</strong> Set snapping to <code>Face Project</code> + <code>Align Rotation to Target</code> to stick decals across flat/angled armor (<kbd>G</kbd>+<kbd>Ctrl</kbd>). On curved hulls, stack <strong>Subdivision Surface (Simple)</strong> <em>above</em> <strong>Shrinkwrap</strong> (<code>Nearest Surface Point</code> or <code>Project</code> with tiny offset). For hull panel-line seams, duplicate an edge loop (<kbd>Shift</kbd>+<kbd>D</kbd>, <kbd>P</kbd>), offset slightly outward (<kbd>Alt</kbd>+<kbd>S</kbd>), unwrap, and place the UV strip over a horizontal panel band.</li>
+<li><strong>Blender 5.x straightening &amp; texel density <span class="tag docs">Static repo check</span>:</strong> Use <strong>Mio3 UV</strong> (<code>Straight</code> / <code>Gridify</code> / <code>Rectify</code>) to snap curved wall or bevel islands straight onto horizontal trim bands, <strong>DreamUV</strong> (<code>HotSpot</code> / <code>Trim</code> / <code>MoveToEdge</code>) to fit trim UVs right inside the 3D Viewport, and <strong>Texel Density Checker</strong> (<code>v2026.1.1</code>) or <code>Mio3 UV</code> texel tools so modular walls and decals share consistent pixels-per-meter before exporting <code>.glb</code> or <code>.fbx</code> to Godot, Unreal, or Unity.</li>
+</ul>
+
+<figure>
+<img src="evidence/nopoly-uv-trimsheet-applied-0748.jpg" alt="Blender UV Editing workspace from ga89MuH_ubk at 7:48 showing TrimSheetRender.png in the UV Editor on the left and modular sci-fi wall Plane.001 on the right mapped with ribbed vents, dual panels, and yellow/black hazard bands." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=468s">NoPoly 7:48</a>.</strong> <code>Viewport Render Image</code> (<code>TrimSheetRender.png</code>) in the left UV Editor lets you place loop-cut wall faces (<code>Plane.001</code>, right) across distinct vents, doors, and hazard bands with consistent scale.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> map two loop-cut bands on a modular wall and check texel density<span class="hint">Or slice one decal card with GG and snap it via Face Project</span></summary><div class="body">
+<ol>
+<li>Assign your baked trim-sheet shader to a clean wall mesh (<code>Plane.001</code>), add horizontal loop cuts (<kbd>Ctrl</kbd>+<kbd>R</kbd>) for a baseboard and top vent trim, and unwrap (<kbd>U</kbd>).</li>
+<li>Open your <code>TrimSheetRender.png</code> (or baked Base Color) in the UV Editor. Use <strong>Mio3 UV → Straight / Rectify</strong> (or <strong>DreamUV → Trim</strong> in 3D View) to snap each wall band onto its matching strip, scaling along X/Y (<kbd>S</kbd> <kbd>X</kbd> / <kbd>S</kbd> <kbd>Y</kbd>) to preserve brick/rivet proportions.</li>
+<li>Run <strong>Texel Density Checker</strong> (or <strong>UV → Average Island Scale</strong>) across both the wall and any sliced decal cards so panel lines carry matching sharpness. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> trim lines meet cleanly at modular wall edges and decals never z-fight or float noticeably<span class="hint">Inspect from gameplay camera distance as well as close up</span></summary><div class="body">
+<p>Duplicate your wall mesh side-by-side in Object Mode to verify horizontal trim strips align seamlessly across the module seam. Check sliced decals at oblique angles to ensure they sit tight without flickering.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> sliding a decal border smeared its texture, or Shrinkwrap pulled a decal inside the hull?<span class="hint">Check GG vs G, modifier order, and normal format</span></summary><div class="body">
+<p>If slicing warped the decal UVs, undo and use <kbd>G</kbd> <kbd>G</kbd> (Edge Slide) instead of plain <kbd>G</kbd>. If <code>Shrinkwrap</code> collapses or hides a decal on a curved hull, ensure <code>Subdivision Surface (Simple)</code> sits <em>above</em> <code>Shrinkwrap</code>, enable <code>Negative</code> + <code>Positive</code> in <code>Project</code> mode (or increase <code>Offset</code> slightly above <code>0.001 m</code>), and verify your normal map green channel matches your target engine (<code>OpenGL</code> for Blender/Godot, <code>DirectX</code> for Unreal/Unity).</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=ga89MuH_ubk&amp;t=420s">NoPoly 7:00–8:58</a> (<code>Viewport Render Image</code>, modular wall mapping, <code>.fbx</code>/<code>.glb</code> export); <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw&amp;t=1357s">Markom3D 22:37–29:25</a> (<code>GG</code> slicing, <code>Face Project</code>, <code>Shrinkwrap</code>, edge-loop trims).</p>
+
+<h2 id="handy">Keep handy · Bake-pass &amp; Blender 5.x UV operator lookup</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Task / Pass</th><th scope="col">Blender 5.x operator &amp; settings</th><th scope="col">Color space &amp; key rule</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><td><strong>Reset &amp; check UVs</strong></td><td><kbd>Ctrl</kbd>+<kbd>A</kbd> <code>Scale</code> → <code>Project from View</code> → <code>Mark Seam</code> → <code>Unwrap</code></td><td><code>UV Grid</code> via <code>TexCoord → UV</code> + <code>Display Stretch</code> (aim blue)</td><td><code>Ctrl+T</code> (Node Wrangler) must link <code>UV</code>, not <code>Generated</code></td></tr>
+<tr><td><strong>Multi-object packing</strong></td><td>Edit Mode on all meshes → <code>Average Island Scale</code> → <code>Pack Islands</code></td><td>Keep <code>Rotation</code> <strong>off</strong> (U/V-aligned) + small margin</td><td>Long unbroken UV strips shrink everything else</td></tr>
+<tr><td><strong>Straighten / snap trim UVs</strong></td><td><code>Mio3 UV</code> (<code>v2.2.0</code>: <code>Straight</code> / <code>Gridify</code> / <code>Rectify</code>) or <code>DreamUV</code> (<code>aecc2b5</code>)</td><td>Both confirmed Blender 5.0+ (free); <code>Texel Density Checker</code> <code>v2026.1.1</code></td><td>Do <strong>not</strong> install <code>TexTools-Blender</code> on Blender 5.x (broken APIs)</td></tr>
+<tr><td><strong>Bake Diffuse (Color)</strong></td><td>Cycles <code>Selected to Active</code> → <code>Bake Type: Diffuse</code></td><td><code>sRGB</code>; uncheck <code>Direct</code> &amp; <code>Indirect</code> lighting</td><td>Set <code>Metallic = 0</code> on source shaders first or metals bake black</td></tr>
+<tr><td><strong>Bake Metallic</strong></td><td>Plug metallic mask into <code>Material Output → Surface</code> → <code>Bake Type: Emit</code></td><td><code>Non-Color</code>; save image before switching nodes</td><td>Remember to reconnect <code>Principled BSDF</code> after baking</td></tr>
+<tr><td><strong>Bake Normal &amp; Roughness</strong></td><td><code>Bake Type: Normal</code> / <code>Roughness</code> (<code>Margin = 1</code> px for decals)</td><td><code>Non-Color</code>; bevel walls ~45° so normal rays read depth</td><td><code>OpenGL</code> (+Y) for Blender/Godot; flip G (<code>DirectX</code> -Y) for Unreal/Unity</td></tr>
+<tr><td><strong>Bake AO &amp; Alpha</strong></td><td><code>Bake Type: Ambient Occlusion</code>; Alpha via <code>Emit</code> mask or <code>Transmission</code></td><td><code>Non-Color</code>; extend horizontal strips past X edges for clean AO</td><td><code>F-UqAcw7Uqw</code> uses <code>Transmission</code> (requires <code>Z≤0</code>); <code>Emit</code> mask is cleaner</td></tr>
+<tr><td><strong>Debug black bakes</strong></td><td>Verify target image node + active plane last → Convert booleans → <kbd>Shift</kbd>+<kbd>N</kbd></td><td>Check <code>Overlays → Face Orientation</code> (blue = good, red = flipped)</td><td>Unapplied booleans cause speckled holes inside dimples (<code>19:56</code>)</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="worked-example">Optional worked example: 2K sci-fi trim strip &amp; Cycles bake check (proposed)</h2>
+<div class="caution">
+<strong>Prepared in concept only — not executed:</strong> This standalone practice build is our proposed 20-minute exercise using only built-in Blender 5.x tools (no paid add-ons or external textures). Nobody executed this bake run in Blender during guide authoring.
+</div>
+<p><strong>Purpose &amp; prerequisites:</strong> Combine every section in ~20 minutes on a clean Blender 5.x scene with <code>Bool Tool</code> and <code>Node Wrangler</code> enabled in Preferences.</p>
+<ol>
+<li><strong>Model 3 bands on a <code>2×2 m</code> sheet:</strong> Create a <code>2×2 m</code> Plane, divide into three horizontal bands (<kbd>Ctrl</kbd>+<kbd>R</kbd>), rip (<kbd>V</kbd>), and separate (<kbd>P</kbd>). Band 1: beveled chamfer rib; Band 2: extend past X edges to <code>2.4 m</code> and cut three arrayed cylinder dimples with <code>Bool Tool</code> (<kbd>Ctrl</kbd>+<kbd>Numpad -</kbd>) stacked above <code>Smooth by Angle (30°)</code>; Band 3: flat panel band with <code>Metallic = 1.0</code> accent bolts. Keep all geometry at <code>Z ≤ 0</code>.</li>
+<li><strong>Apply &amp; bake at 2K:</strong> Convert booleans to mesh, run <kbd>Shift</kbd>+<kbd>N</kbd> on all sources, place a UV-unwrapped <code>2×2 m</code> target plane at <code>Z = +0.01 m</code> (or <code>-0.01 m</code> if facing down) with <code>2048×2048</code> nodes, and bake <code>Diffuse</code> (<code>Metallic=0</code>), <code>Emit</code> Metallic, <code>Roughness</code>, <code>Normal</code>, and <code>Ambient Occlusion</code>.</li>
+<li><strong>Map a modular wall:</strong> Build a <code>2×2 m</code> wall cube, run the 4-step UV unwrap (<kbd>Ctrl</kbd>+<kbd>A</kbd> → <code>Scale</code> → <code>Project from View</code> → <code>Mark Seam</code> → <code>Unwrap</code>), verify <code>UV Grid</code> + <code>Display Stretch</code>, slice two loop cuts, and snap the UVs onto Bands 1 and 2 using <code>Viewport Render Image</code> (plus <code>Mio3 UV → Straight</code> if installed).</li>
+</ol>
+<p><strong>Observable check:</strong> Duplicating two wall modules side-by-side shows continuous horizontal dimple and rib strips with crisp normal shading, zero black metallic panels, and blue-dominant <code>Display Stretch</code>.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance, caption notes, and verification record (as of 2026-12-07)</summary>
+<ul>
+<li><strong>Primary source 1:</strong> <a href="https://www.youtube.com/watch?v=ga89MuH_ubk"><em>How to Make Game Assets in BLENDER Like The Pros With Trim Sheets!</em></a> by NoPoly (8:58, published 2025-04-28, Blender 4.4.1 + BoxCutter 7.20.8 on screen). Captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_ga89MuH_ubk.md</code>.</li>
+<li><strong>Primary source 2:</strong> <a href="https://www.youtube.com/watch?v=F-UqAcw7Uqw"><em>Make your Own DECALS/TRIM SHEETS - Start to finish in Blender</em></a> by Markom3D (29:25, published 2025-04-03, Blender 4.4.0 on screen). Captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_F-UqAcw7Uqw.md</code>.</li>
+<li><strong>Primary source 3:</strong> <a href="https://www.youtube.com/watch?v=XleO7DBm1Us"><em>Blender 4.0: How to UV Unwrap Anything</em></a> by On Mars 3D (7:36, published 2023-12-04, Blender 4.0.1). Captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_XleO7DBm1Us.md</code>.</li>
+<li><strong>Optional paid-route comparison:</strong> <a href="https://www.youtube.com/watch?v=sny8ot97Ixc"><em>Trim Sheets: A Complete Tutorial</em></a> by Josh - Blender Bros (49:25, published 2021-11-05, Whisper transcript). Digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_sny8ot97Ixc.md</code>.</li>
+<li><strong>Caption &amp; transcript corrections verified:</strong> In <code>ga89MuH_ubk</code>, captions mishear <code>Principled BSDF</code> as "principal BSDF", <code>.glb</code> as "GB", and <code>Godot</code> as "do". In <code>F-UqAcw7Uqw</code>, captions mishear <code>Bool Tool</code> as "Bull Tool", <code>Ambient Occlusion</code> as "Aman occlusion", <code>Node Wrangler</code> as "node wrang", <code>Ctrl+R</code> as "alt R", <code>Z=0</code> as "z0"/"Zed", and <code>alpha_box</code> as "alab box". In <code>sny8ot97Ixc</code>, Whisper transcribes <code>GrabDoc</code> as "GrabDock" and <code>Harden Normals</code> as "hard and normals".</li>
+<li><strong>Prior-art static repository checks (2026-12-07):</strong> Inspected cloned repositories in <code>.references/</code> documented in <code>docs/agents/research/texturing-prior-art-and-digest-2026-12.md</code>: <code>leukbaars/DreamUV</code> (<code>aecc2b5</code>, CC0, Blender 5.0+ only), <code>mio3io/mio3_uv</code> (<code>5a1a212</code>, <code>v2.2.0</code>, GPL-3.0-or-later, Blender 5.0+; <code>v1.5</code> for 4.x), <code>mrven/Blender-Texel-Density-Checker</code> (<code>3737a8c</code>, <code>v2026.1.1</code>, GPL-3.0-or-later, Blender 3.0–5.x), and <code>franMarz/TexTools-Blender</code> (<code>89cb4cf</code>, <code>v1.6.2</code>, broken on Blender 5.0–5.3).</li>
+<li><strong>Artifact checks:</strong> Python HTML parse, balanced open/close tags, local relative <code>href</code>/<code>src</code> and <code>#fragment</code> resolution, SHA-256 verification of all 6 evidence images in <code>evidence/</code>, and <code>pre-commit</code> run on the guide directory. Exact results recorded in <code>provenance.json</code>.</li>
+<li><strong>UI observations:</strong> None — no browser viewport inspection was run in this session; layout reuses the CSS system of <code>docs/guides/music-craft-hub/guide.html</code> and <code>docs/guides/synth-sounds/guide.html</code>.</li>
+<li><strong>Human functionality reports:</strong> None yet.</li>
+<li><strong>Learner outcomes:</strong> No reader has used this guide for its task yet; whether it teaches well in practice is unknown.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../material-maker-to-blender-and-godot/guide.html">← T3 · Material Maker to Blender &amp; Godot</a>
+<a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D in Blender →</a>
+</nav>
+</main>
+</body>
+</html>

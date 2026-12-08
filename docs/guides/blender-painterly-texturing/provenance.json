@@ -1,0 +1,149 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-07",
+  "sources": [
+    {
+      "video_id": "i89WJ-ap4C4",
+      "url": "https://www.youtube.com/watch?v=i89WJ-ap4C4",
+      "title": "Ucupaint for Beginners! (Free Blender Texture Painting Addon) 🖌️",
+      "channel": "Ryan King Art",
+      "published": "2026-04-02",
+      "duration_seconds": 2680,
+      "role": "primary Ucupaint PBR layer-stack, multi-channel Noise Factor, 32-bit float bump scratches/rivets, and Bake All Channels / Enable Baked Outside source; 2 frames inspected and embedded",
+      "source_json_sha256": "53c0e4b3b1072dcabc8fc2d64855316733aeaf46bb7f5f5618f1351d3d83a19b",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_i89WJ-ap4C4.md"
+    },
+    {
+      "video_id": "5nwoGU_ZmhY",
+      "url": "https://www.youtube.com/watch?v=5nwoGU_ZmhY",
+      "title": "Complete Guide of Hand Painting Game Assets in Blender with Ucupaint",
+      "channel": "Craft Reaper",
+      "published": "2025-01-22",
+      "duration_seconds": 2086,
+      "role": "primary stylized unlit Emission + Standard view transform, Edit Mode Face Masking, Mask Edge Detect + Alpha Lock, Quick Edit 2D round-trip, RGB Curves variants, and Save As game-bake source; 2 frames inspected and embedded",
+      "source_json_sha256": "340f7985d19dc8dc30518386f11df3633e8ff774579260dabe51e6efec00a388",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_5nwoGU_ZmhY.md"
+    },
+    {
+      "video_id": "AVf8bPOulkI",
+      "url": "https://www.youtube.com/watch?v=AVf8bPOulkI",
+      "title": "This Material Makes Any Texture Painterly",
+      "channel": "SouthernShotty",
+      "published": "2026-09-05",
+      "duration_seconds": 1500,
+      "role": "primary live Blender 5.2+ Shader Editor Closure + 25-iteration Repeat Zone Kuwahara source (Filter_Base -> Degree Pass -> Stylized_Filter); 2 frames inspected and embedded",
+      "source_json_sha256": "f87d882ba40933a4ff0908ffd96aa0909e3fcd872371a64434d82453607245a0",
+      "transcript_json_sha256": "ff1ee286c90eadab6b1da52943b294eede6f15c5bbad4d9f6b225f16a7b74eae",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_AVf8bPOulkI.md"
+    },
+    {
+      "video_id": "9mQMGIa96wg",
+      "url": "https://www.youtube.com/watch?v=9mQMGIa96wg",
+      "title": "NEW Painterly Filter in Blender is AMAZING!",
+      "channel": "SouthernShotty",
+      "published": "2026-07-06",
+      "duration_seconds": 968,
+      "role": "optional Blender 5.2+ Compositor Paint Filter comparison (Position pass tracking, Linked Copy Foreground/BG scenes, Shader AOV eye mask, #floor(frame/8) seed driver, and flat-color prerequisite)",
+      "source_json_sha256": "9ee1e767e2b935220adf5023ef69faf058053dd24137e0f4863c0ffc3bfeae9c",
+      "transcript_json_sha256": "24d93a08236c135653e1ebf45cadc87e0fdea125a056ac1423066a9c0f172138",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_9mQMGIa96wg.md"
+    }
+  ],
+  "caption_provenance": "YouTube captions recovered by CLI for i89WJ-ap4C4 and 5nwoGU_ZmhY; local Whisper transcripts for AVf8bPOulkI and 9mQMGIa96wg (not independent human listening). Verified corrections: i89WJ-ap4C4 ('Uchu Paint' -> Ucupaint, Noise Roughness visually 0.800 vs 0.7 spoken); 5nwoGU_ZmhY ('okup paint'/'oaint' -> Ucupaint, 'carvet' -> curvature / AO n curvature, 'laso' -> Lasso, 'Ood' -> wood); AVf8bPOulkI & 9mQMGIa96wg ('Kuahara'/'Kurohara' -> Kuwahara, 'principal BSDF' -> Principled BSDF, 'eye width'/'eye height' -> I_Width/I_Height, 'stop mo' -> Stop-Mo).",
+  "source_gaps": [
+    "i89WJ-ap4C4 Bake All Channels, Save As All, and Enable Baked Outside steps (41:37-44:40) fall past the last extracted keyframe (41:25) and rely on source captions.",
+    "5nwoGU_ZmhY Emission / Linear Color Blending checkboxes, Alpha Lock toggle, and RGB Curves / final bake export (31:56-34:46) were not captured in the extracted keyframes (which end at 30:19) and rely on source captions.",
+    "9mQMGIa96wg has no extracted keyframes yet (Visual Notes and Source Code remain unprocessed in its digest breakdown); exact on-screen Foreground/BG Paint Filter values remain transcript-verified."
+  ],
+  "researched": [
+    {
+      "claim": "Ucupaint (ucupumar/ucupaint, commit 64f829b, v3.0.2, GPL-3.0-or-later) declares blender_version_min = '4.2.0', includes explicit Blender 5.3 guards (is_bl_newer_than(5, 3) in node_connections.py:735) and BLENDER_EEVEE / BLENDER_EEVEE_NEXT checks, and exposes wm.y_quick_ypaint_node_setup, wm.y_new_layer, wm.y_new_layer_mask, wm.y_bake_to_layer, and wm.y_bake_all_targets.",
+      "urls": [
+        "https://github.com/ucupumar/ucupaint",
+        "https://extensions.blender.org/add-ons/ucupaint/"
+      ],
+      "basis": "Static inspection of cloned repository in .references/ucupaint (commit 64f829b), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "SourceIO (REDxEYE/SourceIO, commit cc9f7af, v6.1.0, MIT) parses Source 2 .vmat_c/.vtex_c including Deadlock (SteamAppId.DEADLOCK, citadel_overlay.vfx in citadel_overlay.py and vmdl_loader.py): g_tColor (Albedo + Alpha), g_tNormalRoughness (HemiOctNormal + Roughness in Alpha), g_tDisplacementSelfIllumTintMask, and TINT vertex color (color_srgb). Study-only reference; game assets remain Valve IP.",
+      "urls": [
+        "https://github.com/REDxEYE/SourceIO"
+      ],
+      "basis": "Static inspection of cloned repository in .references/SourceIO (commit cc9f7af), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse, tag balance, internal fragment, cross-guide anchor, and relative evidence link resolution",
+      "command": "python html.parser verification script over docs/guides/blender-painterly-texturing/guide.html",
+      "env": "Windows 11, Python 3, 2026-12-07",
+      "result": "72 hrefs, 6 local image srcs; open/close tags balanced (0 remaining); 0 external CSS/JS/font references; 0 missing #fragment ids; cross-guide fragments #uv-foundation (T4) and #step-3 (T2) verified; all 6 evidence images exist with matching byte sizes and SHA-256; 16 relative hrefs to existing guides resolve (../index.html, T1, T2, T3, T4, T5); 2 relative hrefs to planned sibling guide (../texturing-workflows-hub/guide.html) linked per shared suite contract"
+    },
+    {
+      "check": "pre-commit",
+      "command": "uv run pre-commit run --files docs/guides/blender-painterly-texturing/guide.html docs/guides/blender-painterly-texturing/README.md docs/guides/blender-painterly-texturing/provenance.json docs/guides/blender-painterly-texturing/evidence/*",
+      "env": "Windows 11, 2026-12-07",
+      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+    }
+  ],
+  "not_tested": [
+    "Blender 4.2-5.3 runtime execution of Ucupaint v3.0.2 painting or baking operators",
+    "Blender 5.2+ runtime execution of Stylized_Filter (Closure + Repeat Zone Kuwahara) or Compositor Paint Filter",
+    "Krita or Clip Studio Paint Quick Edit round-trip execution and proposed 2K stylized shield exercise",
+    "live commercial pricing check for Clip Studio Paint, Adobe Substance 3D Painter, or 3D-Coat",
+    "browser viewport inspection at desktop or mobile widths",
+    "use by a reader"
+  ],
+  "files": [
+    {
+      "path": "evidence/ryanking-ucupaint-layers-0100.jpg",
+      "source_video": "i89WJ-ap4C4",
+      "source_seconds": 60.293,
+      "bytes": 65492,
+      "sha256": "4afc3dccbe1b3459554cdc0b5b361aa454d5e0c3efb3c0328093a7b85eca6dfe",
+      "role": "CLI-selected source frame; visually inspected: Blender 5.1.0 + Ucupaint 2.4.5 Channels and 9-layer PBR stack (Highlight to Solid Color) on finished scratched, riveted cube"
+    },
+    {
+      "path": "evidence/ryanking-ucupaint-rivets-4045.jpg",
+      "source_video": "i89WJ-ap4C4",
+      "source_seconds": 2445.226,
+      "bytes": 68959,
+      "sha256": "0c4f27aad908347e9743a6813020fb24e7f960e8b625dc9d246ac30703a736c8",
+      "role": "CLI-selected source frame; visually inspected: Rivets layer driving Color (Darken 1.000, Color Ramp Pos 0.356, Affect: Alpha, Source: Custom) + Normal (Bump)"
+    },
+    {
+      "path": "evidence/craftreaper-shield-edge-detect-1502.jpg",
+      "source_video": "5nwoGU_ZmhY",
+      "source_seconds": 902.08,
+      "bytes": 64665,
+      "sha256": "2fe5516919aa091f5e9efd5d87de0ecbc24a29042cfb8b73a20cf66b94e0c52b",
+      "role": "CLI-selected source frame; visually inspected: Blender 4.3.2 + Ucupaint 2.1.5 Mask Edge Detect (AO n curvature) (Radius: 0.020, Multiply 1.000) isolating edge/cavity lines on the stylized shield"
+    },
+    {
+      "path": "evidence/craftreaper-shield-quick-edit-2938.jpg",
+      "source_video": "5nwoGU_ZmhY",
+      "source_seconds": 1778.088,
+      "bytes": 67268,
+      "sha256": "96446a11f2f510533c020995891f4889c6d3f27e11844bd06215fc4d7a8b4d16",
+      "role": "CLI-selected source frame; visually inspected: Clip Studio Paint Pro Quick Edit 4096x4096 projection pass with Selection area -> Lasso and transparent Layer 1 above the projected shield"
+    },
+    {
+      "path": "evidence/southernshotty-kuwahara-degree-pass-1641.jpg",
+      "source_video": "AVf8bPOulkI",
+      "source_seconds": 1001.027,
+      "bytes": 64148,
+      "sha256": "d6983e31487cb82f002033bf56267aba9c28b5611a3c89994cbdbfec667174b2",
+      "role": "CLI-selected source frame; visually inspected: Blender 5.2.0 Degree Pass comparing two Filter_Base outputs via Less Than, Minimum, and Mix (Color, Clamp Factor)"
+    },
+    {
+      "path": "evidence/southernshotty-kuwahara-stylize-2448.jpg",
+      "source_video": "AVf8bPOulkI",
+      "source_seconds": 1488.419,
+      "bytes": 56511,
+      "sha256": "9454cba8dbb078e1207ed881b0d65ba98d22ea36a655cb887d8db91688de04e4",
+      "role": "CLI-selected source frame; visually inspected: Blender 5.2.0 Closure-wrapped cobblestone_floor_04_diff_4k.jpg into Stylized_Filter (Intensity: 19.100, I_Width: 4096, I_Height: 4096)"
+    }
+  ]
+}

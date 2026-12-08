@@ -1,0 +1,162 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-07",
+  "sources": [
+    {
+      "video_id": "ga89MuH_ubk",
+      "url": "https://www.youtube.com/watch?v=ga89MuH_ubk",
+      "title": "How to Make Game Assets in BLENDER Like The Pros With Trim Sheets!",
+      "channel": "NoPoly",
+      "published": "2025-04-28",
+      "duration_seconds": 538,
+      "role": "primary trim-sheet modeling, Cycles baking (Diffuse Metallic=0 + Emit Metallic), and Viewport Render Image UV application source; 3 frames inspected and embedded",
+      "source_json_sha256": "e52dd74a43e9985a93cfe2e80cd1f1ef880e7fda1882d4d503fc7b2853437db2",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_ga89MuH_ubk.md"
+    },
+    {
+      "video_id": "F-UqAcw7Uqw",
+      "url": "https://www.youtube.com/watch?v=F-UqAcw7Uqw",
+      "title": "Make your Own DECALS/TRIM SHEETS - Start to finish in Blender",
+      "channel": "Markom3D",
+      "published": "2025-04-03",
+      "duration_seconds": 1765,
+      "role": "primary decal/trim modeling with built-in Bool Tool, Z=0 ceiling discipline, live black-bake debugging, AO/Normal/Transmission-alpha baking, GG slicing, Face Project snapping, and Shrinkwrap; 3 frames inspected and embedded",
+      "source_json_sha256": "167d03f894d0c87b6769e2b5b26aa85dc80809e6cd71d5b90d90a966f05d01d9",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_F-UqAcw7Uqw.md"
+    },
+    {
+      "video_id": "XleO7DBm1Us",
+      "url": "https://www.youtube.com/watch?v=XleO7DBm1Us",
+      "title": "Blender 4.0: How to UV Unwrap Anything",
+      "channel": "On Mars 3D",
+      "published": "2023-12-04",
+      "duration_seconds": 456,
+      "role": "primary clean 4-step UV unwrapping foundation (Ctrl+A Scale, Project from View, Mark Seam, Unwrap, UV Grid + Display Stretch, Average Island Scale, rotation-locked Pack Islands)",
+      "source_json_sha256": "b6d4505d71404e4de5b38b647abbdc431d953d4e1bd849323885a5a4b4cbcf82",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_XleO7DBm1Us.md"
+    },
+    {
+      "video_id": "sny8ot97Ixc",
+      "url": "https://www.youtube.com/watch?v=sny8ot97Ixc",
+      "title": "Trim Sheets: A Complete Tutorial",
+      "channel": "Josh - Blender Bros",
+      "published": "2021-11-05",
+      "duration_seconds": 2965,
+      "role": "optional paid-route comparison (HardOPS/Boxcutter + GrabDoc + Substance 3D Painter) plus Shift+G Co-planar side-face seam removal, Weighted Normal shading fix, and OpenGL vs DirectX normal format guidance",
+      "source_json_sha256": "f1ccd9aa2ec8d192572e9a32978a3b837244726caa222e27501bb2b0455240f0",
+      "transcript_json_sha256": "344b460555c7356cdfefa28dd958bdc3d3d98edd1a9f3169a10e592d8019558c",
+      "digest_breakdown": "vb-workspace/notes/digests/2026-12-07/video_sny8ot97Ixc.md"
+    }
+  ],
+  "caption_provenance": "YouTube captions recovered by CLI for ga89MuH_ubk, F-UqAcw7Uqw, and XleO7DBm1Us; local Whisper transcript for sny8ot97Ixc (not independent human listening). Verified caption errors: ga89MuH_ubk ('principal BSDF' -> Principled BSDF, 'GB' -> .glb, 'do' -> Godot); F-UqAcw7Uqw ('Bull Tool' -> Bool Tool, 'Aman occlusion' -> Ambient Occlusion, 'node wrang' -> Node Wrangler, 'alt R' -> Ctrl+R, 'z0'/'Zed' -> Z=0, 'alab box' -> alpha_box); sny8ot97Ixc ('GrabDock' -> GrabDoc, 'hard and normals' -> Harden Normals).",
+  "source_gaps": [
+    "ga89MuH_ubk intermediate Cycles Bake panel (4:36-7:00), Metallic=0 / Emit wiring, and Viewport Render Image menu (7:00-7:36) were not in the 15 extracted keyframes and remain transcript-verified.",
+    "F-UqAcw7Uqw post-fix bake settings (21:15) and post-bake Node Wrangler, GG slicing, Face Project snapping, Shrinkwrap, and edge-loop trim steps (22:37-29:25) remain transcript-verified; guide supplies standard Emit/Alpha mask guidance alongside the video's Transmission alpha trick.",
+    "XleO7DBm1Us Pack Islands margin spoken as '01' at 5:57 (0.01 vs 0.1) is unverified without frame inspection."
+  ],
+  "researched": [
+    {
+      "claim": "DreamUV (aecc2b5, CC0) provides viewport trim-sheet tools in VIEW_3D > UI > DreamUV; commit aecc2b5 (2026-04-16) migrated core selection calls unconditionally to Blender 5.0 uv_select_vert, so master supports Blender 5.0+ only and breaks on 4.x (DUV_UVBoxwrap.py unmigrated and disabled).",
+      "urls": [
+        "https://github.com/leukbaars/DreamUV"
+      ],
+      "basis": "Static inspection of cloned repository in .references/DreamUV (commit aecc2b5), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "Mio3 UV (5a1a212, v2.2.0, GPL-3.0-or-later) targets Blender 5.0+ (blender_version_min = '5.0.0'; use v1.5 for 4.x) and exposes IMAGE_EDITOR > UI > Mio3 Straight/Gridify/Rectify/Align Edges operators plus texel density and checker-map inspection.",
+      "urls": [
+        "https://github.com/mio3io/mio3_uv"
+      ],
+      "basis": "Static inspection of cloned repository in .references/mio3_uv (commit 5a1a212), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "Blender-Texel-Density-Checker (3737a8c, v2026.1.1, GPL-3.0-or-later) explicitly branches on version < (5, 0, 0) for uv_select_vert (utils.py:28-47), supporting Blender 3.0-5.x.",
+      "urls": [
+        "https://github.com/mrven/Blender-Texel-Density-Checker"
+      ],
+      "basis": "Static inspection of cloned repository in .references/Blender-Texel-Density-Checker (commit 3737a8c), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    },
+    {
+      "claim": "TexTools-Blender (89cb4cf, v1.6.2, GPL-3.0-or-later) breaks on Blender 5.0-5.3 due to removed MLoopUV.select/select_edge, removed Scene.node_tree (breaking curvature bakes), and hardcoded bsdf_node.inputs[20].",
+      "urls": [
+        "https://github.com/franMarz/TexTools-Blender"
+      ],
+      "basis": "Static inspection of cloned repository in .references/TexTools-Blender (commit 89cb4cf), recorded in docs/agents/research/texturing-prior-art-and-digest-2026-12.md",
+      "checked": "2026-12-07"
+    }
+  ],
+  "executed": [
+    {
+      "check": "HTML parse, tag balance, internal fragment and relative evidence link resolution",
+      "command": "python html.parser verification script over docs/guides/blender-game-ready-trim-sheets/guide.html",
+      "env": "Windows 11, Python 3, 2026-12-07",
+      "result": "81 hrefs, 6 local image srcs; open/close tags balanced (0 remaining); 0 external CSS/JS/font references; 0 missing #fragment ids; all 6 evidence images exist with matching byte sizes and SHA-256; 9 relative hrefs to existing guides resolve (../index.html, T1, T2, T3, T4); 4 relative hrefs to planned sibling guides (../texturing-workflows-hub/guide.html and T5 ../blender-painterly-texturing/guide.html) linked per shared suite contract"
+    },
+    {
+      "check": "pre-commit",
+      "command": "uv run pre-commit run --files docs/guides/blender-game-ready-trim-sheets/guide.html docs/guides/blender-game-ready-trim-sheets/README.md docs/guides/blender-game-ready-trim-sheets/provenance.json docs/guides/blender-game-ready-trim-sheets/evidence/*",
+      "env": "Windows 11, 2026-12-07",
+      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+    }
+  ],
+  "not_tested": [
+    "Blender 5.x runtime execution of the guide's Try steps, Cycles baking pipeline, or proposed 2K sci-fi trim strip exercise",
+    "DreamUV, Mio3 UV, or Texel Density Checker installation and runtime execution in Blender 5.x",
+    "live store-page pricing check for paid alternatives (BoxCutter, HardOPS, DECALmachine, Substance 3D Painter)",
+    "browser viewport inspection at desktop or mobile widths",
+    "use by a reader"
+  ],
+  "files": [
+    {
+      "path": "evidence/nopoly-boxcutter-array-cut-0401.jpg",
+      "source_video": "ga89MuH_ubk",
+      "source_seconds": 241.201,
+      "bytes": 39377,
+      "sha256": "bac920a586bda48c834d18bc6d5a1c605e83ac90d6ca82b9acd76b9082a59a84",
+      "role": "CLI-selected source frame; visually inspected: Front Orthographic modeling on Cube.005 with BoxCutter 7.20.8 (Box, Grid, Array Count: 3) and Smooth by Angle (30°)"
+    },
+    {
+      "path": "evidence/nopoly-trim-camera-preview-0435.jpg",
+      "source_video": "ga89MuH_ubk",
+      "source_seconds": 275.245,
+      "bytes": 49729,
+      "sha256": "9bb0ed8af707b14f3ac1e6e3b5680fc6282f70a8254063a5feda365cc17d05bb",
+      "role": "CLI-selected source frame; visually inspected: split orthographic Camera + 3D perspective showing finished sci-fi trim sheet (Cube.003)"
+    },
+    {
+      "path": "evidence/nopoly-uv-trimsheet-applied-0748.jpg",
+      "source_video": "ga89MuH_ubk",
+      "source_seconds": 468.238,
+      "bytes": 50898,
+      "sha256": "f24b07dc4c40c1a88975edb686e18fdce6537d368cea75668f10abed5a43da68",
+      "role": "CLI-selected source frame; visually inspected: UV Editing workspace pairing TrimSheetRender.png with modular wall Plane.001"
+    },
+    {
+      "path": "evidence/markom-boolean-dimple-setup-0752.jpg",
+      "source_video": "F-UqAcw7Uqw",
+      "source_seconds": 472.227,
+      "bytes": 34723,
+      "sha256": "8d94742fb24d28754a0ba705dee2d683cf825f58abac8164ad5f114379d41e03",
+      "role": "CLI-selected source frame; visually inspected: Top Orthographic decal Plane.004 with boolean_Cylinder (Difference, Fast) + Smooth by Angle (30°)"
+    },
+    {
+      "path": "evidence/markom-louver-vent-recess-1531.jpg",
+      "source_video": "F-UqAcw7Uqw",
+      "source_seconds": 931.213,
+      "bytes": 71679,
+      "sha256": "033152a3d68946b629d677390e7fb3d440006c4602dc556b2506a94b68a33007",
+      "role": "CLI-selected source frame; visually inspected: Edit Mode lowering angled vent louvers (G Z, median Z = -0.040728 m) below the Z=0 ceiling"
+    },
+    {
+      "path": "evidence/markom-bake-boolean-artifacts-1956.jpg",
+      "source_video": "F-UqAcw7Uqw",
+      "source_seconds": 1196.013,
+      "bytes": 54831,
+      "sha256": "dd056437bcc308711ec355b083a2238cccf044cd19724bef387ec09cf4caf858",
+      "role": "CLI-selected source frame; visually inspected: live Cycles Baked preview diagnosing unapplied boolean_Cylinder modifiers and inverted-normal hex-socket artifacts"
+    }
+  ]
+}

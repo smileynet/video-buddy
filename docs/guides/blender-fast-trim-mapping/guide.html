@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texture Hard-Surface Concepts Fast in Blender With One Trim Sheet · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+kbd{background:#0b192b;border:1px solid #3c5f87;border-radius:4px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:#e6f1ff}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.contrast p{margin:.35em 0 0;font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#c3ddff}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · 3D texturing &amp; materials</p>
+<ul class="suite-nav" aria-label="3D texturing and materials guides">
+<li><a href="../texturing-workflows-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../blender-fast-trim-mapping/guide.html" aria-current="page">T1 · Fast Blender trim mapping</a></li>
+<li><a href="../material-maker-stylized-tiles/guide.html">T2 · Material Maker stylized tiles</a></li>
+<li><a href="../material-maker-to-blender-and-godot/guide.html">T3 · Material Maker to Blender &amp; Godot</a></li>
+<li><a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready Blender trim sheets</a></li>
+<li><a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D in Blender</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#routes">Routes &amp; Blender 5.x</a>
+<a href="#shader">1 · Tiny shader list</a>
+<a href="#trim-cuts">2 · Trim-driven cuts</a>
+<a href="#projection">3 · Fast projections</a>
+<a href="#radial-disc">4 · Radial disc trick</a>
+<a href="#handy">Keep handy</a>
+<a href="#worked-example">Optional example</a>
+<a href="#sources">Sources &amp; checks</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">Guide T1 · concept &amp; visdev hard-surface texturing</p>
+<h1>Texture Hard-Surface Concepts Fast in Blender With One Trim Sheet</h1>
+<p class="lead">Texture a multi-part hard-surface blockout in Blender using one trim-sheet image and viewport projections so you can judge silhouette, panel rhythm, and wear in under 20 minutes—while knowing upfront where overlapping UVs stop and game-ready unwrapping starts.</p>
+
+<div class="pills">
+<span class="pill p-v6">Primary source: Technouveau™ T0047 (Blender 5.3.0)</span>
+<span class="pill p-pro">Free route: Vanilla Blender + DreamUV / Mio3 UV</span>
+<span class="pill p-cost">No paid add-on or asset pack required</span>
+</div>
+
+<div class="caution">
+<strong>Read before starting:</strong>
+<ul>
+<li><strong>Scope boundary:</strong> This workflow uses overlapping, approximate UVs for concept art, visdev, and model exploration. It is <strong>not</strong> for baked normal/AO maps, lightmaps, or export-ready hero game assets (use <a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready Blender trim sheets</a> for those).</li>
+<li><strong>Creator assets vs. free alternatives:</strong> The video showcases Technouveau’s paid <code>ZT-800_MKI</code> ship and links the paid <code>BMS Modelshop Greebles</code> pack, and never opens the inside of its <code>Hull Shader Factors</code> node group. You do not need any paid asset: Section 1 includes a free built-in Blender AO/noise recipe for edge wear and crevice dirt, and any CC0 metal panel image (from ambientCG or exported from Material Maker) works as your sheet.</li>
+<li><strong>Execution status:</strong> Authored from source transcripts, 6 inspected video frames, and static inspection of add-on repositories on 2026-12-07. No Blender runtime test, browser layout preview, or learner usability test has been run for this guide yet.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<h2 id="fits-title">Where this fits · Concept projection vs. production game UVs</h2>
+<p>In 3D texturing, "trim sheet" describes two very different jobs depending on whether you are still inventing the design or shipping a real-time asset. Mixing up the two is why beginners either stall in UV perfectionism during blockout or ship broken overlapping UVs to a game engine.</p>
+<div class="contrast">
+<div class="good">
+<strong>Concept &amp; visdev projection (this guide, T1)</strong>
+<p><strong>Goal:</strong> Keep momentum, keep scene memory low, and let panel graphics suggest new cuts on the mesh. UVs overlap freely across one sheet, projections are "good enough" from the camera's side, and shaders supply procedural dirt and wear on top.</p>
+</div>
+<div class="bad">
+<strong>Production game-engine UVs (<a href="../blender-game-ready-trim-sheets/guide.html">T4</a>)</strong>
+<p><strong>Goal:</strong> Clean texel density, aligned trim strips with zero unintended overlap on lightmaps or baked maps, consistent normal/roughness channels, and verified export to Godot, Unreal, or Unity. Built after the design locks.</p>
+</div>
+</div>
+<details>
+<summary>Compare related approaches across this guide set</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Approach</th><th scope="col">Best for</th><th scope="col">Where to go</th></tr></thead>
+<tbody>
+<tr><td><strong>One trim sheet + fast projection</strong></td><td>Chunky mechanical blockouts, sci-fi ships, architectural greebles during design exploration</td><td>This guide (T1, from <code>Oz2alwiACy0</code>)</td></tr>
+<tr><td><strong>Ortho viewport grab → 2D paint → re-project</strong></td><td>Continuous, clean surfaces (car bodywork, liveries, bold stripes) where decals cross curvature</td><td>Companion prequel <code>t4Srg_WdvLY</code> (summarized in <a href="#trim-cuts">Section 2</a>)</td></tr>
+<tr><td><strong>Game-ready trim sheets &amp; decal baking</strong></td><td>Production props and environments needing Cycles-baked trim/decal maps, clean texel density, and engine export</td><td><a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready Blender trim sheets</a></td></tr>
+<tr><td><strong>Procedural stylized tile authoring</strong></td><td>Building your own seamless tile/panel sheet from scratch in a free node graph before mapping it</td><td><a href="../material-maker-stylized-tiles/guide.html">T2 · Material Maker tiles</a> &amp; <a href="../material-maker-to-blender-and-godot/guide.html">T3 · Export pipeline</a></td></tr>
+<tr><td><strong>Painterly 3D brush &amp; shader work</strong></td><td>Hand-painted strokes, baked curvature masks, and Kuwahara stylization</td><td><a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D in Blender</a></td></tr>
+</tbody>
+</table></div>
+<p class="origin">Our framing across the 3D texturing guide set.</p>
+</details>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p>Technouveau’s thesis in <em>T0047</em> is straightforward: <strong>premature UV perfection stalls design work.</strong> By restricting an entire complex spacecraft to one modular trim sheet and a tiny list of shaders, you keep Blender light in memory and free your attention for proportions and silhouette. You map panels early so the texture itself tells you where to cut the mesh, project blocky and cylindrical shapes straight from the viewport, and reshape a pre-mapped cylinder when you need radial saucer plating.</p>
+<figure>
+<svg viewBox="0 0 900 210" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="flow-title">Four-stage fast concept texturing loop in Blender</title>
+<desc id="flow-desc">Stage 1: One hybrid trim sheet feeds Stage 2: a minimal shader list with procedural AO dirt and edge wear. That feeds Stage 3: early projection and texture-driven loop cuts and cutouts on boxy and cylindrical blocks. Stage 4 shows the special cylinder-to-disc trick: create a cylinder with Generate UVs, add loop cuts, and turn off Correct UVs before stretching into a radial disc.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<rect width="900" height="210" rx="12" fill="#0b1829"/>
+<g font-family="system-ui,sans-serif" fill="#edf5ff">
+<rect x="16" y="42" width="190" height="96" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/>
+<text x="111" y="72" text-anchor="middle" font-weight="700" font-size="14">1 · One trim sheet</text>
+<text x="111" y="94" text-anchor="middle" font-size="12" fill="#b8cee6">H/V strips + vents &amp;</text>
+<text x="111" y="112" text-anchor="middle" font-size="12" fill="#b8cee6">hatches in 1 image</text>
+
+<rect x="242" y="42" width="190" height="96" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/>
+<text x="337" y="72" text-anchor="middle" font-weight="700" font-size="14">2 · Tiny shader list</text>
+<text x="337" y="94" text-anchor="middle" font-size="12" fill="#b8cee6">2 hull shaders + dark</text>
+<text x="337" y="112" text-anchor="middle" font-size="12" fill="#b8cee6">recess + accents (~3.2 GB)</text>
+
+<rect x="468" y="42" width="198" height="96" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/>
+<text x="567" y="72" text-anchor="middle" font-weight="700" font-size="14">3 · Cuts &amp; projections</text>
+<text x="567" y="94" text-anchor="middle" font-size="12" fill="#b8cee6">Loop cuts along seams;</text>
+<text x="567" y="112" text-anchor="middle" font-size="12" fill="#b8cee6">Project from View / Cylinder</text>
+
+<rect x="702" y="42" width="182" height="96" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/>
+<text x="793" y="72" text-anchor="middle" font-weight="700" font-size="14">4 · Radial disc trick</text>
+<text x="793" y="94" text-anchor="middle" font-size="12" fill="#b8cee6">Cylinder (Generate UVs)</text>
+<text x="793" y="112" text-anchor="middle" font-size="12" fill="#b8cee6">→ Correct UVs OFF</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M206 90 L238 90"/>
+<path d="M432 90 L464 90"/>
+<path d="M666 90 L698 90"/>
+</g>
+<path d="M567 138 L567 172 L111 172 L111 142" stroke="#69cfbe" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#ar)"/>
+<text x="339" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#96e4ca">Texture details inspire mesh cuts → fast re-projection keeps design flow moving</text>
+</svg>
+<figcaption><strong>Our diagram.</strong> Text equivalent: 1 trim sheet → minimal shader list → texture-driven loop cuts &amp; planar/cylinder projection → cylinder-to-disc radial UVs, with a feedback loop where painted seams suggest new geometry cuts.</figcaption>
+</figure>
+
+<ul class="map">
+<li><strong>1 · Tiny shader list</strong>Why ~9 materials beat 40, plus a free AO/noise replacement for <code>Hull Shader Factors</code>.</li>
+<li><strong>2 · Trim-driven cuts</strong>How hybrid strips + hatches suggest extrusions, plus the <code>Numpad 5</code> 2D-paint loop.</li>
+<li><strong>3 · Fast projections</strong><code>Project from View</code> &amp; top-down <code>Cylinder Projection</code>—and where they fail.</li>
+<li><strong>4 · Radial disc trick</strong>Wrapping rectangular plating around UFO discs with <code>Correct UVs</code> turned off.</li>
+</ul>
+</section>
+
+<div class="start"><strong>First action:</strong> open a rough mechanical blockout in Blender, assign one <code>Principled BSDF</code> material with a single panel/trim image, select the main faces in Edit Mode, and press <kbd>U</kbd> → <strong>Project from View</strong>. Do not mark a single seam until you see how the panels read on the silhouette.</div>
+
+<h2 id="routes">Routes &amp; Blender 5.x add-on compatibility</h2>
+<p class="takeaway">Start with vanilla Blender—everything in the video uses built-in operators. Add DreamUV or Mio3 UV only if you want faster viewport trim placement or UV straightening on Blender 5.x.</p>
+<p><strong>Recommended free starting point:</strong> <strong>Vanilla Blender</strong> (built-in <code>Project from View</code>, <code>Cylinder Projection</code>, and <code>Loop Cut and Slide</code> with <code>Correct UVs</code>). It requires zero add-ons, runs identically on Blender 4.x and 5.x, and is all Technouveau uses in <em>T0047</em>. If you want dedicated trim-sheet shortcuts on Blender 5.0–5.3, pair vanilla Blender with one of two free open-source add-ons verified by static inspection of their repositories on 2026-12-07 <span class="tag docs">Static repo check</span>:</p>
+<ul>
+<li><strong><a href="https://github.com/leukbaars/DreamUV">DreamUV</a></strong> (commit <code>aecc2b5</code>, <strong>CC0</strong>, free): Adds 3D-viewport trim-sheet and hotspot tools in <code>VIEW_3D &gt; UI &gt; DreamUV</code> (<code>uvtrim</code>, <code>hotspotter</code>, <code>uvboxmap</code>, <code>uvtranslate</code>/<code>scale</code>/<code>rotate</code>). <strong>Version rule:</strong> commit <code>aecc2b5</code> (2026-04-16) migrated core selection calls unconditionally to Blender 5.0’s <code>uv_select_vert</code>, so current <code>master</code> supports <strong>Blender 5.0+ only</strong> and breaks on 4.x (note <code>DUV_UVBoxwrap.py</code> remains unmigrated and disabled).</li>
+<li><strong><a href="https://github.com/mio3io/mio3_uv">Mio3 UV</a></strong> (commit <code>5a1a212</code>, <code>v2.2.0</code>, <strong>GPL-3.0-or-later</strong>, free): Adds UV straightening, gridifying, and alignment tools in <code>IMAGE_EDITOR &gt; UI &gt; Mio3</code> (<code>Straight</code>, <code>Gridify</code>, <code>Rectify</code>, <code>Align Edges</code>) plus texel density checks. <strong>Version rule:</strong> <code>v2.2.0</code> declares <code>blender_version_min = "5.0.0"</code>; if you run Blender 4.x, install the <code>v1.5</code> branch instead.</li>
+</ul>
+
+<div class="caution">
+<strong>Compatibility warning — do not install TexTools-Blender on Blender 5.0–5.3:</strong>
+<p style="margin:.4em 0 0">Static inspection of <a href="https://github.com/franMarz/TexTools-Blender"><code>TexTools-Blender</code></a> (<code>89cb4cf</code>, v1.6.2) confirms it relies on removed <code>MLoopUV.select</code> / <code>select_edge</code> properties, removed <code>Scene.node_tree</code> (breaking curvature bakes), and a hardcoded <code>bsdf_node.inputs[20]</code> normal preview index. It breaks on Blender 5.0–5.3. Use <strong>Mio3 UV</strong> for UV straightening/rectifying (and <strong>Texel Density Checker</strong> + <strong>ucupaint</strong> when you need baking in <a href="../blender-game-ready-trim-sheets/guide.html">T4</a> and <a href="../blender-painterly-texturing/guide.html">T5</a>).</p>
+</div>
+
+<details>
+<summary>Alternative paid tools and full route comparison</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Tool / Route</th><th scope="col">Role</th><th scope="col">Blender 5.x status &amp; license</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td><strong>Vanilla Blender</strong> (Recommended)</td><td><code>Project from View</code>, <code>Cylinder Projection</code>, <code>Loop Cut and Slide</code></td><td>Built in (GPL); works across 4.x &amp; 5.x ($0)</td><td>You want the exact zero-setup workflow from the video</td></tr>
+<tr><td><strong>DreamUV</strong> (<code>aecc2b5</code>)</td><td>Viewport trim-sheet &amp; hotspot mapping without leaving 3D View</td><td>Master is Blender 5.0+ only; CC0 ($0)</td><td>You map many panels onto one trim sheet directly in the 3D Viewport</td></tr>
+<tr><td><strong>Mio3 UV</strong> (<code>v2.2.0</code> / <code>v1.5</code>)</td><td>Straighten/gridify skewed projected islands, align edges</td><td><code>v2.2.0</code> for Blender 5.0+, <code>v1.5</code> for 4.x; GPL-3.0 ($0)</td><td>Your cylinder/planar projections bend and you want one-click straightening</td></tr>
+<tr><td><strong>DECALmachine</strong></td><td>Mesh decals, trim-sheet snapping, atlas baking</td><td>Commercial add-on (paid; live price not checked in this session)</td><td>You want automated trim-sheet UV fitting and projected mesh decals inside Blender</td></tr>
+<tr><td><strong>Zen UV</strong></td><td>Advanced UV stacking, trim-sheet presets, marking tools</td><td>Commercial add-on (paid; live price not checked in this session)</td><td>You do heavy daily trim-sheet work and want dedicated trim-preset management</td></tr>
+<tr><td><strong>BMS Modelshop Greebles</strong></td><td>Kitbash detail pack linked in video description</td><td>Commercial asset pack (paid; live price not checked in this session)</td><td>You want pre-modeled sci-fi kitbash parts like the video’s ship uses</td></tr>
+<tr><td><strong>Substance 3D Painter</strong></td><td>Per-asset 3D brush painting, smart masks, baking</td><td>Commercial app (subscription or perpetual Steam license; live price not checked)</td><td>You are past concepting and need bespoke hero textures on clean unique UVs</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Free add-on compatibility verified by static source check on 2026-12-07; live store pricing for paid third-party products was not checked in this session.</p>
+</details>
+
+<h2 id="shader">1 · Keep the shader list small</h2>
+<p class="takeaway">Two hull shaders plus dark recess and accent materials keep your scene light in RAM and stop you from hunting through 40 materials.</p>
+<p>On the <code>ZT-800_MKI</code> ship, Technouveau avoids a sprawling material list (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=62s">1:02</a>). The entire craft uses around nine materials: two main hull shaders (<code>Hull_Shader</code> and <code>Hull_Shader_Aux</code> for grey vs. colored plating), <code>Dark_Misc</code> for occluded nooks and crannies, and small effect slots (<code>Spot Light</code>, <code>Lamp_Warm</code>, <code>Lamp_Red</code>, <code>Glass</code>, <code>Lights_&amp;_Windows_ALPHA</code>, <code>Engine_Glow</code>). Keeping the texture count tiny holds the whole scene at about 3.2 GB of memory—1.8 GB of which is Blender startup itself (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=110s">1:50</a>) <span class="tag src">Source</span>.</p>
+
+<figure>
+<img src="evidence/hull-shader-factors-0129.jpg" alt="Blender 5.3.0 interface showing the Shader Editor on the top left with Hull Shader Factors connected to Base Color, Roughness, and Normal of Principled BSDF, the grey-and-red ZT-800_MKI spaceship in the 3D Viewport, overlapping UVs over Steel_Sheeting_Classic_Space_01.jpg on the top right, and a 9-item material list on the right panel." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=89s">1:29</a>.</strong> Notice two things: the compact ~9-material list on the right (<code>Hull_Shader</code>, <code>Hull_Shader_Aux</code>, <code>Dark_Misc</code>, lights/glass/glow), and the <code>Hull Shader Factors</code> group node at top-left driving <code>Base Color</code>, <code>Roughness</code>, and <code>Normal</code> on a single <code>Principled BSDF</code>.</figcaption>
+</figure>
+
+<p><strong>For your setup (filling the missing node group):</strong> The video never expands <code>Hull Shader Factors</code>, though the frame at <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=89s">1:29</a> shows its exposed sliders: <code>Crevasse Dirt Amount</code>, <code>Crevasse Dirt Radius</code>, <code>Edge Wear Scale</code>, <code>Crevasse Dirt Noise</code>, <code>Sheen / Wetness</code>, and <code>Normal Map Depth</code>. You can build a free built-in Blender equivalent around one trim-sheet image using two <code>Ambient Occlusion</code> nodes and a <code>Noise Texture</code> <span class="tag ours">Our guidance</span>.</p>
+
+<details>
+<summary>For your setup: free built-in Blender AO + noise hull shader recipe (not executed here)</summary>
+<ol>
+<li><strong>Base trim image:</strong> Load your single panel/trim sheet in an <code>Image Texture</code> node (<code>sRGB</code>). Feed it through a <code>Bump</code> node (<code>Strength</code> ~0.2–0.3) into <code>Principled BSDF &gt; Normal</code> so the 2D panels catch light without a separate normal map.</li>
+<li><strong>Crevice dirt:</strong> Add an <code>Ambient Occlusion</code> node (<code>Inside</code> <strong>unchecked</strong>, <code>Distance</code> ~0.55) → multiply or bias with a fine <code>Noise Texture</code> → pass through an inverted <code>Color Ramp</code> (black in deep crevices, white on open faces) → <code>Mix Color (Multiply)</code> with dark brown/charcoal over your trim-sheet <code>Base Color</code>.</li>
+<li><strong>Convex edge wear:</strong> Add a second <code>Ambient Occlusion</code> node with <code>Inside</code> <strong>checked</strong> (which measures proximity to outer corners/edges rather than inner crevices) → <code>Color Ramp</code> tightened to high values → blend a brighter, slightly metallic/low-roughness rim tint over sharp armor edges.</li>
+<li><strong>Roughness breakup:</strong> Map the crevice-dirt mask to higher roughness (matte grime, ~0.75) and the edge-wear mask to lower roughness (scuffed bare metal, ~0.25) into <code>Principled BSDF &gt; Roughness</code>.</li>
+<li><strong>Renderer caveat:</strong> Cycles evaluates true raytraced <code>Ambient Occlusion</code> on the mesh; EEVEE approximates it in screen space (enable Raytracing / Fast GI in EEVEE settings, and set <code>Ambient Occlusion</code> samples to 8–16 for cleaner previews). <em>Note: this node recipe is researched from Blender’s built-in shader nodes and was not executed in Blender in this session.</em></li>
+</ol>
+</details>
+
+<details class="reading-block action"><summary><strong>Try:</strong> cap your blockout at four materials before detailing<span class="hint">One primary hull, one accent hull, one dark recess, one glow</span></summary><div class="body">
+<ol>
+<li>Create <code>Hull_Primary</code> (your trim sheet + AO dirt/wear), duplicate it as <code>Hull_Accent</code> (tinted via a <code>Mix Color</code> or <code>Hue/Saturation/Value</code> node for red/blue stripes), create <code>Dark_Misc</code> (dark matte grey, Roughness ~0.8) for deep mechanical voids, and add one <code>Emission</code> material for vents or lamps.</li>
+<li>Assign <code>Dark_Misc</code> to the recessed under-frame first, then assign <code>Hull_Primary</code> to the outer armor shells. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> in Material Preview or Rendered view, outer plates pop off dark inner machinery without making a fifth hull material<span class="hint">You should see clear light/dark separation even before detailed UVs</span></summary><div class="body">
+<p>Orbit around the blockout. Deep gaps should drop into near-black contrast via <code>Dark_Misc</code> while armor plates carry subtle edge variation from the shader.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> edges look flat or plastic? Check renderer AO and Roughness range<span class="hint">Most flat reads come from uniform 0.5 roughness</span></summary><div class="body">
+<p>If edge wear or crevice dirt does not appear in EEVEE, switch briefly to Cycles viewport preview to verify the <code>Ambient Occlusion</code> node masks, or tighten the <code>Color Ramp</code> sliders closer together so contrast actually clips.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=62s">1:02–2:08</a> (minimal shader setup and memory savings).</p>
+
+<h2 id="trim-cuts">2 · Let a hybrid trim sheet drive modeling cuts</h2>
+<p class="takeaway">Map your trim sheet early and let painted panel seams, vents, and missing plates tell you where to slice and extrude the mesh.</p>
+<p>Traditional trim sheets consist strictly of edge-to-edge horizontal or vertical tiling bands. Technouveau’s sheet (<code>Steel_Sheeting_Classic_Space_01.jpg</code>) breaks that rule intentionally (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=128s">2:08–3:25</a>). It pairs left-to-right horizontal strips and top-to-bottom vertical strips with localized focal graphics—vents, an emergency hatch, stained tan plates, and off-axis panels. Breaking pure tiling discipline gives him "creative fun" and unexpected visual spice when dropping UV islands quickly across the sheet <span class="tag src">Source</span>.</p>
+
+<figure>
+<img src="evidence/trim-sheet-uv-editor-0918.jpg" alt="Blender UV Editor on the top right showing Steel_Sheeting_Classic_Space_01.jpg with horizontal and vertical weathered metallic strips, stained tan panels at bottom-left, dark grime streaks, vents, and a round hatch at bottom-right; the 3D Viewport below shows the rear hull of ZT-800_MKI." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=558s">9:18</a>.</strong> Look at the UV Editor at top-right: <code>Steel_Sheeting_Classic_Space_01.jpg</code> mixes directional horizontal/vertical plating bands with non-tiling vents and a round hatch in the corner.</figcaption>
+</figure>
+
+<p>Instead of finalizing the mesh and unwrapping last, he assigns the hull shader to a raw blockout shape (such as an open-ended cylinder), slides or rotates the UVs in either direction, and then uses the texture as an idea generator (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=245s">4:05–5:53</a>). Where the image shows a panel line or a missing-armor gap, he adds a loop cut (<kbd>Ctrl</kbd>+<kbd>R</kbd>), subdivides, or extrudes and scales faces inward so real 3D bevels and cutouts reinforce the 2D grime and leaks <span class="tag src">Source</span>.</p>
+
+<figure>
+<img src="evidence/texture-driven-cutouts-0538.jpg" alt="Top-down close-up of the forward mandibles of ZT-800_MKI in the 3D Viewport showing physical beveled cutouts and recessed greeble bays aligned with the painted armor seams and dark grime streaks of the trim sheet." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=338s">5:38</a>.</strong> Physical cutouts and stepped armor plates follow the painted seams and wear patterns on the texture, making surface leaks and shadows match the silhouette.</figcaption>
+</figure>
+
+<details>
+<summary>Related trick from Technouveau’s prequel (T0038): painting custom liveries via Numpad 5</summary>
+<p>In the companion prequel <a href="https://www.youtube.com/watch?v=t4Srg_WdvLY"><em>The Quickest Texture Mapping Method in Blender 3D - T0038</em></a>, Technouveau applies the same anti-perfectionism rule to custom graphics and racing liveries on a clean Formula 1 car body <span class="tag src">Source</span>:</p>
+<ol>
+<li>Press <kbd>Numpad 5</kbd> for orthographic view (no perspective distortion), grab a viewport screenshot, and paste it into a 2D image editor (Photoshop, Krita, or GIMP) to paint stripes and logos directly over the silhouette (<a href="https://www.youtube.com/watch?v=t4Srg_WdvLY&amp;t=38s">0:38</a>).</li>
+<li>Save the sheet, attach it in Blender, and project from the matching camera/viewport angle (<a href="https://www.youtube.com/watch?v=t4Srg_WdvLY&amp;t=131s">2:11</a>).</li>
+<li>When cutting out the nose or top surface to project from a second angle, keep graphics on a <strong>matching solid background color</strong> so the projection seam between side and top disappears (<a href="https://www.youtube.com/watch?v=t4Srg_WdvLY&amp;t=158s">2:38</a>). Note: this works best on smooth, continuous hulls and gets harder on heavily paneled mechanical meshes.</li>
+</ol>
+</details>
+
+<details class="reading-block action"><summary><strong>Try:</strong> carve one physical panel cutout from a painted texture line<span class="hint">Five minutes on a single blockout face</span></summary><div class="body">
+<ol>
+<li>Map a trim or panel image across a simple elongated cube or open cylinder so painted seams run along its length.</li>
+<li>In Edit Mode, add two loop cuts (<kbd>Ctrl</kbd>+<kbd>R</kbd>) lined up right over two painted panel edges.</li>
+<li>Select the face bounded by those lines, press <kbd>I</kbd> to inset slightly or <kbd>E</kbd> to extrude inward into the hull, and assign <code>Dark_Misc</code> to the recessed inner rim. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> the 3D shadow and the 2D painted panel seam sit on the same line<span class="hint">From normal viewing distance, the cutout looks intentional</span></summary><div class="body">
+<p>Tumble around the mesh at normal concept-viewing distance. The recessed edge should look like a removed armor plate rather than random geometry floating over unrelated stripes.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> loop cut slides the texture along with the edge?<span class="hint">Check the Correct UVs checkbox in the operator box</span></summary><div class="body">
+<p>When adding or sliding loop cuts on already-mapped faces, Blender’s <code>Loop Cut and Slide</code> panel has a <code>Correct UVs</code> checkbox: keep it <strong>on</strong> when you want new cuts to stay pinned to the painted seam underneath, and turn it <strong>off</strong> when reshaping geometry like the radial disc in <a href="#radial-disc">Section 4</a>.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=128s">2:08–5:53</a> (hybrid trim sheet and texture-driven modeling).</p>
+
+<h2 id="projection">3 · Project fast—and know where projection breaks</h2>
+<p class="takeaway">Use Project from View on boxy hulls and top-down Cylinder Projection on tapered intakes, then stop polishing once the silhouette reads from working distance.</p>
+<p>For blocky mechanical sections like forward mandibles or side nacelles, Technouveau skips seam marking altogether. He selects the main top or side faces in Edit Mode, runs <code>Project from View</code> (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=357s">5:57</a>), scales the island up in the UV Editor so the panel scale feels right, and deals with secondary side faces afterward. For tapered cylindrical intakes ("bottle" shapes), he orbits to a top orthographic view and runs <code>Cylinder Projection</code> (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=415s">6:55</a>), rotating or stretching the UV grid until the strips wrap cleanly enough to read <span class="tag src">Source</span>.</p>
+
+<div class="caution">
+<strong>Where this method breaks (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=510s">8:30</a>):</strong>
+<p style="margin:.4em 0 0">Technouveau states explicitly that projection-first mapping works on clunky mechanical designs with straight edges and 90-degree faces, and <strong>comes short on organic shapes, cars, creatures, and final production assets</strong>. Side walls parallel to your projection camera will smear/streak across the texture, and overlapping islands cannot be baked cleanly. Expect "okay rather than perfect" (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=480s">8:00</a>) during concepting—and graduate to seam-marked unwraps in <a href="../blender-game-ready-trim-sheets/guide.html">T4</a> once a design is approved.</p>
+</div>
+
+<details class="reading-block action"><summary><strong>Try:</strong> unwrap one boxy wing with Project from View and one intake with Cylinder Projection<span class="hint">Skip Mark Seam completely</span></summary><div class="body">
+<ol>
+<li>Look nearly perpendicular at the top of a boxy hull block, select its top faces, press <kbd>U</kbd> → <strong>Project from View</strong>, then select all in the UV Editor and scale (<kbd>S</kbd>) until panel plates match your ship’s scale.</li>
+<li>If side faces stretch too badly, select just those side faces from an orthographic side view (<kbd>Numpad 1</kbd> or <kbd>3</kbd>) and run <strong>Project from View</strong> again.</li>
+<li>On a tapered cylinder or thruster intake, switch to top orthographic view (<kbd>Numpad 7</kbd>), select the body faces, and press <kbd>U</kbd> → <strong>Cylinder Projection</strong>. Rotate by 90° (<kbd>R</kbd> <kbd>9</kbd> <kbd>0</kbd>) in the UV Editor if your strips run across the cylinder instead of along it. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> panel scale matches across nearby parts and no face shows extreme barcode streaking<span class="hint">Minor stretching on bevels is fine; smeared broad walls are not</span></summary><div class="body">
+<p>Step back to a three-quarter camera view. Box tops and sides should have roughly similar plate sizes, and cylindrical intakes should wrap rings around their circumference without pinching at the middle.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Cylinder Projection wraps sideways or overlaps awkwardly?<span class="hint">Rotate 90° in UV Editor or switch to Mio3 Gridify</span></summary><div class="body">
+<p>Because a cylinder projection maps circumference along one UV axis and length along the other, rotating the island 90° in the UV Editor swaps ring-wrapping vs. lengthwise stripes. If tapered rings skew heavily, straighten a selected UV quad grid with free <strong>Mio3 UV</strong> (<code>Rectify</code> / <code>Gridify</code>) on Blender 5.0+, or stop adjusting once it reads cleanly at 100% viewport zoom.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=357s">5:57–9:10</a> (planar/cylinder projections and hard-surface scope limits).</p>
+
+<h2 id="radial-disc">4 · Wrap rectangular plating radially with the cylinder-to-disc trick</h2>
+<p class="takeaway">Generate UVs on a fresh cylinder first, cut rings, and turn off Correct UVs when stretching vertices so straight trim strips bend cleanly around a saucer hull.</p>
+<p>How do you wrap rectangular trim-sheet plating radially around a circular disc or UFO saucer without fighting twisted UVs? Technouveau starts from a primitive that already has cylindrical UVs and reshapes the geometry while locking the UV map in place (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=550s">9:10–10:48</a>) <span class="tag src">Source</span>:</p>
+<ol>
+<li>Add a primitive <strong>Cylinder</strong> with <code>Generate UVs</code> enabled (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=572s">9:32</a>) and assign your hull material.</li>
+<li>Flatten/scale the cylinder ends and add concentric rings with <strong>Loop Cut and Slide</strong> (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=623s">10:23</a>).</li>
+<li><strong>Crucial toggle:</strong> Turn <strong>off</strong> <code>Correct UVs</code> (misheard by YouTube auto-captions as "quick face attributes" at <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=600s">10:00</a>; confirmed by the <code>Correct UVs</code> checkbox in the operator panel below) before scaling or moving vertices into a disc. With <code>Correct UVs</code> off, the original vertical/horizontal UV grid stays locked to each ring, curving straight plating radially around the circle (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=638s">10:38</a>).</li>
+</ol>
+
+<figure>
+<img src="evidence/loop-cut-correct-uvs-1023.jpg" alt="Blender Edit Mode showing a flattened circular disc mesh with radial segments and concentric edge rings on the ship hull, and the Loop Cut and Slide operator panel at bottom-left displaying the Correct UVs checkbox at the bottom." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=623s">10:23</a>.</strong> The <code>Loop Cut and Slide</code> operator box at bottom-left contains the <code>Correct UVs</code> toggle (the setting auto-captions misheard as "quick face attributes" at 10:00). Uncheck it before stretching vertices so the radial UV grid stays locked.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/radial-disc-result-1038.jpg" alt="Object Mode view of the completed flattened disc sitting on the ship's dorsal hull, showing rectangular grey and tan hull panels from Steel_Sheeting_Classic_Space_01.jpg curving radially around the circumference." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=638s">10:38</a>.</strong> Result after flattening and rotating the disc: straight rectangular strips on the trim sheet (visible in the UV Editor at top-right) now wrap cleanly in concentric rings.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/final-ship-closeup-1159.jpg" alt="Close-up render of the completed ZT-800_MKI spacecraft parked on a dark deck with alignment crosses, showing red and grey weathered hull plating, side thrusters, recessed vents, and dense mechanical greebles." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=719s">11:59</a>.</strong> Final hull read: rough projection UVs, texture-driven cutouts, and a tiny shader list hold together convincingly in lighting and close-up renders.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> turn a primitive cylinder into a radial plated saucer cap<span class="hint">Takes two minutes on a fresh cylinder</span></summary><div class="body">
+<ol>
+<li>Press <kbd>Shift</kbd>+<kbd>A</kbd> → <strong>Mesh &gt; Cylinder</strong>. Expand the <em>Add Cylinder</em> box at bottom-left and confirm <strong>Generate UVs</strong> is checked.</li>
+<li>Assign your trim-sheet material. In Edit Mode, flatten it along Z (<kbd>S</kbd> <kbd>Z</kbd> <kbd>0.1</kbd>), select the outer ring or top cap, and inset/extrude or add loop cuts (<kbd>Ctrl</kbd>+<kbd>R</kbd>) to form concentric rings.</li>
+<li>When sliding or scaling rings outward into a stepped disc, open the bottom-left operator panel (or Tool Settings &gt; Options in the top-right header) and <strong>uncheck <code>Correct UVs</code></strong> so the plating stretches radially with the ring instead of sliding across the texture. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> panel seams curve smoothly around the circle like pie wedges rather than staying straight across the disc<span class="hint">Check the outer bevel as well as the flat top</span></summary><div class="body">
+<p>Spin the viewport around the disc. Rectangular plates from the sheet should follow the circular perimeter cleanly, with only one seam where the cylinder’s UV wrap meets.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> texture tiles too tightly or stretches into concentric rings the wrong way?<span class="hint">Rotate UV island 90° or scale one axis in UV Editor</span></summary><div class="body">
+<p>If plates run radially like spokes when you wanted concentric rings (or vice versa), select the cylinder walls in the UV Editor and rotate 90°. If the cap n-gon looks smeared, delete the n-gon cap, grid-fill or extrude the outer rim inward (<kbd>E</kbd> then <kbd>S</kbd>) with <code>Correct UVs</code> unchecked—extruding inward from an already-mapped rim keeps radial UVs intact.</p></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=550s">9:10–10:48</a> (radial disc trick and wrap-up).</p>
+
+<h2 id="handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need to…</th><th scope="col">Action / Blender operator</th><th scope="col">Where in this guide</th></tr></thead>
+<tbody>
+<tr><td>Keep Blender RAM low and avoid material hunting</td><td>Use ~2 hull shaders + 1 dark recess material + effect accents (~3.2 GB vs 40+ mats)</td><td><a href="#shader">1 · Tiny shader list</a> (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=62s">1:02</a>)</td></tr>
+<tr><td>Add edge wear &amp; grime without paid node groups</td><td>2× <code>Ambient Occlusion</code> (<code>Inside</code> on vs off) + <code>Noise Texture</code> → <code>Principled BSDF</code></td><td><a href="#shader">1 · For your setup</a></td></tr>
+<tr><td>Let the texture suggest armor gaps</td><td>Map sheet early → <kbd>Ctrl</kbd>+<kbd>R</kbd> loop cut on painted seam → extrude/scale inward</td><td><a href="#trim-cuts">2 · Trim-driven cuts</a> (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=245s">4:05</a>)</td></tr>
+<tr><td>Map a custom 2D livery onto smooth curves</td><td><kbd>Numpad 5</kbd> ortho grab → 2D paint → <kbd>U</kbd> → <code>Project from View</code> on solid bg</td><td><a href="#trim-cuts">2 · Prequel T0038</a> (<a href="https://www.youtube.com/watch?v=t4Srg_WdvLY&amp;t=38s">0:38</a>)</td></tr>
+<tr><td>Map boxy hull armor quickly</td><td>Face perpendicular to view → <kbd>U</kbd> → <code>Project from View</code> → scale UVs</td><td><a href="#projection">3 · Fast projections</a> (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=357s">5:57</a>)</td></tr>
+<tr><td>Map tapered cylindrical intakes</td><td><kbd>Numpad 7</kbd> top view → <kbd>U</kbd> → <code>Cylinder Projection</code> → rotate/stretch</td><td><a href="#projection">3 · Fast projections</a> (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=415s">6:55</a>)</td></tr>
+<tr><td>Wrap trim strips radially around a disc/UFO</td><td>Add <code>Cylinder</code> (<code>Generate UVs</code>) → uncheck <code>Correct UVs</code> before stretching</td><td><a href="#radial-disc">4 · Radial disc trick</a> (<a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=550s">9:10</a>)</td></tr>
+<tr><td>Speed up trim placement on Blender 5.x</td><td>Use free <code>DreamUV</code> (5.0+ only, CC0) or <code>Mio3 UV</code> (v2.2.0 for 5.0+, v1.5 for 4.x); avoid <code>TexTools</code></td><td><a href="#routes">Routes &amp; Blender 5.x</a></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="worked-example">Optional worked example: primitive sci-fi probe (proposed)</h2>
+<div class="caution">
+<strong>Prepared in concept only — not executed:</strong> This standalone exercise is our proposed practice build using only built-in Blender primitives and free textures (no paid ship or greeble pack). Nobody ran this probe build in Blender during guide authoring.
+</div>
+<p><strong>Purpose &amp; prerequisites:</strong> Practice all four stages in ~15–20 minutes on a clean Blender scene with any single CC0 metal panel/trim texture (for example from ambientCG or exported from <a href="../material-maker-stylized-tiles/guide.html">T2 · Material Maker</a>).</p>
+<ol>
+<li><strong>Hull setup:</strong> Add one stretched Cube (main fuselage), two Cylinders (side intakes), and one flattened Cylinder with <code>Generate UVs</code> checked (top sensor dish). Create <code>Hull_Primary</code>, <code>Hull_Accent</code>, and <code>Dark_Misc</code>.</li>
+<li><strong>Planar projection &amp; texture-driven cut:</strong> Select the fuselage cube, run <kbd>U</kbd> → <code>Project from View</code> from top and side views, scale UVs until panel strips read clearly, then add two loop cuts (<kbd>Ctrl</kbd>+<kbd>R</kbd>) along a painted plate boundary and extrude a recessed bay assigned to <code>Dark_Misc</code>.</li>
+<li><strong>Cylinder projection:</strong> Look from <kbd>Numpad 7</kbd> at the side intakes, taper their front ends slightly, and run <code>Cylinder Projection</code>.</li>
+<li><strong>Radial sensor dish:</strong> Select the top cylinder, flatten it, add concentric cuts, uncheck <code>Correct UVs</code>, and bevel/scale the rings into a stepped saucer radar dish.</li>
+</ol>
+<p><strong>Observable check:</strong> From a three-quarter camera angle in Material Preview or Cycles, the probe reads as one cohesive vehicle with radial dish plating, aligned fuselage cutouts, and zero extra material slots. When you are ready to turn a concept blockout like this into a bake-clean game asset, continue to <a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready Blender trim sheets</a>.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance, caption notes, and verification record (as of 2026-12-07)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=Oz2alwiACy0"><em>It's not difficult unless you make it difficult - Tutorial - T0047</em></a> by Technouveau™ (12:12, published 2026-12-07, Blender 5.3.0 shown on screen). YouTube captions recovered by CLI; finalized workspace note at <code>vb-workspace/notes/it-s-not-difficult-unless-you-make-it-difficult-tutorial-t0047.md</code>.</li>
+<li><strong>Companion prequel source:</strong> <a href="https://www.youtube.com/watch?v=t4Srg_WdvLY"><em>The Quickest Texture Mapping Method in Blender 3D - Process - T0038</em></a> by Technouveau™ (7:17, published 2025-10-08). YouTube captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_t4Srg_WdvLY.md</code>.</li>
+<li><strong>Caption corrections verified against frames:</strong> At <a href="https://www.youtube.com/watch?v=Oz2alwiACy0&amp;t=600s">10:00</a>, YouTube auto-captions misheard <code>Correct UVs</code> as "quick face attributes" (confirmed by the <code>Loop Cut and Slide</code> operator panel in <code>evidence/loop-cut-correct-uvs-1023.jpg</code>). In <code>t4Srg_WdvLY</code>, auto-captions misheard "Technouveau" as "Technobo"/"Technobuffalo" and "planar" as "planner".</li>
+<li><strong>Prior-art static repository checks (2026-12-07):</strong> Inspected cloned repositories in <code>.references/</code> documented in <code>docs/agents/research/texturing-prior-art-and-digest-2026-12.md</code>: <code>leukbaars/DreamUV</code> (<code>aecc2b5</code>, CC0, Blender 5.0+ only), <code>mio3io/mio3_uv</code> (<code>5a1a212</code>, v2.2.0, GPL-3.0-or-later, Blender 5.0+; v1.5 for 4.x), and <code>franMarz/TexTools-Blender</code> (<code>89cb4cf</code>, v1.6.2, broken on Blender 5.0–5.3).</li>
+<li><strong>Artifact checks:</strong> Python HTML parse, balanced open/close tags, local relative <code>href</code>/<code>src</code> and <code>#fragment</code> resolution, SHA-256 verification of all 6 evidence images in <code>evidence/</code>, and <code>pre-commit</code> run on the guide directory. Exact results recorded in <code>provenance.json</code>.</li>
+<li><strong>UI observations:</strong> None — no browser viewport inspection was run in this session; layout reuses the CSS system of <code>docs/guides/music-craft-hub/guide.html</code> and <code>docs/guides/synth-sounds/guide.html</code>.</li>
+<li><strong>Human functionality reports:</strong> None yet.</li>
+<li><strong>Learner outcomes:</strong> No reader has used this guide for its task yet; whether it teaches well in practice is unknown.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../texturing-workflows-hub/guide.html">← Start · Guide map</a>
+<a href="../material-maker-stylized-tiles/guide.html">T2 · Material Maker stylized tiles →</a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build a Deadlock-Style Painted Tile Material in Material Maker · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+kbd{background:#0b192b;border:1px solid #3c5f87;border-radius:4px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:#e6f1ff}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.contrast p{margin:.35em 0 0;font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#c3ddff}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · 3D texturing &amp; materials</p>
+<ul class="suite-nav" aria-label="3D texturing and materials guides">
+<li><a href="../texturing-workflows-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../blender-fast-trim-mapping/guide.html">T1 · Fast Blender trim mapping</a></li>
+<li><a href="../material-maker-stylized-tiles/guide.html" aria-current="page">T2 · Material Maker stylized tiles</a></li>
+<li><a href="../material-maker-to-blender-and-godot/guide.html">T3 · Material Maker to Blender &amp; Godot</a></li>
+<li><a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready Blender trim sheets</a></li>
+<li><a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D in Blender</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#routes">Routes &amp; cost</a>
+<a href="#glance">At a glance</a>
+<a href="#step-1">1 · Grid &amp; reference</a>
+<a href="#step-2">2 · Grout scratches</a>
+<a href="#step-3">3 · Painterly smudges</a>
+<a href="#step-4">4 · Checkerboard &amp; color</a>
+<a href="#pbr-setup">5 · For your setup</a>
+<a href="#handy">Keep handy</a>
+<a href="#worked-example">Optional example</a>
+<a href="#sources">Sources &amp; checks</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">Guide T2 · procedural stylized PBR materials</p>
+<h1>Build a Deadlock-Style Painted Tile Material in Material Maker</h1>
+<p class="lead">Build a seamless, chipped, painterly checkerboard floor material from a single node graph in Material Maker—then wire the Normal, AO, Depth, and Roughness channels that the primary tutorial skips so you can export maps to Blender or Godot.</p>
+
+<div class="pills">
+<span class="pill p-v6">Primary source: NoPoly (XfMCpjomkSM)</span>
+<span class="pill p-pro">Beginner bridge: NoPoly stone tiles (8GkZK29U-1A)</span>
+<span class="pill p-cost">Free route: Material Maker v1.8 (MIT)</span>
+<span class="pill p-premier">Albedo-only in video · PBR added in Step 5</span>
+</div>
+
+<div class="caution">
+<strong>Read before starting:</strong>
+<ul>
+<li><strong>Primary tutorial ends at Base Color:</strong> In <a href="https://www.youtube.com/watch?v=XfMCpjomkSM"><em>Making Deadlock Style Textures In Material Maker</em></a>, NoPoly finishes at the albedo <code>Detail Color</code> <code>Blend</code> stack (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=414s">6:54</a>). The video does <strong>not</strong> wire <code>Normal</code>, <code>Ambient Occlusion</code>, <code>Depth</code>, or <code>Roughness</code> into <code>Static PBR Material</code>, and does not demonstrate exporting maps. <a href="#pbr-setup">Section 5 (For your setup)</a> closes that gap using NoPoly’s beginner stone-tile tutorial (<a href="https://www.youtube.com/watch?v=8GkZK29U-1A"><code>8GkZK29U-1A</code></a>) and inspected Material Maker v1.8 export profiles.</li>
+<li><strong>Node labels vs. captions:</strong> YouTube captions transcribe <code>Tones Step</code> as “tone step” in <code>XfMCpjomkSM</code>, and local speech-to-text transcribes <code>Fill to Gradient</code> as “filter gradient” in <code>8GkZK29U-1A</code>. Inside <code>FBM Noise</code>, the Voronoi option appears in the UI dropdown as <code>Voronoise</code>.</li>
+<li><strong>Execution status:</strong> Authored from source transcripts, 6 visually inspected frames, and static inspection of <code>RodZill4/material-maker</code> (<code>8ab66fa</code>, v1.8.0.0) on 2026-12-07. Neither Material Maker nor Blender was launched in this session, so the graph and exports have not been run here.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<h2 id="fits-title">Where this fits · Procedural stylized nodes vs. 3D brush painting</h2>
+<p>Stylized game textures come from two main workflows: authoring repeatable surfaces in a <strong>procedural node graph</strong>, or painting directly onto UV-unwrapped 3D geometry with brushes. Knowing which job you are doing prevents fighting the wrong tool.</p>
+<div class="contrast">
+<div class="good">
+<strong>Procedural node graph (this guide, T2)</strong>
+<p><strong>Goal:</strong> Build seamless floors, walls, bricks, and trim sheets from math and noise masks. One graph generates Albedo, Normal, AO, and Roughness together, scales cleanly to 512–4K, and re-rolls variations in seconds via random seeds.</p>
+</div>
+<div class="bad">
+<strong>3D brush painting &amp; shaders (<a href="../blender-painterly-texturing/guide.html">T5</a>)</strong>
+<p><strong>Goal:</strong> Paint directional strokes, gradients, and bespoke wear directly onto unique hero props or characters in Blender (using Ucupaint layers or Shader Editor filters) where brushwork must follow specific 3D silhouette curves.</p>
+</div>
+</div>
+</section>
+
+<h2 id="routes">Routes &amp; cost comparison</h2>
+<p class="takeaway">Start with Material Maker v1.8 (free, MIT open source on itch.io and GitHub)—you do not need a paid Adobe subscription or Steam purchase to build every node in this guide.</p>
+<p><strong>Recommended route:</strong> Download <strong>Material Maker</strong> free (MIT license, Windows, macOS, Linux; built on Godot) from <a href="https://rodzilla.itch.io/material-maker">itch.io</a>, <a href="https://www.materialmaker.org/">materialmaker.org</a>, or <a href="https://github.com/RodZill4/material-maker">GitHub</a>. As Gamefromscratch notes in his v1.7 release overview (<a href="https://www.youtube.com/watch?v=S7jgUOKQidI&amp;t=287s"><code>S7jgUOKQidI</code>, 4:47</a>) <span class="tag src">Source</span>, the paid <strong>Steam</strong> release (~$13 USD) offers the same software with automatic updates and achievements to support the developer, though Steam’s single-PC session lock can interfere if you run it alongside another Steam machine.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Tool / Route</th><th scope="col">Licensing &amp; cost</th><th scope="col">Core capability for stylized tiles</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td><strong>Material Maker v1.8</strong> (Recommended)</td><td>Free (MIT) on itch.io / GitHub; optional ~$13 Steam build (<code>S7jgUOKQidI</code>)</td><td>Built-in <code>Bricks</code>, <code>Multi Warp</code>, <code>Slope Blur</code>, <code>Classic Kuwahara</code>, and direct Blender/Godot/Unity/Unreal/glTF export presets</td><td>You want a free, lightweight procedural graph with zero account lock-in and direct Godot/Blender map export</td></tr>
+<tr><td><strong>InstaMAT</strong></td><td>Commercial tool with a free indie tier (account/tier terms apply; live pricing not checked)</td><td>Node-based procedural material authoring plus 3D layer painting</td><td>You need deeper layered material authoring or studio asset-library tooling beyond Material Maker’s node set</td></tr>
+<tr><td><strong>Adobe Substance 3D Designer</strong></td><td>Paid subscription or paid Steam perpetual license (live pricing not checked)</td><td>Industry-standard procedural PBR graph authoring and <code>.sbsar</code> parameter publishing</td><td>Your team or client pipeline strictly requires <code>.sbs</code> / <code>.sbsar</code> graph deliverables</td></tr>
+<tr><td><strong>Blender Shader Nodes</strong> (<code>AVf8bPOulkI</code>)</td><td>Free (built into Blender, GPL)</td><td>Reimplements a live <code>5×5</code> Kuwahara filter via Shader <code>Closure</code> + <code>Repeat Zone</code> (200 samples per shaded pixel in <a href="https://www.youtube.com/watch?v=AVf8bPOulkI"><code>AVf8bPOulkI</code></a>)</td><td>You want pre-lighting painterly simplification on existing textures inside Blender rather than authoring standalone tiling PBR maps</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Free Material Maker licensing verified against <code>.references/material-maker/LICENSE.md</code> (<code>8ab66fa</code>, v1.8.0.0) on 2026-12-07; Steam price from <code>S7jgUOKQidI</code>; live store pricing for paid third-party products was not checked in this session.</p>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p>NoPoly’s central habit in <a href="https://www.youtube.com/watch?v=XfMCpjomkSM"><code>XfMCpjomkSM</code></a> is <strong>authoring pure black-and-white masks first and assigning colors last.</strong> One <code>Bricks</code> grid feeds two masked <code>Multi Warp</code> grout-chipping branches; that edge mask plus two directionally warped noises feed three <code>Classic Kuwahara</code> passes that turn mathematical noise into flat painterly smudges; finally, a <code>4.0 × 4.0</code> <code>Checkerboard</code> and a stack of <code>Uniform</code> color <code>Blend</code> nodes color every mask non-destructively. Because the video stops at Base Color, Step 5 adds the height-to-PBR wiring (<code>Normal Map</code>, <code>HBAO</code>, <code>Invert → Depth</code>, and <code>Roughness</code>) so the material works under real 3D lighting.</p>
+
+<figure>
+<svg viewBox="0 0 900 245" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="flow-title">Signal flow for Deadlock-style painted tiles in Material Maker</title>
+<desc id="flow-desc">Bricks 8x8 feeds a Reroute hub, which drives Grout Scratches 1 and 2 via Multi Warp and Tones Step to produce a Combined Edge Mask. That edge mask and two warped noise branches (Perlin and Shard) pass through Classic Kuwahara to form three smudge masks. A 4x4 Checkerboard, the edge mask, and the three smudge masks drive Uniform color Blend nodes into Albedo (where the video ends). A dashed For Your Setup row takes the combined edge mask and curvature into Normal Map, HBAO, Invert to Depth (0.20), and Roughness on Static PBR Material for Blender or Godot export.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<rect width="900" height="245" rx="12" fill="#0b1829"/>
+<g font-family="system-ui,sans-serif" fill="#edf5ff">
+<rect x="16" y="24" width="166" height="86" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/>
+<text x="99" y="50" text-anchor="middle" font-weight="700" font-size="14">1 · Bricks 8×8</text>
+<text x="99" y="70" text-anchor="middle" font-size="12" fill="#b8cee6">Offset 0 · Mortar 0.005</text>
+<text x="99" y="88" text-anchor="middle" font-size="12" fill="#b8cee6">→ Reroute hub</text>
+
+<rect x="218" y="24" width="204" height="86" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/>
+<text x="320" y="50" text-anchor="middle" font-weight="700" font-size="14">2 · Dual Grout Damage</text>
+<text x="320" y="70" text-anchor="middle" font-size="12" fill="#b8cee6">Multi Warp + Tones Step 0.00</text>
+<text x="320" y="88" text-anchor="middle" font-size="12" fill="#b8cee6">Crystal mask + Dilate bevel</text>
+
+<rect x="458" y="24" width="200" height="86" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/>
+<text x="558" y="50" text-anchor="middle" font-weight="700" font-size="14">3 · 3× Painterly Smudges</text>
+<text x="558" y="70" text-anchor="middle" font-size="12" fill="#b8cee6">Dir. Warp / Slope Blur 128</text>
+<text x="558" y="88" text-anchor="middle" font-size="12" fill="#b8cee6">→ Classic Kuwahara</text>
+
+<rect x="694" y="24" width="190" height="86" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/>
+<text x="789" y="50" text-anchor="middle" font-weight="700" font-size="14">4 · Detail Color Blend</text>
+<text x="789" y="70" text-anchor="middle" font-size="12" fill="#b8cee6">Checkerboard 4.0×4.0 (8×8)</text>
+<text x="789" y="88" text-anchor="middle" font-size="12" fill="#b8cee6">+ Uniform tints → Albedo</text>
+
+<rect x="218" y="148" width="666" height="72" rx="10" fill="#122726" stroke="#6bd2b4" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="551" y="176" text-anchor="middle" font-weight="700" font-size="14" fill="#96e4ca">5 · For your setup (added PBR bridge from 8GkZK29U-1A &amp; MM v1.8)</text>
+<text x="551" y="198" text-anchor="middle" font-size="12" fill="#cdeee4">Combined Height/Grout → Normal Map + HBAO + Invert→Depth (0.20) + Roughness → Static PBR Material → Blender / Godot</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M182 67 L214 67"/>
+<path d="M422 67 L454 67"/>
+<path d="M658 67 L690 67"/>
+</g>
+<g stroke="#6bd2b4" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)">
+<path d="M320 110 L320 144"/>
+<path d="M789 110 L789 144"/>
+</g>
+</svg>
+<figcaption><strong>Our diagram.</strong> Text equivalent: <code>Bricks 8×8</code> → <code>Reroute</code> → <code>Grout Scratches 1 &amp; 2</code> (<code>Multi Warp</code> + <code>Tones Step</code> + <code>Dilate</code>) → three <code>Classic Kuwahara</code> smudge masks → <code>Checkerboard (4.0×4.0)</code> &amp; <code>Uniform</code> color <code>Blend</code> stack into <code>Albedo</code> (end of <code>XfMCpjomkSM</code>). Dashed box: our added Step 5 wires <code>Normal Map</code>, <code>HBAO</code>, <code>Invert → Depth (0.20)</code>, and <code>Roughness</code> into <code>Static PBR Material</code> for export.</figcaption>
+</figure>
+
+<ul class="map">
+<li><strong>1 · Grid &amp; reference</strong>Set up <code>Bricks</code> (<code>8×8</code>, <code>Offset: 0</code>), a <code>Reroute</code> hub, and the <code>Reference</code> pane.</li>
+<li><strong>2 · Grout scratches</strong>Layer dual <code>Multi Warp</code> + <code>Tones Step</code> passes, a <code>Crystal</code> mask, and a <code>Dilate</code> bevel.</li>
+<li><strong>3 · Painterly smudges</strong>Turn <code>Perlin</code>, <code>Shard</code>, and <code>Slope Blur (128×128)</code> into brush patches via <code>Classic Kuwahara</code>.</li>
+<li><strong>4 · Color &amp; 5 · PBR</strong>Align <code>Checkerboard 4.0×4.0</code>, stack <code>Uniform</code> tints, then add <code>Normal</code>/<code>HBAO</code>/<code>Depth</code>/<code>Roughness</code>.</li>
+</ul>
+</section>
+
+<div class="start"><strong>First action:</strong> open Material Maker, dock a <code>Reference</code> panel (<code>View &gt; Panels &gt; Reference</code>) with a game screenshot, drop a <code>Bricks</code> node (<code>8</code> rows, <code>8</code> columns, <code>Offset: 0</code>, <code>Mortar: 0.005</code>, <code>Bevel: 0</code>), and insert a <code>Reroute</code> node on its grayscale output before building any edge-wear branch.</div>
+
+<h2 id="step-1">1 · Set up the reference pane and 8×8 tile grid</h2>
+<p class="takeaway">Start with a zero-offset <code>Bricks</code> grid and a <code>Reroute</code> hub so every downstream edge-damage and color mask stays aligned to one source.</p>
+<p>In <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=22s"><code>0:22–1:00</code></a>, NoPoly keeps three panels visible at once: <code>Preview2D</code> (inspecting the currently selected node), <code>Preview3D</code> (checking the final material on a mesh), and <code>Reference</code> holding an in-game <em>Deadlock</em> floor screenshot <span class="tag src">Source</span>. If you are new to Material Maker’s interface, his beginner stone-tile tutorial (<a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=142s"><code>8GkZK29U-1A</code>, 2:22</a>) shows the menu path (<code>View &gt; Panels &gt; Reference Images</code>) and explains socket colors: gray sockets carry grayscale masks, blue/multi-color sockets carry color data, and green sockets carry region <code>Fill</code> data.</p>
+<p>For the base pattern, configure <code>Bricks</code> with <strong>Rows: 8</strong>, <strong>Columns: 8</strong>, <strong>Offset: 0</strong> (removing the brick stagger so tiles line up in a square grid), <strong>Mortar: 0.005</strong>, and <strong>Bevel: 0</strong>. Then wire the grayscale output through a <code>Reroute</code> node (created directly on a cable or socket with <kbd>Shift</kbd>+<kbd>Right-Click</kbd>, as shown in <a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=367s"><code>8GkZK29U-1A</code>, 6:07</a>) so all edge-wear branches share one clean junction <span class="tag src">Source</span>.</p>
+
+<figure>
+<img src="evidence/grout-scratches-graph-0037.jpg" alt="Material Maker interface showing Grout Scratches 1 node group at top-left, 8x8 black-grout white tile grid in Preview2D at top-right, checkerboard tile preview on a sphere in Preview3D at bottom-left, and an in-game Deadlock floor screenshot in the Reference pane at bottom-right." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=37s">0:37</a>.</strong> The workspace layout and <code>Grout Scratches 1</code>: three <code>Multi Warp</code> nodes (two warped by <code>Crystal 12×12</code> at <code>2048×2048</code>, one by <code>FBM Noise Voronoise 2×2</code> at <code>1024×1024</code>) feed <code>Tones Step</code> (<code>Width: 0.00</code>) into a <code>Multiply</code> <code>Blend</code>, while the <code>Reference</code> pane at bottom-right anchors the target palette and wear rhythm.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Do:</strong> create the <code>Bricks</code> base grid and <code>Reroute</code> hub<span class="hint">Two nodes, one shared junction</span></summary><div class="body">
+<ol>
+<li>Press <kbd>Space</kbd> (or right-click the canvas) and add a <code>Bricks</code> node.</li>
+<li>Set <code>Rows: 8</code>, <code>Columns: 8</code>, <code>Offset: 0.00</code>, <code>Mortar: 0.005</code>, and <code>Bevel: 0.00</code>.</li>
+<li><kbd>Shift</kbd>+<kbd>Right-Click</kbd> on the grayscale output socket (or add a <code>Reroute</code> node) so upcoming branches pull from one tidy hub. <span class="tag src">Source</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> <code>Preview2D</code> shows an 8×8 grid of crisp white squares separated by razor-thin black mortar<span class="hint">Look for aligned corners—no half-brick stagger</span></summary><div class="body">
+<p>Click the <code>Bricks</code> node so <code>Preview2D</code> highlights its grayscale output. You should see 64 equal white squares with hair-thin black lines and zero soft gradient bevels.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> rows look staggered like a brick wall or mortar lines disappear?<span class="hint">Check <code>Offset</code> and <code>Mortar</code> scale</span></summary><div class="body">
+<p>Set <code>Offset</code> strictly to <code>0</code> (non-zero values shift alternate rows). If mortar lines vanish in <code>Preview2D</code>, verify <code>Mortar</code> is <code>0.005</code> rather than <code>0</code>, and zoom <code>Preview2D</code> to 100%—at low preview zoom, <code>0.005</code> lines can alias faintly.</p></div></details>
+
+<h2 id="step-2">2 · Carve dual Multi Warp grout scratches and variation masks</h2>
+<p class="takeaway">Combine two differently scaled <code>Multi Warp</code> scratch passes, mask sections out with <code>Crystal</code> so wear doesn’t repeat mechanically, and finish with a tight <code>Dilate</code> bevel highlight.</p>
+<p>Looking at the <em>Deadlock</em> reference, NoPoly points out stylized edge chipping between tiles (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=60s">1:00–2:33</a>) <span class="tag src">Source</span>. To build it without soft blurry erosion, he uses <code>Multi Warp</code> (deforming the <code>Bricks</code> grid plugged into its top input by a noise plugged into its second input) followed by <code>Tones Step</code> with <code>Width: 0.00</code>, which clamps values into a hard black-and-white threshold:</p>
+<ul>
+<li><strong><code>Grout Scratches 1</code> (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=95s">1:35</a>):</strong> Feeds the <code>Bricks</code> reroute into three <code>Multi Warp</code> nodes set to <code>Mode: Min</code>:
+  <ul>
+  <li>Two warped against <code>Crystal</code> (<code>Scale X/Y: 12.0</code>; click the dice icon on one so their seeds differ) at <code>2048×2048</code>, <code>Intensity: 0.500</code>, <code>Quality: 32.0</code> → <code>Tones Step</code> (<code>Value: 0.50</code>, <code>Width: 0.00</code>).</li>
+  <li>One warped against <code>FBM Noise</code> (<code>Noise: Voronoise</code>, <code>Scale X/Y: 2.0</code>, <code>Iterations: 5.0</code>, <code>Persistence: 0.50</code>, <code>Lacunarity: 2.0</code>) at <code>1024×1024</code>, <code>Intensity: 2.000</code>, <code>Quality: 15.0</code> → <code>Tones Step</code> (<code>Value: 0.76</code>, <code>Width: 0.00</code>).</li>
+  </ul>
+  All three combine in a <code>Blend</code> node using <code>Multiply</code> (<code>Opacity: 1.00</code>) to accumulate every black chip.</li>
+<li><strong><code>Grout Scratches 2</code> &amp; masking (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=154s">2:34–3:51</a>):</strong> Warps the <code>Bricks</code> grid against an <code>8×8</code> <code>Crystal</code> node → <code>Tones Step</code>, then <code>Screen</code>-blends a thresholded <code>Perlin</code> “cow-fur” mask over top so chips only appear inside islands. Next, a separate <code>Crystal → Tones Step</code> mask is <code>Screen</code>-blended over <code>Grout Scratches 1</code> to hide sections of damage, <code>Multiply</code> merges both scratch passes, and a tiny <code>Dilate → Invert</code> (<code>Screen</code>) adds a crisp light edge bevel along exposed grout.</li>
+</ul>
+
+<p><strong>Why those settings behave cleanly (<span class="tag docs">Static repo check, v1.8.0.0</span>):</strong> Inspecting <code>RodZill4/material-maker</code> (<code>8ab66fa</code>) explains three details on screen: (1) <code>tones_step.mmg</code> computes <code>clamp((in.rgb - value) / max(0.0001, width) + 0.5, 0.0, 1.0)</code>, so <code>Width: 0.00</code> gives an exact razor threshold; (2) <code>multi_warp2.mmg</code> (and <code>slope_blur2.mmg</code>) adds the <code>32 Bits</code> (<code>f32</code>) checkbox visible in the screenshot—NoPoly leaves it off, though toggling <code>32 Bits</code> on helps if subtle slopes ever band; and (3) <code>dilate.mmg</code> runs a two-pass separable distance transform using an <strong>unfiltered 32-bit float intermediate buffer</strong> (<code>f32=true, filter=false, mipmap=false</code>), keeping that thin <code>Dilate → Invert</code> chip highlight crisp rather than muddy.</p>
+
+<figure>
+<img src="evidence/grout-mask-combine-0306.jpg" alt="Material Maker graph showing Grout Scratches 1 wired into a Blend node with a Crystal-to-Tones-Step mask and combined with Grout Scratches 2 below, with Preview2D displaying unevenly chipped black tile seams." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=186s">3:06</a>.</strong> Masking before merging: <code>Screen</code>-blending a thresholded <code>Crystal</code> mask hides portions of <code>Grout Scratches 1</code> before <code>Multiply</code> adds <code>Grout Scratches 2</code>, avoiding identical wear on every tile border.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Do:</strong> wire <code>Grout Scratches 1</code>, mask it, and merge <code>Grout Scratches 2</code><span class="hint">Multiply accumulates black chips; Screen hides areas using white</span></summary><div class="body">
+<ol>
+<li>Build the three <code>Multi Warp (Mode: Min) → Tones Step (Width: 0.00)</code> branches from <code>Bricks</code> using the settings above, and <code>Multiply</code> all three together (<code>Grout Scratches 1</code>).</li>
+<li>Build <code>Grout Scratches 2</code> from <code>Bricks</code> + <code>Crystal (8×8)</code> → <code>Multi Warp</code> → <code>Tones Step</code>, and <code>Screen</code>-blend a thresholded <code>Perlin</code> noise over it.</li>
+<li><code>Screen</code>-blend a <code>Crystal → Tones Step</code> mask over <code>Grout Scratches 1</code>, <code>Multiply</code> with <code>Grout Scratches 2</code>, then <code>Screen</code>-blend a small <code>Dilate → Invert</code> branch over the combined mask for subtle bevel highlights. <span class="tag src">Source</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> tile seams show varied jagged notches rather than uniform borders, with a faint bright rim beside black chips<span class="hint">Check <code>Preview2D</code> on the final <code>Dilate</code> blend</span></summary><div class="body">
+<p>Some tile edges should stay nearly intact while adjacent intersections show sharp stepped notches. If you zoom into a chipped corner in <code>Preview2D</code>, a thin white/light rim outlines the black notch.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> whole tiles turn solid black or white, or both <code>Crystal</code> passes look doubled?<span class="hint">Check <code>Blend</code> mode (<code>Multiply</code> vs <code>Screen</code>) and re-roll one seed</span></summary><div class="body">
+<ul>
+<li>If chipping disappears everywhere, your variation mask is inverted or set to <code>Multiply</code> instead of <code>Screen</code>—<code>Screen</code> uses white mask islands to erase black scratches underneath.</li>
+<li>If two <code>Crystal 12×12</code> warps trace identical angles, click the random-seed die on one <code>Crystal</code> node until its facets shift.</li>
+</ul></div></details>
+
+<h2 id="step-3">3 · Turn procedural noise into painterly smudges with Classic Kuwahara</h2>
+<p class="takeaway">Feed warped noise and a low-resolution <code>Slope Blur (128×128, Sigma: 18.3)</code> through <code>Classic Kuwahara</code> to flatten noisy grain into stylized paint strokes.</p>
+<p>Smooth Perlin noise reads like digital dirt rather than hand-painted art. Between <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=233s"><code>3:53</code> and <code>5:56</code></a>, NoPoly builds three separate smudge masks, each passing through <code>Classic Kuwahara</code> before thresholding <span class="tag src">Source</span>:</p>
+<ol>
+<li><strong><code>Smudges 1</code> (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=243s">4:03</a>):</strong> <code>Perlin</code> noise → <code>Directional Warp</code> (driven by <code>Voronoi</code>) → <code>Classic Kuwahara</code> → <code>Tones Step</code> (low value, <code>Width: 0.28</code>, <code>Invert: on</code>).</li>
+<li><strong><code>Smudges 2</code> (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=283s">4:43</a>):</strong> <code>Shard</code> noise → <code>Directional Warp</code> (driven by <code>Voronoi → Tonality</code> set to the <code>Ease In</code> curve preset for sharper streaks) → <code>Classic Kuwahara</code> → <code>Tones</code> → inverted <code>Tones Step</code>.</li>
+<li><strong><code>Smudges 3</code> (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=316s">5:16–5:47</a>):</strong> Feeds the combined edge-wear mask from Step 2 into <code>Slope Blur</code> (<code>Grid size: 128×128</code>, <code>Sigma: 18.3</code>, <code>32 Bits</code> off) driven by <code>FBM Noise (Perlin, Scale X/Y: 2.0, Iterations: 5.0)</code> → <code>Invert</code> → <code>Classic Kuwahara</code> (<code>1024×1024</code>, <code>Size: 6.0</code>, <code>Buffer: on</code>). Dropping <code>Slope Blur</code> down to <code>128×128</code> with high <code>Sigma</code> smears the grout lines into wide, chunky blocks that look like dry-brush wear hugging the seams.</li>
+</ol>
+
+<figure>
+<img src="evidence/slope-blur-kuwahara-0547.jpg" alt="Material Maker Smudges 3 node group showing FBM Noise Perlin 2x2 feeding Slope Blur at 128x128 Sigma 18.3, into Invert and Classic Kuwahara at 1024x1024 Size 6.0 with Buffer checked, with Preview2D showing soft painterly splotches and Preview3D showing slate-blue smudge over the tiled sphere." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=347s">5:47</a>.</strong> <code>Smudges 3</code>: running the edge-wear mask through a coarse <code>128×128</code> <code>Slope Blur</code> (<code>Sigma: 18.3</code>) before <code>Invert</code> and <code>Classic Kuwahara</code> (<code>1024×1024</code>, <code>Size: 6.0</code>, <code>Buffer: on</code>) concentrates painterly streaks right around damaged tile seams.</figcaption>
+</figure>
+
+<p><strong>Alternative Kuwahara route from the beginner bridge (<span class="tag src"><code>8GkZK29U-1A</code></span> + <span class="tag docs">v1.8.0.0 source</span>):</strong> Material Maker v1.8 ships three Kuwahara filters: <code>classic_kuwahara.mmg</code> (4-quadrant BT.601 luminance mean/variance, producing chunky painterly squares), <code>generalized_kuwahara.mmg</code>, and <code>anisotropic_kuwahara.mmg</code> (which uses a Sobel structure tensor and elliptical kernel to align strokes along directional edges). In <a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=663s"><code>8GkZK29U-1A</code> (11:03–12:23)</a>, NoPoly pairs <code>Smooth Curvature → Multi Warp (Blur)</code> with <code>FBM Noise (Perlin) → Anisotropic Kuwahara (512×512, Size: 20.0) → Tones (Luminance)</code> to create directional stone brushstrokes—use <code>Anisotropic Kuwahara</code> whenever you want flowing strokes instead of boxy patches.</p>
+
+<figure>
+<img src="evidence/stone-tiles-curvature-kuwahara-1223.jpg" alt="Material Maker v1.5p1 showing Smooth Curvature 2048x2048 wired into both inputs of Multi Warp Mode Blur, Colorize hex 53676d, and FBM Noise Perlin 2.0 feeding Anisotropic Kuwahara 512x512 Size 20.0 into Tones Luminance and a Multiply Blend at 0.60 opacity." width="960" height="540" loading="lazy">
+<figcaption><strong>Beginner bridge frame, <code>8GkZK29U-1A</code> <a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=743s">12:23</a>.</strong> Alternative painterly surface route: <code>Smooth Curvature</code> blurred via self-wired <code>Multi Warp (Mode: Blur, Intensity: 0.200)</code> and multiplied (<code>0.60</code>) with <code>Anisotropic Kuwahara</code> (<code>512×512</code>, <code>Size: 20.0</code>) for directional stone shading.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Do:</strong> build <code>Smudges 3</code> from your Step 2 edge mask first, then add <code>Smudges 1</code> and <code>2</code><span class="hint"><code>Smudges 3</code> anchors smudges to grout seams; <code>1</code> and <code>2</code> add scattered brush variation</span></summary><div class="body">
+<ol>
+<li>Pipe the combined edge-wear mask into <code>Slope Blur</code> (<code>128×128</code>, <code>Sigma: 18.3</code>) with <code>FBM Noise (Perlin, 2×2)</code> in the second socket, then <code>Invert → Classic Kuwahara (1024×1024, Size: 6.0, Buffer: on)</code>.</li>
+<li>Build <code>Smudges 1</code> (<code>Perlin</code> → <code>Directional Warp</code> via <code>Voronoi</code> → <code>Classic Kuwahara</code> → inverted <code>Tones Step</code> at <code>Width: 0.28</code>).</li>
+<li>Build <code>Smudges 2</code> (<code>Shard</code> → <code>Directional Warp</code> via <code>Voronoi → Tonality [Ease In]</code> → <code>Classic Kuwahara</code> → <code>Tones</code> → inverted <code>Tones Step</code>). <span class="tag src">Source</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> each smudge output shows flat-shaded, crisp-edged paint patches rather than soft cloudy Perlin noise<span class="hint">Look at <code>Preview2D</code> on <code>Smudges 3</code>: grey smudges should cluster near tile borders</span></summary><div class="body">
+<p>In <code>Preview2D</code>, <code>Smudges 3</code> should look predominantly white/light with subtle slate-shaped blotches clustered along the tile grid lines. <code>Smudges 1</code> and <code>2</code> should show isolated white-on-black (or inverted) brushstroke islands.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> smudges look blurry instead of painted, or blotches vanish completely?<span class="hint">Check <code>Classic Kuwahara</code> <code>Buffer</code> toggle and <code>Tones Step</code> polarity</span></summary><div class="body">
+<ul>
+<li>Turn <code>Buffer</code> <strong>on</strong> in <code>Classic Kuwahara</code> so it evaluates across a cached <code>1024×1024</code> texture instead of sampling upstream infinitely at lower precision.</li>
+<li>If a smudge mask covers 95% of the tile instead of 10%, toggle <code>Invert</code> on its <code>Tones Step</code> node or adjust <code>Value</code> so only sparse patches stay white (masking works on white).</li>
+</ul></div></details>
+
+<h2 id="step-4">4 · Align the 4.0×4.0 Checkerboard and stack Uniform color blends</h2>
+<p class="takeaway">Set <code>Checkerboard</code> to <code>4.0 × 4.0</code> to match an <code>8×8</code> <code>Bricks</code> grid, then layer <code>Uniform</code> colors through masks in one <code>Blend</code> stack so palette tweaks never touch your damage geometry.</p>
+<p>At <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=357s"><code>5:57–7:01</code></a>, NoPoly converts the monochrome masks into the final <em>Deadlock</em>-inspired floor <span class="tag src">Source</span>:</p>
+<ol>
+<li><strong>Base two-tone checkerboard (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=359s">5:59</a>):</strong> Add a <code>Checkerboard</code> node set to <code>4.0 × 4.0</code> and plug it into the mask socket of a <code>Blend</code> (<code>Layer1: Normal</code>, <code>Opacity1: 1.00</code>) mixing two <code>Uniform</code> colors (dark reddish-brown background and off-white layer).</li>
+<li><strong>Why <code>4.0 × 4.0</code> equals <code>8 × 8</code> tiles (<span class="tag docs">Static repo check, v1.8.0.0</span>):</strong> In <code>material_maker/library/base.json</code>, <code>Checkerboard</code> is not a bespoke generator—it is a library preset on <code>pattern.mmg</code> (<code>mix=4</code> XOR of two square waves). Because one XOR period holds <strong>two alternating squares</strong> (one black, one white), a scale of <code>4.0 × 4.0</code> periods creates an exact <code>8 × 8</code> checkerboard matching your <code>Bricks (8×8)</code> grout lines.</li>
+<li><strong>Grout &amp; <code>Detail Color</code> smudges (<a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=382s">6:22–6:54</a>):</strong> Blend a tan <code>Uniform</code> grout color over the checkerboard using the combined Step 2 edge-wear mask (remember to check mask polarity: white reveals the grout layer). Then chain into a final <code>Detail Color</code> <code>Blend</code> node stacking three <code>Uniform</code> tints driven by <code>Smudges 1–3</code>: <strong>Layer 1</strong> dark red-brown (<code>Normal</code>, <code>Opacity1: 1.00</code>), <strong>Layer 2</strong> slate blue (<code>Normal</code>, <code>Opacity2: 0.71</code>), and <strong>Layer 3</strong> medium grey (<code>Normal</code>, <code>Opacity3: 0.50</code>).</li>
+</ol>
+
+<figure>
+<img src="evidence/detail-color-blend-0654.jpg" alt="Material Maker Detail Color Blend node stacking three Uniform colors at Normal blend opacities 1.00, 0.71, and 0.50, alongside Preview2D and Preview3D showing finished weathered maroon and off-white tiles with tan grout and subtle blue-grey paint smudges." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=414s">6:54</a>.</strong> Final <code>Detail Color</code> <code>Blend</code> stack: three <code>Uniform</code> color nodes (<code>Opacity1: 1.00</code>, <code>Opacity2: 0.71</code>, <code>Opacity3: 0.50</code>) tinted via the three smudge masks over the tan-grout checkerboard base.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Do:</strong> wire the <code>4.0×4.0</code> checkerboard, grout blend, and 3-layer <code>Detail Color</code> stack<span class="hint">Keep all blend modes on <code>Normal</code> and control strength with layer opacity</span></summary><div class="body">
+<ol>
+<li>Add <code>Checkerboard</code> (<code>4.0 × 4.0</code>) → mask socket of <code>Blend</code> (<code>Normal</code>, <code>Opacity1: 1.00</code>) blending dark maroon and off-white <code>Uniform</code> colors.</li>
+<li>Add a second <code>Blend</code> (<code>Normal</code>, <code>Opacity1: 1.00</code>) layering a tan <code>Uniform</code> grout color over the checkerboard, masked by an inverted copy of your Step 2 edge-wear mask (so black grout lines become white mask cutouts).</li>
+<li>Add the final <code>Detail Color</code> <code>Blend</code> with three <code>Uniform</code> smudge tints plugged into <code>Layer1–3</code> (<code>Opacity1: 1.00</code>, <code>Opacity2: 0.71</code>, <code>Opacity3: 0.50</code>), masked by <code>Smudges 1–3</code>. <span class="tag src">Source</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> every maroon and off-white tile boundary aligns dead-on with a chipped grout line<span class="hint">No checkerboard color should bleed across a seam into the wrong tile</span></summary><div class="body">
+<p>Zoom into <code>Preview2D</code> where four tiles meet. The maroon-to-off-white checkerboard boundary should sit strictly inside the tan chipped grout strip, with subtle slate-blue and red-brown smudges crossing tile faces.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> tiles look 2×2 giant blocks or colors invert over the whole floor?<span class="hint">Check the <code>4.0×4.0</code> scale and insert an <code>Invert</code> on the grout mask</span></summary><div class="body">
+<ul>
+<li>If the checkerboard shows 16×16 squares (half the size of your tiles), you typed <code>8.0 × 8.0</code> instead of <code>4.0 × 4.0</code>. Halve it to <code>4.0 × 4.0</code>.</li>
+<li>If tan grout covers the tile faces instead of the seams, insert an <code>Invert</code> node right before the grout <code>Blend</code>’s mask socket (white = opaque layer, black = transparent).</li>
+</ul></div></details>
+
+<h2 id="pbr-setup">5 · For your setup: wire Normal, AO, Depth, Roughness, and export</h2>
+<p class="takeaway">Because <code>XfMCpjomkSM</code> stops at Albedo, wire your combined height mask into <code>Normal Map</code>, <code>HBAO</code>, <code>Invert → Depth</code>, and a <code>Roughness</code> pass on <code>Static PBR Material</code> before exporting to Blender or Godot.</p>
+<p><span class="tag ours">Our guidance</span> <span class="tag src"><code>8GkZK29U-1A</code> bridge</span> <span class="tag docs">MM v1.8.0.0 source</span> Without Normal, AO, and Roughness maps, the floor reads as flat wallpaper under angled lights. You already built the height silhouette in Step 2—wire it into the rest of <code>Static PBR Material</code> using the setup NoPoly demonstrates in <a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=367s"><code>8GkZK29U-1A</code> (6:07–8:16)</a>:</p>
+<ol>
+<li><strong>Wire 3D relief (`Normal`, `HBAO`, `Depth`):</strong> Route your Step 2 combined grout/chipping mask (optionally softly blurred by 1 px or blended with subtle tile height variation) through a <code>Reroute</code> into three nodes wired to <code>Static PBR Material</code> (<code>Size: 2048×2048</code>):
+  <ul>
+  <li><code>Normal Map</code> → <code>Normal</code></li>
+  <li><code>HBAO</code> → <code>Ambient occl.</code></li>
+  <li><code>Invert</code> → <code>Depth</code> (set <code>Depth: 0.20</code> on <code>Static PBR Material</code>, as shown in <code>8GkZK29U-1A</code> at <a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=496s">8:16</a>, because Material Maker’s parallax/depth input treats white as recessed depth).</li>
+  </ul></li>
+<li><strong>Add a <code>Roughness</code> pass:</strong> Neither <code>XfMCpjomkSM</code> nor <code>8GkZK29U-1A</code> wires <code>Roughness</code>, leaving tiles uniformly plastic or matte. Following the roughness pattern used in Pavel Oliva’s and NoPoly’s later brick tutorials (<code>yKQRfrxJRLM</code> / <code>JEEnCCququM</code>), branch from your grout mask + <code>Smudges 3</code> (or run height through <code>Smooth Curvature → Tones</code>): keep recessed sandy grout bright/rough (<code>~0.85–0.95</code>) and intact glazed tiles darker/semi-gloss (<code>~0.35–0.55</code>), then plug into <code>Static PBR Material &gt; Roughness</code> (with <code>Metallic: 0.00</code>).</li>
+</ol>
+
+<figure>
+<img src="evidence/stone-tiles-pbr-wiring-0816.jpg" alt="Material Maker v1.5p1 showing a Reroute node splitting a grayscale height map into Normal, HBAO, and Invert nodes wired into Normal, Ambient occlusion, and Depth at 0.20 on Static PBR Material at 2048x2048." width="960" height="540" loading="lazy">
+<figcaption><strong>Beginner bridge frame, <code>8GkZK29U-1A</code> <a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=496s">8:16</a>.</strong> Closing <code>XfMCpjomkSM</code>’s PBR gap: split one height <code>Reroute</code> into <code>Normal</code>, <code>HBAO</code> (<code>Ambient occl.</code>), and <code>Invert → Depth</code> (<code>0.20</code>) on <code>Static PBR Material</code> (<code>2048×2048</code>, <code>Metallic: 0.00</code>).</figcaption>
+</figure>
+
+<h3>Export caveats verified in Material Maker v1.8 (<code>material.mmg</code> &amp; <code>parse_args.gd</code>)</h3>
+<ul>
+<li><strong>Blender (<code>File &gt; Export Material &gt; Blender</code>):</strong> Material Maker’s Blender profile exports <strong>raw image maps only</strong>—<code>_albedo.png</code>, <code>_normal.png</code>, and <code>_emission.png</code> as PNG, and <code>_rough.exr</code>, <code>_metal.exr</code>, <code>_displace.exr</code>, <code>_sss.exr</code>, and <code>_occlusion.exr</code> as float-capable EXR. It does <strong>not</strong> write a <code>.blend</code> file or shader group. In Blender, enable the built-in <strong>Node Wrangler</strong> add-on, select <code>Principled BSDF</code>, and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> to select and wire those mixed PNG/EXR maps automatically.</li>
+<li><strong>Godot 4 (<code>Godot/Godot 4 Standard</code> or <code>Godot/Godot 4 ORM</code>):</strong> Exports 8-bit PNGs (<code>Godot 4 ORM</code> packs Occlusion, Roughness, and Metallic into R/G/B of <code>_orm.png</code>) plus a ready-to-drop <code>.tres</code> material resource (<code>StandardMaterial3D</code> or <code>ORMMaterial3D</code>).</li>
+<li><strong>glTF limitation:</strong> The <code>GLTF/Plane</code> preset writes an ASCII <code>.gltf</code> bound to a hardcoded <code>2×2 m</code> plane mesh (there is no binary <code>.glb</code> exporter in v1.8) and omits displacement and SSS maps.</li>
+<li><strong>Headless CLI batching:</strong> Material Maker v1.8 supports headless exports via <code>--export</code> / <code>--export-material</code> with <code>-t &lt;target&gt;</code>, <code>-o &lt;output-dir&gt;</code>, and <code>--size &lt;int&gt;</code> (default <code>2048</code>).</li>
+</ul>
+<p>Continue to <a href="../material-maker-to-blender-and-godot/guide.html">T3 · Material Maker to Blender &amp; Godot</a> for full import wiring, OpenGL vs. DirectX normal checks, and engine troubleshooting.</p>
+
+<h2 id="handy">Keep handy · Node parameter lookup</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Group / Step</th><th scope="col">Node</th><th scope="col">Key parameters</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td>1 · Base grid</td><td><code>Bricks</code></td><td><code>Rows/Cols: 8</code>, <code>Offset: 0</code>, <code>Mortar: 0.005</code>, <code>Bevel: 0</code></td><td><code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=28s">0:28</a></td></tr>
+<tr><td>2 · Grout Scratches 1 (×2)</td><td><code>Crystal</code> → <code>Multi Warp</code> → <code>Tones Step</code></td><td><code>Crystal 12×12</code> (re-seed 1); <code>2048×2048</code>, <code>Int: 0.500</code>, <code>Qual: 32.0</code>, <code>Min</code>; <code>Val: 0.50</code>, <code>Width: 0.00</code></td><td><code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=37s">0:37</a></td></tr>
+<tr><td>2 · Grout Scratches 1 (×1)</td><td><code>FBM Noise</code> → <code>Multi Warp</code> → <code>Tones Step</code></td><td><code>Noise: Voronoise</code>, <code>2×2</code>, <code>Iter: 5.0</code>; <code>1024×1024</code>, <code>Int: 2.000</code>, <code>Qual: 15.0</code>, <code>Min</code>; <code>Val: 0.76</code>, <code>Width: 0.00</code></td><td><code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=37s">0:37</a></td></tr>
+<tr><td>2 · Grout Scratches 2 &amp; bevel</td><td><code>Crystal 8×8</code> + <code>Perlin</code> + <code>Dilate</code></td><td><code>Multi Warp</code> + <code>Tones Step</code>; <code>Screen</code> cow-fur mask; <code>Crystal</code> hide mask; <code>Dilate → Invert (Screen)</code></td><td><code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=154s">2:34–3:51</a></td></tr>
+<tr><td>3 · Smudges 1</td><td><code>Perlin</code> → <code>Dir. Warp</code> → <code>Classic Kuwahara</code></td><td>Warped by <code>Voronoi</code>; <code>Tones Step</code> (<code>Width: 0.28</code>, <code>Invert: on</code>)</td><td><code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=243s">4:03</a></td></tr>
+<tr><td>3 · Smudges 2</td><td><code>Shard</code> → <code>Dir. Warp</code> → <code>Classic Kuwahara</code></td><td>Warped by <code>Voronoi → Tonality (Ease In)</code>; <code>Tones</code> → inverted <code>Tones Step</code></td><td><code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=283s">4:43</a></td></tr>
+<tr><td>3 · Smudges 3</td><td><code>Slope Blur</code> → <code>Invert</code> → <code>Classic Kuwahara</code></td><td><code>Slope Blur 128×128</code>, <code>Sigma: 18.3</code> vs <code>FBM Perlin 2×2</code>; <code>Kuwahara 1024×1024</code>, <code>Size: 6.0</code>, <code>Buffer: on</code></td><td><code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=347s">5:47</a></td></tr>
+<tr><td>3 · Alt. painterly pass</td><td><code>Anisotropic Kuwahara</code></td><td><code>512×512</code>, <code>Size: 20.0</code> → <code>Tones (Luminance)</code> × <code>Smooth Curvature → Multi Warp (Blur)</code></td><td><code>8GkZK29U-1A</code> <a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=743s">12:23</a></td></tr>
+<tr><td>4 · Checkerboard &amp; color</td><td><code>Checkerboard</code> + <code>Detail Color Blend</code></td><td><code>4.0 × 4.0</code> (<code>8×8</code> tiles via XOR); <code>Detail Color</code> opacities: <code>1.00</code>, <code>0.71</code>, <code>0.50</code></td><td><code>XfMCpjomkSM</code> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM&amp;t=414s">6:54</a></td></tr>
+<tr><td>5 · PBR wiring (added)</td><td><code>Normal</code>, <code>HBAO</code>, <code>Invert → Depth</code>, <code>Roughness</code></td><td><code>Static PBR Material</code> (<code>2048×2048</code>, <code>Metallic: 0.00</code>, <code>Depth: 0.20</code>)</td><td><code>8GkZK29U-1A</code> <a href="https://www.youtube.com/watch?v=8GkZK29U-1A&amp;t=496s">8:16</a> + T3</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="worked-example">Optional worked example: build the full PBR .ptex graph and test in Blender (proposed)</h2>
+<div class="caution">
+<strong>Prepared in concept only — not executed:</strong> This standalone practice build is our proposed exercise combining <code>XfMCpjomkSM</code>’s albedo graph with Step 5’s PBR export. Nobody ran Material Maker or Blender for this guide in this session, so the <code>.ptex</code> graph and export files remain unbuilt. (None of Material Maker v1.8’s 42 bundled <code>.ptex</code> examples use <code>kuwahara</code>, <code>slope_blur</code>, <code>multi_warp</code>, <code>directional_warp</code>, or <code>tones_step</code>, making this a genuinely new exercise.)
+</div>
+<p><strong>Purpose &amp; prerequisites:</strong> Produce a complete stylized tile texture set in ~20–25 minutes using Material Maker v1.8 (free, MIT) and inspect it on a lit floor plane in Blender.</p>
+<ol>
+<li><strong>Author the graph (<code>deadlock_tiles.ptex</code>):</strong> Follow Steps 1–4 in Material Maker to build the <code>8×8</code> <code>Bricks</code> base, <code>Grout Scratches 1 &amp; 2</code>, <code>Smudges 1–3</code>, and <code>Detail Color</code> stack.</li>
+<li><strong>Add Step 5 PBR channels:</strong> Wire the combined height/grout mask through a <code>Reroute</code> into <code>Normal Map</code>, <code>HBAO</code>, <code>Invert → Depth (0.20)</code>, and an inverted/toned <code>Roughness</code> pass on <code>Static PBR Material</code> (<code>2048×2048</code>).</li>
+<li><strong>Export &amp; inspect in Blender:</strong> Run <code>File &gt; Export Material &gt; Blender</code> into a clean folder (confirming PNG albedo/normal/occlusion and EXR roughness/displacement files are created). In Blender, add a subdivided Plane, create a new material, enable <strong>Node Wrangler</strong>, select <code>Principled BSDF</code>, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, and pick the exported maps.</li>
+</ol>
+<p><strong>Observable check:</strong> Orbit an angled Area or Sun light across the Blender plane in Rendered/Material Preview mode. Chipped grout seams should catch directional specular highlights from the normal map and sit noticeably rougher than the semi-matte painted tile faces, with zero color bleeding across tile boundaries.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance, caption notes, and verification record (as of 2026-12-07)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=XfMCpjomkSM"><em>Making Deadlock Style Textures In Material Maker | Tutorial</em></a> by NoPoly (7:22, published 2026-12-01). YouTube captions recovered by CLI; finalized workspace note at <code>vb-workspace/notes/making-deadlock-style-textures-in-material-maker-tutorial.md</code>. Four frames embedded (<code>0:37</code>, <code>3:06</code>, <code>5:47</code>, <code>6:54</code>).</li>
+<li><strong>Beginner bridge source:</strong> <a href="https://www.youtube.com/watch?v=8GkZK29U-1A"><em>How to make stylized stone tiles in Material Maker</em></a> by NoPoly (13:17, published 2026-04-16, Material Maker v1.5p1 shown). Local speech-to-text transcript recovered by CLI (<code>has_captions: false</code>); digest breakdown with visually verified settings at <code>vb-workspace/notes/digests/2026-12-07/video_8GkZK29U-1A.md</code>. Two frames embedded (<code>8:16</code>, <code>12:23</code>).</li>
+<li><strong>Supporting route &amp; comparison context:</strong> <a href="https://www.youtube.com/watch?v=S7jgUOKQidI"><em>Material Maker 1.7 - An AMAZING and FREE Substance Designer Alternative!</em></a> by Gamefromscratch (8:23, published 2026-07-15) for Steam (~$13) vs. free itch.io/GitHub MIT release context; <a href="https://www.youtube.com/watch?v=AVf8bPOulkI"><em>This Material Makes Any Texture Painterly</em></a> by SouthernShotty (25:00, published 2026-09-05) for Blender Shader Editor <code>Closure</code> + <code>Repeat Zone</code> Kuwahara comparison.</li>
+<li><strong>Caption &amp; transcript corrections verified against frames:</strong> <code>XfMCpjomkSM</code> captions write “tone step” for <code>Tones Step</code> and “cow fur” informally for thresholded Perlin noise; <code>8GkZK29U-1A</code> speech-to-text writes “filter gradient” for <code>Fill to Gradient</code> (confirmed at <code>7:16</code>) and “Pizza Dog Be’s” for <code>PizzaDoggy</code>.</li>
+<li><strong>Prior-art static repository check (2026-12-07):</strong> Inspected <code>RodZill4/material-maker</code> (<code>8ab66fa</code>, <code>config/actual_release="1.8"</code>, MIT) in <code>.references/material-maker</code> (recorded in <code>docs/agents/research/texturing-prior-art-and-digest-2026-12.md</code>): <code>multi_warp2.mmg</code> / <code>slope_blur2.mmg</code> (<code>32 Bits</code> <code>f32</code>), <code>tones_step.mmg</code>, <code>dilate.mmg</code> (unfiltered <code>f32</code> intermediate buffer), <code>classic_kuwahara.mmg</code> vs. <code>anisotropic_kuwahara.mmg</code>, <code>pattern.mmg</code> / <code>library/base.json</code> (<code>4.0×4.0</code> XOR checkerboard), <code>material.mmg</code> (Blender mixed PNG/EXR, Godot 4 <code>.tres</code>/<code>_orm.png</code>, ASCII glTF plane-only export), and <code>parse_args.gd</code> (headless CLI export).</li>
+<li><strong>Artifact checks:</strong> Python HTML parse, balanced open/close tags, local relative <code>href</code>/<code>src</code> and <code>#fragment</code> resolution, SHA-256 verification of all 6 evidence images in <code>evidence/</code>, and <code>pre-commit</code> run on the guide directory. Exact results recorded in <code>provenance.json</code>.</li>
+<li><strong>UI observations:</strong> None — no browser viewport inspection was run in this session; layout reuses the CSS system of <code>docs/guides/music-craft-hub/guide.html</code> and <code>docs/guides/blender-fast-trim-mapping/guide.html</code>.</li>
+<li><strong>Human functionality reports:</strong> None yet.</li>
+<li><strong>Learner outcomes:</strong> No reader has used this guide for its task yet; whether it teaches well in practice is unknown.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../blender-fast-trim-mapping/guide.html">← T1 · Fast Blender trim mapping</a>
+<a href="../material-maker-to-blender-and-godot/guide.html">T3 · Material Maker to Blender &amp; Godot →</a>
+</nav>
+</main>
+</body>
+</html>

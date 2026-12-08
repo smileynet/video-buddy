@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Material Maker to Blender &amp; Godot: Full PBR Wiring and Export · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+kbd{background:#0b192b;border:1px solid #3c5f87;border-radius:4px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:#e6f1ff}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.contrast p{margin:.35em 0 0;font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#c3ddff}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · 3D texturing &amp; materials</p>
+<ul class="suite-nav" aria-label="3D texturing and materials guides">
+<li><a href="../texturing-workflows-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../blender-fast-trim-mapping/guide.html">T1 · Fast Blender trim mapping</a></li>
+<li><a href="../material-maker-stylized-tiles/guide.html">T2 · Material Maker stylized tiles</a></li>
+<li><a href="../material-maker-to-blender-and-godot/guide.html" aria-current="page">T3 · Material Maker to Blender &amp; Godot</a></li>
+<li><a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready Blender trim sheets</a></li>
+<li><a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D in Blender</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#step-1">1 · Height &amp; relief hub</a>
+<a href="#step-2">2 · Roughness, Metal &amp; Emission</a>
+<a href="#step-3">3 · Export &amp; engine wiring</a>
+<a href="#handy">Keep handy</a>
+<a href="#worked-example">Optional example</a>
+<a href="#sources">Sources &amp; checks</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">Guide T3 · Full PBR wiring, export profiles &amp; engine import</p>
+<h1>Material Maker to Blender &amp; Godot: Full PBR Wiring and Export</h1>
+<p class="lead">Pick up right where <a href="../material-maker-stylized-tiles/guide.html">T2</a> stops at Albedo: derive <code>Normal</code>, <code>HBAO</code>, <code>Depth</code>, <code>Roughness</code>, <code>Metallic</code>, and <code>Emission</code> from one shared height hub in Material Maker, then export clean texture sets into Blender (<code>Principled BSDF</code> via <code>Node Wrangler</code>) or Godot 4 (<code>.tres</code> + packed <code>_orm.png</code>).</p>
+
+<div class="pills">
+<span class="pill p-v6">Godot 4 ORM &amp; UI: unfa (eNmRe2I8SiI)</span>
+<span class="pill p-pro">Height-first &amp; Roughness: Pavel Oliva (yKQRfrxJRLM)</span>
+<span class="pill p-premier">Green Fill &amp; Curvature: NoPoly (JEEnCCququM)</span>
+<span class="pill p-cost">Export mechanics: MM v1.8.0.0 (8ab66fa)</span>
+</div>
+
+<div class="start"><strong>First action:</strong> open your Material Maker graph (or the tiles material from <a href="../material-maker-stylized-tiles/guide.html">T2</a>), <kbd>Shift</kbd>+<kbd>Right-Click</kbd> on your main height output to place a <code>Reroute</code> hub, and wire <code>Normal Map</code>, <code>HBAO</code>, and <code>Invert → Depth</code> into <code>Static PBR Material</code> before touching export menus.</div>
+
+<div class="caution">
+<strong>Read before exporting:</strong>
+<ul>
+<li><strong>Blender gets raw maps, never a <code>.blend</code> file:</strong> Static inspection of Material Maker v1.8 (<code>material.mmg</code>) confirms the <code>Blender</code> profile outputs 8-bit PNGs (<code>_albedo.png</code>, <code>_normal.png</code>, <code>_emission.png</code>) and 32-bit float EXRs (<code>_rough.exr</code>, <code>_metal.exr</code>, <code>_displace.exr</code>, <code>_sss.exr</code>, <code>_occlusion.exr</code>) with no node tree. Wire them into <code>Principled BSDF</code> with Blender’s built-in <strong>Node Wrangler</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>).</li>
+<li><strong>Dynamic &amp; 3D materials exclude Blender and glTF:</strong> Only <code>Static PBR Material</code> (<code>material.mmg</code>) includes <code>Blender</code> and <code>GLTF/Plane</code> targets; <code>Dynamic PBR Material</code> (<code>material_dynamic.mmg</code>) and <code>3D PBR Material</code> (<code>material_3d.mmg</code>) export shader code (<code>.gdshader</code>, Unity, Unreal) only.</li>
+<li><strong>Version &amp; execution status:</strong> Pavel Oliva’s lava walkthrough (<code>yKQRfrxJRLM</code>) was recorded in Sept 2022 (before v1.7/1.8 UI &amp; preset updates), unfa’s tutorial (<code>eNmRe2I8SiI</code>) shows v1.6 + Godot <code>4.7.2.stable</code>, and NoPoly’s brick tutorial (<code>JEEnCCququM</code>) shows v1.7. Neither Material Maker nor Blender was launched in this session; export mechanics and CLI flags are verified from <code>RodZill4/material-maker</code> (<code>8ab66fa</code>, v1.8.0.0) source files.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<h2 id="fits-title">Where this fits · Baked Static PBR maps vs. Dynamic runtime shaders</h2>
+<p>In Material Maker, the output node you pick decides which engines can load your work. Choosing <code>Static PBR Material</code> vs. <code>Dynamic</code>/<code>3D PBR Material</code> before building your graph saves a late rebuild.</p>
+<div class="contrast">
+<div class="good">
+<strong>Static PBR Material (<code>material.mmg</code> — this guide, T3)</strong>
+<p><strong>Output:</strong> Baked 2D image maps (PNG, EXR, or packed <code>_orm.png</code>) plus optional engine material files (<code>.tres</code>, <code>.mat</code>, <code>.gltf</code>). Works in <strong>Blender</strong>, <strong>Godot</strong>, <strong>Unity</strong>, <strong>Unreal</strong>, and headless CLI batch exports.</p>
+</div>
+<div class="bad">
+<strong>Dynamic / 3D PBR Material (<code>material_dynamic.mmg</code> / <code>material_3d.mmg</code>)</strong>
+<p><strong>Output:</strong> Live GPU shader programs (<code>ShaderMaterial</code> <code>.tres</code> + <code>.gdshader</code> in Godot, plus Unity/Unreal targets) for animated or resolution-independent surfaces. Has <strong>no Blender or glTF export profiles</strong>.</p>
+</div>
+</div>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p>Across unfa (<code>eNmRe2I8SiI</code>), Pavel Oliva (<code>yKQRfrxJRLM</code>), and NoPoly (<code>JEEnCCququM</code>), reliable PBR materials follow one rule: <strong>build and inspect one shared Height/Fill graph first, derive every lighting channel from that same geometry, and let Material Maker’s target preset handle channel packing and normal orientation.</strong></p>
+
+<figure>
+<svg viewBox="0 0 900 260" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="flow-title">Signal and export flow from Material Maker height graph to Blender, Godot 4, or headless CLI</title>
+<desc id="flow-desc">Left to right: Stage 1 Height and Fill Graph (Bricks green Fill socket, Fill to Gradient, macro/micro Blend, and Reroute hub) feeds Stage 2 Relief and AO (Normal Map, HBAO, Invert to Depth) and Stage 3 Surface Response (Roughness via Smooth Curvature 2, Metallic via Math Clamp, and black-masked Emission) into Static PBR Material. Stage 4 Export Target Choice branches into three routes: Blender (mixed PNG and EXR maps wired with Node Wrangler Ctrl+Shift+T), Godot 4 (Standard or ORM .tres plus _orm.png packed R=AO G=Roughness B=Metallic), or Headless CLI (--export -t target -o dir --size).</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<rect width="900" height="260" rx="12" fill="#0b1829"/>
+<g font-family="system-ui,sans-serif" fill="#edf5ff">
+<rect x="14" y="68" width="188" height="124" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/>
+<text x="108" y="96" text-anchor="middle" font-weight="700" font-size="14">1 · Height / Fill Hub</text>
+<text x="108" y="118" text-anchor="middle" font-size="12" fill="#b8cee6">Bricks green Fill →</text>
+<text x="108" y="136" text-anchor="middle" font-size="12" fill="#b8cee6">Fill to Gradient / Warps</text>
+<text x="108" y="154" text-anchor="middle" font-size="12" fill="#b8cee6">→ Reroute (Shift+RMB)</text>
+<text x="108" y="176" text-anchor="middle" font-size="11" fill="#87bdff">Shared silhouette source</text>
+
+<rect x="234" y="20" width="214" height="96" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/>
+<text x="341" y="46" text-anchor="middle" font-weight="700" font-size="14">2A · Relief &amp; AO</text>
+<text x="341" y="68" text-anchor="middle" font-size="12" fill="#b8cee6">Normal Map (Sobel, Buffer off)</text>
+<text x="341" y="86" text-anchor="middle" font-size="12" fill="#b8cee6">HBAO → Ambient occl.</text>
+<text x="341" y="104" text-anchor="middle" font-size="12" fill="#b8cee6">Invert → Depth (0.1–0.5)</text>
+
+<rect x="234" y="144" width="214" height="96" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/>
+<text x="341" y="170" text-anchor="middle" font-weight="700" font-size="14">2B · Surface Response</text>
+<text x="341" y="192" text-anchor="middle" font-size="12" fill="#b8cee6">Roughness (Curvature 2 + mask)</text>
+<text x="341" y="210" text-anchor="middle" font-size="12" fill="#b8cee6">Metallic (Math Clamp 0–1)</text>
+<text x="341" y="228" text-anchor="middle" font-size="12" fill="#b8cee6">Emission (pure-black mask)</text>
+
+<rect x="480" y="78" width="142" height="104" rx="10" fill="#162d49" stroke="#e6bd70" stroke-width="2"/>
+<text x="551" y="108" text-anchor="middle" font-weight="700" font-size="14">Static PBR</text>
+<text x="551" y="128" text-anchor="middle" font-weight="700" font-size="14">Material</text>
+<text x="551" y="150" text-anchor="middle" font-size="12" fill="#f0d398">Target Profile</text>
+<text x="551" y="168" text-anchor="middle" font-size="11" fill="#b8cee6">OpenGL (+Y) / DX (-Y)</text>
+
+<rect x="656" y="16" width="230" height="68" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/>
+<text x="771" y="42" text-anchor="middle" font-weight="700" font-size="13">Blender (PNG + EXR)</text>
+<text x="771" y="62" text-anchor="middle" font-size="11.5" fill="#b8cee6">Node Wrangler Ctrl+Shift+T → Principled</text>
+
+<rect x="656" y="96" width="230" height="68" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/>
+<text x="771" y="122" text-anchor="middle" font-weight="700" font-size="13">Godot 4 (.tres + _orm.png)</text>
+<text x="771" y="142" text-anchor="middle" font-size="11.5" fill="#b8cee6">StandardMaterial3D / ORMMaterial3D</text>
+
+<rect x="656" y="176" width="230" height="68" rx="10" fill="#122726" stroke="#e6bd70" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="771" y="202" text-anchor="middle" font-weight="700" font-size="13">Headless CLI / glTF Note</text>
+<text x="771" y="222" text-anchor="middle" font-size="11.5" fill="#b8cee6">--export -t &lt;target&gt; --size · ASCII .gltf only</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M202 110 L230 68"/>
+<path d="M202 150 L230 192"/>
+<path d="M448 68 L476 112"/>
+<path d="M448 192 L476 148"/>
+<path d="M622 112 L652 50"/>
+<path d="M622 130 L652 130"/>
+<path d="M622 148 L652 210"/>
+</g>
+</svg>
+<figcaption><strong>Our diagram.</strong> Text equivalent: a single <code>Height / Fill Hub</code> (Stage 1) drives both <code>Relief &amp; AO</code> (<code>Normal Map</code>, <code>HBAO</code>, <code>Invert → Depth</code>) and <code>Surface Response</code> (<code>Roughness</code>, clamped <code>Metallic</code>, black-masked <code>Emission</code>) into <code>Static PBR Material</code>, which branches by target to <strong>Blender</strong> (mixed PNG/EXR maps wired via <code>Node Wrangler</code>), <strong>Godot 4</strong> (<code>.tres</code> + packed <code>_orm.png</code>), or <strong>Headless CLI</strong> batch export.</figcaption>
+</figure>
+
+<ul class="map">
+<li><strong>1 · Height &amp; relief hub</strong>Tap <code>Bricks</code>’s green <code>Fill</code> socket + a <code>Reroute</code> hub to feed <code>Normal</code>, <code>HBAO</code>, and <code>Invert → Depth</code> together.</li>
+<li><strong>2 · Surface response</strong>Author <code>Roughness</code> via inverted <code>Smooth Curvature 2</code>, keep <code>Metallic</code> clamped <code>0–1</code>, and keep non-glowing <code>Emission</code> pure black.</li>
+<li><strong>3 · Export &amp; wire</strong>Pick <code>Blender</code> (PNG+EXR + <code>Node Wrangler</code>), <code>Godot 4</code> (<code>.tres</code> + <code>_orm.png</code>), or CLI, respecting OpenGL vs. DirectX normals.</li>
+<li><strong>4 · Reference &amp; test</strong>Use the lookup table for file suffixes, normal polarity, and the proposed headless + Blender test check.</li>
+</ul>
+</section>
+
+<h2 id="step-1">1 · Derive relief, AO, and depth from one height hub</h2>
+<p class="takeaway">Wire your final height blend through one <code>Reroute</code> (<kbd>Shift</kbd>+<kbd>Right-Click</kbd>) into <code>Normal Map</code>, <code>HBAO</code>, and <code>Invert → Depth</code> so every relief map stays locked to the same geometry—and tap <code>Bricks</code>’s green <code>Fill</code> socket for per-tile tilts and variations.</p>
+
+<p>A common beginner mistake is generating separate noise chains for color, normal, and occlusion, which causes lighting highlights to drift off your painted edges. Both Pavel Oliva (<a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=17s"><code>yKQRfrxJRLM</code>, 0:17</a>) and NoPoly (<a href="https://www.youtube.com/watch?v=JEEnCCququM&amp;t=178s"><code>JEEnCCququM</code>, 2:58</a>) solve this by treating the height map as the single source of truth <span class="tag src">Source</span>:</p>
+
+<ul>
+<li><strong>Use the green <code>Fill</code> socket on <code>Bricks</code> (<code>JEEnCCququM</code>):</strong> Modern <code>Bricks</code> nodes expose a gray pattern socket alongside a green <code>Brick Fill</code> socket carrying per-tile region coordinates (<a href="https://www.youtube.com/watch?v=JEEnCCququM&amp;t=285s">4:45</a>) <span class="tag src">Source</span>. Wiring <code>Brick Fill</code> straight into <code>Fill to Gradient</code> (<code>Layers: 4</code>, <code>Rnd Rotate: 180</code>) tilts each brick facet cleanly before blending with the base bricks, avoiding a separate <code>Fill</code> pre-pass. For per-brick color brightness later, NoPoly feeds the softly blurred brick/grout mask into <code>Invert → Fill → Fill to Random Gray</code> (<a href="https://www.youtube.com/watch?v=JEEnCCququM&amp;t=1043s">17:23</a>) specifically to eliminate jagged pixel borders around rounded corners.</li>
+<li><strong>Insert a <code>Reroute</code> hub with <kbd>Shift</kbd>+<kbd>Right-Click</kbd> (<code>eNmRe2I8SiI</code>, <code>JEEnCCququM</code>):</strong> Pressing <kbd>Shift</kbd>+<kbd>Right-Click</kbd> directly on an output socket or cable drops a <code>Reroute</code> node (<a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=1543s"><code>eNmRe2I8SiI</code>, 25:43</a>; <a href="https://www.youtube.com/watch?v=JEEnCCququM&amp;t=178s"><code>JEEnCCququM</code>, 2:58</a>). Any upstream edit—adding cracks, warping mortar, or inserting a <code>Math</code> clamp—propagates simultaneously to <code>Normal Map</code>, <code>HBAO</code>, and <code>Depth</code> <span class="tag src">Source</span>. (<kbd>Ctrl</kbd>+<kbd>Right-Click</kbd> drags a knife line to sever stray wires.)</li>
+<li><strong>Why <code>Preview2D</code> shows a yellowish <code>Normal Map</code> and why <code>Depth</code> needs <code>Invert</code>:</strong> In <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=983s"><code>eNmRe2I8SiI</code> (16:23)</a>, hovering the <code>Normal Map</code> (<code>Sobel</code>, <code>1024×1024</code>) output shows a <strong>yellow-green</strong> texture in <code>Preview2D</code> rather than standard purple-blue. Material Maker’s own node docs (<span class="tag docs">v1.8.0.0 <code>node_filter_normal_map.rst</code></span>) confirm this is intentional: <code>Normal Map</code> outputs an internal format tailored for Material nodes, and Material Maker recommends keeping <code>Buffer</code> checked while editing and <strong>unchecking <code>Buffer</code> before final export</strong> for cleaner precision. Meanwhile, <code>Static PBR Material</code>’s <code>Depth</code> socket treats white as recessed depth, so height maps (white = raised) pass through an <code>Invert</code> node first (<a href="https://www.youtube.com/watch?v=JEEnCCququM&amp;t=178s"><code>JEEnCCququM</code>, 2:58</a>, <code>Depth: 0.1</code>).</li>
+<li><strong>Previewing true silhouette relief with displacement (<code>yKQRfrxJRLM</code>):</strong> To judge height maps in 3D before exporting, Pavel Oliva swaps <code>Static PBR Material</code> for <code>Static PBR Material Displace</code> (<a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=207s">3:27</a>), enables tessellation under <code>Model &gt; Configure</code> and <code>Edit &gt; Preferences &gt; 3D Preview &gt; Tessellation Detail</code> (recommending <code>256</code> over <code>1024</code>), and temporarily wires a community <code>Mockup</code> node for quick cavity preview while authoring <span class="tag src">Source</span>. <em>Dating note:</em> his 2022 video uses <code>Cylinder</code> with <code>3×2</code> UVs to dodge an older UV-stretching quirk.</li>
+</ul>
+
+<figure>
+<img src="evidence/nopoly-brick-fill-to-gradient-0804.jpg" alt="Material Maker v1.7 graph showing FBM Noise Perlin feeding Bricks (Rows 12, Columns 6, Offset 0.55, Mortar 0.09, Bevel 0.07, Round 0.09, Corner 0.30), with the green Brick Fill socket wired into Fill to Gradient (Layers 4, Rnd Rotate 180) and Voronoi Slope Warp, then merged via Multiply Blend through a Reroute into Normal, HBAO, and Invert to Depth." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>JEEnCCququM</code> <a href="https://www.youtube.com/watch?v=JEEnCCququM&amp;t=484s">8:04</a>.</strong> Green <code>Brick Fill</code> socket → <code>Fill to Gradient</code> (<code>Layers: 4.0</code>, <code>Rnd Rotate: 180.00</code>) → <code>Warp</code>, multiplied with raw <code>Bricks</code> and split at one <code>Reroute</code> into <code>Normal</code>, <code>HBAO</code>, and <code>Invert → Depth</code>.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/unfa-pbr-wiring-normal-1623.jpg" alt="Material Maker 1.6 workspace with Simple Edge Detect (256x256) feeding Static PBR Material Albedo and Metallic (1.00) directly, Invert into Roughness (0.46), and Normal Map (Sobel, 1024x1024, Buffer checked). Preview2D at top right shows the yellowish internal normal map while Preview3D shows a metallic Voronoi lattice over a dark matte sphere." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>eNmRe2I8SiI</code> <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=983s">16:23</a>.</strong> Inspecting the <code>Normal Map</code> (<code>Sobel</code>, <code>1024×1024</code>) output reveals Material Maker’s yellowish internal normal encoding in <code>Preview2D</code>; <code>Static PBR Material</code> converts this to standard blue-purple OpenGL or DirectX normals only on export.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/oliva-layout-anisotropic-mockup-0637.jpg" alt="Pavel Oliva's Material Maker workspace (magma_tut.ptex) showing Anisotropic Noise (Scale X 4, Scale Y 256) and a community Mockup utility node (Resolution 2048x2048, Roughness 0.85) wired into Static PBR Material Displace with a displaced brick cylinder in Preview3D." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>yKQRfrxJRLM</code> <a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=397s">6:37</a>.</strong> <code>Anisotropic Noise</code> (<code>4 × 256</code>) and Pavel Oliva’s custom <code>Mockup</code> utility node feeding <code>Static PBR Material Displace</code> on a tessellated cylinder (2022 tutorial layout).</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> connect one height <code>Reroute</code> hub to <code>Normal Map</code>, <code>HBAO</code>, and <code>Invert → Depth</code><span class="hint">Works directly on the T2 tile graph or any procedural height blend</span></summary><div class="body">
+<ol>
+<li>Select your final monochrome height output and press <kbd>Shift</kbd>+<kbd>Right-Click</kbd> on its output socket to spawn a <code>Reroute</code>.</li>
+<li>Wire the <code>Reroute</code> into <code>Normal Map</code> (<code>Filter &gt; Normal Map</code>, <code>Sobel</code>, matching your export size such as <code>2048×2048</code>) → <code>Static PBR Material &gt; Normal</code>.</li>
+<li>Wire the same <code>Reroute</code> into <code>HBAO</code> (<code>Filter &gt; HBAO</code>, e.g. <code>Radius: 0.10</code>, <code>Depth Scale: 0.08–0.12</code>) → <code>Ambient occl.</code>, and into <code>Invert</code> → <code>Depth</code> (set the <code>Depth</code> slider to <code>0.10–0.20</code>). <span class="tag src">Source: <code>JEEnCCququM</code> / <code>8GkZK29U-1A</code></span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> crevices darken in <code>Preview3D</code> and beveled edges catch directional light when orbiting the HDRI<span class="hint">If inspecting normals in <code>Preview2D</code>, expect yellow-green tones—not blue-purple</span></summary><div class="body">
+<p>Hold <kbd>Ctrl</kbd>+<kbd>Left-Click</kbd> on your height or <code>Normal Map</code> output to lock <code>Preview2D</code> (<code>yKQRfrxJRLM</code>, <a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=480s">8:00</a>) while tuning upstream sliders, and orbit the <code>Preview3D</code> camera (or toggle <code>Model &gt; Play</code>) to confirm raised faces catch highlights while mortar joints sit dark.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> surfaces look inside-out (bricks sink instead of protrude) or normals show stair-stepping?<span class="hint">Check <code>Invert</code> placement on <code>Depth</code> and toggle <code>Buffer</code> / <code>32 Bits</code></span></summary><div class="body">
+<ul>
+<li>If parallax sinks the wrong way, verify <code>Invert</code> sits <strong>only</strong> on the <code>Depth</code> branch—do not invert the feed going into <code>Normal Map</code> unless your whole height map was drawn dark-is-high.</li>
+<li>If <code>Normal Map</code> shows banding or stair-steps, turn off <code>Buffer</code> on <code>Normal Map</code> before exporting (<code>node_filter_normal_map.rst</code>) and verify upstream <code>Simple Edge Detect</code> or <code>Gaussian Blur</code> nodes aren’t locked at <code>256×256</code> when exporting at <code>2048×2048</code> (as unfa notes at <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=1200s">20:00</a>, supersampling <em>after</em> a jagged edge node won’t erase aliasing).</li>
+</ul></div></details>
+
+<h2 id="step-2">2 · Author Roughness, Metallic, and Emission intentionally</h2>
+<p class="takeaway">Never leave <code>Roughness</code> at <code>1.00</code> on finished materials: drive <code>Roughness</code> with inverted curvature + surface masks, clamp additive <code>Metallic</code>/height math to <code>0–1</code>, and keep non-emissive areas strictly <code>0.0</code> black.</p>
+
+<p>NoPoly’s brick tutorial (<code>JEEnCCququM</code>) builds rich Albedo variation using <code>Smooth Curvature</code> and <code>Tones</code>, yet leaves <code>Roughness</code> and <code>Metallic</code> unwired—which turns baked stone or ceramic flatly chalky under engine lighting <span class="tag ours">Our gap note</span>. Combining Pavel Oliva (<code>yKQRfrxJRLM</code>) and unfa (<code>eNmRe2I8SiI</code>) completes those surface-response channels cleanly:</p>
+
+<ul>
+<li><strong>Build contrast in <code>Roughness</code> (<code>yKQRfrxJRLM</code>, <code>eNmRe2I8SiI</code>):</strong> Remember Material Maker’s convention: <strong>white (<code>1.0</code>) = rough/matte, black (<code>0.0</code>) = smooth/glossy</strong>. In <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=765s"><code>eNmRe2I8SiI</code> (12:45)</a>, unfa pipes his white metallic-edge mask through <code>Invert</code> into <code>Roughness</code> (slider <code>0.46</code>) so the dark base stays diffuse while silver edges gleam. In <a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=1550s"><code>yKQRfrxJRLM</code> (25:50–28:28)</a>, Pavel Oliva runs a dedicated <code>Smooth Curvature 2</code> (<code>Strength: 2.5</code>, <code>Radius: 1.11</code>) → <code>Invert</code> (making crevices rough and exposed facets glossier) and <code>Overlay</code>-blends (<code>Opacity: 0.9</code>) his molten-mask <code>Colorize</code> so glowing lava reads matte while cooled obsidian rock reads glassy <span class="tag src">Source</span>.</li>
+<li><strong>Clamp additive masks to <code>0–1</code> before feeding PBR sockets (<code>eNmRe2I8SiI</code>):</strong> When unfa adds a scaled <code>Pattern</code> (<code>Sine 256.0</code> × <code>0.50</code>) onto his Voronoi edges with <code>Math</code> (<code>A+B</code>), he checks <strong><code>Clamp</code></strong> (<a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=1605s">26:45</a>) <span class="tag src">Source</span>. Without <code>Clamp</code>, adding dot grain onto already-<code>1.0</code> metallic ridges pushes values past <code>1.0</code>, creating stray specular artifacts in <code>Metallic</code> and <code>Roughness</code>.</li>
+<li><strong>Mask <code>Emission</code> and curvature cleanly (<code>yKQRfrxJRLM</code>):</strong> To isolate glowing crevices from rock, Pavel Oliva multiplies <code>Tones Range</code> (<code>Value: 0.8</code>, <code>Width: 1</code>, <code>Contrast: 0.5</code>) with inverted <code>HBAO</code> (<a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=1133s">18:53–21:03</a>) <span class="tag src">Source</span>. For <code>Emission</code>, non-glowing color-ramp stops <strong>must be pure black (<code>0.0</code>)</strong>—any dark grey bleed makes the whole surface self-lit in Blender or Godot. When overlaying <code>Smooth Curvature 2</code> onto <code>Albedo</code> (`Opacity: 0.05`), he masks the blend with the inverted molten mask so dark grime never stains bright emissive magma (<a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=1405s">23:25</a>).</li>
+</ul>
+
+<figure>
+<img src="evidence/oliva-roughness-curvature-graph-2829.jpg" alt="Pavel Oliva's complete magma Material Maker graph at 28:29 showing upper Albedo branch with masked Smooth Curvature 2 Overlay and lower Roughness branch running Smooth Curvature 2 (Strength 2.5, Radius 1.11) through Invert and Blend Overlay (Opacity 0.9) with a molten-mask Colorize, producing glossy cooled rock and matte glowing magma in Preview3D." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>yKQRfrxJRLM</code> <a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=1709s">28:29</a>.</strong> Dedicated <code>Roughness</code> branch (lower middle): <code>Smooth Curvature 2</code> (<code>Strength: 2.5</code>, <code>Radius: 1.11</code>) → <code>Invert</code> → <code>Overlay</code> (<code>0.9</code>) with the molten mask separates glossy cooled crust from matte lava.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/oliva-albedo-emission-hbao-2401.jpg" alt="Material Maker graph showing Tones Range (Value 0.8, Width 1, Contrast 0.5) multiplied with inverted HBAO (Radius 0.09, Depth Scale 0.12, Intensity 4.25) driving two Colorize nodes for Albedo and Emission, with Smooth Curvature 2 shown in Preview2D." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>yKQRfrxJRLM</code> <a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=1441s">24:01</a>.</strong> Splitting <code>Albedo</code> and <code>Emission</code> from one <code>Tones Range × (Invert HBAO)</code> mask: the lower <code>Colorize</code> ramp holds pure black on all non-emissive rock stops.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/unfa-math-clamp-grain-2759.jpg" alt="Material Maker 1.6 graph showing Pattern (Multiply, Sine 256.0) scaled by Math A*B (0.50) and added to Simple Edge Detect via Math A+B with Clamp checked, preserving the white 1.0 metallic ridges while adding dot grain to dark base areas in Preview3D." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>eNmRe2I8SiI</code> <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=1679s">27:59</a>.</strong> <code>Math</code> (<code>A+B</code>, <code>Clamp</code> checked) adds scaled <code>Pattern</code> (<code>Sine 256.0</code>) grain to the matte dark regions while clamping white metallic ridges safely at <code>1.0</code>.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/nopoly-brick-curvature-color-1956.jpg" alt="Material Maker v1.7 brick graph showing Tones Step (Value 0.04, Width 0.08) and Gaussian Blur (2048x2048, Sigma 1.8) feeding Invert, Fill, Fill to Random Gray, and Tones Luminance for per-brick variation, plus Smooth Curvature into Tones Luminance for edge brightening in Preview2D and warm brick Preview3D." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>JEEnCCququM</code> <a href="https://www.youtube.com/watch?v=JEEnCCququM&amp;t=1196s">19:56</a>.</strong> Per-brick <code>Fill to Random Gray</code> (blurred mask avoids jagged brick corners) and <code>Smooth Curvature → Tones</code> edge highlights. Wire that same <code>Smooth Curvature</code> branch into <code>Invert → Roughness</code> so mortar stays matte while brick faces catch subtle sheen.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> wire a curvature-based <code>Roughness</code> map and verify <code>Metallic</code> / <code>Emission</code> polarity<span class="hint">For non-metals (brick, stone, painted tile), keep <code>Metallic</code> at <code>0.00</code></span></summary><div class="body">
+<ol>
+<li>Branch from your height hub into <code>Smooth Curvature 2</code> (or <code>Smooth Curvature</code>, matching your export size such as <code>2048×2048</code>) → <code>Invert</code> → <code>Tones</code> (remap blacks to ~<code>0.35–0.45</code> for semi-gloss tiles and whites to ~<code>0.85–0.95</code> for dusty grout) → <code>Static PBR Material &gt; Roughness</code> (leave the <code>Roughness</code> slider at <code>1.00</code> so it multiplies your map 1:1).</li>
+<li>If mixing metals and dielectrics, clamp masks with <code>Math (Clamp)</code> before wiring to <code>Metallic</code> (set the <code>Metallic</code> slider to <code>1.00</code> so the mask controls <code>0.0</code> vs. <code>1.0</code>).</li>
+<li>If using <code>Emission</code>, check the <code>Histogram</code> panel or <code>Colorize</code> stops to confirm non-glowing pixels sit at pure black (<code>0, 0, 0</code>). <span class="tag ours">Our guidance from <code>yKQRfrxJRLM</code> &amp; <code>eNmRe2I8SiI</code></span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> rotating <code>Preview3D</code> shows crisp specular breakup between smooth faces and rough crevices<span class="hint">Hover <code>Roughness</code> or <code>Metallic</code> in <code>Preview2D</code> to verify clean 0–1 contrast</span></summary><div class="body">
+<p>Load an HDRI in <code>Tools &gt; Environment Editor</code> (uncheck <code>Clear Background</code> in <code>Preview3D</code> if you want to see the skybox, as unfa notes at <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=185s">3:05</a>). Specular reflections should slide across raised tile/brick faces or metallic ridges and break off sharply inside matte mortar joints.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> the entire material looks wet/plastic or washed-out white in <code>Preview3D</code>?<span class="hint">Check <code>Roughness</code> slider multiplication and <code>Emission</code> black stops</span></summary><div class="body">
+<ul>
+<li>If everything looks mirror-wet, check that your <code>Roughness</code> map isn’t mostly black (remember black = glossy) and that the <code>Roughness</code> slider on <code>Static PBR Material</code> isn’t dialed down near <code>0.0</code> (it multiplies the connected texture).</li>
+<li>If shadows look lifted or milky across unlit areas, disconnect <code>Emission</code> temporarily—non-zero dark gray stops in <code>Colorize</code> add ambient glow everywhere.</li>
+</ul></div></details>
+
+<h2 id="step-3">3 · Choose the right export profile and wire your target</h2>
+<p class="takeaway">Use <code>File &gt; Export Material &gt; Blender</code> (raw PNG + 32-bit EXR maps wired with <code>Node Wrangler</code> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>) or <code>Godot &gt; Godot 4 Standard / ORM</code> (ready <code>.tres</code> + packed <code>_orm.png</code>); reserve <code>Convert</code> nodes for <code>Preview2D</code> or custom <code>Export</code> node graphs.</p>
+
+<p>Inspection of <code>RodZill4/material-maker</code> (<code>8ab66fa</code>, v1.8.0.0) in <code>addons/material_maker/nodes/material.mmg</code> and <code>parse_args.gd</code> clarifies exactly what each target emits on disk—and catches three common surprises before you import:</p>
+
+<ol>
+<li><strong>Blender (<code>File &gt; Export Material &gt; Blender</code>):</strong> Emits <strong>raw texture maps only</strong>—8-bit PNG for color/vector maps (<code>_albedo.png</code>, <code>_normal.png</code>, <code>_emission.png</code>) and float-capable 32-bit EXR for scalar/height maps (<code>_rough.exr</code>, <code>_metal.exr</code>, <code>_displace.exr</code>, <code>_sss.exr</code>, <code>_occlusion.exr</code>)—and only for sockets you actually wired (<span class="tag docs"><code>material.mmg:34–85</code></span>). There is <strong>no <code>.blend</code> file or node group</strong> (ignore the vestigial <code>"export_extension": "tres"</code> key at <code>material.mmg:35</code>; no <code>.tres</code> is written). In Blender, enable <strong>Node Wrangler</strong> (built-in add-on), select <code>Principled BSDF</code> in the Shader Editor, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, and select the exported maps (<span class="tag docs"><code>doc/export.rst:16–19</code></span>). Keep EXR maps (<code>Roughness</code>, <code>Metallic</code>, <code>Displacement</code>, <code>AO</code>) on <strong>Non-Color</strong> color space; note Material Maker’s exported <code>_normal.png</code> already uses <strong>OpenGL (<code>+Y</code>)</strong>, matching Blender directly.</li>
+<li><strong>Godot 4 (<code>Godot/Godot 4 Standard</code> or <code>Godot/Godot 4 ORM</code>):</strong> Emits 8-bit PNGs (<code>_albedo.png</code>, <code>_normal.png</code>, <code>_emission.png</code>, <code>_heightmap.png</code>, <code>_sss.png</code>, and packed <code>_orm.png</code> where <strong>R = AO, G = Roughness, B = Metallic</strong>) plus a <code>.tres</code> resource (<code>StandardMaterial3D</code> or <code>ORMMaterial3D</code>) (<span class="tag docs"><code>material.mmg:454–676</code></span>). In <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=1858s"><code>eNmRe2I8SiI</code> (30:58)</a>, unfa drags <code>blah.tres</code>, <code>blah_albedo.png</code>, <code>blah_normal.png</code>, and <code>blah_orm.png</code> straight into Godot <code>4.7.2.stable</code>, where Godot automatically sets VRAM compression (<code>S3TC/ETC/BPTC</code>) and activates the roughness limiter against <code>blah_normal.png</code> <span class="tag src">Source</span>. (<em>Minor repo note:</em> <code>Godot 4 Standard</code>’s template header still says <code>format=2</code> at <code>material.mmg:605</code> while <code>Godot 4 ORM</code> uses <code>format=3</code>; Godot 4 imports both.)</li>
+<li><strong><code>GLTF/Plane</code> limitation:</strong> Selecting <code>GLTF/Plane</code> exports <code>_albedo.png</code>, <code>_orm.png</code>, <code>_emission.png</code>, <code>_normal.png</code>, and an <strong>ASCII <code>.gltf</code></strong> bound to a hardcoded <code>2×2 m</code> plane mesh (<span class="tag docs"><code>material.mmg:87–333</code></span>). There is <strong>no binary <code>.glb</code> exporter</strong> in v1.8, and <code>_displace</code> / <code>_sss</code> are omitted—do not use <code>GLTF/Plane</code> as a general Blender exchange format when you need EXR roughness or displacement.</li>
+<li><strong>OpenGL vs. DirectX normals &amp; <code>Export</code> / <code>Convert</code> nodes (<code>yKQRfrxJRLM</code> + v1.8):</strong> <code>material.mmg</code> automatically converts internal yellowish normals to <strong>OpenGL (<code>+Y</code>)</strong> for <code>Blender</code>, <code>GLTF/Plane</code>, <code>Godot/*</code>, and <code>Unity/*</code> (outputs 3 &amp; 7), and to <strong>DirectX (<code>-Y</code>)</strong> for <code>Unreal Engine 4/5</code> (output 10). Only insert <code>Filter &gt; Normal Map &gt; Convert</code> (<code>normal_map_convert.mmg</code>: <code>From/To OpenGL</code> or <code>From/To DirectX</code>) when exporting maps manually via right-click in <code>Preview2D</code> or custom <code>Export</code> nodes (<a href="https://www.youtube.com/watch?v=yKQRfrxJRLM&amp;t=1796s"><code>yKQRfrxJRLM</code>, 29:56–31:20</a>) <span class="tag src">Source</span>. <em>2022 caveat:</em> Pavel Oliva notes that running <code>Export</code> nodes in 2022 still triggered the engine preset alongside them; in v1.8, both <code>Miscellaneous/Export</code> and <code>Miscellaneous/Auto Export</code> exist, so check an output folder cleanly if you add custom <code>Export</code> nodes.</li>
+<li><strong>Headless CLI batch export (<code>parse_args.gd</code>):</strong> Material Maker v1.8 runs batch exports without opening the GUI via <code>--export</code> (or <code>--export-material</code>), <code>-t &lt;target&gt;</code> (fuzzy-matched via <code>String.similarity()</code>), <code>-o &lt;output-dir&gt;</code>, <code>--output-file &lt;pattern&gt;</code> (<code>%f</code> filename, <code>%N</code> material name, <code>%A</code> author), and <code>--size &lt;int&gt;</code> (default <code>2048</code>).</li>
+</ol>
+
+<figure>
+<img src="evidence/unfa-godot4-orm-import-3058.jpg" alt="Godot Engine 4.7.2.stable editor showing blah.tres, blah_albedo.png, blah_normal.png, and blah_orm.png in FileSystem, Output log reporting VRAM Compressed (S3TC/ETC/BPTC) and roughness limiter activation tied to blah_normal.png, and the tiled Voronoi material applied to the Liblast arena floor beneath colored barrels." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <code>eNmRe2I8SiI</code> <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI&amp;t=1858s">30:58</a>.</strong> Godot <code>4.7.2.stable</code> importing Material Maker’s <code>blah.tres</code>, <code>blah_albedo.png</code>, <code>blah_normal.png</code>, and packed <code>blah_orm.png</code> directly onto the <em>Liblast</em> arena floor.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> save your <code>.ptex</code>, uncheck <code>Buffer</code> on <code>Normal Map</code>, and export for Blender or Godot 4<span class="hint">Also consider lowering <code>Edit &gt; Preferences &gt; Idle FPS limit</code> to <code>1</code> (unfa, <code>1:44</code>) so alt-tabbing doesn’t spin your GPU</span></summary><div class="body">
+<ol>
+<li>Save your graph as a <code>.ptex</code> file (<kbd>Ctrl</kbd>+<kbd>S</kbd>), set <code>Static PBR Material &gt; Size</code> to your target resolution (e.g. <code>2048×2048</code>), and uncheck <code>Buffer</code> on <code>Normal Map</code> for cleaner gradient precision.</li>
+<li><strong>For Blender:</strong> run <code>File &gt; Export Material &gt; Blender</code> into a dedicated subfolder (e.g. <code>textures/my_tile/</code>). Open Blender, enable <strong>Edit &gt; Preferences &gt; Add-ons &gt; Node Wrangler</strong>, select <code>Principled BSDF</code> in the Shader Editor, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, and select all exported PNG/EXR maps.</li>
+<li><strong>For Godot 4:</strong> run <code>File &gt; Export Material &gt; Godot &gt; Godot 4 ORM</code> (or <code>Godot 4 Standard</code>) directly into a subfolder inside your Godot project (e.g. <code>res://materials/my_tile/</code>), then drag the <code>.tres</code> onto a <code>MeshInstance3D</code> surface slot. <span class="tag docs">Verified in <code>material.mmg</code> &amp; <code>eNmRe2I8SiI</code></span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> confirm exact exported files and engine channel wiring<span class="hint">Blender needs explicit Non-Color on EXR/normal maps; Godot auto-configures via <code>.tres</code></span></summary><div class="body">
+<ul>
+<li><strong>Blender check:</strong> Confirm <code>Principled BSDF</code> receives <code>_albedo.png</code> (sRGB), <code>_rough.exr</code> (Non-Color), <code>_normal.png</code> (Non-Color → <code>Normal Map</code> node), and optionally <code>_displace.exr</code> (Non-Color → <code>Displacement</code> node with Material Settings &gt; Displacement set if using Cycles true displacement).</li>
+<li><strong>Godot 4 check:</strong> Confirm all four files (<code>.tres</code>, <code>_albedo.png</code>, <code>_normal.png</code>, <code>_orm.png</code>) appear in Godot’s <code>FileSystem</code> dock with zero missing-dependency warnings in the <code>Output</code> panel.</li>
+</ul></div></details>
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> normals look inverted in-engine, Blender misses an EXR map, or <code>Blender</code> is missing from the Export menu?<span class="hint">Check material node type, Node Wrangler suffix matching, and normal Y polarity</span></summary><div class="body">
+<ul>
+<li><strong>Export menu lacks <code>Blender</code> or <code>GLTF/Plane</code>:</strong> You placed a <code>Dynamic PBR Material</code> or <code>3D PBR Material</code> output node instead of <code>Static PBR Material</code> (or <code>Static PBR Material Displace</code>). Switch back to <code>Static PBR Material</code>.</li>
+<li><strong><code>Node Wrangler</code> misses <code>_occlusion.exr</code> or <code>_displace.exr</code>:</strong> Plug <code>_displace.exr</code> manually into a <code>Displacement</code> node (set to <code>Non-Color</code>), and multiply <code>_albedo.png</code> × <code>_occlusion.exr</code> in a <code>Mix Color (Multiply)</code> node if you want baked AO in Cycles/EEVEE.</li>
+<li><strong>Lighting looks upside-down (concave grooves look convex):</strong> Ensure you exported via the <code>Blender</code> or <code>Godot</code> preset (OpenGL <code>+Y</code>) rather than an <code>Unreal</code> export (DirectX <code>-Y</code>) or an unconverted yellowish <code>Preview2D</code> save. In Blender, you can also invert the green channel with <code>Separate Color → Invert Color (G) → Combine Color</code> before the <code>Normal Map</code> node.</li>
+</ul></div></details>
+
+<h2 id="handy">Keep handy · Export profiles, normal conventions &amp; CLI flags</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Target / Profile</th><th scope="col">Files emitted (only connected sockets)</th><th scope="col">Normal format</th><th scope="col">Engine wiring &amp; caveats (<code>material.mmg</code> v1.8)</th></tr></thead>
+<tbody>
+<tr><td><code>Blender</code></td><td><code>_albedo.png</code>, <code>_normal.png</code>, <code>_emission.png</code> (PNG); <code>_rough.exr</code>, <code>_metal.exr</code>, <code>_displace.exr</code>, <code>_sss.exr</code>, <code>_occlusion.exr</code> (EXR)</td><td>OpenGL (<code>+Y</code>)</td><td>Raw maps only (no <code>.blend</code>/node tree). Wire via Blender <code>Node Wrangler</code> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>); verify EXR maps are <code>Non-Color</code>.</td></tr>
+<tr><td><code>Godot/Godot 4 ORM</code></td><td><code>_albedo.png</code>, <code>_orm.png</code> (R=AO, G=Rough, B=Metal), <code>_normal.png</code>, <code>_emission.png</code>, <code>_heightmap.png</code>, <code>_sss.png</code> + <code>.tres</code></td><td>OpenGL (<code>+Y</code>)</td><td>Emits <code>ORMMaterial3D</code> (<code>format=3</code>). Drop folder into <code>res://</code> and assign <code>.tres</code> directly.</td></tr>
+<tr><td><code>Godot/Godot 4 Standard</code></td><td>Same PNG set as <code>Godot 4 ORM</code> + <code>.tres</code></td><td>OpenGL (<code>+Y</code>)</td><td>Emits <code>StandardMaterial3D</code> reading R/G/B channels from <code>_orm.png</code> (template header still writes <code>format=2</code> at <code>material.mmg:605</code>).</td></tr>
+<tr><td><code>GLTF/Plane</code></td><td><code>_albedo.png</code>, <code>_orm.png</code>, <code>_emission.png</code>, <code>_normal.png</code> + ASCII <code>.gltf</code></td><td>OpenGL (<code>+Y</code>)</td><td>Bound to hardcoded <code>2×2 m</code> plane mesh; no binary <code>.glb</code> exporter; omits displacement and SSS.</td></tr>
+<tr><td><code>Unity/3D</code> · <code>URP</code> · <code>HDRP</code></td><td>PNG maps + <code>.meta</code> files + <code>.mat</code> (<code>_metal_smoothness.png</code> or <code>_maskmap.png</code>)</td><td>OpenGL (<code>+Y</code>)</td><td>Unity 3D/URP pack Metallic + Smoothness (<code>1 - roughness</code>); HDRP packs Metallic/AO/Smoothness into <code>_maskmap.png</code>.</td></tr>
+<tr><td><code>Unreal/Unreal Engine 4</code> · <code>5</code></td><td>PNG maps (<code>_albedo</code>, <code>_orm</code>, <code>_emission</code>, <code>_normal</code>, <code>_height</code>) + <code>.mm2ue</code> (UE4) or <code>.py</code> + clipboard (UE5)</td><td>DirectX (<code>-Y</code>)</td><td>Auto-flips normal green channel to DirectX. UE5 copies Python import script path to clipboard.</td></tr>
+<tr><td><code>Dynamic</code> / <code>3D PBR Material</code></td><td>Godot (<code>.tres</code> + <code>.gdshader</code>), Unity, Unreal only</td><td>Shader-driven</td><td><strong>No Blender or glTF profiles</strong> in <code>material_dynamic.mmg</code> or <code>material_3d.mmg</code>.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Headless CLI export flags (<code>parse_args.gd</code>, v1.8.0.0)</h3>
+<pre><code>material_maker --headless --export -t "Blender" -o ./export/blender --size 2048 my_material.ptex
+material_maker --headless --export -t "Godot/Godot 4 ORM" -o ./godot/materials --output-file "%n" --size 2048 my_material.ptex</code></pre>
+<p class="origin">Verified in <code>.references/material-maker/parse_args.gd</code> (<code>8ab66fa</code>): supports <code>--export</code> / <code>--export-material</code>, <code>-t</code> / <code>--target</code> (fuzzy-matched via <code>String.similarity()</code>), <code>-o</code> / <code>--output-dir</code>, <code>--output-file</code> (<code>%f</code> file stem, <code>%N</code> material name, <code>%A</code> author, <code>%n</code>/<code>%a</code> lowercased), and <code>--size</code> (default <code>2048</code>). Also supports wildcards (<code>*.ptex</code>) and <code>website:&lt;id&gt;</code>.</p>
+
+<h2 id="worked-example">Optional worked example: CLI export + Blender Principled BSDF check (proposed)</h2>
+<div class="caution">
+<strong>Prepared in concept only — not executed:</strong> This walkthrough is our proposed verification test uniting the CLI flags from <code>parse_args.gd</code> with Blender’s <code>Node Wrangler</code> setup from <code>export.rst</code>. Neither Material Maker nor Blender was run in this session, so these commands and node connections have not been executed here.
+</div>
+<p><strong>Purpose &amp; prerequisites:</strong> Verify in ~5 minutes that your Material Maker graph exports clean mixed PNG/EXR maps and shades correctly under angled lighting in Blender 4.x/5.x (free, GPL) before committing a material to a full scene or Godot project.</p>
+<ol>
+<li><strong>Export via GUI or CLI:</strong> Save a finished <code>Static PBR Material</code> graph (for instance the T2 tile graph with Step 5 PBR channels wired) as <code>brick_test.ptex</code>, and run:
+<pre><code>material_maker --headless --export -t "Blender" -o ./out/brick_test --size 2048 brick_test.ptex</code></pre>
+Verify <code>./out/brick_test/</code> contains <code>brick_test_albedo.png</code>, <code>brick_test_normal.png</code>, <code>brick_test_rough.exr</code>, <code>brick_test_occlusion.exr</code>, and <code>brick_test_displace.exr</code> (for every connected socket).</li>
+<li><strong>Wire in Blender with Node Wrangler:</strong> Open Blender, add a <code>Plane</code> (subdivided if testing displacement), open the <strong>Shader Editor</strong>, create a new material, enable <strong>Node Wrangler</strong> in Preferences, select <code>Principled BSDF</code>, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, and select the maps in <code>./out/brick_test/</code>. Confirm Color Space reads <code>sRGB</code> on <code>_albedo.png</code> and <code>Non-Color</code> on <code>_normal.png</code>, <code>_rough.exr</code>, and <code>_displace.exr</code>.</li>
+<li><strong>Optional Godot 4 parity check:</strong> Run the same <code>.ptex</code> with <code>-t "Godot/Godot 4 ORM"</code> into a Godot project directory and verify <code>brick_test.tres</code> loads with <code>brick_test_orm.png</code> intact.</li>
+</ol>
+<p><strong>Observable check:</strong> Orbit a low-angle Sun or Area light across the Blender plane in Rendered view. Raised tile faces should reflect highlights sharply while mortar seams stay matte and catch shadow along the correct top/bottom bevel edge (proving OpenGL <code>+Y</code> normal polarity matches Blender).</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance, caption corrections, and verification record (as of 2026-12-07)</summary>
+<ul>
+<li><strong>Source 1 (Godot 4 ORM &amp; UI workflow):</strong> <a href="https://www.youtube.com/watch?v=eNmRe2I8SiI"><em>User interface and making your first glorious material - Material Maker 1.6 tutorial</em></a> by unfa (31:22, published 2026-09-11; shows Material Maker 1.6 and Godot Engine <code>4.7.2.stable</code>). Captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_eNmRe2I8SiI.md</code>. Three frames embedded (<code>16:23</code>, <code>27:59</code>, <code>30:58</code>).</li>
+<li><strong>Source 2 (Height-first, Roughness, Emission &amp; Normal Convert):</strong> <a href="https://www.youtube.com/watch?v=yKQRfrxJRLM"><em>Create your first material in Material Maker</em></a> by Pavel Oliva Art (31:55, published 2022-09-03). Captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_yKQRfrxJRLM.md</code>. Three frames embedded (<code>6:37</code>, <code>24:01</code>, <code>28:29</code>).</li>
+<li><strong>Source 3 (Green Fill socket, Reroute &amp; Curvature):</strong> <a href="https://www.youtube.com/watch?v=JEEnCCququM"><em>Stylized Brick Material Maker Tutorial</em></a> by NoPoly (21:23, published 2026-08-06; shows Material Maker v1.7). Captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_JEEnCCququM.md</code>. Two frames embedded (<code>8:04</code>, <code>19:56</code>).</li>
+<li><strong>Caption &amp; ASR corrections verified against frames:</strong>
+  <ul>
+  <li><code>eNmRe2I8SiI</code>: “Pex” → <code>.ptex</code>, “OM” → <code>ORM</code>, “T-RES” → <code>.tres</code>, “dinoiser” → <code>Denoiser</code>, “Anfa” → <code>unfa</code>.</li>
+  <li><code>yKQRfrxJRLM</code>: “mocap”/“smoke up” → <code>Mockup</code> (confirmed at <code>6:37</code>), “polarized” → <code>Colorize</code>, “multivar” → <code>Multi Warp</code>, “desolate” → <code>Tessellate</code>, “Lift: 1.0” → <code>Width: 1</code> on <code>Tones Range</code> (confirmed at <code>24:01</code>), <code>Anisotropic Noise</code> <code>Scale Y: 256</code> (confirmed at <code>6:37</code>).</li>
+  <li><code>JEEnCCququM</code>: “filter gradient” → <code>Fill to Gradient</code>, <code>Mortar: 0.9</code> / <code>Roundness: 0.9</code> → <code>Mortar: 0.09</code> and <code>Round: 0.09</code> (confirmed at <code>8:04</code>).</li>
+  </ul></li>
+<li><strong>Static repository check (2026-12-07):</strong> Inspected <code>RodZill4/material-maker</code> (<code>8ab66fa</code>, <code>config/actual_release="1.8"</code>, MIT) in <code>.references/material-maker</code>: <code>addons/material_maker/nodes/material.mmg</code> (verified Blender mixed PNG + EXR including <code>_occlusion.exr</code>, Godot 4 <code>Standard</code>/<code>ORM</code>, Unity, Unreal, and <code>GLTF/Plane</code> ASCII limitation + normal output formulas), <code>material_dynamic.mmg</code>, <code>material_3d.mmg</code>, <code>normal_map_convert.mmg</code>, <code>material_maker/doc/node_filter_normal_map.rst</code>, <code>material_maker/doc/export.rst</code>, <code>material_maker/library/base.json</code>, and <code>parse_args.gd</code>.</li>
+<li><strong>Artifact checks:</strong> Python HTML parse, balanced open/close tags, local relative asset/fragment link resolution, evidence file sizes and SHA-256 verification across all 8 images in <code>evidence/</code>, and <code>pre-commit</code> run on the guide directory. Exact results recorded in <code>provenance.json</code>.</li>
+<li><strong>UI observations:</strong> None — no browser viewport inspection was run in this session; CSS and layout reuse <code>docs/guides/music-craft-hub/guide.html</code> and sibling guides.</li>
+<li><strong>Human functionality reports:</strong> None yet.</li>
+<li><strong>Learner outcomes:</strong> No reader has used this guide for its task yet; whether it teaches well in practice is unknown.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../material-maker-stylized-tiles/guide.html">← T2 · Material Maker stylized tiles</a>
+<a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready Blender trim sheets →</a>
+</nav>
+</main>
+</body>
+</html>

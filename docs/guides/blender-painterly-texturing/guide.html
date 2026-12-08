@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painterly 3D Surfaces in Blender: Ucupaint Layers and Kuwahara Shaders · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid transparent}
+.p-v6{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.p-pro{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.p-premier{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.p-cost{background:#473517;border-color:#b38840;color:#ffe6b5}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+kbd{background:#0b192b;border:1px solid #3c5f87;border-radius:4px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;color:#e6f1ff}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+.contrast p{margin:.35em 0 0;font-size:.93rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+.source strong{color:#c3ddff}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.cards{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · 3D texturing &amp; materials</p>
+<ul class="suite-nav" aria-label="3D texturing and materials guides">
+<li><a href="../texturing-workflows-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../blender-fast-trim-mapping/guide.html">T1 · Fast Blender trim mapping</a></li>
+<li><a href="../material-maker-stylized-tiles/guide.html">T2 · Material Maker stylized tiles</a></li>
+<li><a href="../material-maker-to-blender-and-godot/guide.html">T3 · Material Maker to Blender &amp; Godot</a></li>
+<li><a href="../blender-game-ready-trim-sheets/guide.html">T4 · Game-ready Blender trim sheets</a></li>
+<li><a href="../blender-painterly-texturing/guide.html" aria-current="page">T5 · Painterly 3D in Blender</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#routes">Routes &amp; compatibility</a>
+<a href="#glance">At a glance</a>
+<a href="#ucupaint-pbr">1 · Ucupaint PBR</a>
+<a href="#ucupaint-unlit">2 · Stylized unlit</a>
+<a href="#shader-kuwahara">3 · Shader Kuwahara</a>
+<a href="#compositor-deadlock">4 · Compositor &amp; Deadlock ref</a>
+<a href="#handy">Keep handy</a>
+<a href="#worked-example">Optional example</a>
+<a href="#sources">Sources &amp; checks</a>
+</nav>
+</header>
+<main>
+<p class="eyebrow">Guide T5 · layered painting &amp; painterly shaders in Blender</p>
+<h1>Painterly 3D Surfaces in Blender: Ucupaint Layers and Kuwahara Shaders</h1>
+<p class="lead">Move beyond vanilla Blender’s single-image brush into non-destructive multi-channel PBR painting and unlit hand-painted game assets with free <strong>Ucupaint</strong>—or turn detailed textures painterly before lighting with a live <strong>Shader Editor Kuwahara</strong> filter.</p>
+
+<div class="pills">
+<span class="pill p-v6">Core sources: Ryan King Art (i89WJ-ap4C4) + Craft Reaper (5nwoGU_ZmhY) + SouthernShotty (AVf8bPOulkI)</span>
+<span class="pill p-pro">Free route: Ucupaint v3.0.2 (GPL-3.0, Blender 4.2–5.3) + Blender 5.2+ Shader / Compositor</span>
+<span class="pill p-premier">Optional branch: Compositor Paint Filter (9mQMGIa96wg) + Deadlock packing ref</span>
+</div>
+
+<div class="caution">
+<strong>Read before starting:</strong>
+<ul>
+<li><strong>UV &amp; version boundaries:</strong> Ucupaint painting requires clean, non-overlapping UVs first (see <a href="../blender-game-ready-trim-sheets/guide.html">T4 · Clean UVs</a>). Route 3 (<code>Stylized_Filter</code>) and the optional Compositor <code>Paint Filter</code> require <strong>Blender 5.2+</strong> (Shader <code>Closure</code> / <code>Repeat Zone</code> nodes or the 5.2 Compositor Asset Shelf).</li>
+<li><strong>Frame vs. transcript coverage:</strong> Six extracted frames are visually inspected (two each from <code>i89WJ-ap4C4</code>, <code>5nwoGU_ZmhY</code>, and <code>AVf8bPOulkI</code>). In <code>i89WJ-ap4C4</code>, <code>Bake All Channels</code> and <code>Enable Baked Outside</code> (<a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=2497s">41:37–44:40</a>) occur after the last extracted keyframe; in <code>5nwoGU_ZmhY</code>, the <code>Emission</code> / <code>Linear Color Blending</code> toggles, <code>Alpha Lock</code> button, and <code>RGB Curves</code> / final bake export (<a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=1916s">31:56–34:46</a>) were not in the extracted frames; <code>9mQMGIa96wg</code> relies on its Whisper transcript without frame extraction.</li>
+<li><strong>Execution status:</strong> Authored from source transcripts, 6 visually inspected frames, and static inspection of cloned repositories (<code>ucupaint</code> <code>64f829b</code>, <code>SourceIO</code> <code>cc9f7af</code>) on 2026-12-07. No live Blender paint session, shader render, browser preview, or reader usability test has been run yet.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<h2 id="fits-title">Where this fits · Mesh layer painting vs. shader Kuwahara vs. compositor finish</h2>
+<p>In <a href="../material-maker-stylized-tiles/guide.html">T2</a>, you used Material Maker’s offline <code>Classic Kuwahara</code> node to turn procedural tiling noise into static painterly PBR maps. Once you need <strong>custom surface wear painted directly onto a 3D mesh</strong>—or want <strong>live painterly simplification on existing textures inside Blender</strong>—choose between three distinct stages in the pipeline:</p>
+<div class="contrast">
+<div class="good">
+<strong>Mesh &amp; material authoring (Routes 1–3, this guide)</strong>
+<p><strong>Ucupaint (Routes 1 &amp; 2):</strong> Paints non-destructive layers, masks, roughness, and bump directly onto UV-unwrapped meshes, then bakes clean <code>2K</code>/<code>4K</code> game maps. <strong>Shader Kuwahara (Route 3):</strong> Simplifies photographic or detailed image textures inside the Shader Editor <em>before</em> scene lighting or shadows hit them.</p>
+</div>
+<div class="bad">
+<strong>Offline procedural tiles (<a href="../material-maker-stylized-tiles/guide.html">T2</a>) &amp; post-render filter (Section 4)</strong>
+<p><strong>T2 Material Maker:</strong> Best when authoring seamless tileable stone/brick sets via <code>Classic Kuwahara</code>. <strong>Compositor <code>Paint Filter</code> (<code>9mQMGIa96wg</code>):</strong> Runs <em>after</em> rendering across the whole camera frame—and breaks down on flat solid colors unless surfaces already carry texture variation from Routes 1–3 or T2.</p>
+</div>
+</div>
+</section>
+
+<h2 id="routes">Routes &amp; Blender 5.x compatibility</h2>
+<p class="takeaway">Start free with Ucupaint v3.0.2 on Blender 4.2–5.3; add Blender 5.2+ Shader or Compositor Kuwahara only when you want automated brush-stroke simplification, and swap in free Krita if you lack Clip Studio Paint for Quick Edit.</p>
+<p><strong>Recommended free starting point:</strong> Install <a href="https://extensions.blender.org/add-ons/ucupaint/"><strong>Ucupaint</strong></a> from Blender Extensions (<code>v3.0.2</code>, <strong>GPL-3.0-or-later</strong>, $0). Static inspection of <a href="https://github.com/ucupumar/ucupaint"><code>ucupumar/ucupaint</code></a> (commit <code>64f829b</code>) on 2026-12-07 confirms <code>blender_version_min = "4.2.0"</code>, explicit Blender 5.3 guards (<code>is_bl_newer_than(5, 3)</code> in <code>node_connections.py:735</code>), and support for both <code>BLENDER_EEVEE_NEXT</code> (4.x) and <code>BLENDER_EEVEE</code> (5.x) <span class="tag docs">Static repo check</span>. For Route 2’s external 2D projection pass, free <strong>Krita</strong> (GPL) substitutes cleanly for paid <strong>Clip Studio Paint</strong>. If you want live shader-level stylization on existing textures, build Route 3’s <code>Stylized_Filter</code> directly in Blender 5.2+ with zero add-ons.</p>
+
+<details>
+<summary>Compare free Blender routes vs. paid &amp; external alternatives (Substance 3D Painter, 3D-Coat, Clip Studio Paint)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route / Tool</th><th scope="col">License &amp; cost</th><th scope="col">Blender &amp; OS fit</th><th scope="col">When to pick it</th></tr></thead>
+<tbody>
+<tr><td><strong>Ucupaint <code>v3.0.2</code></strong> (Recommended mesh painting)</td><td>Free, <code>GPL-3.0-or-later</code> (Blender Extensions)</td><td>Confirmed Blender 4.2–5.3 via static repo check (<code>64f829b</code>); Windows/macOS/Linux</td><td>You want Photoshop-style layer stacks, blend modes, <code>Edge Detect</code> masks, and multi-channel PBR or unlit game baking inside Blender</td></tr>
+<tr><td><strong>Blender 5.2+ Shader Kuwahara</strong> (<code>AVf8bPOulkI</code>)</td><td>Free, built into Blender (<code>GPL</code>)</td><td>Requires Blender <strong>5.2+</strong> (Shader <code>Closure</code> + <code>Repeat Zone</code>); heavy per-pixel GPU cost (200 samples)</td><td>You already have detailed/photo textures and want live pre-lighting painterly simplification with adjustable <code>Intensity</code></td></tr>
+<tr><td><strong>Blender 5.2+ Compositor <code>Paint Filter</code></strong> (<code>9mQMGIa96wg</code>)</td><td>Free, built into Blender 5.2+ Asset Shelf</td><td>Requires Blender <strong>5.2+</strong> + <code>Position</code> &amp; <code>Shader AOV</code> passes; post-render only</td><td>You want animated frame-wide brush strokes over already-textured scenes (fails on flat solid materials)</td></tr>
+<tr><td><strong>Clip Studio Paint</strong> (<code>5nwoGU_ZmhY</code>) or <strong>Krita</strong></td><td>CSP: commercial license (live price not checked); Krita: free (<code>GPL</code>)</td><td>External 2D editor hooked into Blender <code>Quick Edit</code></td><td>You want lasso selections or vector-sharp bevel highlights projected from the 3D viewport onto a 4K layer</td></tr>
+<tr><td><strong>Adobe Substance 3D Painter / 3D-Coat</strong> (<code>5nwoGU_ZmhY</code> mention)</td><td>Commercial subscription / license (live prices not checked)</td><td>Standalone apps requiring mesh export/re-import</td><td>Studio pipelines needing Substance smart-mask libraries or dedicated 3D-Coat painting outside Blender</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Ucupaint compatibility verified by static inspection on 2026-12-07; live commercial pricing for Clip Studio Paint, Substance 3D Painter, and 3D-Coat was not checked.</p>
+</details>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p>Every painterly workflow in Blender answers the same question: <strong>are you authoring variation by hand on the mesh, simplifying existing detail in a shader, or painting over the final render?</strong> Clean non-overlapping UVs (<a href="../blender-game-ready-trim-sheets/guide.html">T4</a>) feed all three material routes. Inside <strong>Ucupaint</strong>, either drive <code>Color</code>, <code>Roughness</code>, and <code>32-bit float</code> <code>Normal (Bump)</code> together for lit PBR props (<code>i89WJ-ap4C4</code>), or flatten lighting with <code>Emission</code> + <code>Standard</code> view transform + baked <code>Edge Detect</code> curvature for hand-painted game assets (<code>5nwoGU_ZmhY</code>). When starting from noisy photo textures, wrap the image in a Blender 5.2+ <code>Closure</code> and run a <code>5×5</code> <code>Repeat Zone</code> Kuwahara filter before lighting (<code>AVf8bPOulkI</code>)—then optionally finish animated shots in the Compositor (<code>9mQMGIa96wg</code>).</p>
+<figure>
+<svg viewBox="0 0 900 225" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="flow-title">Three painterly Blender material routes plus optional Compositor finish</title>
+<desc id="flow-desc">Clean non-overlapping UVs from T4 feed three material authoring routes: Route 1 builds a Ucupaint PBR layer stack across Color, Roughness, and 32-bit float Bump; Route 2 sets Ucupaint to Emission with Linear Color Blending off, Standard View Transform, Mask Edge Detect, and Quick Edit 2D passes for stylized game assets; Route 3 wraps an Image Texture in a Blender 5.2 Closure feeding Filter_Base, Degree Pass, and Stylized_Filter Kuwahara before lighting. All three routes export baked game maps or feed an optional Blender 5.2 Compositor Paint Filter with Position tracking and AOV eye masks.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<rect width="900" height="225" rx="12" fill="#0b1829"/>
+<g font-family="system-ui,sans-serif" fill="#edf5ff">
+<rect x="14" y="64" width="150" height="96" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/>
+<text x="89" y="96" text-anchor="middle" font-weight="700" font-size="14">Clean UVs (T4)</text>
+<text x="89" y="116" text-anchor="middle" font-size="12" fill="#b8cee6">No overlap, low</text>
+<text x="89" y="134" text-anchor="middle" font-size="12" fill="#b8cee6">stretch, margins</text>
+
+<rect x="208" y="16" width="235" height="58" rx="9" fill="#112036" stroke="#69cfbe" stroke-width="2"/>
+<text x="325" y="40" text-anchor="middle" font-weight="700" font-size="13">1 · Ucupaint PBR (i89WJ-ap4C4)</text>
+<text x="325" y="59" text-anchor="middle" font-size="11.5" fill="#b8cee6">Noise Factor + 32-bit Bump + Bake All</text>
+
+<rect x="208" y="84" width="235" height="58" rx="9" fill="#112036" stroke="#c8a3eb" stroke-width="2"/>
+<text x="325" y="108" text-anchor="middle" font-weight="700" font-size="13">2 · Stylized Unlit (5nwoGU_ZmhY)</text>
+<text x="325" y="127" text-anchor="middle" font-size="11.5" fill="#b8cee6">Emission + Standard + Edge Detect + 2D</text>
+
+<rect x="208" y="152" width="235" height="58" rx="9" fill="#112036" stroke="#e6bd70" stroke-width="2"/>
+<text x="325" y="176" text-anchor="middle" font-weight="700" font-size="13">3 · Shader Kuwahara (AVf8bPOulkI)</text>
+<text x="325" y="195" text-anchor="middle" font-size="11.5" fill="#b8cee6">5.2+ Closure + 5×5 Repeat Zone</text>
+
+<rect x="492" y="34" width="180" height="72" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/>
+<text x="582" y="64" text-anchor="middle" font-weight="700" font-size="13.5">Bake game textures</text>
+<text x="582" y="84" text-anchor="middle" font-size="11.5" fill="#b8cee6">Color, Rough, Normal, AO</text>
+
+<rect x="492" y="124" width="180" height="72" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="582" y="154" text-anchor="middle" font-weight="700" font-size="13.5">4 · Optional 5.2+ Comp</text>
+<text x="582" y="174" text-anchor="middle" font-size="11.5" fill="#b8cee6">Paint Filter + Position + AOV</text>
+
+<rect x="716" y="64" width="170" height="96" rx="10" fill="#112036" stroke="#84b9ff" stroke-width="2"/>
+<text x="801" y="96" text-anchor="middle" font-weight="700" font-size="14">Final delivery</text>
+<text x="801" y="116" text-anchor="middle" font-size="12" fill="#b8cee6">Godot / Unreal /</text>
+<text x="801" y="134" text-anchor="middle" font-size="12" fill="#b8cee6">Blender Eevee/Cycles</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M164 112 L204 45"/>
+<path d="M164 112 L204 113"/>
+<path d="M164 112 L204 181"/>
+<path d="M443 45 L488 70"/>
+<path d="M443 113 L488 70"/>
+<path d="M443 181 L488 160"/>
+<path d="M443 113 L488 160"/>
+<path d="M672 70 L712 112"/>
+<path d="M672 160 L712 112"/>
+</g>
+</svg>
+<figcaption><strong>Our diagram.</strong> Text equivalent: Clean non-overlapping UVs (<a href="../blender-game-ready-trim-sheets/guide.html">T4</a>) branch into three material workflows—(1) Ucupaint PBR layer stack, (2) Ucupaint unlit stylized stack with <code>Edge Detect</code> and <code>Quick Edit</code>, or (3) Blender 5.2+ Shader Kuwahara pre-pass—before baking game-ready textures or adding an optional Compositor <code>Paint Filter</code> pass (dashed box).</figcaption>
+</figure>
+
+<ul class="map">
+<li><strong>1 · PBR layer stack</strong>Install Ucupaint, drive <code>Color</code>, <code>Roughness</code>, and <code>32-bit</code> <code>Bump</code> from shared layers, and bake cleanly.</li>
+<li><strong>2 · Stylized unlit + edge</strong>Switch to <code>Emission</code> + <code>Standard</code>, mask via Edit Mode, bake <code>Edge Detect</code> for <code>Alpha Lock</code>, and round-trip <code>Quick Edit</code>.</li>
+<li><strong>3 · Shader Kuwahara</strong>Wrap textures in a Blender 5.2+ <code>Closure</code>, sample <code>5×5</code> patches in <code>Filter_Base</code>, and blend <code>0°</code>/<code>45°</code> passes.</li>
+<li><strong>4 · Bake &amp; compositor</strong>Pair Compositor <code>Paint Filter</code> with textured surfaces and inspect Source 2 <em>Deadlock</em> channel packing.</li>
+</ul>
+</section>
+
+<div class="start"><strong>First action:</strong> verify your prop has non-overlapping, low-stretch UVs (run <a href="../blender-game-ready-trim-sheets/guide.html#uv-foundation">T4 Step 1</a>, or use <code>Smart UV Project</code> with <code>0.02</code> island margin as a quick test in <code>i89WJ-ap4C4</code>), install <strong>Ucupaint</strong> from Blender Extensions, and pick Route 1 (lit PBR) or Route 2 (unlit stylized).</div>
+
+<h2 id="ucupaint-pbr">1 · Route 1 — Non-destructive PBR layers in Ucupaint (lit props)</h2>
+<p class="takeaway">Use one procedural Noise layer to drive Color (Multiply), Roughness (Difference), and Bump (Add at 0.005), paint scratches and rivets on 32-bit float bump maps, and switch Source to Layer Factor so roughness stays grayscale.</p>
+<p>In <a href="https://www.youtube.com/watch?v=i89WJ-ap4C4"><code>i89WJ-ap4C4</code></a>, Ryan King Art turns a plain cube into worn, riveted metal using Ucupaint’s Photoshop-like layer stack on top of Blender’s native Texture Paint brushes <span class="tag src">Source</span>:</p>
+<ul>
+<li><strong>Setup &amp; <code>Preview Mode</code> (<a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=202s">3:22–8:29</a>):</strong> Drag Ucupaint from <code>extensions.blender.org/add-ons/ucupaint/</code> into Blender (or install via <strong>Edit → Preferences → Get Extensions</strong>). In the 3D Viewport’s <code>N</code> panel → <code>Ucupaint</code> tab, click <strong>Quick Ucupaint Node Setup</strong> (<code>wm.y_quick_ypaint_node_setup</code>) on <code>Principled BSDF</code> with <code>Color</code>, <code>Metallic</code>, <code>Roughness</code>, and <code>Normal</code> enabled. Switch to <code>Material Preview</code>, set base <code>Metallic = 1.000</code> and low base <code>Roughness</code>, and use channel or layer <code>Preview Mode</code> to inspect unshaded maps.</li>
+<li><strong>Multi-channel procedural <code>Noise</code> (<a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=1068s">17:48–20:42</a>, <a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=1674s">27:54–30:58</a>):</strong> Add a <code>Solid Color</code> base layer at the bottom of the stack, then add a procedural <code>Noise</code> layer (<code>3D</code>, <code>fBM</code>, <code>Scale: 10.000</code>, <code>Detail: 10.000</code>; spoken as <code>Roughness: 0.7</code>, visually shown as <code>0.800</code> in the <code>41:25</code> panel). Drive three channels from that single layer:
+  <ol>
+  <li><strong><code>Color</code>:</strong> set <code>Blend: Multiply</code> and <code>Source: Layer Factor</code> (otherwise rainbow RGB noise tints your surface).</li>
+  <li><strong><code>Roughness</code>:</strong> set <code>Blend: Difference</code> so the top <code>Roughness</code> channel slider still tunes overall shininess, add a <code>Color Ramp</code> modifier, and switch <code>Source</code> from <code>Layer Color</code> to <code>Layer Factor</code> (<a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=1813s">30:13–30:58</a>) so the exported roughness map stays grayscale.</li>
+  <li><strong><code>Normal (Bump)</code>:</strong> enable at <a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=2443s">40:43</a> with <code>Strength: 0.005</code> and <code>Blend: Add</code> (not <code>Mix</code>) so subtle grain stacks atop painted bumps instead of erasing them.</li>
+  </ol>
+</li>
+<li><strong>Painted wear, <code>32-bit</code> scratches &amp; bump-to-color rivets (<a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=1302s">21:42–41:37</a>):</strong> Paint <code>Dirt &amp; Rust</code>, <code>Dark</code>, and low-opacity <code>Highlights</code> (using <code>Paint Soft</code>, <kbd>F</kbd> size, <kbd>Shift</kbd>+<kbd>F</kbd> strength, <kbd>X</kbd> swap, <kbd>Shift</kbd>+<kbd>X</kbd> eyedropper, and <code>Smear</code> instead of laggy <code>Blur</code>), plus <code>Edge Roughness</code> (black on worn edges for shine, white in matte recesses). For height detail, create <code>2K</code> <code>Normal (Bump Map)</code> layers with <strong>32-bit float</strong> enabled: paint <code>Scratches Bump</code> in orthographic <kbd>Numpad 5</kbd> to prevent perspective clipping, and drag straight <code>Rivets</code> lines in <kbd>Numpad 7</kbd> using <code>Stroke Method: Line</code>, <code>Spacing: 300</code>, and <code>Falloff: Sphere</code>. Enable <code>Color</code> on <code>Rivets</code> with <code>Source: Custom</code>, <code>Blend: Darken</code>, and a <code>Color Ramp</code> (<code>Affect: Alpha</code>, <code>Pos 0.356</code>) above <code>Highlights</code> for crisp dark collars.</li>
+<li><strong>Bake &amp; hand off to Shader Editor (<a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=2497s">41:37–44:40</a>, caption-verified):</strong> Open the Ucupaint gear menu → <strong>Bake All Channels</strong> (<code>2K</code>, <code>1</code> sample, <code>32-bit float normal</code> on, <code>GPU</code>), click <strong>Save As All</strong> to export textures, then click <strong>Enable Baked Outside</strong> in the Shader Editor to swap the live Ucupaint node group for standard <code>Image Texture</code> nodes. <strong>Caveat:</strong> because <code>Metallic</code> stayed a scalar <code>1.000</code> with no painted layers, Ucupaint skipped exporting a metallic texture—game engines expecting a packed ORM/metallic map still need a constant scalar or packed channel <span class="tag ours">Our note</span>.</li>
+</ul>
+
+<figure>
+<img src="evidence/ryanking-ucupaint-layers-0100.jpg" alt="Blender 5.1.0 Layout workspace from i89WJ-ap4C4 showing the finished scratched and riveted metal cube alongside Ucupaint 2.4.5 with Channels (Color, Metallic 1.000, Roughness 0.000, Normal) and a 9-layer stack from Highlight down to Solid Color." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=60s">Ryan King Art 1:00</a>.</strong> Blender <code>5.1.0</code> + Ucupaint <code>2.4.5</code> showing the finished metal cube preview, <code>Channels</code> list, and 9-layer non-destructive stack (note packed-data icons and per-layer opacity sliders). Notice Color Management uses <code>Filmic</code> here because this is a lit PBR scene—unlike Route 2’s unlit setup.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/ryanking-ucupaint-rivets-4045.jpg" alt="Blender 5.1.0 close-up from i89WJ-ap4C4 at 40:45 showing the Rivets layer at the top of the Ucupaint stack driving Channels (2): Color set to Darken 1.000 with a Color Ramp on Alpha at Pos 0.356 and Source Custom, plus Normal (Bump) set to Mix 1.000 Bump Map." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=2445s">Ryan King Art 40:45</a>.</strong> One layer driving two channels: <code>Rivets</code> sits at the top of the live 8-layer stack (<code>Rivets</code> down to <code>Background Color</code>), pairing <code>Normal (Bump)</code> with <code>Color</code> (<code>Darken 1.000</code>, <code>Color Ramp</code> <code>Pos 0.356</code> on <code>Alpha</code>, <code>Source: Custom</code>) for crisp dark-edged rivets.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> build a 3-layer PBR stack (Solid Color + multi-channel Noise + 32-bit Bump scratches) in Ucupaint<span class="hint">Takes five minutes on any UV-unwrapped cube or prop</span></summary><div class="body">
+<ol>
+<li>Unwrap cleanly (no overlapping shells), open the <code>N</code> panel → <code>Ucupaint</code>, and run <strong>Quick Ucupaint Node Setup</strong> (<code>wm.y_quick_ypaint_node_setup</code>) with <code>Color</code>, <code>Metallic</code>, <code>Roughness</code>, and <code>Normal</code> enabled.</li>
+<li>Add a <code>Solid Color</code> base layer (<code>wm.y_new_layer</code>), then add a <code>Noise</code> layer above it (<code>Scale: 10</code>, <code>Detail: 10</code>) with <code>Color</code> set to <code>Multiply</code> / <code>Source: Layer Factor</code> and <code>Roughness</code> set to <code>Difference</code> / <code>Source: Layer Factor</code>.</li>
+<li>Add a <code>2K</code> <code>Normal (Bump Map)</code> layer with <code>32-bit float</code> checked, switch to orthographic <kbd>Numpad 5</kbd>, paint two diagonal scratches, and optionally enable <code>Color</code> (<code>Darken</code>) on that same layer. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Noise shows grayscale variation rather than rainbow RGB, and scratches catch specular highlights<span class="hint">Toggle Preview Mode on Color, Roughness, and Normal individually to verify each channel</span></summary><div class="body">
+<p>In <code>Material Preview</code>, orbit around the scratches to confirm bump shading reads smoothly without blocky 8-bit banding. Use <code>Channels → Preview Mode</code> to confirm <code>Roughness</code> is pure grayscale (no color tint) before running <code>Bake All Channels</code>.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Noise looks rainbow-colored, Noise bump wipes out scratches, or brush strokes feel laggy?<span class="hint">Check Layer Factor, Add vs. Mix, and Smear vs. Blur</span></summary><div class="body">
+<ul>
+<li><strong>Rainbow noise or colored roughness map:</strong> Change the Noise channel’s <code>Source</code> from <code>Layer Color</code> to <code>Layer Factor</code>.</li>
+<li><strong>Adding Noise bump erased earlier scratches:</strong> Change the upper Noise <code>Bump</code> blend mode from <code>Mix</code> to <code>Add</code> at a small value like <code>0.005</code>.</li>
+<li><strong>Steep-angle clipping or Blur lag:</strong> Press <kbd>Numpad 5</kbd> for orthographic view while painting bumps, and swap the <code>Blur</code> brush for <code>Smear</code>. Also press <kbd>Ctrl</kbd>+<kbd>S</kbd> regularly so <code>*</code> unsaved image icons pack into the <code>.blend</code>.</li>
+</ul></div></details>
+<p class="source"><strong>In the video &amp; docs:</strong> <a href="https://www.youtube.com/watch?v=i89WJ-ap4C4&amp;t=202s">Ryan King Art 3:22–44:40</a>; Ucupaint <code>v3.0.2</code> operators verified in <a href="https://github.com/ucupumar/ucupaint"><code>ucupumar/ucupaint</code></a> (<code>wm.y_quick_ypaint_node_setup</code>, <code>wm.y_new_layer</code>, <code>wm.y_bake_all_targets</code>).</p>
+
+<h2 id="ucupaint-unlit">2 · Route 2 — Stylized/unlit game assets in Ucupaint (hand-painted props)</h2>
+<p class="takeaway">Switch Ucupaint to Emission with Linear Color Blending off and View Transform set to Standard, fill region masks with Edit Mode Face Masking, bake Edge Detect into an Alpha-Lock AO layer, and round-trip Quick Edit for sharp 2D bevels.</p>
+<p>When painting League- or Overwatch-style unlit game props, Filmic/AgX tone mapping and linear blending shift sampled colors every time you bucket-fill. In <a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY"><code>5nwoGU_ZmhY</code></a>, Craft Reaper configures Ucupaint to behave like Photoshop or 3D-Coat on a battered wooden-and-metal shield <span class="tag src">Source</span>:</p>
+<ul>
+<li><strong>2D-accurate setup (<a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=429s">7:09–9:03</a>):</strong> Pick <strong>Emission</strong> in Ucupaint and turn <strong>Linear Color Blending off</strong> (both checkboxes sit inside the collapsed <code>Ucupaint shield</code> gear/settings panel and were not visible in the extracted keyframes), then switch <strong>Render Properties → Color Management → View Transform</strong> to <strong>Standard</strong> (avoiding <code>Raw</code>, <code>Filmic</code>, or <code>AgX</code>). Keep a UV/Image Editor open below the 3D Viewport and tune brush <code>Bleed</code> high enough to hide UV seams without bleeding into neighboring packed islands.</li>
+<li><strong>Edit Mode <code>Face Masking</code> (<a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=543s">9:03–13:44</a>):</strong> Separate materials cleanly across <code>wood</code>, <code>metal</code>, and <code>details</code> layers (`4K` authoring, baked down for game export later). Select faces in Edit Mode (<kbd>C</kbd> circle select, <kbd>Ctrl</kbd>+Right-Click <code>Pick Shortest Path</code>, or UV <code>Select Linked</code> + <kbd>Ctrl</kbd>+<kbd>I</kbd>), enter Texture Paint, enable <strong>Face Masking</strong>, and bucket-fill <code>White</code> (visible) or <code>Black</code> (hidden) onto each layer’s mask. If paint refuses to register on specific faces, run <kbd>Shift</kbd>+<kbd>N</kbd> (<strong>Recalculate Normals</strong>).</li>
+<li><strong>Baked <code>Edge Detect</code> curvature + <code>Alpha Lock</code> (<a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=824s">13:44–16:42</a>):</strong> Create a procedural <code>Edge Detect</code> mask/layer (<code>Mask Edge Detect (AO n curvature)</code> at <code>Radius: 0.020</code>, <code>Blend: Multiply 1.000</code>), isolate it with <code>Alpha</code> enabled, bake the Color Channel on GPU, save and reload it as a paintable layer (<code>shadow n cavities</code>), then enable <strong>Alpha Lock</strong> (not visible in the extracted frames) to paint soft AO shadows strictly inside crevices without spilling onto flat planes. (In Ucupaint <code>v3.0.2</code>, <code>wm.y_new_layer_mask</code> exposes <code>EDGE_DETECT</code>/<code>AO</code> and <code>wm.y_bake_to_layer</code> bakes mesh <code>AO</code>, <code>CAVITY</code>, and <code>CURVATURE</code> directly <span class="tag docs">Static repo check</span>.)</li>
+<li><strong>Hand-painting discipline &amp; <code>Quick Edit</code> (<a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=1002s">16:42–31:56</a>):</strong> Paint form shadows, crevices, and consistent top-left directional highlights while avoiding harsh baked cast shadows so engine lights don’t clash; blend via eyedropper sampling (<kbd>Shift</kbd>+<kbd>X</kbd>) rather than heavy soft brushes, and temporarily hide any <code>Gradient</code> (<code>Multiply</code>) top-down lighting layer while color-picking. For razor-sharp metal bevels (<code>29:12–31:56</code>), set your external 2D editor path (Clip Studio Paint or free <strong>Krita</strong>), zoom close in 3D, click <strong>Quick Edit</strong> to project a <code>4096×4096</code> screenshot, paint with <strong>Lasso</strong> + pen on a separate transparent layer, hide the base projection, save, and click <strong>Apply</strong> back in Blender.</li>
+<li><strong>Variants &amp; safe export (<a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=1916s">31:56–34:46</a>, caption-verified):</strong> Stack non-destructive <code>RGB Curves</code> adjustment modifiers and <code>Overlay</code> paint/decal layers for rapid color variants. Bake all channels for game export, toggle <code>Use Baked</code> off to resume editing layers, and always use <strong>Save As</strong> (never <code>Save Image</code>) when exporting variants so earlier bakes are not overwritten.</li>
+</ul>
+
+<figure>
+<img src="evidence/craftreaper-shield-edge-detect-1502.jpg" alt="Blender 4.3.2 viewport from 5nwoGU_ZmhY at 15:02 showing a stylized shield in white/light-gray cavity preview alongside Ucupaint 2.1.5 with Mask Edge Detect (AO n curvature) set to Radius 0.020 and Blend Multiply 1.000." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=902s">Craft Reaper 15:02</a>.</strong> Blender <code>4.3.2</code> + Ucupaint <code>2.1.5</code> showing <code>Mask Edge Detect (AO n curvature)</code> (<code>Radius: 0.020</code>, <code>Multiply 1.000</code>) isolating bevel edges and cracks on the shield before baking to a paintable <code>Alpha Lock</code> cavity layer.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/craftreaper-shield-quick-edit-2938.jpg" alt="Clip Studio Paint Pro editing a 4096 by 4096 Quick Edit projection (second method 2_shield_001.png) from 5nwoGU_ZmhY at 29:38 with Sub Tool Selection area Lasso active and transparent Layer 1 stacked above the projected shield." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=1778s">Craft Reaper 29:38</a>.</strong> <code>Quick Edit</code> round-trip in Clip Studio Paint Pro (<code>4096×4096</code>): paint sharp <code>Lasso</code> bevels on transparent <code>Layer 1</code>, hide the base projection layer, save, and click <code>Apply</code> in Blender (works identically with free Krita).</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> set Standard color management, Face-Mask one region, and project one Quick Edit highlight<span class="hint">Uses Ucupaint + any 2D editor (Krita or Clip Studio Paint) configured in Preferences → File Paths</span></summary><div class="body">
+<ol>
+<li>Set <code>Color Management → View Transform</code> to <strong>Standard</strong>, create an Ucupaint setup using <code>Emission</code> with linear blending off, and add a <code>Solid Color</code> or image layer with a mask.</li>
+<li>In Edit Mode, select one material region (e.g., metal rim), switch to Texture Paint with <strong>Face Masking</strong> enabled, and fill the mask white/black so strokes stay strictly inside that region.</li>
+<li>Zoom in on a crisp metal edge, click <strong>Quick Edit</strong> (<strong>Image → External → Quick Edit</strong>), paint one lasso-masked highlight on a new transparent layer in Krita/CSP, hide the background screenshot, save, and click <strong>Apply</strong> in Blender. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> sampled colors match bucket fills identically and Quick Edit strokes land only on the zoomed front faces<span class="hint">Check UV/Image Editor underneath the viewport to verify clean island padding</span></summary><div class="body">
+<p>Color-pick an area with <kbd>Shift</kbd>+<kbd>X</kbd> and paint across it—under <code>Standard</code> + unlit <code>Emission</code> with linear blending off, values should match with zero gamma shift. Orbit slightly after <code>Quick Edit → Apply</code> to make sure no grazing side faces smeared.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> colors shift on fill, faces ignore the brush, or you painted onto the mask instead of color?<span class="hint">Check View Transform, normals, and active layer/mask selection</span></summary><div class="body">
+<ul>
+<li><strong>Bucket fill looks darker/washed out than picked swatch:</strong> Confirm <code>View Transform</code> is <strong>Standard</strong> (not <code>Raw</code>, <code>AgX</code>, or <code>Filmic</code>) and Ucupaint’s <code>Linear Color Blending</code> is unchecked.</li>
+<li><strong>Selected faces refuse paint:</strong> Tab into Edit Mode, select all, and run <kbd>Shift</kbd>+<kbd>N</kbd> (<code>Recalculate Normals</code>), then verify you aren’t painting black onto the layer’s active mask instead of the color image.</li>
+<li><strong>Quick Edit smears across side silhouettes:</strong> Paint only on faces angled toward the viewport camera, and erase soft spillover on the transparent 2D layer before saving.</li>
+</ul></div></details>
+<p class="source"><strong>In the video &amp; docs:</strong> <a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY&amp;t=429s">Craft Reaper 7:09–34:46</a>; <code>ucupaint</code> <code>v3.0.2</code> mask/bake operators in <a href="https://github.com/ucupumar/ucupaint"><code>ucupumar/ucupaint</code></a> (<code>wm.y_new_layer_mask</code>, <code>wm.y_bake_to_layer</code>).</p>
+
+<h2 id="shader-kuwahara">3 · Route 3 — Live Shader Editor Kuwahara (Blender 5.2+ pre-lighting filter)</h2>
+<p class="takeaway">Wrap a detailed texture in a Blender 5.2+ Closure zone, sample four 5×5 quadrants via a 25-iteration Repeat Zone in Filter_Base, and blend 0° and 45° Degree Passes at 0.25 / resolution so photo textures become faceted paint strokes before lighting.</p>
+<p>In <a href="https://www.youtube.com/watch?v=AVf8bPOulkI"><code>AVf8bPOulkI</code></a>, SouthernShotty builds a reusable Kuwahara-inspired node group inside Blender <code>5.2.0</code>’s Shader Editor (demonstrated on CC0 <code>Cobblestone Floor 04</code> at <code>4096×4096</code>). Unlike Material Maker’s baked <code>Classic Kuwahara</code> (<a href="../material-maker-stylized-tiles/guide.html">T2</a>) or post-render compositing, running the kernel in shader nodes simplifies grain and mortar <em>before</em> shadows and lighting interact with the surface <span class="tag src">Source</span>:</p>
+<ol>
+<li><strong>Wrap the image in a <code>Closure</code> (<a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=124s">2:04–2:50</a>, <a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=1297s">21:37–22:10</a>):</strong> Place your <code>Image Texture</code> inside a Shader <code>Closure</code> zone (<code>Vector</code> input; <code>Color</code> and <code>Alpha</code> outputs) so inner loop nodes can sample it via <code>Evaluate Closure</code> without duplicating the texture node ~30 times. When exposing <code>Image</code> on group interfaces, change its socket type from <code>Color</code> to <strong><code>Closure</code></strong> (fixing the red-socket mismatch shown at <code>21:37</code>).</li>
+<li><strong>Build <code>Filter_Base</code> with a <code>25</code>-iteration <code>Repeat</code> zone (<a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=124s">2:04–11:42</a>):</strong> Feed loop <code>Iteration</code> (<code>0..24</code>) into <code>Math → Truncated Modulo (5)</code> (scaled by <code>X Step</code>) and <code>Math → Divide (5) → Floor</code> (scaled by <code>Y Step</code>), add both to <code>UV</code>, and call <code>Evaluate Closure</code>. Accumulate <code>Color Sum</code> (Vector <code>Add</code>), <code>Luminance Sum</code> (<code>RGB to BW → Add</code>), and <code>Squared Sum</code> (luminance² → <code>Add</code>). After the loop, multiply <code>Color Sum</code> by <code>0.04</code> (<code>1/25</code>) for <code>Averaged Color</code>, divide both luminance sums by <code>25</code>, and output <code>Variance = Maximum(E[L²] − (E[L])², 0)</code>.</li>
+<li><strong>Compare 4 directions in <code>Degree Pass</code> (<a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=702s">11:42–17:23</a>):</strong> Group four <code>Filter_Base</code> calls sharing <code>Image</code> and <code>UV</code>, driven by <code>Intensity</code>-scaled <code>(+X, +Y)</code>, <code>(-X, +Y)</code>, <code>(+X, -Y)</code>, and <code>(-X, -Y)</code> step vectors (settled across transcript <code>13:35–14:58</code> + <code>16:41</code> frame). Chain pairwise <code>Math → Less Than</code> (<code>Value</code> = top <code>Variance</code>, <code>Threshold</code> = bottom <code>Variance</code>), <code>Math → Minimum</code>, and <code>Mix (Color, Clamp Factor)</code> so the patch with lowest variance wins.</li>
+<li><strong>Blend <code>0°</code> + <code>45°</code> passes in <code>Stylized_Filter</code> (<a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=1043s">17:23–25:00</a>):</strong> Divide <code>0.25</code> (top socket) by integer <code>I_Width</code> and <code>I_Height</code> (bottom sockets; transcript <code>19:25–19:45</code>) into <code>Combine XYZ</code> for the <code>0°</code> pass, build rotated <code>45°</code> vectors via <code>0.707 * (X + Y)</code> and <code>0.707 * (X - Y)</code>, blend both <code>Degree Pass</code> results <code>50/50</code> (<code>Mix Color</code>, <code>Factor: 0.5</code>), and evaluate the outer <code>Closure</code> with <code>Texture Coordinate → UV</code> (or <code>Generated</code>).</li>
+</ol>
+
+<div class="caution">
+<strong>Blender 5.2+ requirement &amp; sampling cost:</strong>
+<p style="margin:.4em 0 0">Shader Editor <code>Closure</code> and <code>Repeat Zone</code> nodes do not exist in older Blender LTS releases without those shader zones. Each shaded pixel triggers <strong>200 <code>Evaluate Closure</code> samples</strong> (2 angle passes × 4 directions × 25 iterations). Update <code>I_Width</code> and <code>I_Height</code> manually per image, and note the walkthrough previews <code>Result</code> directly into <code>Material Output → Surface</code>—wire into <code>Principled BSDF</code> (or bake to a static image) when you need roughness and normal maps.</p>
+</div>
+
+<figure>
+<img src="evidence/southernshotty-kuwahara-degree-pass-1641.jpg" alt="Blender 5.2.0 Shader Editor from AVf8bPOulkI at 16:41 inside Degree Pass showing two Filter_Base group nodes feeding Less Than, Minimum, and Mix (Color, Clamp Factor) nodes above the cobblestone texture preview." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=1001s">SouthernShotty 16:41</a>.</strong> Inside <code>Degree Pass</code> on Blender <code>5.2.0</code> (<code>EEVEE</code>): pairwise <code>Filter_Base</code> nodes feed <code>Less Than</code> (top variance vs. bottom variance) into <code>Mix (Color, Clamp Factor)</code> and <code>Minimum</code> to pick the cleanest quadrant.</figcaption>
+</figure>
+
+<figure>
+<img src="evidence/southernshotty-kuwahara-stylize-2448.jpg" alt="Blender 5.2.0 Shader Editor from AVf8bPOulkI at 24:48 showing cobblestone_floor_04_diff_4k.jpg wrapped in a Closure zone connected to Stylized_Filter (Intensity 19.100, I_Width 4096, I_Height 4096), turning the cobblestone floor into flat painterly strokes." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=1488s">SouthernShotty 24:48</a>.</strong> Finished <code>Stylized_Filter</code> at <code>Intensity: 19.100</code> (<code>I_Width: 4096</code>, <code>I_Height: 4096</code>): fine cobblestone grain and mortar coalesce into crisp, faceted paint strokes before any lighting or compositing.</figcaption>
+</figure>
+
+<details class="reading-block action"><summary><strong>Try:</strong> test the Closure → Filter_Base → Degree Pass → Stylized_Filter graph on one 1K–4K CC0 texture<span class="hint">Requires Blender 5.2+; keep Viewport Samples low (16) while building</span></summary><div class="body">
+<ol>
+<li>In Blender 5.2+, wrap an <code>Image Texture</code> (e.g. stone or brick) in a <code>Closure</code> zone (<code>Vector</code> in, <code>Color</code> + <code>Alpha</code> out) and set the group’s <code>Image</code> input socket type to <strong><code>Closure</code></strong>.</li>
+<li>Build <code>Filter_Base</code> with a <code>25</code>-iteration <code>Repeat</code> zone (<code>Truncated Modulo 5</code> and <code>Divide 5 → Floor</code>) accumulating <code>Color Sum</code>, <code>Luminance Sum</code>, and <code>Squared Sum</code>, outputting <code>Averaged Color</code> (<code>* 0.04</code>) and clamped <code>Variance</code>.</li>
+<li>Wire four <code>Filter_Base</code> instances into <code>Degree Pass</code> (<code>+X/+Y</code>, <code>-X/+Y</code>, <code>+X/-Y</code>, <code>-X/-Y</code>), blend <code>0°</code> and <code>45°</code> passes in <code>Stylized_Filter</code> with <code>0.25 / I_Width</code> and <code>0.25 / I_Height</code>, set <code>I_Width</code>/<code>I_Height</code> to your image dimensions, and raise <code>Intensity</code> from <code>0</code> to <code>10–20</code>. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Intensity 0 shows the crisp original texture, while Intensity 15–20 flattens fine grain without blurring stone edges<span class="hint">Compare sharp block boundaries against smoothed interior surfaces</span></summary><div class="body">
+<p>Unlike a Gaussian blur, the Kuwahara variance check keeps mortar and stone silhouettes sharp while flattening high-frequency noise inside each stone. Toggling <code>Intensity</code> back to <code>0.000</code> should match the raw texture cleanly.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> red socket error, completely solid/blurry image, or wrong Mix Color polarity?<span class="hint">Check Closure socket type, Divide socket order, and Less Than wiring</span></summary><div class="body">
+<ul>
+<li><strong>Red noodle on group input:</strong> Open the group’s <code>Group</code> sidebar (<code>N</code> panel) and change <code>Image</code> from <code>Color</code> to <strong><code>Closure</code></strong> (<a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=1297s">21:37</a>).</li>
+<li><strong>Effect explodes or looks uniform at low Intensity:</strong> Confirm <code>0.25</code> is in the <strong>top</strong> socket of <code>Math → Divide</code> and <code>I_Width</code>/<code>I_Height</code> is in the <strong>bottom</strong> socket (not reversed), and make sure <code>I_Width</code>/<code>I_Height</code> are non-zero integers.</li>
+<li><strong>Noisy high-variance quadrant wins instead of clean one:</strong> In <code>Less Than</code> (<code>Value</code> = top <code>Variance</code>, <code>Threshold</code> = bottom <code>Variance</code>), wire <code>Bottom Averaged Color</code> to <code>Mix.A</code> and <code>Top Averaged Color</code> to <code>Mix.B</code> so <code>Factor = 1</code> picks the smaller top branch.</li>
+</ul></div></details>
+<p class="source"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=AVf8bPOulkI&amp;t=124s">SouthernShotty 2:04–25:00</a> (Blender <code>5.2.0</code> <code>EEVEE</code>); compare with Material Maker’s baked <code>Classic Kuwahara</code> in <a href="../material-maker-stylized-tiles/guide.html#step-3">T2 Step 3</a>.</p>
+
+<h2 id="compositor-deadlock">4 · Optional comparison: Blender 5.2+ Compositor Paint Filter &amp; Deadlock channel reference</h2>
+<p class="takeaway">Use Blender 5.2’s Compositor Paint Filter only on surfaces that already carry color or texture variation, anchor strokes with the Position pass, and treat SourceIO’s Deadlock shader inspection strictly as a channel-packing reference.</p>
+
+<div class="cards">
+<div class="card">
+<h3>Optional branch · Blender 5.2+ Compositor <code>Paint Filter</code> (<code>9mQMGIa96wg</code>)</h3>
+<p><strong>Purpose &amp; requirements:</strong> Post-render brush strokes across an animated scene using Blender <strong>5.2+</strong> (Compositor Asset Shelf → right-click <code>Paint Filter</code> → <code>Download Asset</code>). Costs extra render overhead for <code>Position</code>, <code>Shader AOV</code>, and linked <code>Foreground</code>/<code>BG</code> scenes; transcript-verified only (no extracted frames inspected).</p>
+<p><strong>Why Routes 1–3 still matter first:</strong> At <a href="https://www.youtube.com/watch?v=9mQMGIa96wg&amp;t=672s">11:12–11:40</a>, SouthernShotty warns that uniform flat materials produce muddy results under <code>Paint Filter</code>—you still need subtle color and surface breakup from Ucupaint, Shader Kuwahara, or Material Maker first.</p>
+<p><strong>Key baseline settings (<span class="tag src">Source</span>):</strong> Enable <code>Position</code> under <code>View Layer → Passes</code> and wire <code>Use Tracking</code> <em>before</em> dialing in <code>Texture: Digital Geometric</code>, <code>Simplification: 4</code> (its built-in Kuwahara pass; high values like <code>50</code> destroy form), and <code>Sharpness: 0.6–0.65</code>. Unplug <code>Depth</code> in favor of separate <code>Foreground</code> and <code>BG</code> Linked Copy scenes combined via <code>Alpha Over</code>; place an untracked, oversized pass behind the character for an edge halo; mask eyes back in using a <code>30 px</code>-blurred <code>Shader AOV</code> (<code>ID Eyes</code>); and drive <code>Seed</code> with <code>#floor(frame/8)</code> alongside stepped animation.</p>
+<p><strong>One next action:</strong> Only open this branch after your props already carry painted or procedural variation—download <code>Paint Filter</code> in Blender 5.2’s Compositor Asset Shelf and plug in the <code>Position</code> pass first.</p>
+</div>
+<div class="card">
+<h3>Study-only reference · Source 2 <em>Deadlock</em> packing (<code>SourceIO</code> <code>cc9f7af</code>)</h3>
+<p><strong>Strictly study/inspection only:</strong> <a href="https://github.com/REDxEYE/SourceIO"><code>REDxEYE/SourceIO</code></a> (<code>cc9f7af</code>, <code>v6.1.0</code>, <strong>MIT</strong>) parses compiled Source 2 <code>.vmat_c</code>/<code>.vtex_c</code> assets on Blender 4.5–5.3 (<code>SteamAppId.DEADLOCK</code>). Game assets remain Valve intellectual property—inspect only as an architectural packing reference, never redistribute extracted assets.</p>
+<p><strong>What <code>citadel_overlay.vfx</code> shows (<span class="tag docs">Static repo check</span>):</strong> In <code>citadel_overlay.py</code> and <code>vmdl_loader.py</code>, Source 2 stylized shaders keep texture counts tight by packing channels:</p>
+<ul>
+<li><code>g_tColor</code>: carries <code>Albedo</code> in RGB plus <code>Alpha</code> (opacity/metalness in Source 2).</li>
+<li><code>g_tNormalRoughness</code>: packs <code>HemiOctNormal</code> in RGB (<code>TextureNormal</code>) and <code>Roughness</code> in the <code>Alpha</code> channel (<code>Non-Color</code>).</li>
+<li><code>g_tDisplacementSelfIllumTintMask</code> + vertex color <code>TINT</code> (<code>color_srgb</code> for Deadlock) supply mask and per-instance tint variation.</li>
+</ul>
+<p><strong>Takeaway for your own Ucupaint bakes:</strong> When exporting custom game props to Godot or Unreal, packing grayscale <code>Roughness</code> or <code>AO</code> into alpha/ORM channels keeps material sampler counts low just like shipped stylized titles.</p>
+</div>
+</div>
+
+<h2 id="handy">Keep handy · Routes, operators &amp; settings lookup</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Task / Route</th><th scope="col">Key UI / Operator / Node</th><th scope="col">Critical setting</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><td><strong>Ucupaint setup (PBR)</strong></td><td><code>wm.y_quick_ypaint_node_setup</code> (<code>Principled BSDF</code>)</td><td><code>Color</code>, <code>Metallic</code>, <code>Roughness</code>, <code>Normal</code>; <code>Noise</code> <code>Source: Layer Factor</code></td><td>Leaving <code>Source: Layer Color</code> turns roughness maps colored instead of grayscale</td></tr>
+<tr><td><strong>Scratches &amp; Rivets bump</strong></td><td><code>Normal (Bump Map)</code>, <code>32-bit float</code>, <code>Numpad 5</code> / <code>7</code></td><td><code>Line</code> stroke (<code>Spacing: 300</code>, <code>Sphere</code>); Noise bump <code>Add 0.005</code></td><td><code>Mix</code> on Noise bump overwrites painted scratches; <code>Blur</code> lags (use <code>Smear</code>)</td></tr>
+<tr><td><strong>Ucupaint bake &amp; export</strong></td><td><code>Bake All Channels</code> (<code>wm.y_bake_all_targets</code>) → <code>Save As All</code> → <code>Enable Baked Outside</code></td><td><code>2K</code>, <code>32-bit float normal</code>, GPU; <code>Save As</code> per variant</td><td>Scalar <code>Metallic</code> with zero layers skips exporting a metallic texture</td></tr>
+<tr><td><strong>Stylized unlit setup</strong></td><td><code>Emission</code> + <code>Linear Color Blending</code> off + <code>View Transform: Standard</code></td><td>Edit Mode <code>Face Masking</code>; <code>Mask Edge Detect</code> (<code>Radius: 0.020</code>) + <code>Alpha Lock</code></td><td><code>Raw</code>/<code>Filmic</code>/<code>AgX</code> shifts bucket fills; flipped normals block strokes (<kbd>Shift</kbd>+<kbd>N</kbd>)</td></tr>
+<tr><td><strong>2D projection pass</strong></td><td><code>Quick Edit</code> → Krita or Clip Studio Paint (<code>4096×4096</code>) → <code>Apply</code></td><td>Paint with <code>Lasso</code> on separate transparent layer; hide base shot</td><td>Do not flatten the base screenshot into your transparent overlay before saving</td></tr>
+<tr><td><strong>Shader Kuwahara (5.2+)</strong></td><td><code>Closure</code> + <code>Filter_Base</code> (<code>25</code> iter) → <code>Degree Pass</code> → <code>Stylized_Filter</code></td><td><code>Image</code> socket = <code>Closure</code>; <code>0.25 / I_Width</code> &amp; <code>0.25 / I_Height</code>; <code>0°</code> + <code>45°</code></td><td><code>200</code> closure evals/sample; update <code>I_Width</code>/<code>I_Height</code> per image; Blender 5.2+ only</td></tr>
+<tr><td><strong>Compositor <code>Paint Filter</code> (5.2+)</strong></td><td>Asset Shelf <code>Paint Filter</code> + <code>Position</code> pass + <code>Shader AOV</code></td><td><code>Digital Geometric</code>, <code>Simplification: 4</code>, <code>Sharpness: 0.6–0.65</code>, <code>#floor(frame/8)</code></td><td>Fails on flat solid colors; unplug <code>Depth</code> and layer <code>Foreground</code>/<code>BG</code> scenes instead</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="worked-example">Optional worked example: 2K stylized shield prop &amp; bake check (proposed)</h2>
+<div class="caution">
+<strong>Prepared in concept only — not executed:</strong> This standalone practice build is our proposed 20-minute exercise combining Route 2’s unlit Ucupaint workflow with Route 1’s clean multi-channel bake check. Nobody ran Blender or Ucupaint for this exercise during guide authoring.
+</div>
+<p><strong>Purpose &amp; prerequisites:</strong> Practice non-destructive masking, baked curvature AO, external 2D crispness, and variant-safe export in ~20 minutes using Blender 4.2–5.3, free <strong>Ucupaint <code>v3.0.2</code></strong>, and free <strong>Krita</strong> (or Clip Studio Paint).</p>
+<ol>
+<li><strong>Clean UVs &amp; unlit setup:</strong> Model or open a simple shield/plank prop, run <a href="../blender-game-ready-trim-sheets/guide.html#uv-foundation">T4’s 4-step UV unwrap</a> (no overlapping islands), set <code>Color Management → View Transform: Standard</code>, and run <code>Quick Ucupaint Node Setup</code> with <code>Emission</code> and <code>Linear Color Blending</code> disabled.</li>
+<li><strong>Region masks &amp; baked Edge Detect:</strong> Add <code>wood</code> and <code>metal</code> layers at <code>2048×2048</code>, isolate faces in Edit Mode with <code>Face Masking</code>, add an <code>Edge Detect</code> layer (<code>Radius: 0.020</code>), bake it to a paintable layer, and glaze AO shadows into crevices with <code>Alpha Lock</code>.</li>
+<li><strong>One Quick Edit rim &amp; variant bake:</strong> Trigger <code>Quick Edit</code> on one metal bevel, paint a single crisp <code>Lasso</code> highlight on a transparent layer in Krita/CSP, <code>Apply</code> back to Blender, add an <code>RGB Curves</code> variant modifier, bake the Color map, toggle <code>Use Baked</code> off to verify non-destructive layers remain intact, and export via <strong>Save As</strong>.</li>
+</ol>
+<p><strong>Observable check:</strong> Eyedropper-sampled colors match bucket fills with zero gamma shift, wood and metal masks keep clean borders, and the exported 2K PNG matches the viewport shader without overwriting earlier variants.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance, caption notes, and verification record (as of 2026-12-07)</summary>
+<ul>
+<li><strong>Primary source 1 (Route 1):</strong> <a href="https://www.youtube.com/watch?v=i89WJ-ap4C4"><em>Ucupaint for Beginners! (Free Blender Texture Painting Addon) 🖌️</em></a> by Ryan King Art (44:40, published 2026-04-02, Blender <code>5.1.0</code> + Ucupaint <code>2.4.5</code> on screen). Captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_i89WJ-ap4C4.md</code>.</li>
+<li><strong>Primary source 2 (Route 2):</strong> <a href="https://www.youtube.com/watch?v=5nwoGU_ZmhY"><em>Complete Guide of Hand Painting Game Assets in Blender with Ucupaint</em></a> by Craft Reaper (34:46, published 2025-01-22, Blender <code>4.3.2</code> + Ucupaint <code>2.1.5</code> + Clip Studio Paint Pro on screen). Captions recovered by CLI; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_5nwoGU_ZmhY.md</code>.</li>
+<li><strong>Primary source 3 (Route 3):</strong> <a href="https://www.youtube.com/watch?v=AVf8bPOulkI"><em>This Material Makes Any Texture Painterly</em></a> by SouthernShotty (25:00, published 2026-09-05, Blender <code>5.2.0</code> <code>EEVEE</code> on screen). Local Whisper transcript; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_AVf8bPOulkI.md</code>.</li>
+<li><strong>Optional Compositor comparison:</strong> <a href="https://www.youtube.com/watch?v=9mQMGIa96wg"><em>NEW Painterly Filter in Blender is AMAZING!</em></a> by SouthernShotty (16:08, published 2026-07-06, Blender 5.2+ Compositor). Local Whisper transcript; digest breakdown at <code>vb-workspace/notes/digests/2026-12-07/video_9mQMGIa96wg.md</code> (frames not yet extracted).</li>
+<li><strong>Caption &amp; transcript corrections verified:</strong> In <code>i89WJ-ap4C4</code>, captions spell Ucupaint as "Uchu Paint", and the live build uses <code>Roughness: 0.800</code> on <code>Noise</code> vs. <code>0.7</code> spoken. In <code>5nwoGU_ZmhY</code>, frame inspection resolves "okup paint"/"oaint" → <code>Ucupaint</code>, "carvet" → <code>curvature</code> (<code>AO n curvature</code>), "laso" → <code>Lasso</code>, and "Ood" → <code>wood</code>. In <code>AVf8bPOulkI</code> and <code>9mQMGIa96wg</code>, Whisper transcribes <code>Kuwahara</code> as "Kuahara"/"Kurohara", <code>Principled BSDF</code> as "principal BSDF", <code>I_Width</code>/<code>I_Height</code> as "eye width"/"eye height", and <code>Stop-Mo</code> as "stop mo".</li>
+<li><strong>Prior-art static repository checks (2026-12-07):</strong> Inspected cloned repositories in <code>.references/</code> documented in <code>docs/agents/research/texturing-prior-art-and-digest-2026-12.md</code>: <a href="https://github.com/ucupumar/ucupaint"><code>ucupumar/ucupaint</code></a> (<code>64f829b</code>, <code>v3.0.2</code>, <code>GPL-3.0-or-later</code>, <code>blender_version_min = "4.2.0"</code>, <code>is_bl_newer_than(5, 3)</code>, <code>BLENDER_EEVEE</code> / <code>BLENDER_EEVEE_NEXT</code>, operators <code>wm.y_quick_ypaint_node_setup</code>, <code>wm.y_new_layer</code>, <code>wm.y_new_layer_mask</code>, <code>wm.y_bake_to_layer</code>, <code>wm.y_bake_all_targets</code>) and <a href="https://github.com/REDxEYE/SourceIO"><code>REDxEYE/SourceIO</code></a> (<code>cc9f7af</code>, <code>v6.1.0</code>, <code>MIT</code>, <code>citadel_overlay.vfx</code> study-only reference).</li>
+<li><strong>Artifact checks:</strong> Python HTML parse, balanced open/close tags, local relative <code>href</code>/<code>src</code> and <code>#fragment</code> resolution, SHA-256 verification of all 6 evidence images in <code>evidence/</code>, and <code>pre-commit</code> run on the guide directory. Exact results recorded in <code>provenance.json</code>.</li>
+<li><strong>UI observations:</strong> None — no browser viewport inspection was run in this session; layout reuses the CSS system of <code>docs/guides/music-craft-hub/guide.html</code> and <code>docs/guides/blender-game-ready-trim-sheets/guide.html</code>.</li>
+<li><strong>Human functionality reports:</strong> None yet.</li>
+<li><strong>Learner outcomes:</strong> No reader has used this guide for its task yet; whether it teaches well in practice is unknown.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../blender-game-ready-trim-sheets/guide.html">← T4 · Game-ready Blender trim sheets</a>
+<a href="../texturing-workflows-hub/guide.html">Start · Guide map →</a>
+</nav>
+</main>
+</body>
+</html>
