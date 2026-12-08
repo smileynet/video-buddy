@@ -90,24 +90,46 @@
   ],
   "executed": [
     {
-      "check": "HTML parse, tag balance, internal fragment and relative evidence link resolution",
+      "check": "Headless Blender 5.2.5 LTS Selected to Active Cycles bake trial",
+      "command": "blender --background --factory-startup --python <scratch>/trial_t4.py -- <scratch>",
+      "env": "Windows 11, Blender 5.2.5 LTS (Cycles CPU 128x128 4 samples), 2026-12-07",
+      "result": "Empirically confirmed Diffuse bake pitfall: Metallic=1.0 strip baked black (r_min=0.0, r_mean=0.4471), whereas Metallic=0.0 baked full albedo (r_min=0.8941, r_mean=0.9039). Verified Roughness (0.251-0.749), Tangent Normal (r 0.3137-0.6863, b_mean 0.9937), AO, and Metallic-via-Emit (0.0-1.0) bakes."
+    },
+    {
+      "check": "Blender 5.2.5 LTS add-on compatibility trials (DreamUV, Mio3 UV, Texel Density Checker, TexTools-Blender)",
+      "command": "blender --background --factory-startup --python <scratch>/trial_addon.py (isolated BLENDER_USER_SCRIPTS per add-on)",
+      "env": "Windows 11, Blender 5.2.5 LTS, 2026-12-07",
+      "result": "mio3_uv v2.2.0 registered & executed mio3_texel_density_get/mio3_orient ({'FINISHED'}); texel_density v2026.1.1 registered & executed object.texel_density_check ({'FINISHED'}, density='0.080'); DreamUV aecc2b5 registered 27 view3d.dreamuv_* ops (boxmap without box ref hit upstream NameError 'self'); TexTools v1.6.2 logged Python 3.13 SyntaxWarnings and failed poll under UV temp_override."
+    },
+    {
+      "check": "HTML parse, tag balance, internal fragment and relative link resolution (post-remediation)",
       "command": "python html.parser verification script over docs/guides/blender-game-ready-trim-sheets/guide.html",
       "env": "Windows 11, Python 3, 2026-12-07",
-      "result": "81 hrefs, 6 local image srcs; open/close tags balanced (0 remaining); 0 external CSS/JS/font references; 0 missing #fragment ids; all 6 evidence images exist with matching byte sizes and SHA-256; 9 relative hrefs to existing guides resolve (../index.html, T1, T2, T3, T4); 4 relative hrefs to planned sibling guides (../texturing-workflows-hub/guide.html and T5 ../blender-painterly-texturing/guide.html) linked per shared suite contract"
+      "result": "All relative hrefs, #fragment ids, and 6/6 evidence JPEGs (matching SHA-256) resolved with balanced tags and 0 errors."
     },
     {
       "check": "pre-commit",
-      "command": "uv run pre-commit run --files docs/guides/blender-game-ready-trim-sheets/guide.html docs/guides/blender-game-ready-trim-sheets/README.md docs/guides/blender-game-ready-trim-sheets/provenance.json docs/guides/blender-game-ready-trim-sheets/evidence/*",
+      "command": "uv run pre-commit run --files docs/guides/blender-game-ready-trim-sheets/guide.html docs/guides/blender-game-ready-trim-sheets/provenance.json",
       "env": "Windows 11, 2026-12-07",
-      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+      "result": "all applicable hooks passed"
     }
   ],
+  "ui_observations": {
+    "checked": "2026-12-07",
+    "tool": "Chrome DevTools MCP over http://127.0.0.1:8765/blender-game-ready-trim-sheets/guide.html",
+    "results": "0 overflow at 1280x800 (-15px) and 390x844 (0px closed & open); 14/14 <details> initially closed; 6/6 lazy images loaded on open/scroll; SVG overflow/overlap=0; body contrast 7.74, code 13.39, summary 10.46."
+  },
+  "audit": {
+    "checked": "2026-12-07",
+    "remediations": [
+      "Corrected Unity normal-map orientation across Sections 3-5 to OpenGL (+Y for Blender/Godot/Unity; DirectX -Y for Unreal), noting sny8ot97Ixc misspeaks on Unity.",
+      "Added Blender 4.x fallback for DreamUV, aligned Section 2 recovery <summary> hint with its body, and surfaced Section 3 black-bake checklist steps in the closed summary."
+    ]
+  },
   "not_tested": [
-    "Blender 5.x runtime execution of the guide's Try steps, Cycles baking pipeline, or proposed 2K sci-fi trim strip exercise",
-    "DreamUV, Mio3 UV, or Texel Density Checker installation and runtime execution in Blender 5.x",
+    "interactive GUI execution of the proposed 2K sci-fi trim strip exercise or Shrinkwrap decal card slicing",
     "live store-page pricing check for paid alternatives (BoxCutter, HardOPS, DECALmachine, Substance 3D Painter)",
-    "browser viewport inspection at desktop or mobile widths",
-    "use by a reader"
+    "human functionality report or observed learner outcome (use by a reader)"
   ],
   "files": [
     {

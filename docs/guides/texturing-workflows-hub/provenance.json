@@ -33,18 +33,35 @@
       "check": "Cross-suite HTML parse, tag balance, relative link/fragment resolution, and evidence SHA-256 verification",
       "command": "python html.parser + hashlib verification script over docs/guides/index.html, texturing-workflows-hub/guide.html, T1-T5 guide.html, and all 6 provenance.json files",
       "env": "Windows 11, Python 3, 2026-12-07",
-      "result": "7 HTML pages parsed with 0 errors and balanced tags; all relative hrefs, #fragments, and cross-page fragments resolved; 32/32 evidence JPEGs under 1024 KB with matching bytes and SHA-256"
+      "result": "7 HTML pages parsed with 0 errors and balanced tags; all relative hrefs, #fragments, cross-page fragments, and Hub->validation-report.md link resolve; 32/32 evidence JPEGs under 1024 KB with matching bytes and SHA-256"
     },
     {
       "check": "pre-commit",
-      "command": "uv run pre-commit run --files across docs/guides/index.html, docs/agents/research/texturing-prior-art-and-digest-2026-12.md, and all 6 new guide suite directories",
+      "command": "uv run pre-commit run --files across docs/guides/index.html, docs/agents/research/texturing-prior-art-and-digest-2026-12.md, and all 6 suite directories (including validation-report.md)",
       "env": "Windows 11, 2026-12-07",
       "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets)"
     }
   ],
+  "ui_observations": {
+    "checked": "2026-12-07",
+    "tool": "Chrome DevTools MCP over http://127.0.0.1:8765/",
+    "viewports": ["1280x800 (desktop)", "390x844 (mobile, touch, 2x DPR)"],
+    "pages_inspected": ["index.html", "texturing-workflows-hub/guide.html", "T1-T5"],
+    "results": "0 console errors from page assets (only expected 404 on /favicon.ico); 0 horizontal overflow closed or open across all 7 pages; 0 unwrapped wide tables; 0 SVG overflow or text overlaps; all 65 disclosures start collapsed (openInitially=0); keyboard focus/toggle and in-page anchors verified; all 32 evidence JPEGs load on disclosure expansion/scroll; body contrast >= 7.74, code contrast 13.39, summary contrast >= 10.46 (summary body font 17px)."
+  },
+  "audit": {
+    "checked": "2026-12-07",
+    "scope": "Independent read-only adversarial audit (Tier 1) of index.html + 6 guides against video-guide/SKILL.md, video-guide-user-pathways.md, video-guide-authoring.md, workspace notes, digest breakdowns, and .references/ repos.",
+    "remediations": [
+      "Converted literal Markdown asterisks/backticks in HTML across Hub, T2, T3, and T5.",
+      "Fixed T4 Unity normal orientation (OpenGL +Y, noting sny8ot97Ixc misspeaks) and T2 _occlusion.exr extension.",
+      "Corrected T2 Detail Color Blend layer color/opacity order and un-inverted Background=tan grout wiring against detail-color-blend-0654.jpg.",
+      "Aligned bundled .ptex count (42 -> 43), T5 Emission vs Linear Color Blending UI distinction, T3 missing-tool install note + --target CLI flag + Static PBR Material Displacement naming, DreamUV 4.x fallback, and closed <summary> recovery hints."
+    ]
+  },
   "not_tested": [
-    "live execution in Blender 5.x or Material Maker v1.8",
-    "browser rendering at desktop or mobile widths",
-    "any reader using the guides"
+    "full interactive GUI authoring of the proposed T1-T5 worked examples (Material Maker GUI for buffered nodes and Blender Texture Paint / Node Wrangler Ctrl+Shift+T)",
+    "live store-page pricing check for commercial products",
+    "human functionality reports and observed learner outcomes (any reader completing tasks with the guides)"
   ]
 }

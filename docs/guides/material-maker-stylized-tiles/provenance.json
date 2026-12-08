@@ -50,7 +50,7 @@
   "caption_provenance": "XfMCpjomkSM uses source-supplied YouTube captions recovered by CLI (has_captions true); 8GkZK29U-1A uses a local speech-to-text transcript recovered by CLI (has_captions false). Verified caption/ASR errors against frames: 'tone step' -> 'Tones Step' (XfMCpjomkSM); 'filter gradient' -> 'Fill to Gradient' (8GkZK29U-1A 7:16 frame), 'Pizza Dog Be's' -> 'PizzaDoggy'.",
   "source_gaps": [
     "XfMCpjomkSM finishes at the Albedo Detail Color Blend stack and leaves Normal, Ambient Occlusion, Depth, Roughness, and export unshown; Step 5 supplies PBR relief wiring from 8GkZK29U-1A, Roughness guidance from yKQRfrxJRLM/JEEnCCququM, and export behavior from RodZill4/material-maker v1.8.0.0.",
-    "42 bundled .ptex examples in RodZill4/material-maker/material_maker/examples/ were checked and none use kuwahara, slope_blur, multi_warp, directional_warp, or tones_step; Optional worked example proposes a custom .ptex + Blender test scene (unexecuted)."
+    "43 bundled .ptex examples in RodZill4/material-maker/material_maker/examples/ were checked and none use kuwahara, slope_blur, multi_warp, directional_warp, or tones_step; Optional worked example proposes a custom .ptex + Blender test scene (unexecuted in interactive GUI)."
   ],
   "researched": [
     {
@@ -70,7 +70,7 @@
       "checked": "2026-12-07"
     },
     {
-      "claim": "Material Maker Blender export (material.mmg) emits raw maps only (_albedo.png, _normal.png, _emission.png, _occlusion.png as PNG; _rough.exr, _metal.exr, _displace.exr, _sss.exr as EXR) and no .blend or node group. Godot 4 Standard/ORM exports PNGs (_orm.png packed R=AO, G=Roughness, B=Metallic) + .tres. GLTF/Plane writes an ASCII .gltf bound to a 2x2m plane (no .glb exporter) and omits displace/sss. Headless CLI supports --export/--export-material -t <target> -o <dir> --size <int>.",
+      "claim": "Material Maker Blender export (material.mmg) emits raw maps only (_albedo.png, _normal.png, _emission.png as PNG; _rough.exr, _metal.exr, _displace.exr, _sss.exr, _occlusion.exr as EXR) and no .blend or node group. Godot 4 Standard/ORM exports PNGs (_orm.png packed R=AO, G=Roughness, B=Metallic) + .tres. GLTF/Plane writes an ASCII .gltf bound to a 2x2m plane (no .glb exporter) and omits displace/sss. Headless CLI supports --export/--export-material --target <target> -o <dir> --size <int>.",
       "urls": [
         "https://github.com/RodZill4/material-maker"
       ],
@@ -80,24 +80,41 @@
   ],
   "executed": [
     {
-      "check": "HTML parse, tag balance, internal fragment and relative evidence link resolution",
+      "check": "Material Maker 1.8.0.0 CLI export via Godot 4.7.1 on shader-only vs buffered .ptex graphs",
+      "command": "godot --path <scratch>/_mm_runtime --export-material --target Blender --output-dir <out> --size 256 <ptex>",
+      "env": "Windows 11, Godot 4.7.1.stable + RTX 5070 Vulkan, Material Maker 1.8 (8ab66fa), 2026-12-07",
+      "result": "Shader-only graphs (bricks.ptex and dl_tiles_nobuf.ptex) exported non-uniform PNG+EXR maps including _albedo.png, _normal.png, _rough.exr, and _occlusion.exr (confirming material.mmg:81); gen_buffer compute nodes (Slope Blur) logged MMComputeShader null RenderingDevice under direct CLI export, confirming buffered Kuwahara/Slope Blur graphs require interactive Material Maker GUI rather than Godot CLI."
+    },
+    {
+      "check": "HTML parse, tag balance, internal fragment and relative link resolution (post-remediation)",
       "command": "python html.parser verification script over docs/guides/material-maker-stylized-tiles/guide.html",
       "env": "Windows 11, Python 3, 2026-12-07",
-      "result": "68 hrefs, 6 local image srcs; open/close tags balanced (0 errors, 0 unclosed); 0 external CSS/JS/font references; 0 missing #fragment ids; all 6 evidence images exist with matching bytes and SHA-256; existing relative hrefs resolve (../index.html, ../blender-fast-trim-mapping/guide.html, ../material-maker-stylized-tiles/guide.html); planned sibling suite guide paths (../texturing-workflows-hub/guide.html, T3-T5) linked per shared suite contract"
+      "result": "All relative hrefs, #fragment ids, and 6/6 evidence JPEGs (matching SHA-256) resolved with balanced tags and 0 errors."
     },
     {
       "check": "pre-commit",
-      "command": "uv run pre-commit run --files docs/guides/material-maker-stylized-tiles/guide.html docs/guides/material-maker-stylized-tiles/README.md docs/guides/material-maker-stylized-tiles/provenance.json docs/guides/material-maker-stylized-tiles/evidence/*",
+      "command": "uv run pre-commit run --files docs/guides/material-maker-stylized-tiles/guide.html docs/guides/material-maker-stylized-tiles/provenance.json",
       "env": "Windows 11, 2026-12-07",
-      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+      "result": "all applicable hooks passed"
     }
   ],
+  "ui_observations": {
+    "checked": "2026-12-07",
+    "tool": "Chrome DevTools MCP over http://127.0.0.1:8765/material-maker-stylized-tiles/guide.html",
+    "results": "0 overflow at 1280x800 (-15px) and 390x844 (0px closed & open); 13/13 <details> initially closed; 6/6 lazy images loaded on open/scroll; SVG overflow/overlap=0; body contrast 7.74, code 13.39, summary 11.67."
+  },
+  "audit": {
+    "checked": "2026-12-07",
+    "remediations": [
+      "Corrected Detail Color Blend layer color/opacity order (Layer1 warm brown-grey 1.00, Layer2 dark maroon 0.71, Layer3 slate blue 0.50; fourth grey swatch unconnected) and Background=tan grout wiring against detail-color-blend-0654.jpg.",
+      "Fixed worked-example occlusion file extension to EXR (_occlusion.exr), updated bundled .ptex count (42 -> 43), converted literal Markdown backticks on Step 5 heading, clarified Shard FBM naming and Shader Kuwahara per-sample wording."
+    ]
+  },
   "not_tested": [
-    "Material Maker v1.8 runtime execution of the guide's node graph, Step 5 PBR additions, or headless --export CLI",
-    "Blender runtime import of exported PNG/EXR maps via Node Wrangler Ctrl+Shift+T or the proposed worked example",
+    "Interactive Material Maker v1.8 GUI build of the full buffered XfMCpjomkSM graph (Multi Warp / Slope Blur / Classic Kuwahara)",
+    "Blender Node Wrangler Ctrl+Shift+T GUI import on the full buffered Deadlock tileset",
     "live store-page pricing check for paid third-party products (InstaMAT, Adobe Substance 3D Designer, Steam Material Maker price beyond S7jgUOKQidI)",
-    "browser viewport inspection at desktop or mobile widths",
-    "use by a reader"
+    "human functionality report or observed learner outcome (use by a reader)"
   ],
   "files": [
     {

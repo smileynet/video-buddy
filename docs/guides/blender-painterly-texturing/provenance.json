@@ -76,25 +76,47 @@
   ],
   "executed": [
     {
-      "check": "HTML parse, tag balance, internal fragment, cross-guide anchor, and relative evidence link resolution",
+      "check": "Headless Blender 5.2.5 LTS Ucupaint v3.0.2 setup & AO bake trial",
+      "command": "blender --background --factory-startup --python <scratch>/trial_ucupaint_bake.py (isolated BLENDER_USER_SCRIPTS)",
+      "env": "Windows 11, Blender 5.2.5 LTS (Cycles CPU 128x128 4 samples), 2026-12-07",
+      "result": "Ucupaint 3.0.2 registered cleanly; wm.y_quick_ypaint_node_setup(type='BSDF_PRINCIPLED') created YPaint node; wm.y_bake_to_layer(type='AO', width=128, height=128) completed ({'FINISHED'}, denoised baked layer ['Image'] in 4.03s) when given VIEW_3D area+space_data (remember_before_bake requires non-None space_data)."
+    },
+    {
+      "check": "Blender 5.2.5 LTS Shader Closure/Repeat & Compositor asset check",
+      "command": "blender --background --factory-startup --python <scratch>/trial_t5.py + CompositorNodeKuwahara check",
+      "env": "Windows 11, Blender 5.2.5 LTS, 2026-12-07",
+      "result": "Confirmed NodeClosureInput, NodeClosureOutput, NodeEvaluateClosure, and GeometryNodeRepeatInput exist (ShaderNodeRepeatInput/NodeRepeatInput do not). Verified Scene.compositing_node_group (Scene.node_tree removed in 5.2) creates CompositorNodeKuwahara directly, while compositing_nodes_essentials.blend bundles 24 groups without 'Paint Filter' (confirming online Asset Shelf download in 9mQMGIa96wg)."
+    },
+    {
+      "check": "HTML parse, tag balance, internal fragment and relative link resolution (post-remediation)",
       "command": "python html.parser verification script over docs/guides/blender-painterly-texturing/guide.html",
       "env": "Windows 11, Python 3, 2026-12-07",
-      "result": "72 hrefs, 6 local image srcs; open/close tags balanced (0 remaining); 0 external CSS/JS/font references; 0 missing #fragment ids; cross-guide fragments #uv-foundation (T4) and #step-3 (T2) verified; all 6 evidence images exist with matching byte sizes and SHA-256; 16 relative hrefs to existing guides resolve (../index.html, T1, T2, T3, T4, T5); 2 relative hrefs to planned sibling guide (../texturing-workflows-hub/guide.html) linked per shared suite contract"
+      "result": "All relative hrefs, #uv-foundation (T4) and #step-3 (T2) cross-guide fragments, and 6/6 evidence JPEGs (matching SHA-256) resolved with balanced tags and 0 errors."
     },
     {
       "check": "pre-commit",
-      "command": "uv run pre-commit run --files docs/guides/blender-painterly-texturing/guide.html docs/guides/blender-painterly-texturing/README.md docs/guides/blender-painterly-texturing/provenance.json docs/guides/blender-painterly-texturing/evidence/*",
+      "command": "uv run pre-commit run --files docs/guides/blender-painterly-texturing/guide.html docs/guides/blender-painterly-texturing/provenance.json",
       "env": "Windows 11, 2026-12-07",
-      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+      "result": "all applicable hooks passed"
     }
   ],
+  "ui_observations": {
+    "checked": "2026-12-07",
+    "tool": "Chrome DevTools MCP over http://127.0.0.1:8765/blender-painterly-texturing/guide.html",
+    "results": "0 overflow at 1280x800 (-15px) and 390x844 (0px closed & open); 11/11 <details> initially closed; 6/6 lazy images loaded on open/scroll; SVG overflow/overlap=0; body contrast 7.74, code 13.39, summary 10.46."
+  },
+  "audit": {
+    "checked": "2026-12-07",
+    "remediations": [
+      "Clarified that Emission is chosen as the Ucupaint shader type during Quick Setup / channel setup rather than as a settings checkbox alongside Linear Color Blending.",
+      "Fixed literal Markdown backticks on 4K authoring, clarified 200 Evaluate Closure calls per sample, and noted offline Kuwahara vs online Asset Shelf Paint Filter."
+    ]
+  },
   "not_tested": [
-    "Blender 4.2-5.3 runtime execution of Ucupaint v3.0.2 painting or baking operators",
-    "Blender 5.2+ runtime execution of Stylized_Filter (Closure + Repeat Zone Kuwahara) or Compositor Paint Filter",
-    "Krita or Clip Studio Paint Quick Edit round-trip execution and proposed 2K stylized shield exercise",
+    "interactive GUI painting, Krita/CSP Quick Edit round-trip, or full 25-iteration Stylized_Filter Closure shader render",
+    "online Asset Shelf download of Compositor Paint Filter (9mQMGIa96wg)",
     "live commercial pricing check for Clip Studio Paint, Adobe Substance 3D Painter, or 3D-Coat",
-    "browser viewport inspection at desktop or mobile widths",
-    "use by a reader"
+    "human functionality report or observed learner outcome (use by a reader)"
   ],
   "files": [
     {

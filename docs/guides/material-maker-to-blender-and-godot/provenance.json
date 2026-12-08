@@ -86,24 +86,39 @@
   ],
   "executed": [
     {
-      "check": "HTML parse, tag balance, internal fragment and relative evidence link resolution",
+      "check": "Material Maker 1.8.0.0 CLI export to Blender + Godot/Godot 4 ORM & downstream load/render",
+      "command": "godot --path <scratch>/_mm_runtime --export-material --target <Blender|'Godot/Godot 4 ORM'> --size 256; trial_t3_blender_import.py; godot --headless --script check_mat.gd",
+      "env": "Windows 11, Godot 4.7.1.stable, Material Maker 1.8 (8ab66fa), Blender 5.2.5 LTS (Cycles CPU), 2026-12-07",
+      "result": "bricks.ptex and dl_tiles_nobuf.ptex exported non-uniform PNG+EXR maps (albedo/normal/rough.exr/occlusion.exr[/displace.exr]); Blender 5.2.5 Principled BSDF wired & rendered 128x128 Cycles PNG (16397 B, non-degenerate); Godot 4.7.1 loaded dl_tiles_trial.tres as ORMMaterial3D with valid 256x256 albedo_texture, orm_texture, and normal_texture. Observed CLI caveat: Godot 4.7 consumes -t/-- before GDScript sees it, so Godot CLI requires --target without --headless; gen_buffer nodes hit MMComputeShader null RenderingDevice in CLI startup."
+    },
+    {
+      "check": "HTML parse, tag balance, internal fragment and relative link resolution (post-remediation)",
       "command": "python html.parser verification script over docs/guides/material-maker-to-blender-and-godot/guide.html",
       "env": "Windows 11, Python 3, 2026-12-07",
-      "result": "49 hrefs, 8 local image srcs; open/close tags balanced (0 errors, 0 unclosed); 0 non-YouTube external CSS/JS/font/link references; 0 missing #fragment ids; all 8 evidence images embedded and present with matching byte sizes and SHA-256; existing relative hrefs resolve (../index.html, ../blender-fast-trim-mapping/guide.html, ../material-maker-stylized-tiles/guide.html, ../material-maker-to-blender-and-godot/guide.html); planned sibling suite guide paths (../texturing-workflows-hub/guide.html, T4-T5) linked per shared suite contract"
+      "result": "All relative hrefs, #fragment ids, T4#uv-foundation / T2#routes cross-links, and 8/8 evidence JPEGs (matching SHA-256) resolved with balanced tags and 0 errors."
     },
     {
       "check": "pre-commit",
-      "command": "uv run pre-commit run --files docs/guides/material-maker-to-blender-and-godot/guide.html docs/guides/material-maker-to-blender-and-godot/README.md docs/guides/material-maker-to-blender-and-godot/provenance.json docs/guides/material-maker-to-blender-and-godot/evidence/*",
+      "command": "uv run pre-commit run --files docs/guides/material-maker-to-blender-and-godot/guide.html docs/guides/material-maker-to-blender-and-godot/provenance.json",
       "env": "Windows 11, 2026-12-07",
-      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+      "result": "all applicable hooks passed"
     }
   ],
+  "ui_observations": {
+    "checked": "2026-12-07",
+    "tool": "Chrome DevTools MCP over http://127.0.0.1:8765/material-maker-to-blender-and-godot/guide.html",
+    "results": "0 overflow at 1280x800 (-15px) and 390x844 (0px closed & open); 10/10 <details> initially closed; 8/8 lazy images loaded on open/scroll; SVG overflow/overlap=0; body contrast 7.74, code 13.39, summary 11.67."
+  },
+  "audit": {
+    "checked": "2026-12-07",
+    "remediations": [
+      "Added missing-program MIT download note + T2#routes / T4#uv-foundation links.",
+      "Fixed literal Markdown backticks, aligned Static PBR Material Displacement naming, clarified Normal Map Buffer vs Multi Warp/Slope Blur 32 Bits in Step 1 recovery hint, and documented Godot CLI --target flag vs gen_buffer caveat."
+    ]
+  },
   "not_tested": [
-    "Material Maker v1.8 GUI or headless --export CLI execution",
-    "Blender Node Wrangler Ctrl+Shift+T import of exported PNG/EXR maps or the optional worked example",
-    "Godot 4 runtime import check in this session (Godot 4.7.2.stable behavior is observed in eNmRe2I8SiI at 30:58)",
-    "browser viewport inspection at desktop or mobile widths",
-    "use by a reader"
+    "interactive GUI Material Maker graph authoring & Node Wrangler Ctrl+Shift+T shortcut execution",
+    "human functionality report or observed learner outcome (use by a reader)"
   ],
   "files": [
     {

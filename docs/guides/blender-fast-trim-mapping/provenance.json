@@ -59,24 +59,46 @@
   ],
   "executed": [
     {
-      "check": "HTML parse, tag balance, internal fragment and relative evidence link resolution",
+      "check": "Headless Blender 5.2.5 LTS operator & free AO+Noise shader trial",
+      "command": "blender --background --factory-startup --python <scratch>/trial_t1.py -- <scratch>",
+      "env": "Windows 11, Blender 5.2.5 LTS (Cycles CPU 128x128 8 samples), 2026-12-07",
+      "result": "Verified edge_slide.correct_uv (default=True), uv.project_from_view, and uv.cylinder_project RNA parameters, plus ShaderNodeAmbientOcclusion (inside=True/False) + ShaderNodeTexNoise + ShaderNodeValToRGB Cycles render -> 17557-byte PNG (pixel min 0.0, max 0.6353, mean 0.2462, non_degenerate=True)."
+    },
+    {
+      "check": "DreamUV (aecc2b5) & Mio3 UV (v2.2.0) registration + TexTools-Blender (v1.6.2) Blender 5.2.5 smoke tests",
+      "command": "blender --background --factory-startup --python <scratch>/trial_addon.py (isolated BLENDER_USER_SCRIPTS)",
+      "env": "Windows 11, Blender 5.2.5 LTS, 2026-12-07",
+      "result": "DreamUV registered (27 view3d.dreamuv_* ops; dreamuv_uvboxmap without box ref raises upstream NameError 'self'); mio3_uv v2.2.0 registered and ran mio3_texel_density_get + mio3_orient ({'FINISHED'}); TexTools v1.6.2 logged Python 3.13 SyntaxWarnings and failed poll in temp_override(area)."
+    },
+    {
+      "check": "HTML parse, tag balance, internal fragment and relative link resolution (post-remediation)",
       "command": "python html.parser verification script over docs/guides/blender-fast-trim-mapping/guide.html",
       "env": "Windows 11, Python 3, 2026-12-07",
-      "result": "80 hrefs, 6 local image srcs; open/close tags balanced (0 remaining); 0 external CSS/JS/font references; 0 missing #fragment ids; all 6 evidence images exist with matching SHA-256; 2 existing relative hrefs resolve (../index.html, ../blender-fast-trim-mapping/guide.html); 5 planned sibling suite guide paths (../texturing-workflows-hub/guide.html, T2-T5) linked per shared suite contract"
+      "result": "All relative hrefs (including index.html, Hub, and T2-T5), local #fragment ids, and 6/6 evidence JPEGs (matching SHA-256) resolved with balanced tags and 0 errors."
     },
     {
       "check": "pre-commit",
-      "command": "uv run pre-commit run --files docs/guides/blender-fast-trim-mapping/guide.html docs/guides/blender-fast-trim-mapping/README.md docs/guides/blender-fast-trim-mapping/provenance.json docs/guides/blender-fast-trim-mapping/evidence/*",
+      "command": "uv run pre-commit run --files docs/guides/blender-fast-trim-mapping/guide.html docs/guides/blender-fast-trim-mapping/provenance.json",
       "env": "Windows 11, 2026-12-07",
-      "result": "all applicable hooks passed (trim trailing whitespace, fix end of files, check for merge conflicts, check for added large files, detect private key, Detect hardcoded secrets; yaml/toml/ruff skipped)"
+      "result": "all applicable hooks passed"
     }
   ],
+  "ui_observations": {
+    "checked": "2026-12-07",
+    "tool": "Chrome DevTools MCP over http://127.0.0.1:8765/blender-fast-trim-mapping/guide.html",
+    "results": "0 overflow at 1280x800 (-15px) and 390x844 (closed & open); 17/17 <details> initially closed; keyboard focus/toggle verified; 6/6 lazy images loaded on open/scroll; SVG overflow/overlap=0; body contrast 7.74, code 13.39, summary 10.46."
+  },
+  "audit": {
+    "checked": "2026-12-07",
+    "remediations": [
+      "Added explicit Blender 4.x fallback (Vanilla Blender or pre-aecc2b5 DreamUV) alongside DreamUV master note."
+    ]
+  },
   "not_tested": [
-    "Blender 5.x runtime execution of the guide's Try steps, AO/noise node recipe, or proposed primitive sci-fi probe",
-    "DreamUV or Mio3 UV installation and runtime execution in Blender 5.x for this guide",
+    "interactive GUI execution of the full proposed primitive sci-fi probe",
+    "DreamUV viewport trim/hotspot mapping in an active 3D interactive session",
     "live store-page pricing check for paid alternatives (DECALmachine, Zen UV, BMS Modelshop Greebles, Substance 3D Painter)",
-    "browser viewport inspection at desktop or mobile widths",
-    "use by a reader"
+    "human functionality report or observed learner outcome (use by a reader)"
   ],
   "files": [
     {
