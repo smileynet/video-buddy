@@ -5,16 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can you edit the redraw? · Unlimited-SVG</title>
 <style>
-*{box-sizing:border-box}html{background:#f8f5ec;color:#172f32;font:18px/1.55 "Segoe UI",sans-serif}body{max-width:54rem;margin:auto;padding:clamp(1rem,5vw,4rem)}h1,h2{font-family:Georgia,serif;line-height:1.12;text-wrap:balance}h1{font-size:clamp(2.5rem,7vw,5rem);margin:.25em 0}h2{font-size:2rem}p,li{max-width:70ch}a{color:#005f65;text-underline-offset:.16em}nav{display:flex;flex-wrap:wrap;gap:.5em 1.4em;border-block:1px solid #9baaa4;padding:1em 0}section{margin:3em 0}li{margin:.75em 0}figure{background:#e5efe9;padding:1em;margin:1em 0}svg{width:100%;height:auto;max-height:11em}figcaption,small{font-size:.86em}label{display:block;font-weight:bold;margin:.8em 0}input{font:inherit;width:12ch;padding:.2em;color:inherit}summary{cursor:pointer;font-weight:600}details{padding:.7em 0;border-bottom:1px solid #a8b5ac}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bd501b;outline-offset:3px}code{overflow-wrap:anywhere}footer{border-top:1px solid #9baaa4;padding-top:1em}
+:root { color-scheme:dark; font:17px/1.65 system-ui,sans-serif; color:#dce8f5; background:#0b1422 }
+* { box-sizing:border-box }
+body { margin:0 }
+header,main,footer { max-width:1000px; margin:auto; padding:28px }
+header { padding-top:52px }
+h1 { font-size:clamp(2rem,5vw,3.3rem); line-height:1.12; max-width:23ch; margin:15px 0 24px }
+h2 { font-size:1.55rem; line-height:1.3 }
+a { color:#9dcbff }
+a:visited { color:#c8b9ff }
+a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible { outline:3px solid #f4d28b; outline-offset:4px }
+.eyebrow { text-transform:uppercase; letter-spacing:.13em; font-size:.76rem; color:#9dc3e9 }
+.lead { font-size:1.2rem; max-width:70ch }
+nav { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 }
+nav a { padding:6px 12px; background:#19334d; border:1px solid #3d5a77; border-radius:8px; text-decoration:none }
+section { scroll-margin-top:20px; margin:0 0 30px; padding:27px; background:#12243a; border:1px solid #334e6e; border-radius:15px }
+section>h2 { margin-top:0 }
+.context { border-left:5px solid #78d4ce; background:#102c34 }
+.overview { border-top:5px solid #9ebaff }
+.flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:22px 0 }
+.flow>div { background:#1b3654; border:1px solid #507398; border-radius:9px; padding:15px }
+.flow strong { display:block; color:#c6e1ff }
+.flow small { display:block; margin-top:8px; color:#c0d2e7 }
+details { margin:14px 0; border:1px solid #3a5471; border-radius:9px; background:#172d46 }
+summary { padding:14px 17px; cursor:pointer }
+details>div { padding:0 18px 17px }
+details p:last-child { margin-bottom:0 }
+.try { border-left:4px solid #8cb8ff }
+.check { border-left:4px solid #7bd8b5 }
+.recovery { border-left:4px solid #e9bd71 }
+code { background:#0b1b2d; color:#d3e8ff; border-radius:5px }
+code { padding:2px 5px; overflow-wrap:anywhere }
+img { display:block; width:100%; height:auto; border-radius:8px }
+figure { margin:20px 0 }
+figcaption { margin-top:10px }
+label { display:block; margin:12px 0 }
+input { font:inherit; color:inherit; background:#0b1b2d; border:1px solid #6686aa; border-radius:6px; padding:7px; width:140px; margin-left:8px }
+li { margin:8px 0 }
+footer { font-size:.86rem; color:#b2c4d9; padding-bottom:50px }
+figcaption { color:#b2c4d9; font-size:.87rem }
+details > p { margin:0; padding:0 18px 17px }
+svg { display:block; width:100%; height:auto; max-height:11em }
+.flow { grid-template-columns:repeat(3,minmax(0,1fr)) }
+@media (max-width:680px) {
+  header,main,footer { padding:18px }
+  header { padding-top:30px }
+  section { padding:18px }
+  .flow { grid-template-columns:1fr }
+  input { max-width:100%; margin-left:0; display:block }
+  h1 { max-width:none }
+}
 </style>
 </head>
 <body>
-<header><small>Video Buddy / Field guide</small>
+<header id="top"><p class="eyebrow"><a href="../index.html">All guides</a> · Video Buddy · Vector graphics</p>
 <h1>Can you edit the redraw?</h1>
-<p>Sam Witteveen opens with a CAD drawing that Baidu’s Unlimited-SVG has reconstructed from pixels. Zooming in shows crisp lines. Changing one label answers a different question: did the model recover parts you can actually work with?</p>
+<p class="lead">Sam Witteveen opens with a CAD drawing that Baidu’s Unlimited-SVG has reconstructed from pixels. Zooming in shows crisp lines. Changing one label answers a different question: did the model recover parts you can actually work with?</p>
 <p><a href="https://www.youtube.com/watch?v=Fz2aDazr-B4">Watch the original · 9 min 9 sec</a></p></header>
-<nav aria-label="Guide sections"><a href="#model">How it works</a><a href="#edit">Try one edit</a><a href="#limits">Judge the result</a><a href="#local">Run ComfyUI</a><a href="#watch">Choose an output</a></nav>
 <main>
+<section class="context">
+<p class="eyebrow">Where this fits</p>
+<h2>Recover a drawing you need to change</h2>
+<p>If the original artwork is gone, a scanned plan may be the only copy left. Start by identifying the edit you need: correcting a room name, moving a component, or matching an outline. Each calls for a different check.</p>
+</section>
+<section class="overview">
+<h2>The whole approach at a glance</h2>
+<div class="flow">
+<div><strong>Pick one feature</strong><small>Find its original spelling, position or dimension in the source image.</small></div>
+<div><strong>Edit the redraw</strong><small>Select that feature and check what changes along with it.</small></div>
+<div><strong>Compare the export</strong><small>Reopen the file and inspect the changed feature alongside the original.</small></div>
+</div>
+<p><strong>Start here.</strong> <a href="#edit">Change the room label</a> in the two-room plan. You can try it without installing a model.</p>
+<nav aria-label="Guide sections"><a href="#model">How it works</a><a href="#edit">Try one edit</a><a href="#limits">Judge the result</a><a href="#local">Run ComfyUI</a><a href="#watch">Choose an output</a></nav>
+</section>
 <section id="model"><h2>From a screenshot to drawing instructions</h2>
 <p>A raster image records colors at pixel locations. An SVG can describe a line by its endpoints and a label by its text and position. Starting with a screenshot, the model has to infer which marks belong together, what sits on top, and which marks spell words. Rendering its answer gives you an image you can compare against the input.</p>
 <p>Witteveen traces the design back to DeepSeek-OCR. Baidu describes an encoder that compresses a 2048 × 2048 input into 1,024 visual tokens. A sparse decoder then writes the drawing, sometimes over 10,000 output tokens. Its roughly 0.5 billion <em>active</em> parameters per token describe the work of decoding. That figure alone cannot tell you how much GPU memory the full model needs. <a href="https://unlimited-svg.github.io/">Baidu’s architecture overview</a> · <a href="https://www.youtube.com/watch?v=Fz2aDazr-B4&amp;t=202s">Source explanation at 3:22</a></p>
@@ -27,13 +90,14 @@
 <figure><svg viewBox="0 0 400 115" aria-label="Floor plan with two adjacent rooms" role="img"><g fill="#fffdf5" stroke="#244745" stroke-width="4"><rect x="12" y="12" width="376" height="90"/><path d="M206 12V64m0 25v13"/></g><g fill="#173d3a" font-family="sans-serif" font-size="16" text-anchor="middle"><text id="room" x="108" y="64">Studio</text><text x="297" y="64">Hall</text></g></svg>
 <label>Room label <input id="name" maxlength="14" value="Studio"></label>
 <figcaption>The label is one SVG text element. The outer wall and partition have their own geometry.</figcaption></figure>
-<details><summary>Try changing “Studio” to “Office”.</summary><p>Type in the field. The left room’s label updates as you type. Reload to reset the example.</p></details>
-<details><summary>Check that the wall, opening and second label stay put.</summary><p>On a generated file, repeat the edit in a vector editor, save a copy, reopen it and compare both rooms with the original raster. A convincing preview alone does not establish editability.</p></details>
-<details><summary>If a label selects as many tiny outlines, replace that label with text.</summary><p>Keep the raster alongside the redraw so you can transcribe the original spelling and check placement. For a single correction, this may be quicker than regenerating the whole page.</p></details></section>
+<details class="try"><summary><strong>Try</strong> changing “Studio” to “Office”.</summary><p>Type in the field. The left room’s label updates as you type. Reload to reset the example.</p></details>
+<details class="check"><summary><strong>Check</strong> that the wall, opening and second label stay put.</summary><p>On a generated file, repeat the edit in a vector editor, save a copy, reopen it and compare both rooms with the original raster. A convincing preview alone does not establish editability.</p></details>
+<details class="recovery"><summary><strong>If stuck</strong> selecting a label made of many outlines, replace it with text.</summary><p>Keep the raster alongside the redraw so you can transcribe the original spelling and check placement. For a single correction, this may be quicker than regenerating the whole page.</p></details>
 <details><summary>What else becomes editable? Remove a figure from the café scene.</summary>
 <p>JanRTstudio deletes the woman and reveals the window, awning and pavement the model drew behind her. In this example, VTracer produced 336 color regions. Unlimited-SVG produced 14 named layers. To judge a redraw meant for animation, hide the foreground group and inspect the newly visible background. Any detail behind an opaque figure was inferred. <a href="https://www.youtube.com/watch?v=TTBzUlknlL0&amp;t=44s">See the removal at 0:44</a> · <a href="https://www.youtube.com/watch?v=TTBzUlknlL0&amp;t=95s">Compare the layer structures at 1:35</a></p></details>
+</section>
 <section id="limits"><h2>Judge the file you would keep</h2>
-<figure><a href="mounting-plate.jpg"><img src="mounting-plate.jpg" alt="Mounting plate redraw beside the reported measured and intended hole dimensions" width="1920" height="1080" style="display:block;width:100%;height:auto"></a>
+<figure><a href="mounting-plate.jpg"><img src="mounting-plate.jpg" alt="Mounting plate redraw beside the reported measured and intended hole dimensions" width="1920" height="1080"></a>
 <figcaption>JanRTstudio’s mounting plate at 3:19. The drawing calls for 12 mm holes, but the reconstructed circles measure 11.7 mm. Open the frame to inspect the callout beside the geometry.</figcaption></figure>
 <p>Start with a labeled chart or plan whose original you can inspect. Witteveen’s harness pads each input to a square, streams the SVG, renders it, and records token count, speed and XML validity. He uses a temperature in the 0–0.3 range for drawings. Compare the same small region in the original, Baidu’s sample and your output. A missing decimal point matters more than the speed of the redraw. <a href="https://www.youtube.com/watch?v=Fz2aDazr-B4&amp;t=312s">See the harness at 5:12</a> · <a href="https://unlimited-svg.github.io/case/">Inspect Baidu’s gallery</a></p>
 <ul>
@@ -63,7 +127,7 @@
 <li><a href="../../../vb-workspace/notes/deepseek-ocr-more-than-ocr.md">Witteveen on DeepSeek-OCR and optical compression</a></li>
 <li><a href="../../../vb-workspace/notes/unlimited-svg-turn-a-picture-back-into-an-editable-svg-tested-explained-in-comfyui.md">JanRTstudio’s CAD, logo and layer tests</a></li>
 <li><a href="../../../vb-workspace/notes/free-local-ai-any-image-to-vector-baidu-unlimited-svg-guide.md">Sarikas’s three-way vector comparison</a></li>
-</ul></footer>
+</ul><p><a href="#top">Back to the top</a> · <a href="../index.html">All guides</a></p></footer>
 <script>
 const label = document.querySelector('#name');
 label.addEventListener('input', () => {
