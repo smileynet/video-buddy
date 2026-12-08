@@ -48,10 +48,10 @@
       "result": "Installed to %LOCALAPPDATA%\\Programs\\MaterialMaker\\1.8\\material_maker.exe (156,983,328 bytes) with CLI shim at ~/.local/bin/material_maker.cmd. Root cause of CLI 0xC0000005 (3221225477) isolated: -t collides with Godot --always-on-top, and multi_renderer.gd spawns create_rendering_device() async while gen_material.gd only awaits mm_deps on buffered graphs. Passing built-in examples/stylized_wall.ptex first as warmup with retries (--target Blender / --target 'Godot/Godot 4 ORM') succeeded cleanly for T3 (5.8s / 5.71s, attempt 1) and T2 deadlock_tiles.ptex (6.02s, attempt 3)."
     },
     {
-      "check": "T1-T5 worked-example companions and Spikes 1-4 execution in d:\\code\\texturing-companions (6c18894)",
+      "check": "T1-T5 worked-example companions and Spikes 1-4 execution in d:\\code\\texturing-companions (6c18894 / 9cebc0f)",
       "command": "mh doctor --project-dir d:\\code\\texturing-companions + spike1_mm_export.py + spike2_texel_density.py + spike3_cycles_trim_bake.py + check_normal_map.py + spike4_godot_roundtrip.py + T1-T5 builders & verifiers",
-      "env": "Windows 11, Blender 5.2.0 LTS (CYCLES OPTIX, RTX 5070), Material Maker 1.8, Godot 4.7.1.stable, 2026-12-07",
-      "result": "Companion repo committed at 6c18894 (mh doctor errors=[]). Spike 1 ORM split + OPTIX render passed (127,174 B, mean luma 77.69). Spike 2 caught 52.0 px/m OOB defect and passed T4 modular_wall.glb at 256.0 px/m (0% OOB, trim_v_oob_tris=0). Spike 3 signed-volume preflight + 1K 5-map trim bake finished in 24.06s; check_normal_map passed (mean RGB [128.02, 127.73, 252.46], 85.47% non-flat). Spike 4 Godot 4.7.1 headless import + GDScript check passed in 3.3s (0 errors, orm_loaded=true, glb_loaded=true). T1, T4, and T5 GLBs passed mh blender inspect --blueprint and visual preview checks; T2 and T3 preview_sheet.png renders visually verified. Proposal 19 staged at d:\\code\\media-helper\\docs\\proposals\\19-procedural-and-trim-texturing-pipeline.md."
+      "env": "Windows 11, Blender 5.2.0 LTS (CYCLES OPTIX, RTX 5070), Material Maker 1.8, Godot 4.7.1.stable, 2026-12-07..08",
+      "result": "Companion repo committed at 6c18894 and cleaned of Tier 5 scaffolding at 9cebc0f (mh doctor errors=[]). Spike 1 ORM split + OPTIX render passed (127,174 B, mean luma 77.69). Spike 2 caught 52.0 px/m OOB defect and passed T4 modular_wall.glb at 256.0 px/m (0% OOB, trim_v_oob_tris=0). Spike 3 signed-volume preflight + 1K 5-map trim bake finished in 24.06s; check_normal_map passed (mean RGB [128.02, 127.73, 252.46], 85.47% non-flat). Spike 4 Godot 4.7.1 headless import + GDScript check passed in 3.3s (0 errors, orm_loaded=true, glb_loaded=true). T1, T4, and T5 GLBs passed mh blender inspect --blueprint and visual preview checks; T2 and T3 preview_sheet.png renders visually verified. Proposal 19 staged at d:\\code\\media-helper\\docs\\proposals\\19-procedural-and-trim-texturing-pipeline.md."
     }
   ],
   "ui_observations": {
@@ -62,11 +62,11 @@
     "results": "0 console errors from page assets (only expected 404 on /favicon.ico); 0 horizontal overflow closed or open across all 7 pages; 0 unwrapped wide tables; 0 SVG overflow or text overlaps; all 65 disclosures start collapsed (openInitially=0); keyboard focus/toggle and in-page anchors verified; all 32 evidence JPEGs load on disclosure expansion/scroll; body contrast >= 7.74, code contrast 13.39, summary contrast >= 10.46 (summary body font 17px)."
   },
   "review_ui_observations": {
-    "checked": "2026-12-07",
-    "tool": "Chrome DevTools MCP over http://SharkTank.local:8085/guides/texturing-workflows-hub/review.html",
-    "viewports": ["1280x800 (desktop)", "390x844 (mobile, touch, 2x DPR)"],
+    "checked": "2026-12-08",
+    "tool": "Antigravity built-in browser over ephemeral http://127.0.0.1:8086/guides/texturing-workflows-hub/review.html (stopped after verification)",
+    "viewports": ["1280x800 (desktop)", "390x844 (mobile)"],
     "pages_inspected": ["texturing-workflows-hub/review.html"],
-    "results": "HTTP 200 over mDNS SharkTank.local:8085 with 0 console messages; <=0px horizontal overflow across all 4 ARIA tabs at desktop (-15px) and mobile 390x844 (0px); 0 unwrapped tables; ArrowRight/Home keyboard tab switch, Phase 2 radio/textarea state retention across tabs, Copy answers formatting (3 questions), Reset to recommended, 20/20 relative URLs returning HTTP 200 (including tier5-trial-runbook.md and texturing-companions-and-media-helper-proposal-2026-12.md), and all 8/8 evidence JPEGs (960x540) verified."
+    "results": "0 console errors and 0 failed page requests; 0px horizontal overflow (wheelShiftX=0, element boundingBoxes within viewport) across all 4 ARIA tabs at 1280x800 and 390x844; 19/19 unique relative URLs returned HTTP 200 with 0 links to removed tier5-trial-runbook.md; 8/8 evidence JPEGs loaded cleanly (960x540 natural standalone boundingBox); Overview shows Tier 5 Dropped (2026-12-08); Decisions radio/note selection, Copy answers export, and Reset to recommended defaults verified."
   },
   "audit": {
     "checked": "2026-12-07",
@@ -79,7 +79,7 @@
     ]
   },
   "not_tested": [
-    "interactive GUI stopwatch authoring by a human user (Tier 5 T2 -> T4 -> T1 checklist staged in tier5-trial-runbook.md)",
+    "human functionality reports and observed learner outcomes (Tier 5 human stopwatch trials intentionally dropped by owner on 2026-12-08)",
     "applying T2/T3/T4 rules directly to the chosen production game repository (awaiting Decision 3 target repo choice)",
     "live store-page pricing check for commercial products (Steam CDN$ 17.99 / -10% CDN$ 16.19 observed in S7jgUOKQidI frame 5:06; spoken ~$13 USD estimate)"
   ]

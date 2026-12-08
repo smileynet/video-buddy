@@ -46,14 +46,6 @@ All transient scripts, renders, bakes, and throwaway `.ptex`/Godot test projects
 
 ---
 
-## 4 · Open / Human-Owned Validation (Tier 5 Checklist)
+## 4 · Human-Owned Validation (Tier 5 — Dropped on `2026-12-08`)
 
-Automated checks, browser inspection, and headless technical scripts do **not** measure real human comprehension or interactive GUI usability. Suggested 15–20 minute human test (supporting workspace ticket `21`):
-
-1. **Pick one guide** without pre-reading the others (recommended: **T2** in Material Maker GUI, or **T4** in Blender GUI, or **T1** for a 10-minute trim test).
-2. **Skim pass (5 min, disclosures closed):** Read only headings, takeaways, `First action`, and diagrams. Write one sentence describing what workflow the guide teaches and where you would start.
-3. **Bounded task pass (10–15 min, stopwatch running):** Perform the first `Try`/`Do` block and `Check` step inside the real app (never pre-opened by an agent). Note:
-   - Did any step assume a menu, hotkey, or setting that differed in your UI?
-   - When something looked wrong, did the closed `<summary>` hint immediately point to the fix?
-   - Did any external link or cross-guide jump (`#routes`, `#uv-foundation`, `#step-3`) leave you lost without a clear return path?
-4. **Log separately:** Record any human functionality bug fixes separately from observed learner outcomes (comprehension/completion).
+Automated checks, browser inspection, and headless technical scripts do **not** measure real human comprehension or interactive GUI usability. On `2026-12-08`, the owner elected to keep all Tiers 1–4 verified technical findings (`texturing-companions` + staged `Proposal 19`) and **drop the manual Tier 5 human stopwatch trials** (removing `tier5-trial-runbook.md` and `trials/`). Per [video-guide-authoring.md](../../agents/video-guide-authoring.md), no human functionality reports or observed learner outcomes are claimed for this suite.

@@ -104,12 +104,12 @@ summary:hover{background:#152a45}
 <main>
 <section id="overview" class="tabpanel" role="tabpanel" aria-labelledby="tab-overview">
 <div class="needs-you">
-<h2>Companions &amp; Spikes 1–4 verified · Tier 5 human trials &amp; target game repo next</h2>
-<p style="margin:0">On your <code>proceed</code> go-ahead, we built and committed <code>d:\code\texturing-companions</code> (<code>6c18894</code>), ran Spikes 1–4 empirically (solving the MM <code>1.8</code> CLI <code>RenderingDevice</code> race), and staged <code>Proposal 19</code> in <code>d:\code\media-helper</code>. Remaining human steps: run the <strong>Tier 5 trials</strong> and specify your target game repo in <strong>Decisions (3)</strong>.</p>
+<h2>Session closed out · Companions &amp; Spikes 1–4 kept, Tier 5 human trials dropped</h2>
+<p style="margin:0">We built and verified <code>d:\code\texturing-companions</code> (<code>9cebc0f</code>), solved the MM <code>1.8</code> CLI <code>RenderingDevice</code> race across Spikes 1–4, and staged <code>Proposal 19</code> in <code>d:\code\media-helper</code>. Per your <code>2026-12-08</code> closeout, Tier 5 human stopwatch trials were dropped; only <strong>Decision 3</strong> (naming your production game repo) remains for a future session.</p>
 <div class="ask-chips">
-<div class="ask-chip"><span><strong>1.</strong> Companion repo home? <span class="lbl tested">Built (6c18894)</span></span><button type="button" data-goto-decision="companion-repo">View / Edit</button></div>
+<div class="ask-chip"><span><strong>1.</strong> Companion repo home? <span class="lbl tested">Local (9cebc0f)</span></span><button type="button" data-goto-decision="companion-repo">View / Edit</button></div>
 <div class="ask-chip"><span><strong>2.</strong> <code>media-helper</code> Proposal 19? <span class="lbl tested">Spikes 1–4 passed</span></span><button type="button" data-goto-decision="mh-spike-priority">View / Edit</button></div>
-<div class="ask-chip"><span><strong>3.</strong> Target game project, renderer &amp; px/m? <span class="lbl open">Needs input</span></span><button type="button" data-goto-decision="target-game">Decide</button></div>
+<div class="ask-chip"><span><strong>3.</strong> Target game project, renderer &amp; px/m? <span class="lbl open">Deferred</span></span><button type="button" data-goto-decision="target-game">View</button></div>
 </div>
 </div>
 
@@ -117,9 +117,9 @@ summary:hover{background:#152a45}
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Decision</th><th scope="col">Status &amp; deliverable</th><th scope="col">Inspect</th></tr></thead>
 <tbody>
-<tr><td><strong>1 · Tier 5 trials (<code>T2 → T4 → T1</code>)</strong></td><td><span class="lbl open">Ready for human run</span> Machine readiness verified (Blender <code>5.2.5</code> + <code>mio3_uv</code>/<code>ucupaint</code>/<code>texel_density_checker</code> installed; <code>DreamUV</code> optional).</td><td><a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a></td></tr>
+<tr><td><strong>1 · Tier 5 trials (<code>T2 → T4 → T1</code>)</strong></td><td><span class="lbl">Dropped (2026-12-08)</span> Machine readiness verified (Blender <code>5.2.5</code> + <code>mio3_uv</code>/<code>ucupaint</code>/<code>texel_density_checker</code>), manual human trials dropped.</td><td><a href="#validation" data-switch-tab="validation">Validation tab</a></td></tr>
 <tr><td><strong>2 · Install Material Maker <code>1.8</code></strong></td><td><span class="lbl tested">Installed &amp; CLI fixed</span> Windows MIT release installed; Spike 1 isolated async <code>RenderingDevice</code> crash (<code>0xC0000005</code>) and verified built-in <code>stylized_wall.ptex</code> warmup + retry for T2 &amp; T3 CLI exports.</td><td><a href="#validation" data-switch-tab="validation">Validation tab</a></td></tr>
-<tr><td><strong>3 &amp; 6 · Companion repo &amp; <code>media-helper</code> proposal</strong></td><td><span class="lbl tested">Built &amp; staged</span> <code>d:\code\texturing-companions</code> (<code>6c18894</code>) holds T1–T5 + Spikes 1–4; <code>Proposal 19</code> staged in <code>d:\code\media-helper\docs\proposals\</code>.</td><td><a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">Proposal doc</a></td></tr>
+<tr><td><strong>3 &amp; 6 · Companion repo &amp; <code>media-helper</code> proposal</strong></td><td><span class="lbl tested">Built &amp; staged</span> <code>d:\code\texturing-companions</code> (<code>9cebc0f</code>, local-only) holds T1–T5 + Spikes 1–4; <code>Proposal 19</code> staged in <code>d:\code\media-helper\docs\proposals\</code>.</td><td><a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">Proposal doc</a></td></tr>
 <tr><td><strong>4 · Keep layout &amp; return cues</strong></td><td><span class="lbl tested">Preserved</span> Section ordering on T1–T5 left untouched as validated.</td><td><a href="guide.html">Guide map</a></td></tr>
 <tr><td><strong>5 · Enrich remaining 5 digest videos</strong></td><td><span class="lbl tested">14/14 kept enriched</span> Visual frames &amp; OCR processed for <code>9mQMGIa96wg</code>, <code>S7jgUOKQidI</code>, <code>sny8ot97Ixc</code>, <code>t4Srg_WdvLY</code>, <code>XleO7DBm1Us</code>; T1 &amp; T5 updated with exact frame identifiers.</td><td><a href="#materials" data-switch-tab="materials">Corpus table</a></td></tr>
 </tbody>
@@ -128,10 +128,10 @@ summary:hover{background:#152a45}
 <h2>What is ready to inspect</h2>
 <div class="cards three">
 <div class="card">
-<div class="stat">6 HTML + 2 Plans</div>
-<h3>Guides, Runbook &amp; Proposal</h3>
-<p>Hub + T1–T5 guides linked alongside the runnable Tier 5 <code>T2 → T4 → T1</code> checklist and companion/<code>media-helper</code> Proposal 19.</p>
-<p><a href="tier5-trial-runbook.md">Open Tier 5 Runbook</a></p>
+<div class="stat">6 HTML + Proposal</div>
+<h3>Guides &amp; Proposal 19</h3>
+<p>Hub + T1–T5 guides linked alongside the validation report and companion/<code>media-helper</code> Proposal 19 (Tier 5 runbook dropped).</p>
+<p><a href="validation-report.md">Open Validation Report</a></p>
 </div>
 <div class="card">
 <div class="stat">14/14 Enriched</div>
@@ -142,16 +142,16 @@ summary:hover{background:#152a45}
 <div class="card">
 <div class="stat">T1–T5 + Spikes 1–4</div>
 <h3>Companion Repo Built</h3>
-<p><code>d:\code\texturing-companions</code> (<code>6c18894</code>) passes <code>mh doctor</code>, exports T2/T3 PBR sets, verifies <code>256 px/m</code> T4 trims &amp; T5 Kuwahara, and passes Godot <code>4.7.1</code> headless checks.</p>
+<p><code>d:\code\texturing-companions</code> (<code>9cebc0f</code>) passes <code>mh doctor</code>, exports T2/T3 PBR sets, verifies <code>256 px/m</code> T4 trims &amp; T5 Kuwahara, and passes Godot <code>4.7.1</code> headless checks.</p>
 <p><a href="#validation" data-switch-tab="validation">Inspect Validation</a></p>
 </div>
 </div>
 
-<h2>Recommended next actions</h2>
+<h2>Follow-on actions (future session)</h2>
 <ol>
-<li>Run the 15–20 minute stopwatch checks in <a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a> (<code>T2 → T4 → T1</code>) and paste back its feedback capture template.</li>
-<li>Read <a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">the companion repo &amp; media-helper proposal</a> to review the 5 bounded technical spikes.</li>
-<li>Open <strong>Decisions (3)</strong>, confirm where the companion repo should live, pick your spike order, and name the target game repo + texel density before clicking <strong>Copy answers for chat</strong>.</li>
+<li>Implement clean-room tickets <code>T19a–T19d</code> inside <code>d:\code\media-helper</code> from staged Proposal 19.</li>
+<li>Read <a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">the companion repo &amp; media-helper proposal</a> for exact Spike 1–4 numbers and companion paths.</li>
+<li>Use <strong>Decisions (3)</strong> when ready to name your target production game repo and apply <code>T2/T3/T4</code> rules.</li>
 </ol>
 </section>
 
@@ -160,11 +160,11 @@ summary:hover{background:#152a45}
 <p>Choices stay in memory as you switch tabs (reloading resets to defaults). Click <strong>Copy answers for chat</strong> at the bottom when finished—the formatted response also appears in the selectable box below for phone/LAN browsers.</p>
 
 <form id="decisions-form">
-<fieldset class="decision-card" id="card-companion-repo" data-decision-id="companion-repo" data-question="Where should the T1-T5 worked-example companions and Tier 5 trial results live?">
-<h3 style="border:0;margin:0 0 6px;padding:0">1 · Companion repository home for T1–T5 &amp; trial artifacts</h3>
-<p class="d-impact">Separating runnable <code>.ptex</code>/<code>.blend</code>/2K bakes and Tier 5 screenshots from <code>d:\code\video-buddy</code> (guides) and <code>d:\code\media-helper</code> (CLI/skills) prevents LFS bloat on contributors.</p>
-<p class="d-reason"><strong>Why dedicated companion repo + graduation is recommended:</strong> Keeps binary 2K bakes and trial outputs cleanly isolated under path-scoped Git LFS (per <code>media-helper/docs/cleanup-and-lfs.md</code>), while proven <code>bpy</code> helpers graduate cleanly into <code>media-helper</code>.</p>
-<label class="opt"><input type="radio" name="d-companion-repo" value="new-companion-repo" data-label="Create dedicated d:\code\texturing-companions repo (with selective graduation to media-helper)" checked><span><span class="opt-title">Create dedicated <code>d:\code\texturing-companions</code> repo (Hybrid)</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Initialized with <code>mh init --lfs</code>; holds T1–T5 companions + Tier 5 results while graduating clean scripts to <code>media-helper</code>.</span></span></label>
+<fieldset class="decision-card" id="card-companion-repo" data-decision-id="companion-repo" data-question="Where should the T1-T5 worked-example companions and empirical spike fixtures live?">
+<h3 style="border:0;margin:0 0 6px;padding:0">1 · Companion repository home for T1–T5 &amp; spike fixtures</h3>
+<p class="d-impact">Separating runnable <code>.ptex</code>/<code>.blend</code>/2K bakes and spike outputs from <code>d:\code\video-buddy</code> (guides) and <code>d:\code\media-helper</code> (CLI/skills) prevents LFS bloat on contributors.</p>
+<p class="d-reason"><strong>Why dedicated companion repo + graduation is recommended:</strong> Keeps binary bakes and spike artifacts cleanly isolated under path-scoped Git LFS (per <code>media-helper/docs/cleanup-and-lfs.md</code>), while proven <code>bpy</code> helpers graduate cleanly into <code>media-helper</code>.</p>
+<label class="opt"><input type="radio" name="d-companion-repo" value="new-companion-repo" data-label="Create dedicated d:\code\texturing-companions repo (with selective graduation to media-helper)" checked><span><span class="opt-title">Create dedicated <code>d:\code\texturing-companions</code> repo (Hybrid)</span> <span class="lbl tested">Done (9cebc0f)</span><span class="opt-detail">Initialized locally with <code>mh init --lfs</code>; holds T1–T5 companions + Spikes 1–4 while graduating clean scripts to <code>media-helper</code>.</span></span></label>
 <label class="opt"><input type="radio" name="d-companion-repo" value="existing-sibling-repo" data-label="Host T1-T5 companions inside an existing sibling repo (3d-pipeline, asset-production, or shader-library)"><span><span class="opt-title">Use an existing sibling repo (<code>3d-pipeline</code> / <code>asset-production</code> / <code>shader-library</code>)</span><span class="opt-detail">Zero new GitHub repo needed; specify which folder/repo in the notes box below.</span></span></label>
 <label class="opt"><input type="radio" name="d-companion-repo" value="media-helper-examples" data-label="Put minimal script-only companions directly into d:\code\media-helper\examples\"><span><span class="opt-title">Script-only subset directly in <code>media-helper/examples/</code></span><span class="opt-detail">Skips heavyweight <code>.blend</code> / 2K bakes and commits only lightweight <code>bpy</code> + ASCII JSON <code>.ptex</code> generators.</span></span></label>
 <label class="note-label" for="note-companion-repo">Repo name, GitHub remote preference, or folder path</label>
@@ -177,7 +177,7 @@ summary:hover{background:#152a45}
 <p class="d-reason"><strong>Why Spike 2 → Spike 1 → Spike 3 is recommended:</strong> Putting per-surface texel density into <code>inspect_mesh.py</code> immediately catches real-time game asset bugs, while Spike 1 solves the empirical <code>0xC0000005</code> Windows MM CLI crash before automating asset pipelines.</p>
 <label class="opt"><input type="radio" name="d-mh-spike-priority" value="spike-2-1-3" data-label="Start Proposal 19 in media-helper with Spike 2 (texel density) -> Spike 1 (MM CLI/ORM) -> Spike 3 (trim baker)" checked><span><span class="opt-title">Approve Proposal 19 &amp; run Spikes 2 → 1 → 3 first</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Delivers texel-density checks in <code>inspect_mesh.py</code>, Material Maker export/material wiring, and Cycles trim baking before Godot/painterly spikes.</span></span></label>
 <label class="opt"><input type="radio" name="d-mh-spike-priority" value="all-5-spikes" data-label="Approve Proposal 19 and schedule all 5 spikes (including Godot 4.7.1 ORM & painterly checks)"><span><span class="opt-title">Run all 5 Proposal 19 spikes (1 through 5)</span><span class="opt-detail">Includes automated Godot <code>4.7.1</code> headless round-trips and Blender <code>5.2</code> painterly QA checks right away.</span></span></label>
-<label class="opt"><input type="radio" name="d-mh-spike-priority" value="wait-for-tier5" data-label="Wait until Tier 5 human trials (T2/T4/T1) finish before drafting Proposal 19 tickets in media-helper"><span><span class="opt-title">Wait for Tier 5 trial results before touching <code>media-helper</code></span><span class="opt-detail">Captures real human friction points first so spikes reflect both CLI bugs and authoring ergonomics.</span></span></label>
+<label class="opt"><input type="radio" name="d-mh-spike-priority" value="defer-tickets" data-label="Keep Proposal 19 staged until a dedicated media-helper implementation session"><span><span class="opt-title">Defer <code>T19a–T19d</code> implementation to dedicated <code>media-helper</code> session</span><span class="opt-detail">Keeps staged Proposal 19 ready without touching other work in <code>d:\code\media-helper</code>.</span></span></label>
 <label class="note-label" for="note-mh-spike-priority">Specific spikes, constraints, or CLI names to adjust</label>
 <textarea class="note-box" id="note-mh-spike-priority" placeholder="Optional notes..."></textarea>
 </fieldset>
@@ -188,7 +188,7 @@ summary:hover{background:#152a45}
 <p class="d-reason"><strong>Why locking engine + px/m first is recommended:</strong> As <code>game-prop-texturing.md</code> showed in Godot <code>4.7.1</code>, Forward+ and Compatibility handle linear/sRGB vertex color differently, and Unity/Godot/Unreal expect specific normal/ORM channel layouts.</p>
 <label class="opt"><input type="radio" name="d-target-game" value="specify-in-notes" data-label="Apply T2/T3/T4 to the local game project named in notes below" checked><span><span class="opt-title">Specify target game repo &amp; engine settings in notes below</span> <span class="lbl tested">Recommended</span><span class="opt-detail">Name the <code>d:\code\...</code> project, engine (Godot 4.7.1 Forward+ / Compatibility, Unity, Unreal, Three.js), and target density (e.g., <code>256 px/m</code>).</span></span></label>
 <label class="opt"><input type="radio" name="d-target-game" value="godot-256" data-label="Default testbed: Godot 4.7.1 Forward+ with 256 px/m trim density and _orm.png packing"><span><span class="opt-title">Use Godot <code>4.7.1</code> Forward+ (<code>256 px/m</code>, <code>_orm.png</code>) reference baseline first</span><span class="opt-detail">Build and prove the full MM → Blender → Godot pipeline in the companion repo before applying to a production game repo.</span></span></label>
-<label class="opt"><input type="radio" name="d-target-game" value="hold-game-apply" data-label="Hold target-game integration until companion repo and Proposal 19 spikes pass"><span><span class="opt-title">Hold game integration until companions &amp; spikes pass</span><span class="opt-detail">Complete Tier 5 trials and <code>media-helper</code> Spikes 1–4 before modifying any game repository.</span></span></label>
+<label class="opt"><input type="radio" name="d-target-game" value="hold-game-apply" data-label="Defer target-game integration until a future session selects the repo"><span><span class="opt-title">Defer game integration to a future session</span><span class="opt-detail">Companions and Spikes 1–4 are verified against Godot <code>4.7.1</code> Forward+; apply rules once the target game repo is chosen.</span></span></label>
 <label class="note-label" for="note-target-game">Game repo path, renderer, normal convention, and px/m target</label>
 <textarea class="note-box" id="note-target-game" placeholder="Required if specifying a repo: e.g., d:\code\my-game, Godot 4.7.1 Forward+, 256 px/m, OpenGL +Y normals..."></textarea>
 </fieldset>
@@ -211,7 +211,6 @@ summary:hover{background:#152a45}
 <thead><tr><th scope="col">Artifact</th><th scope="col">Role</th><th scope="col">Inspect</th></tr></thead>
 <tbody>
 <tr><td><strong>Hub · Guide map</strong></td><td>Workflow SVG, goal router, Blender 5.x tool matrix, validation status table</td><td><a href="guide.html">guide.html</a> · <a href="provenance.json">provenance</a> · <a href="README.md">README</a></td></tr>
-<tr><td><strong>Tier 5 · Trial Runbook (<code>T2 → T4 → T1</code>)</strong></td><td>Runnable 15–20 min GUI stopwatch checklists + workstation readiness + paste-back template</td><td><a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a></td></tr>
 <tr><td><strong>Companions &amp; <code>media-helper</code> Proposal 19</strong></td><td>Companion repo architecture, 4-tier storage, T1–T5 manifests, and 5 bounded CLI/skill spikes</td><td><a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">Proposal 19 &amp; companion repo doc</a></td></tr>
 <tr><td><strong>T1 · Concept trim mapping</strong></td><td>One-sheet minimal shader discipline, texture-driven cuts, cylinder radial trick (prequel frames inspected)</td><td><a href="../blender-fast-trim-mapping/guide.html">guide.html</a> · <a href="../blender-fast-trim-mapping/provenance.json">provenance</a></td></tr>
 <tr><td><strong>T2 · Stylized tiles (Material Maker)</strong></td><td><code>Bricks 8×8</code>, dual <code>Multi Warp</code> + <code>Tones Step</code>, 3× Kuwahara, <code>Checkerboard 4×4</code> + Step 5 PBR</td><td><a href="../material-maker-stylized-tiles/guide.html">guide.html</a> · <a href="../material-maker-stylized-tiles/provenance.json">provenance</a></td></tr>
@@ -275,11 +274,11 @@ summary:hover{background:#152a45}
 </div>
 <div class="card">
 <h3><span class="lbl tested">Tiers 3 &amp; 4 Executed</span> Bounded technical &amp; binary checks</h3>
-<p>Blender <code>5.2.0</code>/<code>5.2.5 LTS</code> + RTX 5070 OPTIX verified Spikes 1–3 and T1/T4/T5 GLBs (<code>modular_wall.glb</code> at <code>256.0 px/m</code>, <code>0%</code> OOB, 5×1K trim bakes in <code>24.06s</code>, normal check <code>[128.02, 127.73, 252.46]</code>), Material Maker <code>1.8</code> CLI warmup exported both T3 (<code>5.7–5.8s</code>) and T2 (<code>6.02s</code>, 21 nodes), and Godot <code>4.7.1</code> headless round-trip passed in <code>3.3s</code> (<code>0</code> errors). All logged under <code>d:\code\texturing-companions</code> (<code>6c18894</code>).</p>
+<p>Blender <code>5.2.0</code>/<code>5.2.5 LTS</code> + RTX 5070 OPTIX verified Spikes 1–3 and T1/T4/T5 GLBs (<code>modular_wall.glb</code> at <code>256.0 px/m</code>, <code>0%</code> OOB, 5×1K trim bakes in <code>24.06s</code>, normal check <code>[128.02, 127.73, 252.46]</code>), Material Maker <code>1.8</code> CLI warmup exported both T3 (<code>5.7–5.8s</code>) and T2 (<code>6.02s</code>, 21 nodes), and Godot <code>4.7.1</code> headless round-trip passed in <code>3.3s</code> (<code>0</code> errors). All logged under <code>d:\code\texturing-companions</code> (<code>9cebc0f</code>).</p>
 </div>
 <div class="card">
-<h3><span class="lbl open">Tier 5 Staged</span> Human trials (<code>T2 → T4 → T1</code>)</h3>
-<p>No human trial has executed yet. Use the workstation-checked 15–20 minute checklists and copy-paste feedback capture template in <a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a> to run <code>T2 → T4 → T1</code> and record results honestly.</p>
+<h3><span class="lbl">Tier 5 Dropped</span> Human stopwatch trials</h3>
+<p>Dropped by owner on <code>2026-12-08</code> (<code>tier5-trial-runbook.md</code> and <code>trials/</code> removed) while keeping all Tiers 1–4 verified technical findings, companion repo <code>9cebc0f</code>, and staged Proposal 19.</p>
 </div>
 </div>
 
