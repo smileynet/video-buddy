@@ -35,7 +35,16 @@ Witteveen closes the source by pointing viewers back to his DeepSeek-OCR episode
 
 Include the Olivio Sarikas video as the primary practical companion because it covers installation and settings. Include JanRTstudio as an optional comparison focused on when semantic SVG reconstruction is more useful than classic tracing, clearly labeling the results as a single creator's tests. Mention Fahd Mirza only in a short “another local trial” link if the guide has room. The video evidence is recent and anecdotal, so phrase result-quality claims as reported observations and invite the learner to test on their own source image.
 
-## Could not verify
+## Transcript follow-up
 
-- I could not access YouTube watch pages directly with the browser text tool, so the recommendations rely on indexed metadata, video descriptions, and (for JanRTstudio and Fahd Mirza) linked creator posts. Full visual inspection and transcript-level verification remain unavailable.
+The original shortlist above used descriptions and creator posts. Video Buddy subsequently processed the three videos linked in the guide. Their transcripts support the examples below.
+
+- Witteveen compares 100 and 50 vision tokens for the same 1,000 text tokens. His accuracy figures refer to OCR. [Token-budget example, 2:20](https://www.youtube.com/watch?v=YEZHU4LSUfU&t=140s)
+- JanRTstudio reports that a 100 mm hole spacing became 99.1 mm. The captured mounting-plate frame also shows a nominal 12 mm hole measured at 11.7 mm. [CAD comparison, 3:09](https://www.youtube.com/watch?v=TTBzUlknlL0&t=189s)
+
+- Sarikas isolates the eyes as a named group in the local model output. His Potrace-based workflow renders a close-looking image quickly but introduces extra background shapes. [Compare the editable structures, 3:55](https://www.youtube.com/watch?v=io09xKsBDQc&t=235s)
+
+## Limits of the original search
+
+- The initial web search could not open YouTube watch pages directly. The additional Fahd Mirza suggestion still relies on metadata and the linked creator post.
 - I found no independent controlled benchmark comparing Unlimited-SVG, VTracer/Potrace, and manual vector reconstruction on the same set of images. The gathered creator trials should not be presented as a general accuracy ranking.
