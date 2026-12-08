@@ -92,7 +92,7 @@ summary:hover{background:#152a45}
 <li><a href="../blender-painterly-texturing/guide.html">T5 · Painterly 3D</a></li>
 </ul>
 <h1>Review materials, trial runbook &amp; Phase 2 decisions</h1>
-<p class="lead">Everything shipped in the <strong>3D texturing &amp; materials</strong> suite (6 HTML guides, all <strong>14/14</strong> kept digest videos visually enriched, <strong>Material Maker 1.8</strong> installed, Tier 5 runbook ready) plus <strong>3 Phase 2 decisions</strong> to kick off your companion repo and game pipeline.</p>
+<p class="lead">Everything shipped in the <strong>3D texturing &amp; materials</strong> suite (6 HTML guides, <strong>14/14</strong> kept digest videos enriched), plus the newly built <code>d:\code\texturing-companions</code> repo (<code>6c18894</code> · <strong>T1–T5</strong> &amp; <strong>Spikes 1–4</strong> verified) and staged <strong>Proposal 19</strong> in <code>d:\code\media-helper</code>.</p>
 <nav class="tabs" role="tablist" aria-label="Review sections">
 <button type="button" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>
 <button type="button" role="tab" id="tab-decisions" aria-controls="decisions" aria-selected="false" tabindex="-1">Decisions (3)</button>
@@ -104,11 +104,11 @@ summary:hover{background:#152a45}
 <main>
 <section id="overview" class="tabpanel" role="tabpanel" aria-labelledby="tab-overview">
 <div class="needs-you">
-<h2>Phase 1 complete · 3 Phase 2 decisions needed next</h2>
-<p style="margin:0">All 6 Phase 1 actions are now executed or staged (summary below). Pick your preferences for the 3 next-phase approvals below, run the <strong>Tier 5 trials</strong>, and paste your exported answers back to chat.</p>
+<h2>Companions &amp; Spikes 1–4 verified · Tier 5 human trials &amp; target game repo next</h2>
+<p style="margin:0">On your <code>proceed</code> go-ahead, we built and committed <code>d:\code\texturing-companions</code> (<code>6c18894</code>), ran Spikes 1–4 empirically (solving the MM <code>1.8</code> CLI <code>RenderingDevice</code> race), and staged <code>Proposal 19</code> in <code>d:\code\media-helper</code>. Remaining human steps: run the <strong>Tier 5 trials</strong> and specify your target game repo in <strong>Decisions (3)</strong>.</p>
 <div class="ask-chips">
-<div class="ask-chip"><span><strong>1.</strong> Companion repo home for T1–T5? <span class="lbl open">New repo rec</span></span><button type="button" data-goto-decision="companion-repo">Decide</button></div>
-<div class="ask-chip"><span><strong>2.</strong> First <code>media-helper</code> spikes to run? <span class="lbl open">Spike 2 → 1 → 3</span></span><button type="button" data-goto-decision="mh-spike-priority">Decide</button></div>
+<div class="ask-chip"><span><strong>1.</strong> Companion repo home? <span class="lbl tested">Built (6c18894)</span></span><button type="button" data-goto-decision="companion-repo">View / Edit</button></div>
+<div class="ask-chip"><span><strong>2.</strong> <code>media-helper</code> Proposal 19? <span class="lbl tested">Spikes 1–4 passed</span></span><button type="button" data-goto-decision="mh-spike-priority">View / Edit</button></div>
 <div class="ask-chip"><span><strong>3.</strong> Target game project, renderer &amp; px/m? <span class="lbl open">Needs input</span></span><button type="button" data-goto-decision="target-game">Decide</button></div>
 </div>
 </div>
@@ -118,8 +118,8 @@ summary:hover{background:#152a45}
 <thead><tr><th scope="col">Decision</th><th scope="col">Status &amp; deliverable</th><th scope="col">Inspect</th></tr></thead>
 <tbody>
 <tr><td><strong>1 · Tier 5 trials (<code>T2 → T4 → T1</code>)</strong></td><td><span class="lbl open">Ready for human run</span> Machine readiness verified (Blender <code>5.2.5</code> + <code>mio3_uv</code>/<code>ucupaint</code>/<code>texel_density_checker</code> installed; <code>DreamUV</code> optional).</td><td><a href="tier5-trial-runbook.md">tier5-trial-runbook.md</a></td></tr>
-<tr><td><strong>2 · Install Material Maker <code>1.8</code></strong></td><td><span class="lbl tested">Installed &amp; smoke-tested</span> Windows MIT release installed + CLI shim wired; RTX 5070 Vulkan export tested (CLI bug logged).</td><td><a href="#validation" data-switch-tab="validation">Validation tab</a></td></tr>
-<tr><td><strong>3 &amp; 6 · Companion repo &amp; <code>media-helper</code> proposal</strong></td><td><span class="lbl tested">Proposed (no external edits)</span> Companion repo layout + 5 bounded <code>media-helper</code> spikes drafted cleanly.</td><td><a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">Proposal doc</a></td></tr>
+<tr><td><strong>2 · Install Material Maker <code>1.8</code></strong></td><td><span class="lbl tested">Installed &amp; CLI fixed</span> Windows MIT release installed; Spike 1 isolated async <code>RenderingDevice</code> crash (<code>0xC0000005</code>) and verified built-in <code>stylized_wall.ptex</code> warmup + retry for T2 &amp; T3 CLI exports.</td><td><a href="#validation" data-switch-tab="validation">Validation tab</a></td></tr>
+<tr><td><strong>3 &amp; 6 · Companion repo &amp; <code>media-helper</code> proposal</strong></td><td><span class="lbl tested">Built &amp; staged</span> <code>d:\code\texturing-companions</code> (<code>6c18894</code>) holds T1–T5 + Spikes 1–4; <code>Proposal 19</code> staged in <code>d:\code\media-helper\docs\proposals\</code>.</td><td><a href="../../agents/research/texturing-companions-and-media-helper-proposal-2026-12.md">Proposal doc</a></td></tr>
 <tr><td><strong>4 · Keep layout &amp; return cues</strong></td><td><span class="lbl tested">Preserved</span> Section ordering on T1–T5 left untouched as validated.</td><td><a href="guide.html">Guide map</a></td></tr>
 <tr><td><strong>5 · Enrich remaining 5 digest videos</strong></td><td><span class="lbl tested">14/14 kept enriched</span> Visual frames &amp; OCR processed for <code>9mQMGIa96wg</code>, <code>S7jgUOKQidI</code>, <code>sny8ot97Ixc</code>, <code>t4Srg_WdvLY</code>, <code>XleO7DBm1Us</code>; T1 &amp; T5 updated with exact frame identifiers.</td><td><a href="#materials" data-switch-tab="materials">Corpus table</a></td></tr>
 </tbody>
@@ -140,9 +140,9 @@ summary:hover{background:#152a45}
 <p><a href="#materials" data-switch-tab="materials">Browse Materials</a></p>
 </div>
 <div class="card">
-<div class="stat">MM 1.8 Installed</div>
-<h3>Local Stack + Smoke Tests</h3>
-<p>Material Maker <code>1.8</code>, Blender <code>5.2.5 LTS</code>, and Godot <code>4.7.1</code> are verified on this workstation; Tier 5 human stopwatch trials are ready to run.</p>
+<div class="stat">T1–T5 + Spikes 1–4</div>
+<h3>Companion Repo Built</h3>
+<p><code>d:\code\texturing-companions</code> (<code>6c18894</code>) passes <code>mh doctor</code>, exports T2/T3 PBR sets, verifies <code>256 px/m</code> T4 trims &amp; T5 Kuwahara, and passes Godot <code>4.7.1</code> headless checks.</p>
 <p><a href="#validation" data-switch-tab="validation">Inspect Validation</a></p>
 </div>
 </div>
@@ -226,7 +226,7 @@ summary:hover{background:#152a45}
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Repo (Commit · Version)</th><th scope="col">License</th><th scope="col">Blender 5.2.5 / Runtime verdict</th></tr></thead>
 <tbody>
-<tr><td><code>RodZill4/material-maker</code> (<code>8ab66fa</code> · v1.8.0.0)</td><td>MIT</td><td><span class="lbl tested">1.8 binary installed</span> Installed at <code>%LOCALAPPDATA%\Programs\MaterialMaker\1.8</code>; RTX 5070 Vulkan export works for <code>Godot 4 ORM</code>, while <code>--headless</code> &amp; <code>--target Blender</code> hit <code>0xC0000005</code> CLI crash (use GUI export for T2; automate fix in Spike 1).</td></tr>
+<tr><td><code>RodZill4/material-maker</code> (<code>8ab66fa</code> · v1.8.0.0)</td><td>MIT</td><td><span class="lbl tested">1.8 binary &amp; CLI fixed</span> Installed at <code>%LOCALAPPDATA%\Programs\MaterialMaker\1.8</code>; Spike 1 isolated async <code>RenderingDevice</code> startup crash (<code>0xC0000005</code>) &amp; <code>-t</code> collision—prepending built-in <code>stylized_wall.ptex</code> with retries cleanly exports T2 &amp; T3.</td></tr>
 <tr><td><code>ucupumar/ucupaint</code> (<code>64f829b</code> · v3.0.2)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 installed &amp; verified</span> Installed in Blender <code>5.2</code> extensions; <code>y_bake_to_layer(AO)</code> succeeded (4.03s) with <code>VIEW_3D</code> <code>space_data</code>.</td></tr>
 <tr><td><code>mio3io/mio3_uv</code> (<code>5a1a212</code> · v2.2.0)</td><td>GPL-3.0+</td><td><span class="lbl tested">5.2.5 installed &amp; verified</span> Installed in Blender <code>5.2</code> extensions; <code>mio3_texel_density_get</code> &amp; <code>mio3_orient</code> succeeded (<code>{'FINISHED'}</code>).</td></tr>
 <tr><td><code>leukbaars/DreamUV</code> (<code>aecc2b5</code>)</td><td>CC0</td><td><span class="lbl tested">5.2.5 registered</span> Tested headless in <code>5.2.5</code> (not in user <code>5.2</code> extensions yet; optional for T1 alongside built-in <code>U</code> &amp; <code>mio3_uv</code>).</td></tr>
@@ -275,7 +275,7 @@ summary:hover{background:#152a45}
 </div>
 <div class="card">
 <h3><span class="lbl tested">Tiers 3 &amp; 4 Executed</span> Bounded technical &amp; binary checks</h3>
-<p>Blender <code>5.2.5 LTS</code> verified Cycles black-bake rules, <code>edge_slide.correct_uv</code>, <code>mio3_uv</code>, <code>texel_density</code>, <code>DreamUV</code>, <code>ucupaint</code> AO bake, Shader <code>Closure</code>, and <code>CompositorNodeKuwahara</code>. Standalone Material Maker <code>1.8</code> (<code>Godot 4.7.2</code>) exported <code>stylized_wall.ptex</code> to <code>Godot 4 ORM</code> on RTX 5070 Vulkan Forward+, while empirically exposing a <code>0xC0000005</code> crash under <code>--headless</code> and CLI <code>--target Blender</code> (tracked for Proposal 19 Spike 1).</p>
+<p>Blender <code>5.2.0</code>/<code>5.2.5 LTS</code> + RTX 5070 OPTIX verified Spikes 1–3 and T1/T4/T5 GLBs (<code>modular_wall.glb</code> at <code>256.0 px/m</code>, <code>0%</code> OOB, 5×1K trim bakes in <code>24.06s</code>, normal check <code>[128.02, 127.73, 252.46]</code>), Material Maker <code>1.8</code> CLI warmup exported both T3 (<code>5.7–5.8s</code>) and T2 (<code>6.02s</code>, 21 nodes), and Godot <code>4.7.1</code> headless round-trip passed in <code>3.3s</code> (<code>0</code> errors). All logged under <code>d:\code\texturing-companions</code> (<code>6c18894</code>).</p>
 </div>
 <div class="card">
 <h3><span class="lbl open">Tier 5 Staged</span> Human trials (<code>T2 → T4 → T1</code>)</h3>
