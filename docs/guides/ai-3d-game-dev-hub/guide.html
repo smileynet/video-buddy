@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here: AI 3D game development guides · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.9rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map li:nth-child(5){border-top-color:#74afff}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{background:#0f2036;border:1px solid #355075;border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:.3em 0;font-size:.93rem}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.status td:first-child{white-space:nowrap}
+.lbl{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;margin-right:4px}
+.lbl.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.lbl.source{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.lbl.open{background:#473517;border-color:#b38840;color:#ffe6b5}
+.lbl.warn{background:#472226;border-color:#b85d67;color:#ffd9dd}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.cards{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · AI 3D game development</p>
+<ul class="suite-nav" aria-label="AI 3D game development guides">
+<li><a href="../ai-3d-game-dev-hub/guide.html" aria-current="page">Start · Guide map</a></li>
+<li><a href="../ai-game-mcp-workflow/guide.html">G1 · UE5 &amp; Blender MCP</a></li>
+<li><a href="../ai-game-characters-and-rigs/guide.html">G2 · Characters &amp; rigs</a></li>
+<li><a href="../ai-3d-character-animation/guide.html">G3 · AI motion animation</a></li>
+<li><a href="../ai-game-levels-and-vfx/guide.html">G4 · Levels &amp; spell VFX</a></li>
+<li><a href="../gpt-astra-fal-3d-prototype/guide.html">G5 · GPT-6.3 Astra prototypes</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#glance">At a glance</a>
+<a href="#choose">Choose a guide</a>
+<a href="#connect">How they fit together</a>
+<a href="#tools">Tools, licences &amp; VRAM</a>
+<a href="#status">What has been checked</a>
+<a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+<h1>Build 3D games with AI tools without shipping geometric slop: start here</h1>
+<p class="lead">Five practical guides, built from six finalized video breakdowns across Unreal Engine 5.8, Godot 4, Unity, Blender 5.2+, MakeHuman, NVIDIA motion models, and Three.js, show how to give coding agents real 3D tools, keep gameplay geometry locked before art, and inspect outputs visually.</p>
+
+<section class="box overview" aria-labelledby="glance">
+<h2 id="glance">The whole approach at a glance</h2>
+<p>One-shot "make me a 3D game" prompts fail for the same reason every time: blind code invents capsule characters, unplayable maps, and blobby effects. Across these six sources, working results come from <strong>giving the agent real DCC/engine tools</strong> (Blender, MakeHuman, Godot, Unity, Unreal MCP), <strong>locking gameplay geometry and numbered references first</strong>, and <strong>splitting each job by what the tool does well</strong>.</p>
+<ul class="map">
+<li><strong>G1 · MCP &amp; phases</strong>Connect Blender + UE5.8 via MCP, plan with <code>ref-01</code> docs, iterate 2–3 fixes per turn.</li>
+<li><strong>G2 · Rigs &amp; armour</strong>Swap code primitives for MakeHuman 53-bone rigs, helper-mesh armour, and Quaternius clips.</li>
+<li><strong>G3 · Motion split</strong>Route casts to Blender Python, locomotion to Kimodo, and fingers to GEM-X around one idle pose.</li>
+<li><strong>G4 · Maps &amp; VFX</strong>Lint gray-box heights (<code>&lt;=1 m</code> / <code>&gt;=3 m</code>) before art; pick particles vs. scrolling-UV meshes.</li>
+<li><strong>G5 · Fast web 3D</strong>Use GPT-6.3 Astra + fal MCP turnarounds and headless Blender to test a Three.js game prototype fast.</li>
+</ul>
+</section>
+
+<div class="start"><strong>First action:</strong> pick the row below that matches the bottleneck you are facing right now and open that guide. You do not need to read G1 through G5 in order; each lesson stands alone.</div>
+
+<div class="caution"><strong>Readiness &amp; scope note:</strong> All six source videos were ingested, transcribed, visually frame-inspected, and finalized into workspace notes, and open-source repository licences and specs were checked on 13 December 2026. None of the Unreal, Unity, Godot, Kimodo, GEM-X, or fal MCP builds were executed live in this session, and no reader has tried these guides yet. See <a href="#status">What has been checked</a>.</div>
+
+<h2 id="choose">1 · Choose a guide by what you're building</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">You want to…</th><th scope="col">Open</th><th scope="col">You'll come away with</th></tr></thead>
+<tbody>
+<tr><td>Wire Claude Code to Blender and Unreal Engine 5.8 via MCP and build phase-by-phase</td><td><a href="../ai-game-mcp-workflow/guide.html">G1 · UE5 &amp; Blender MCP</a></td><td>Setup steps for <code>mcp-for-blender</code> + UE 5.8 native MCP, reference-locked <code>build-prompt.md</code> planning, and six 60/40 screenshot-iteration habits (Ben c Studio).</td></tr>
+<tr><td>Replace sphere-and-capsule characters with rigged humans, armour, and combat animations</td><td><a href="../ai-game-characters-and-rigs/guide.html">G2 · Characters &amp; rigs</a></td><td>Why MakeHuman + off-skin clothing helpers + hidden-skin deletion + Quaternius clip retargeting beat pure code, plus four combat-glue fixes (WASD Engine).</td></tr>
+<tr><td>Animate a 3D character by combining Blender code, local text-to-motion, and video mocap</td><td><a href="../ai-3d-character-animation/guide.html">G3 · AI motion animation</a></td><td>An FPS arms vs. 3rd-person body split routing casts/deaths to Blender Python, idle/jog to NVIDIA Kimodo, and fingers to GEM-X, blended on one idle pose (Imaginate Ep 3).</td></tr>
+<tr><td>Design multi-level 3D maps that stay playable and build readable magic spell VFX</td><td><a href="../ai-game-levels-and-vfx/guide.html">G4 · Levels &amp; spell VFX</a></td><td>Code gray-boxing with <code>1 m / 3 m</code> height linting + layout-locked paint-overs, plus a side-by-side decision rule for particles vs. scrolling-UV mesh shaders vs. code lightning (Imaginate Ep 1 &amp; 2).</td></tr>
+<tr><td>Prototype a rigged 3D web character and playable Three.js mini-game from concept sheets</td><td><a href="../gpt-astra-fal-3d-prototype/guide.html">G5 · GPT-6.3 Astra prototypes</a></td><td>Turnaround + exploded mechanism conditioning via <code>fal.ai/mcp</code>, headless Blender 5.2.3 cape/face rigging, and realistic prototype-vs-production caveats (fal).</td></tr>
+</tbody></table></div>
+
+<h2 id="connect">2 · How the five guides fit together</h2>
+<figure>
+<svg viewBox="0 0 900 240" role="img" aria-labelledby="gamedev-hub-title gamedev-hub-desc">
+<title id="gamedev-hub-title">How the five AI 3D game development guides connect</title>
+<desc id="gamedev-hub-desc">G1 establishes the MCP-connected agent workspace and phased reference workflow. From there, G4 covers level gray-boxing, Blender kits versus Meshy props, and spell VFX; G2 and G3 cover character rigging, armour, and multi-tool animation; and G5 covers fast browser prototypes with GPT-6.3 Astra and fal MCP. Texturing and trim sheets link out to the separate 3D Texturing and Materials hub.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="13.5" fill="#edf5ff">
+<rect x="14" y="84" width="190" height="72" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="109" y="113" text-anchor="middle" font-weight="700">G1 · MCP &amp; phases</text><text x="109" y="135" text-anchor="middle" font-size="11.5" fill="#b8cee6">references + build loop</text>
+<rect x="256" y="20" width="210" height="68" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="361" y="48" text-anchor="middle" font-weight="700">G2 · Characters &amp; rigs</text><text x="361" y="69" text-anchor="middle" font-size="11.5" fill="#b8cee6">MakeHuman + Quaternius</text>
+<rect x="256" y="152" width="210" height="68" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/><text x="361" y="180" text-anchor="middle" font-weight="700">G4 · Levels &amp; VFX</text><text x="361" y="201" text-anchor="middle" font-size="11.5" fill="#b8cee6">gray box + spells</text>
+<rect x="520" y="20" width="200" height="68" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="620" y="48" text-anchor="middle" font-weight="700">G3 · Motion animation</text><text x="620" y="69" text-anchor="middle" font-size="11.5" fill="#b8cee6">Blender + Kimodo + GEM-X</text>
+<rect x="520" y="152" width="200" height="68" rx="10" fill="#112036" stroke="#74afff" stroke-width="2"/><text x="620" y="180" text-anchor="middle" font-weight="700">G5 · Fast web 3D</text><text x="620" y="201" text-anchor="middle" font-size="11.5" fill="#b8cee6">Astra + fal MCP → Three.js</text>
+<rect x="752" y="84" width="134" height="72" rx="10" fill="#13263e" stroke="#4fa58f" stroke-width="2"/><text x="819" y="113" text-anchor="middle" font-weight="700">Texturing Hub</text><text x="819" y="135" text-anchor="middle" font-size="11.5" fill="#b8cee6">T1–T5 trims/PBR</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M204 104 L252 60"/>
+<path d="M204 136 L252 182"/>
+<path d="M466 54 L516 54"/>
+<path d="M466 186 L516 186"/>
+<path d="M720 66 L750 104"/>
+<path d="M720 174 L750 136"/>
+</g>
+</svg>
+<figcaption><strong>Our workflow map.</strong> Start at G1 if you are wiring an agent into an engine; branch to G2/G3 for characters and motion, G4 for level layout and spell VFX, or G5 for rapid browser prototypes. For trim sheets and PBR materials, continue to our <a href="../texturing-workflows-hub/guide.html">3D Texturing &amp; Materials hub</a>.</figcaption>
+</figure>
+
+<h2 id="tools">3 · Tools, licences &amp; hardware constraints</h2>
+<p>Open-source tool wrappers and AI model weights carry separate licences and hardware limits. Checked against primary repositories and docs on 13 December 2026:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Tool / Project</th><th scope="col">Code vs. Asset/Weight Licence</th><th scope="col">Hardware / Setup Constraint</th><th scope="col">Used in</th></tr></thead>
+<tbody>
+<tr><td><strong><code>ahujasid/mcp-for-blender</code></strong></td><td>GPL-3.0-or-later (formerly <code>blender-mcp</code>; v2.3.4 and earlier were MIT)</td><td>Local Blender 3.0+ with add-on active and <code>uvx mcp-for-blender setup</code></td><td>G1</td></tr>
+<tr><td><strong>Unreal Engine 5.8 MCP</strong></td><td>Unreal Engine EULA; Anthropic Claude plugin on Marketplace</td><td>Experimental built-in <code>Model Context Protocol</code> + <code>All Tool Sets</code>; local port <code>8000</code></td><td>G1</td></tr>
+<tr><td><strong><code>WASDEngine/WASD-Engine</code></strong></td><td>GPL-3.0 harness; bundles Godot 4, Blender, GIMP, CC0 libraries</td><td>Pre-configured studio harness; needs API keys for hosted AI models</td><td>G2</td></tr>
+<tr><td><strong>MakeHuman + Quaternius</strong></td><td>MakeHuman software is AGPL-3.0; <strong>exported characters/assets are CC0</strong>; Quaternius clips are CC0</td><td>Runs via Blender add-on or standalone; exported CC0 assets are commercial-safe</td><td>G2</td></tr>
+<tr><td><strong><code>nv-tlabs/kimodo</code></strong></td><td>Apache-2.0 code; <strong>checkpoints governed by HF / gated Meta-Llama terms</strong></td><td><code>~17 GB</code> VRAM full GPU, or <code>&lt;3 GB</code> GPU with <code>TEXT_ENCODER_DEVICE=cpu</code></td><td>G3</td></tr>
+<tr><td><strong><code>NVlabs/GEM-X</code></strong></td><td>Apache-2.0 code; <strong>weights under NVIDIA Open Model License Agreement</strong></td><td>CUDA NVIDIA GPU recommended; CPU/ONNX Runtime fallback supported</td><td>G3</td></tr>
+<tr><td><strong>GPT-6.3 Astra + <code>fal.ai/mcp</code></strong></td><td>Proprietary hosted APIs/credits</td><td>Requires Codex + fal MCP credits; prototype quality needs cleanup before shipping</td><td>G5</td></tr>
+</tbody></table></div>
+
+<h2 id="status">4 · What has been checked</h2>
+<p>Every guide marks source material (<span class="lbl source">In the video</span>), researched constraints (<span class="lbl">For your setup</span> / <span class="lbl">Researched</span>), and authoring checks separately from runtime execution and learner outcomes. As of 13 December 2026:</p>
+<div class="table-wrap"><table class="status">
+<thead><tr><th scope="col">Guide</th><th scope="col">Checked</th><th scope="col">Still open</th></tr></thead>
+<tbody>
+<tr><td>G1</td><td><code>UnH-VNylUS8</code> transcript &amp; 4 frames inspected; <code>mcp-for-blender</code>, UE 5.8 MCP, and Steam Direct fee checked; HTML/links/provenance/pre-commit passed</td><td><span class="lbl open">open</span> Live UE 5.8 / Blender MCP run, external Claude artifact inspection, browser viewport check, learner outcomes</td></tr>
+<tr><td>G2</td><td><code>6w_6iDnvrrw</code> transcript &amp; 4 frames inspected; <code>WASDEngine/WASD-Engine</code>, MakeHuman AGPL/CC0 split, Quaternius CC0 checked; HTML/links/pre-commit passed</td><td><span class="lbl open">open</span> Live WASD Engine / MakeHuman run, browser viewport check, learner outcomes</td></tr>
+<tr><td>G3</td><td><code>8DZr7wgc0sI</code> transcript &amp; 3 frames inspected; <code>nv-tlabs/kimodo</code> &amp; <code>NVlabs/GEM-X</code> licences/VRAM checked; HTML/links/pre-commit passed</td><td><span class="lbl open">open</span> Local Kimodo/GEM-X motion run &amp; Unity retargeting, browser viewport check, learner outcomes</td></tr>
+<tr><td>G4</td><td><code>hmOUrpNCoxA</code> (3 frames) &amp; <code>cs2DxQdUD5M</code> (2 frames) inspected; HTML/links/provenance/pre-commit passed</td><td><span class="lbl open">open</span> Unity/Blender shader &amp; gray-box linter execution, browser viewport check, learner outcomes</td></tr>
+<tr><td>G5</td><td><code>9Po8TjqUbg8</code> transcript &amp; 5 frames inspected; HTML/links/provenance/pre-commit passed</td><td><span class="lbl open">open</span> Live Codex + fal MCP run, Vercel demo source audit, browser viewport check, learner outcomes</td></tr>
+</tbody></table></div>
+
+<h2 id="sources">5 · Sources</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Video</th><th scope="col">Channel</th><th scope="col">Used in</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=UnH-VNylUS8">How to Actually Build Good Video Games With AI</a></td><td>Ben c Studio</td><td>G1</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=6w_6iDnvrrw">Why Your Game Characters Look Like AI Slop (And How to Fix It)</a></td><td>WASD Engine</td><td>G2</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=8DZr7wgc0sI">Animating 3D models using AI</a></td><td>Imaginate (Ep 3)</td><td>G3</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=hmOUrpNCoxA">I Made Magic Spells for My Game With AI</a></td><td>Imaginate (Ep 1)</td><td>G4</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=cs2DxQdUD5M">I Designed a Map for My Game</a></td><td>Imaginate (Ep 2)</td><td>G4</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=9Po8TjqUbg8">GPT-6.3 Astra | MAJOR Upgrades for 3D Game Dev!</a></td><td>fal</td><td>G5</td></tr>
+</tbody></table></div>
+
+<div class="cards">
+<div class="card"><h3><a href="../texturing-workflows-hub/guide.html">3D texturing &amp; materials</a></h3><p>Blender fast trim mapping, Material Maker stylized PBR materials, Cycles baking, and Ucupaint.</p></div>
+<div class="card"><h3><a href="../blender-ai-addons/guide.html">Blender AI add-ons</a></h3><p>Evaluate AI add-ons for retopology, UV unwrapping, props, depth, and video motion capture.</p></div>
+</div>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../index.html">← All learning guides</a>
+<a href="../ai-game-mcp-workflow/guide.html">Start with G1 · UE5 &amp; Blender MCP →</a>
+</nav>
+</main>
+</body>
+</html>

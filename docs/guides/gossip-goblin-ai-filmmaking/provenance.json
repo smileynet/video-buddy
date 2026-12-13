@@ -1,0 +1,68 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "YufAFiNBupg",
+      "url": "https://www.youtube.com/watch?v=YufAFiNBupg",
+      "title": "How Gossip Goblin Made an AI Movie for Theaters | AI Filmmaker",
+      "channel": "Adventure Masters",
+      "duration_seconds": 744,
+      "role": "primary case-study source; captions and 4 inspected frames",
+      "source_json_sha256": "6a3cc7c4b3c5524835e7f506b112a300ce79859a26e836d9500707c0b15567b2",
+      "transcript_json_sha256": "7dde8e1511be83a8aeb0005422d82fb0b807fdfcce9f26b2f0856a7c2417fbea",
+      "finalized_note": "vb-workspace/notes/how-gossip-goblin-made-an-ai-movie-for-theaters-ai-filmmaker.md"
+    }
+  ],
+  "caption_provenance": "YouTube captions recovered by CLI; spoken 'C Dance' verified as Seedance and 'Alexandru Mihai' verified from 4:55 storyboard frame.",
+  "source_gaps": [
+    "Secondary essay synthesizing interviews and BTS footage; exact feature-film tool list for Gods Don't Give Gifts is undisclosed."
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "Midjourney v7, Nano Banana, Kling, or Seedance execution",
+    "upscaler vs. film-grain visual comparison",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/notebook-co-writer-0119.jpg",
+      "source_video": "YufAFiNBupg",
+      "source_seconds": 80.0,
+      "bytes": 220167,
+      "sha256": "d10c5c8f63632f2fe28793546863350c3ea833c8849c3b379fb46df34075daae",
+      "role": "CLI-selected source frame; visually inspected: co-writer Jack Batchelor BTS"
+    },
+    {
+      "path": "evidence/midjourney-stills-0407.jpg",
+      "source_video": "YufAFiNBupg",
+      "source_seconds": 247.4,
+      "bytes": 219614,
+      "sha256": "dfe272fe815247f4b9b4da264cd7459bae1598d02d9e0dc7056718d41d87fdd5",
+      "role": "CLI-selected source frame; visually inspected: Midjourney mood board and still-first rule"
+    },
+    {
+      "path": "evidence/storyboard-canvas-0455.jpg",
+      "source_video": "YufAFiNBupg",
+      "source_seconds": 295.8,
+      "bytes": 348682,
+      "sha256": "05691f33cdd599d063a5e612d4fff80c122b5777c4676f495ef032b84162924b",
+      "role": "CLI-selected source frame; visually inspected: Alexandru Mihai storyboard board"
+    },
+    {
+      "path": "evidence/live-voice-cast-0835.jpg",
+      "source_video": "YufAFiNBupg",
+      "source_seconds": 515.3,
+      "bytes": 293919,
+      "sha256": "604666dd04ab51f40378fc191853171d419597693ff00022b6f19819271a0973",
+      "role": "CLI-selected source frame; visually inspected: real voice actors cast table"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype Rigged 3D Web Games With GPT-6.3 Astra, fal MCP &amp; Headless Blender · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../ai-3d-game-dev-hub/guide.html">AI 3D game development</a> · G5</p>
+<ul class="suite-nav" aria-label="AI 3D game development guides">
+<li><a href="../ai-3d-game-dev-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../ai-game-mcp-workflow/guide.html">G1 · UE5 &amp; Blender MCP</a></li>
+<li><a href="../ai-game-characters-and-rigs/guide.html">G2 · Characters &amp; rigs</a></li>
+<li><a href="../ai-3d-character-animation/guide.html">G3 · AI motion animation</a></li>
+<li><a href="../ai-game-levels-and-vfx/guide.html">G4 · Levels &amp; spell VFX</a></li>
+<li><a href="../gpt-astra-fal-3d-prototype/guide.html" aria-current="page">G5 · GPT-6.3 Astra prototypes</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#sheets">1 · Multi-sheet conditioning</a>
+<a href="#blender">2 · Headless Blender &amp; Three.js</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Prototype rigged 3D web games with GPT-6.3 Astra, fal MCP, and headless Blender</h1>
+<p class="lead">Based on <a href="https://www.youtube.com/watch?v=9Po8TjqUbg8">fal’s <em>GPT-6.3 Astra | MAJOR Upgrades for 3D Game Dev!</em></a> (9:12, published 12 December 2026). Prepared 13 December 2026 for builders who want to test a rigged 3D character and playable Three.js game loop quickly before committing to full asset production.</p>
+
+<div class="caution">
+<strong>Read before spending credits:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Channel promotion &amp; undisclosed cost:</strong> Published by fal to showcase <code>fal.ai/mcp</code> inside GPT Codex; GPT-6.3 Astra API/Codex token usage and fal image credits are not disclosed.</li>
+<li><strong>Prototype vs. shippable quality:</strong> The presenter explicitly flags dense head wireframe topology, flat/basic UVs lacking baked PBR detail, cartoony Three.js environment props, and off-tune collision in the live demo.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Fast playable web prototype vs. production asset pipeline</h2>
+<p>Instead of installing Unreal or Unity, this route connects <strong>GPT-6.3 Astra</strong> in Codex to <code>fal.ai/mcp</code> for multi-sheet 2D art, drives <strong>Blender 5.2.3</strong> headlessly for the hero character rig, and outputs a standalone <strong>Three.js</strong> browser game.</p>
+<div class="contrast">
+<div class="bad"><strong>When it falls short</strong><p>Production hero topology, baked UVs, and tight collision physics—all require manual cleanup or a dedicated engine pass afterward.</p></div>
+<div class="good"><strong>Where it shines</strong><p>Validating movement, flying controls, wing-fold mechanics, and character silhouette in a browser link within one prototype session.</p></div>
+</div>
+<details>
+<summary>Alternative starting points (hosted prototype vs. free local stack)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Fit</th><th scope="col">Setup &amp; upkeep</th><th scope="col">Cost / licences</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td><strong>GPT-6.3 Astra + fal MCP + Blender → Three.js</strong> (this guide)</td><td>Rapid browser prototype with custom concept sheets and rigged hero</td><td>Codex + <code>fal.ai/mcp</code> + headless Blender 5.2+ + Three.js</td><td>Paid Codex / OpenAI + fal image credits; Blender free</td><td>You want an instant playable web slice to test a concept</td></tr>
+<tr><td><strong>MakeHuman + Blender + Godot / Three.js</strong> (<a href="../ai-game-characters-and-rigs/guide.html">G2</a>)</td><td>Free, commercial-safe humanoids with clean topology</td><td>Local Blender + MakeHuman + Poly Haven</td><td>Exported assets <strong>CC0</strong>; zero image credits</td><td>You need clean rigging and reusable animations without hosted art fees</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Comparison is our framing, checked 13 Dec 2026.</p>
+</details>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p><strong>Core mechanism:</strong> never hand a coding agent one loose hero sketch. Generate four concept directions across two image models, pick one winner, expand it into <strong>three specialized engineering sheets</strong> (turnaround, expressions/parts, and exploded mechanism), let the agent model/rig/animate in headless Blender with render checks, and assemble Three.js props from color-matched level concepts.</p>
+<figure>
+<svg viewBox="0 0 900 130" role="img" aria-labelledby="astra-flow-title astra-flow-desc">
+<title id="astra-flow-title">Four-stage GPT-6.3 Astra and fal MCP prototype pipeline</title>
+<desc id="astra-flow-desc">Stage 1: compare four concepts across Sunburst Max and Seedream 5.5 via fal MCP. Stage 2: generate turnaround, expressions/parts, and exploded wing mechanism sheets. Stage 3: headless Blender 5.2 modeling, UVs, vertex groups, cape/face bones, and walk/fly animations. Stage 4: Three.js level props and browser gameplay demo.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#edf5ff">
+<rect x="12" y="24" width="194" height="66" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="109" y="52" text-anchor="middle" font-weight="700">1 · Compare 4 Picks</text><text x="109" y="72" text-anchor="middle" font-size="11.5" fill="#b8cee6">Sunburst Max vs Seedream</text>
+<rect x="238" y="24" width="204" height="66" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="340" y="52" text-anchor="middle" font-weight="700">2 · 3 Detail Sheets</text><text x="340" y="72" text-anchor="middle" font-size="11.5" fill="#b8cee6">parts + exploded wings</text>
+<rect x="474" y="24" width="202" height="66" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="575" y="52" text-anchor="middle" font-weight="700">3 · Headless Blender</text><text x="575" y="72" text-anchor="middle" font-size="11.5" fill="#b8cee6">mesh, UVs, rig, anims</text>
+<rect x="708" y="24" width="180" height="66" rx="10" fill="#174a3f" stroke="#449c85" stroke-width="2"/><text x="798" y="52" text-anchor="middle" font-weight="700">4 · Three.js Demo</text><text x="798" y="72" text-anchor="middle" font-size="11.5" fill="#cbf5e6">props + flight loop</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M206 57 L234 57"/><path d="M442 57 L470 57"/><path d="M676 57 L704 57"/>
+</g>
+</svg>
+<figcaption><strong>Source pipeline synthesized.</strong> Exploded mechanism drawings give the coding agent exact hinge/folding logic before writing Blender geometry.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>4 directions</strong>Compare Sunburst Max and Seedream 5.5 on the same brief.</li>
+<li><strong>3 ref sheets</strong>Turnaround, articulated joints, and stowed/open wing mechanics.</li>
+<li><strong>Blender 5.2</strong>Automated UV sails, vertex groups, cape bones, and face bones.</li>
+<li><strong>Three.js</strong>Generates 6 level props and a browser flight demo (rough physics).</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> before generating any 3D mesh for an articulated hero (wings, capes, folding armor), generate an exploded-mechanism sheet showing stowed, extending, and open states side-by-side.</div>
+
+<h2 id="sheets">1 · Condition Blender with turnarounds and exploded mechanics</h2>
+<p class="takeaway">Multi-angle character turnarounds plus exploded part callouts prevent the agent from inventing impossible joints.</p>
+<figure>
+<img src="evidence/concept-directions-0035.jpg" alt="Slide showing Solar Kite character turnaround sheet from Sunburst Max alongside model switcher between Sunburst Max and Seedream 5.5." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=9Po8TjqUbg8&amp;t=35s">0:35</a>.</strong> Comparing Sunburst Max and Seedream 5.5 across four briefs before picking <em>Solar Kite</em>.</figcaption>
+</figure>
+<figure>
+<img src="evidence/expressions-parts-0104.jpg" alt="Sheet titled Drawing the Details showing Rest, Blink, Smile, Profile faces plus Gauntlet and Hand, Knee Pivot, Boot, Harness Strap, and Chest Emblem callouts." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=9Po8TjqUbg8&amp;t=64s">1:04</a>.</strong> Expressions and mechanical joint callouts (gauntlets, knee pivots, boots) give the modeling prompt concrete part boundaries.</figcaption>
+</figure>
+<figure>
+<img src="evidence/wing-mechanics-0110.jpg" alt="Exploded mechanical diagram of Solar Kite Flight Pack showing Stowed, Extending, and Open wing states plus hinge pins, telescoping struts, and sail attachment details." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=9Po8TjqUbg8&amp;t=70s">1:10</a>.</strong> Stowed → extending → open wing sheet explains exactly how the wings fold against the character’s back.</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> draft a 3-sheet brief (turnaround, joint close-ups, state transitions) before opening Blender<span class="hint">Works with fal MCP or any image generator</span></summary><div class="body"><ol>
+<li>Generate 3–4 silhouettes first and pick one cohesive design.</li>
+<li>Ask for a front/side/back turnaround on a plain background, a detail sheet for hands/knees/boots, and a 3-state diagram for any folding/moving backpack or weapon.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> every moving hinge or fold has a visible stowed and open position on the sheet<span class="hint">Prevents clipping wings in animation</span></summary><div class="body"><p>Look at the side profile: confirm the folded wing/pack actually clears the shoulders and cape without intersecting the torso.</p></div></details>
+
+<h2 id="blender">2 · Headless Blender rigging vs. Three.js course props</h2>
+<p class="takeaway">Use headless Blender for the rigged hero and light Three.js props for obstacle courses—then audit topology, UVs, and collision before shipping.</p>
+<figure>
+<img src="evidence/blender-uv-rig-0238.jpg" alt="Blender 5.2.3 UV Editing workspace showing Solar foil left/right sail UVs beside the 3D character back view and sail vertex groups." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=9Po8TjqUbg8&amp;t=158s">2:38</a>.</strong> Headless Blender <code>5.2.3</code> build: Astra created flat sail UVs, vertex groups (<code>sail.H.L</code>, <code>sail.R.L</code>), cape bones, face bones, and walk/flight animations.</figcaption>
+</figure>
+<figure>
+<img src="evidence/solar-turbine-0539.jpg" alt="Slide titled Building the Course showing concept art of a white-and-gold Solar Turbine plus six generated environment prop thumbnails." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=9Po8TjqUbg8&amp;t=339s">5:39</a>.</strong> Using <em>Solar Kite</em> as a color reference kept the six generated Three.js level props (turbine, launch pad, gates, airship) cohesive.</figcaption>
+</figure>
+<details class="reading-block check"><summary><strong>Check:</strong> inspect wireframe density, UV roughness variation, and collision boxes separately from the demo reel<span class="hint">Three prototype traps shown in the video</span></summary><div class="body"><ol>
+<li><strong>Wireframe:</strong> Check if the face/head is needlessly high-poly compared to the limbs.</li>
+<li><strong>Materials:</strong> Flat-shaded UVs with simple roughness variation work for prototypes, but hero close-ups need baked PBR maps (see our <a href="../texturing-workflows-hub/guide.html">Texturing Hub</a>).</li>
+<li><strong>Physics:</strong> Test landing on platforms and flying through rings—the demo itself shows off-center collisions when rushing straight to Vercel.</li>
+</ol></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> generated environment props look simpler/cartoonier than your hero?<span class="hint">Feed the hero sheet as color/material reference and re-prompt PBR</span></summary><div class="body"><p>In the video (<a href="https://www.youtube.com/watch?v=9Po8TjqUbg8&amp;t=320s">5:20</a>), initial Three.js props looked flat until re-prompted with the hero character as a color reference and explicit realistic PBR lighting instructions.</p></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Stage</th><th scope="col">Key practice from this workflow</th></tr></thead>
+<tbody>
+<tr><td>Concept sheets</td><td>Compare 2 models (Sunburst Max vs. Seedream 5.5) → make turnaround + parts + exploded wing sheets</td></tr>
+<tr><td>Hero character</td><td>Drive headless Blender 5.2+ with render self-checks; include cape &amp; face bones in the skeleton</td></tr>
+<tr><td>Level continuity</td><td>Pass hero art as color reference; repeat hero emblems (e.g., chest star) on course gates</td></tr>
+<tr><td>Shipping readiness</td><td>Decimate high-poly heads, upgrade flat UVs to PBR, and hand-tune Three.js collision boxes</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=9Po8TjqUbg8"><em>GPT-6.3 Astra | MAJOR Upgrades for 3D Game Dev!</em></a> by fal (9:12, published 2026-12-12). Transcript recovered via CLI; 5 frames visually inspected and hashed in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/gpt-6-3-astra-major-upgrades-for-3d-game-dev.md</code>.</li>
+<li><strong>Not executed here:</strong> No Codex, GPT-6.3 Astra, <code>fal.ai/mcp</code>, or Vercel Sky Circuit source execution occurred in this session. No browser UI check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../ai-game-levels-and-vfx/guide.html">← G4 · Levels &amp; spell VFX</a>
+<a href="../ai-3d-game-dev-hub/guide.html">Back to Start · Guide map →</a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Multi-Part Blender Models With Blind Judge Agents &amp; Port to Three.js · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../claude-blender-workflow/guide.html">Claude + 3D video</a> · Blender → Three.js</p>
+<ul class="suite-nav" aria-label="Claude + 3D video workflow guides">
+<li><a href="../claude-blender-workflow/guide.html">Start · Route picker</a></li>
+<li><a href="../claude-blender-cartoons/guide.html">Cartoons</a></li>
+<li><a href="../claude-3d-documentary/guide.html">3D Docs</a></li>
+<li><a href="../claude-earth-documentaries/guide.html">Earth Docs</a></li>
+<li><a href="../threejs-greybox-ai-video/guide.html">Three.js Grey Box</a></li>
+<li><a href="../claude-blender-to-threejs/guide.html" aria-current="page">Blender → Three.js</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#spec">1 · Flat views &amp; parts.json</a>
+<a href="#judges">2 · Parallel build &amp; 28 blind judges</a>
+<a href="#web">3 · Render &amp; Three.js port</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Build 250-part Blender models with blind judge agents and port them to Three.js</h1>
+<p class="lead">Based on <a href="https://www.youtube.com/watch?v=H5YzNSF2j0U">Chase AI’s <em>The Secret Workflow That Makes Claude a 3D Genius</em></a> (15:06, published 4 December 2026). Prepared 13 December 2026 for developers turning high-detail Blender assemblies into interactive web cutaways without modeling by hand.</p>
+
+<div class="caution">
+<strong>Real cost &amp; repo notice (read first):</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Heavy compute &amp; token burn:</strong> Building the <code>252</code>-part twin jet engine (<code>6.7M</code> total scene triangles, <code>650</code> objects, <code>109</code> materials) consumed <code>~20%</code> of a Claude Max 20 weekly plan (<code>~$776</code> raw API equivalent) plus <code>~2,900</code> Higgsfield credits (<code>~700</code> credits to rent 8 cloud GPUs for 528 frames, even with a local RTX 5090).</li>
+<li><strong>Skill repository status:</strong> <a href="https://github.com/cth9191/blender-to-web"><code>cth9191/blender-to-web</code></a> (<code>MIT</code>, pushed 2026-12-03) provides the <code>blender-by-parts</code> and <code>blender-to-web</code> agent skills; it was licence-checked here, not executed locally.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Spec-driven CAD/mechanical Blender vs. one-prompt Three.js</h2>
+<p>Asking Claude to code a 250-part mechanical assembly directly in Three.js from a single image produces floating primitives because a 3D perspective picture contains no dimensions or containment envelopes. Decomposing the concept into orthographic drawings and an arithmetic-checked <code>parts.json</code> lets parallel Blender Python builders assemble exact mechanical detail—then decimate cleanly for interactive browsers.</p>
+<div class="contrast">
+<div class="bad"><strong>Direct 1-shot Three.js</strong><p>No parts list, no shared axes, overlapping geometry, and stiff low-detail silhouettes.</p></div>
+<div class="good"><strong>Orthographic spec → Blender → Three.js</strong><p><code>parts.json</code> enforces meter bounds, blind judges catch clipping against references, and web decimation preserves separable cutaway sections.</p></div>
+</div>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p><strong>Six-step chain:</strong> (1) generate an 8-concept gallery, (2) turn the winner into flat orthographic views + math-checked <code>parts.json</code>, (3) run parallel section builders in headless Blender Python, (4) run fresh-context blind math + visual judge rounds, (5) render the hero film on local or rented GPUs, and (6) decimate from <code>3.0M</code> down to <code>1.66M</code> / <code>350K</code> triangles for interactive Three.js.</p>
+<figure>
+<img src="evidence/six-step-overview-1347.jpg" alt="Six-panel summary slide: 01 the gallery (8 concepts), 02 flat views (then parts.json), 03 the build (252 parts each), 04 blind rounds (7 rounds + final), 05 the render (528 frames, 8 GPUs), 06 the page (live in Three.js)." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=827s">13:47</a>.</strong> End-to-end metrics from the ORRIN twin jet engine showcase.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>1–2 · Spec</strong>8 concepts → flat ortho views → arithmetic-audited <code>parts.json</code>.</li>
+<li><strong>3 · Build</strong>Fable 5.2 orchestrates 6 parallel Opus 5.5 <code>parts.py</code> builders.</li>
+<li><strong>4 · Blind QA</strong>28 fresh-context judges check geometry math and blind renders.</li>
+<li><strong>5–6 · Port</strong>Render hero film → cut triangle budget for live Three.js controls.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> before writing any Blender script for a multi-part mechanical model, generate flat front/side/top/rear views and have a separate sub-agent check your <code>parts.json</code> envelopes by arithmetic alone.</div>
+
+<h2 id="spec">1 · Orthographic flat views and arithmetic-checked <code>parts.json</code></h2>
+<p class="takeaway">Never ask a 3D coding agent to model directly from a 3/4 perspective concept; convert it into matching-scale orthographic views and a JSON bill of materials first.</p>
+<figure>
+<img src="evidence/ortho-prompt-0452.jpg" alt="Step 02 prompt instructing Higgsfield to generate orthographic flat-on side, top, front, rear, and nozzle close-up views with no perspective on a plain background at the same scale." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=292s">4:52</a>.</strong> Prompt 1 generates flat orthographic views (<code>side</code>, <code>top</code>, <code>front</code>, <code>rear</code>, <code>nozzle</code>) with zero perspective distortion.</figcaption>
+</figure>
+<figure>
+<img src="evidence/parts-json-views-0447.jpg" alt="Orthographic jet engine views beside a parts.json snippet showing overall length 2.40 m and frame front ring x 0.55." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=287s">4:47</a>.</strong> Prompt 2 turns those views into <code>parts.json</code>: axial position, radii in meters, envelopes, attachment parents, and conflict resolution where views disagree.</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> run a pure-arithmetic sub-agent over <code>parts.json</code> before launching Blender<span class="hint">Catches collisions and floating sub-assemblies in seconds</span></summary><div class="body"><ol>
+<li>Require every entry in <code>parts.json</code> to declare an axial range, radial envelope, and what parent part it attaches to.</li>
+<li>Spawn a fresh sub-agent with <em>only</em> <code>parts.json</code> (no Blender access) to check whether any child exceeds its envelope, neighbors collide, or anything floats unattached (<a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=314s">5:14</a>).</li>
+</ol></div></details>
+
+<h2 id="judges">2 · Parallel section builders and 28 blind verification judges</h2>
+<p class="takeaway">Drive Blender via headless Python scripts per section, then judge renders and code using fresh-context agents that never saw the build chat.</p>
+<ul>
+<li><strong>Headless Python &gt; interactive MCP for huge assemblies (<a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=355s">5:55</a>):</strong> A Fable 5.2 orchestrator split the 252-part engine across <strong>6 parallel Opus 5.5</strong> sub-agents (the nozzle alone had 145 parts; <a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=414s">6:54</a>), each authoring its own <code>parts.py</code> module.</li>
+<li><strong>28 blind judges across 7 rounds + final (<a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=470s">7:50</a>):</strong> Fresh sub-agents checked (1) code vs. <code>parts.json</code> math and (2) blind A/B screenshots against the inspiration photo: <em>"Which one was done by a professional, and what three things gave it away?"</em></li>
+</ul>
+<details class="reading-block check"><summary><strong>Check:</strong> your judge prompt receives zero build history and must name three concrete defects<span class="hint">Prevents polite self-approval</span></summary><div class="body"><p>Never ask the builder agent "does this look good?" Run a clean-context reviewer comparing the render against the inspiration reference so it surfaces specific clipping, missing fasteners, or silhouette gaps.</p></div></details>
+
+<h2 id="web">3 · Triangle budgets: Blender hero film vs. interactive Three.js</h2>
+<p class="takeaway">Keep 3M+ triangles for the offline hero render, then cut down to ~350K–1.66M triangles while preserving named separable parts for interactive web inspection.</p>
+<figure>
+<img src="evidence/poly-budgets-1045.jpg" alt="Side-by-side engine comparison under identical lighting: Blender 3.0 M triangles, heavy web model 1.66 M triangles, first web cut 350K triangles." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=645s">10:45</a>.</strong> Same camera and lighting across three budgets: <code>3.0M</code> (Blender) vs. <code>1.66M</code> (heavy web) vs. <code>350K</code> (fast web cut).</figcaption>
+</figure>
+<figure>
+<img src="evidence/orrin-threejs-cutaway-1243.jpg" alt="Interactive ORRIN Engine Three.js webpage showing color-coded separable engine parts, throttle telemetry (N2 96%, EGT 1179 C, Nozzle area 74%), and Take an engine apart button." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=H5YzNSF2j0U&amp;t=763s">12:43</a>.</strong> Live Three.js port (<code>241</code> separable parts): hero Blender test-fire video transitions into an interactive exploded cutaway.</figcaption>
+</figure>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> Three.js page stutters on mid-range laptops or budget is too high?<span class="hint">Drop to the 350K web cut and keep only hero video on GPU</span></summary><div class="body"><ol>
+<li>If <code>1.66M</code> triangles lag on mobile/laptop GPUs, start from the <code>350K</code> cut and embed pre-rendered Blender test-fire video loops in the hero banner while loading the lighter glTF asynchronously.</li>
+<li>To avoid Higgsfield GPU rental fees, test small assemblies locally in Blender 5.2+ and clone <a href="https://github.com/cth9191/blender-to-web"><code>cth9191/blender-to-web</code></a> (MIT) directly instead of renting 8 cloud GPUs for 528 frames.</li>
+</ol></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Stage</th><th scope="col">Concrete rule</th></tr></thead>
+<tbody>
+<tr><td>Skill repo</td><td><a href="https://github.com/cth9191/blender-to-web"><code>cth9191/blender-to-web</code></a> (<code>MIT</code>): <code>blender-by-parts</code> + <code>blender-to-web</code></td></tr>
+<tr><td><code>parts.json</code> gate</td><td>Verify axial bounds, envelopes, and parent attachments by arithmetic before Blender runs</td></tr>
+<tr><td>Blind QA prompt</td><td>"Which render was made by a professional, and what three things gave it away?"</td></tr>
+<tr><td>Triangle budget</td><td><code>3.0M</code> for Blender hero renders; <code>350K–1.66M</code> for interactive Three.js cutaways</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=H5YzNSF2j0U"><em>The Secret Workflow That Makes Claude a 3D Genius</em></a> by Chase AI (15:06, published 2026-12-04). Transcript and 5 frames inspected; hashes in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/the-secret-workflow-that-makes-claude-a-3d-genius.md</code>.</li>
+<li><strong>Researched (2026-12-13):</strong> <code>cth9191/blender-to-web</code> metadata verified (<code>MIT</code>, 448 stars, pushed 2026-12-03).</li>
+<li><strong>Not executed here:</strong> <code>cth9191/blender-to-web</code>, Higgsfield MCP, and the Three.js port were not executed in this session. No browser UI check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../threejs-greybox-ai-video/guide.html">← Three.js Grey Box</a>
+<a href="../claude-blender-workflow/guide.html">Back to Start · Route picker →</a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animate 3D Game Characters by Splitting Jobs Across Blender Code, Kimodo &amp; GEM-X · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../ai-3d-game-dev-hub/guide.html">AI 3D game development</a> · G3</p>
+<ul class="suite-nav" aria-label="AI 3D game development guides">
+<li><a href="../ai-3d-game-dev-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../ai-game-mcp-workflow/guide.html">G1 · UE5 &amp; Blender MCP</a></li>
+<li><a href="../ai-game-characters-and-rigs/guide.html">G2 · Characters &amp; rigs</a></li>
+<li><a href="../ai-3d-character-animation/guide.html" aria-current="page">G3 · AI motion animation</a></li>
+<li><a href="../ai-game-levels-and-vfx/guide.html">G4 · Levels &amp; spell VFX</a></li>
+<li><a href="../gpt-astra-fal-3d-prototype/guide.html">G5 · GPT-6.3 Astra prototypes</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#split">1 · Blender code vs. Kimodo vs. GEM-X</a>
+<a href="#blend">2 · Shared idle &amp; measurement</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Animate 3D game characters by splitting jobs across Blender code, Kimodo, and GEM-X</h1>
+<p class="lead">Based on <a href="https://www.youtube.com/watch?v=8DZr7wgc0sI">Imaginate’s <em>Animating 3D models using AI</em></a> (6:28, published 30 November 2026 — Episode 3 of his AI wizard-shooter series). Prepared 13 December 2026 for indie devs animating third-person characters without manual keyframing.</p>
+
+<div class="caution">
+<strong>Hardware, licence, and source gaps (checked 13 Dec 2026):</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Kimodo VRAM &amp; gated weights:</strong> <a href="https://github.com/nv-tlabs/kimodo"><code>nv-tlabs/kimodo</code></a> code is <code>Apache-2.0</code>, but model checkpoints have separate Hugging Face terms (including gated Meta-Llama components). Full GPU generation uses <code>~17 GB</code> VRAM; setting <code>TEXT_ENCODER_DEVICE=cpu</code> cuts GPU VRAM to <code>&lt;3 GB</code> at slower speed.</li>
+<li><strong>GEM-X weights licence:</strong> <a href="https://github.com/NVlabs/GEM-X"><code>NVlabs/GEM-X</code></a> code is <code>Apache-2.0</code>, while weights use the <strong>NVIDIA Open Model License Agreement</strong>; CUDA GPU recommended (CPU/ONNX fallback exists).</li>
+<li><strong>Unshared glue code:</strong> The video demonstrates the combined result in Unity without publishing the Blender/Unity retargeting scripts.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">First-person arms vs. the body everyone else sees</h2>
+<p>In a first-person shooter, the player only sees camera-attached arms while opponents see a full third-person rig (<a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=30s">0:30</a> <span class="tag src">In the video</span>). Keeping first-person arms untouched lets you focus third-person animation on locomotion, jumps, deaths, and spell casts—replacing capsule stand-ins with real characters.</p>
+<figure>
+<img src="evidence/before-capsules-0116.jpg" alt="Staged FPS courtyard screenshot labeled The FPS Trick Before (staged), showing five plain yellow capsule stand-ins with black visor bars." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=76s">1:16</a>.</strong> Before third-person animation: opponent wizards are plain capsules while first-person arms already exist.</figcaption>
+</figure>
+<details>
+<summary>Compare animation routes (multi-AI split vs. CC0 clips vs. paid mocap)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Fit</th><th scope="col">Setup &amp; VRAM</th><th scope="col">Cost / licences</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td><strong>Quaternius CC0 clips</strong> (<a href="../ai-game-characters-and-rigs/guide.html">G2</a>)</td><td>Standard humanoids (knights, soldiers, citizens)</td><td>Zero GPU/ML setup; bone-map in Godot/Unity</td><td><strong>CC0</strong> free for commercial games</td><td>Standard actions already exist in a free clip library</td></tr>
+<tr><td><strong>Blender Python + Kimodo + GEM-X</strong> (this guide)</td><td>Custom spells, stylized timing, or exact hand-to-body mixes</td><td>Blender + Python + Kimodo (<code>&lt;3 GB</code> w/ CPU text encoder, <code>17 GB</code> full) + GEM-X</td><td>Code Apache-2.0; check checkpoint/NVIDIA weight terms</td><td>You need bespoke casts/timing plus natural human locomotion and fingers</td></tr>
+<tr><td><strong>Video mocap add-ons</strong> (<a href="../blender-ai-addons/guide.html#motion">Blender AI add-ons</a>)</td><td>Full-body acting from phone footage</td><td><code>MotionGen</code> (Windows, RTX 2080+ 8 GB) or <code>FreeMoCap</code> (AGPL-3.0)</td><td><code>$0.65–$162.50</code> (MotionGen) or free AGPL</td><td>You want to act out scenes yourself and clean feet in Blender</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Comparison is our framing, checked 13 Dec 2026.</p>
+</details>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p><strong>Core lesson:</strong> no single AI animator handles every move cleanly. Split the move list by tool strength, measure broken joint angles in code instead of guessing, and start and end every clip on the <strong>identical idle pose</strong> so Unity blends without pops.</p>
+<figure>
+<svg viewBox="0 0 900 180" role="img" aria-labelledby="anim-split-title anim-split-desc">
+<title id="anim-split-title">Three-tool animation routing merged on a shared idle pose</title>
+<desc id="anim-split-desc">Claude Blender Python produces spell casts, jumps, landings, hits, and crisp deaths. Local NVIDIA Kimodo produces natural forward jog (rotated into 8-way locomotion) and breathing idle body. NVIDIA GEM-X captures relaxed hand video for idle fingers. All three meet at one identical start/end idle pose inside Unity.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="12.5" fill="#edf5ff">
+<rect x="14" y="14" width="270" height="44" rx="8" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="149" y="41" text-anchor="middle" font-weight="700">Claude + Blender Python → casts, jumps, deaths</text>
+<rect x="14" y="68" width="270" height="44" rx="8" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="149" y="95" text-anchor="middle" font-weight="700">NVIDIA Kimodo → idle torso + 8-way jog</text>
+<rect x="14" y="122" width="270" height="44" rx="8" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="149" y="149" text-anchor="middle" font-weight="700">NVIDIA GEM-X → relaxed idle fingers</text>
+<rect x="350" y="54" width="230" height="72" rx="10" fill="#163c39" stroke="#4fa58f" stroke-width="2"/><text x="465" y="84" text-anchor="middle" font-weight="700">Identical Start / End</text><text x="465" y="106" text-anchor="middle" font-size="11.5" fill="#cbf5e6">shared idle keyframe</text>
+<rect x="646" y="54" width="238" height="72" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/><text x="765" y="84" text-anchor="middle" font-weight="700">Pop-free Unity Blend</text><text x="765" y="106" text-anchor="middle" font-size="11.5" fill="#b8cee6">chained multi-clip spells</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M284 36 L346 76"/><path d="M284 90 L346 90"/><path d="M284 144 L346 104"/><path d="M580 90 L642 90"/>
+</g>
+</svg>
+<figcaption><strong>Source division of labor (<a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=305s">5:05</a>).</strong> Keep each AI model on the exact body region or clip type where it excelled.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>Blender Python</strong>Exact frame sync for spells, jumps, hits, and snappy deaths.</li>
+<li><strong>Kimodo</strong>Natural human idle breathing and forward jog (8-way rotated).</li>
+<li><strong>GEM-X</strong>Webcam finger motion grafted onto Kimodo’s idle body.</li>
+<li><strong>Shared idle</strong>Matching start/end frames eliminate blend pops in Unity.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> list every clip your character needs (idle, 8-way jog, sprint, jump, hit, death, attacks) and assign each one to code, text-to-motion, or video-to-motion instead of forcing one model to generate all of them.</div>
+
+<h2 id="split">1 · Why three tools beat one: strengths and failure modes</h2>
+<p class="takeaway">Use code for frame-accurate gameplay beats, text-to-motion for relaxed full-body weight, and video-to-motion to rescue stiff fingers.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Tool</th><th scope="col">Where it won</th><th scope="col">Where it broke (and the workaround)</th></tr></thead>
+<tbody>
+<tr><td><strong>Claude + Blender Python</strong> (<a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=95s">1:35</a>)</td><td>Spell casts (exact fireball release frame, steady repeater wrist flick), jumps/landings, hit flinches, fast grounded deaths</td><td>Stiff, robotic runs—measuring leg angles showed knees never straightened</td></tr>
+<tr><td><strong>NVIDIA Kimodo</strong> (<a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=158s">2:38</a>)</td><td>Relaxed forward jog and breathing idle (same skeleton matched the wizard directly)</td><td>Crab-legged strafes (fixed by rotating forward jog into 8 directions), skating sprints, floaty deaths, stiff straight fingers</td></tr>
+<tr><td><strong>NVIDIA GEM-X</strong> (<a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=245s">4:05</a>)</td><td>Captured relaxed finger curl from a short real-hand video; Claude grafted only finger curves onto Kimodo’s body</td><td>Full-body motion was jittery and toes sank below the floor plane</td></tr>
+</tbody>
+</table></div>
+<figure>
+<img src="evidence/in-game-casts-0525.jpg" alt="In-game multiplayer wizard shooter match showing players running and casting spells in the stone monastery courtyard." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=325s">5:25</a>.</strong> Eight animated wizards running in match play using the combined Kimodo + GEM-X + Blender Python clip set.</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> test one spell cast in Blender Python and one forward jog in Kimodo side-by-side<span class="hint">Confirm skeleton match before building a full clip library</span></summary><div class="body"><ol>
+<li>Verify your character’s bone hierarchy matches Kimodo’s humanoid skeleton (matching the wizard rig saved manual retargeting in the source).</li>
+<li>Have your coding agent author one 20-frame spell cast in Blender Python pinned to an exact projectile spawn frame, and generate one forward jog in Kimodo.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> knees extend naturally at push-off in the jog, and the hand releases the spell on the exact spawn frame<span class="hint">Inspect knee angle and release timing</span></summary><div class="body"><p>Play both clips at 0.25× speed in Blender. A good jog extends the trailing leg cleanly; a good cast reaches full hand extension on the exact frame the projectile spawns.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> a coded run or jump looks stiff without obvious errors?<span class="hint">Ask Claude to measure joint angles per frame</span></summary><div class="body"><p>Vague notes like "looks stiff" rarely fix procedural motion. Have your agent print min/max knee, hip, and ankle angles across the cycle—in the video, measuring proved the knees stayed permanently bent.</p></div></details>
+
+<h2 id="blend">2 · Shared idle poses, compound moves, and measurement</h2>
+<p class="takeaway">Lock frame 0 and the final frame of every clip to the same idle pose so compound abilities read as one continuous move.</p>
+<figure>
+<img src="evidence/final-wizard-0617.jpg" alt="Third-person view of the blue-robed wizard standing in relaxed idle while a fireball trail arcs across the courtyard." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=377s">6:17</a>.</strong> Final animated wizard in-engine: relaxed idle stance (Kimodo torso + GEM-X fingers) anchors every clip transition.</figcaption>
+</figure>
+<p>In the wizard shooter, compound moves like <em>Gust Jump</em> (wind slam → launch → air hang → landing) are actually several short clips chained together (<a href="https://www.youtube.com/watch?v=8DZr7wgc0sI&amp;t=335s">5:35</a> <span class="tag src">In the video</span>). Because every locomotion and cast clip returns to the identical idle keyframe, Unity blends from idle to strafe to cast to death without snapping.</p>
+<details class="reading-block check"><summary><strong>Check:</strong> crossfade any two clips in your engine’s animator with zero shoulder or wrist pop<span class="hint">Verify start/end frame parity</span></summary><div class="body"><p>Compare frame 0 of your cast, jump, and jog-stop clips against frame 0 of your idle clip. Rotations on root, spine, shoulders, and hands should match within ~1°.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> fingers clip into palms or look frozen after grafting GEM-X?<span class="hint">Lock finger graft to idle/relaxed clips only</span></summary><div class="body"><p>Do not overwrite grip poses needed for weapons or spell claws with a resting hand video. Apply GEM-X finger curves to idle and calm locomotion, keeping Blender Python finger poses for casts.</p></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Clip job</th><th scope="col">Best tool in this split</th></tr></thead>
+<tbody>
+<tr><td>Projectile release casts, jumps, fast deaths</td><td>Claude + Blender Python (frame-exact bone rotations)</td></tr>
+<tr><td>Breathing idle torso + forward jog (8-way rotated)</td><td>NVIDIA Kimodo (<code>TEXT_ENCODER_DEVICE=cpu</code> fits &lt;3 GB VRAM)</td></tr>
+<tr><td>Natural relaxed finger curl</td><td>NVIDIA GEM-X from short webcam hand clip (fingers only)</td></tr>
+<tr><td>Seamless transitions between clips</td><td>Identical start/end idle pose across every clip + joint-angle measurements</td></tr>
+</tbody>
+</table></div>
+
+<h2>Optional worked example: idle + jog + cast blend test (proposed)</h2>
+<div class="caution"><strong>Proposed only — not executed:</strong> This test has not been run locally here.</div>
+<p><strong>Purpose &amp; prerequisites:</strong> Test the multi-tool split in ~45 minutes on one humanoid rig with Blender, Python, and either local Kimodo (check HF checkpoint access/terms) or a sample clip. Next, pair your animated characters with playable maps and spell VFX in <a href="../ai-game-levels-and-vfx/guide.html">G4 · Levels &amp; spell VFX</a>.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=8DZr7wgc0sI"><em>Animating 3D models using AI</em></a> by Imaginate (6:28, published 2026-11-30). Transcript recovered via CLI (spoken "Kemo do" / "GemX" verified against linked repos <code>nv-tlabs/kimodo</code> and <code>NVlabs/GEM-X</code>); 3 source frames visually inspected and hashed in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/animating-3d-models-using-ai.md</code>.</li>
+<li><strong>Researched repo details (2026-12-13):</strong> <code>nv-tlabs/kimodo</code> (Apache-2.0 code, gated Meta-Llama/HF checkpoint terms, ~17 GB VRAM or &lt;3 GB with <code>TEXT_ENCODER_DEVICE=cpu</code>); <code>NVlabs/GEM-X</code> (Apache-2.0 code, NVIDIA Open Model License Agreement weights, SOMA body model).</li>
+<li><strong>Not executed here:</strong> No Kimodo, GEM-X, Blender, or Unity run occurred in this session. No browser UI check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../ai-game-characters-and-rigs/guide.html">← G2 · Characters &amp; rigs</a>
+<a href="../ai-game-levels-and-vfx/guide.html">G4 · Levels &amp; spell VFX →</a>
+</nav>
+</main>
+</body>
+</html>

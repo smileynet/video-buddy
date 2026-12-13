@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gossip Goblin Case Study: Pre-Graded Stills, Film Grain &amp; Theatrical AI Filmmaking · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../animation-guide-hub/guide.html">AI 2D animation</a> · Case study</p>
+<ul class="suite-nav" aria-label="AI 2D animation guides">
+<li><a href="../animation-guide-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../ai-2d-dialogue-scenes/guide.html">G1 · Dialogue scenes</a></li>
+<li><a href="../ai-animation-ready-stills/guide.html">G2 · Animation-ready stills</a></li>
+<li><a href="../animation-principles-for-ai/guide.html">G3 · 12 principles for AI</a></li>
+<li><a href="../blender-2-5d-projection/guide.html">G4 · 2.5D painted sets</a></li>
+<li><a href="../gossip-goblin-ai-filmmaking/guide.html" aria-current="page">Case study · Gossip Goblin</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#world">1 · World &amp; studio voice</a>
+<a href="#stills">2 · Pre-graded stills &amp; grain</a>
+<a href="#tradeoffs">3 · Crew &amp; critical tensions</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Gossip Goblin case study: world-building, pre-graded stills, and skipping AI upscalers</h1>
+<p class="lead">Based on <a href="https://www.youtube.com/watch?v=YufAFiNBupg">Adventure Masters’ <em>How Gossip Goblin Made an AI Movie for Theaters | AI Filmmaker</em></a> (12:24, published 3 December 2026). Prepared 13 December 2026 for AI filmmakers moving from short experimental clips to cohesive narrative projects.</p>
+
+<div class="caution">
+<strong>Case-study disclosures:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Secondary compilation:</strong> Filmmaker Don Bodin reconstructs Zack London’s (Gossip Goblin) workflow from Rick Rubin, PJ Ace, and <em>AI Live</em> interviews plus behind-the-scenes footage of earlier shorts (<em>The Patchwright</em> and <em>Pomegranate</em>); the exact feature-film tool list for <em>Gods Don’t Give Gifts</em> is undisclosed.</li>
+<li><strong>Unresolved tensions:</strong> Covers the Academy Animation branch’s rejection (human-created frame rules), continuity criticisms (shifting faces and popping props), and unresolved training-data ethics.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Why taste, world continuity, and crew matter more than prompts</h2>
+<p>This case study validates the core rule of our <a href="../ai-animation-ready-stills/guide.html">Animation-Ready Stills</a> and <a href="../ai-2d-dialogue-scenes/guide.html">Dialogue Scenes</a> guides: <strong>90% of the visual craft happens in the still image and voice recording before a video model runs</strong>. It adds a crucial stylistic counter-rule: sharpening AI video with upscalers often backfires.</p>
+<div class="contrast">
+<div class="bad"><strong>Generic AI video defaults</strong><p>Long text prompts into bare clichés (fluorescent interrogation room), synthetic TTS voices, and aggressive AI upscaling that exposes waxy skin.</p></div>
+<div class="good"><strong>Gossip Goblin’s craft rules</strong><p>Shared world glossary, studio-directed voice actors first, Midjourney mood boards + Nano Banana compositing, pre-graded stills, and film grain instead of upscalers.</p></div>
+</div>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p><strong>Production chain:</strong> build a deep setting first (<em>13 Cycles of Humanity</em>), record real voice actors in-studio, design every shot as a pre-graded still (Midjourney v7 mood boards + Nano Banana Photoshop-style compositing), add film grain instead of running an upscaler, animate ≤12–15s clips in Kling/Seedance while throwing away broken eyelines, and finish with a real human crew (composers, editor, Foley).</p>
+<ul class="map">
+<li><strong>World first</strong>10-year notebook mythology + 11 months of weekly world shorts.</li>
+<li><strong>Voice first</strong>3–4 days directing real actors in-studio before generating visuals.</li>
+<li><strong>Stills = 90%</strong>Midjourney v7 + Nano Banana compositing + 90% color grade in stills.</li>
+<li><strong>No upscaler</strong>Adds film grain to keep a dreamy analog glow; culls ≤15s shots hard.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> before opening an AI video model, audit one AI still you love—if you haven’t set its lighting, color grade, and non-cliché set architecture in the still image yet, do not animate it.</div>
+
+<h2 id="world">1 · World-building and live studio voice direction</h2>
+<p class="takeaway">Cohesive storytelling came from years of shared notebooks, off-screen props, and directing human actors in the room—not prompt tricks.</p>
+<figure>
+<img src="evidence/notebook-co-writer-0119.jpg" alt="Behind-the-scenes interview frame of co-writer Jack Batchelor with caption Passing a notebook back and forth." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=79s">1:19</a>.</strong> Co-writer Jack Batchelor and Zack London built <em>13 Cycles of Humanity</em> over a decade of sketchbooks and 11 months of 2–3 weekly shorts (including invented typefaces and off-screen <em>Crab Juice</em> labels) before casting a feature.</figcaption>
+</figure>
+<figure>
+<img src="evidence/live-voice-cast-0835.jpg" alt="Four voice actor portraits from Don Bodin's Survival Measures behind-the-scenes showing real actors matched to animated characters." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=515s">8:35</a>.</strong> Both London (3–4 studio days on <em>Pomegranate</em>) and Bodin (7 actors across 162 shots in <em>Survival Measures</em>) direct real voices before image generation so performance drives cuts.</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> replace one cliché AI prompt setting with three specific architectural rules<span class="hint">Beat the "interrogation room" default</span></summary><div class="body"><p>London notes (<a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=280s">4:40</a>) that asking for an "interrogation room" yields concrete walls, fluorescent lights, and a two-way mirror. Rewrite your next scene location around one unexpected physical structure (e.g., a glass dome overhead) and one invented everyday prop.</p></div></details>
+
+<h2 id="stills">2 · Pre-graded stills, Nano Banana compositing, and skipping upscalers</h2>
+<p class="takeaway">Build mood boards instead of prompt formulas, composite characters into empty sets in Nano Banana, bake 90% of the color grade into stills, and add film grain instead of AI upscaling.</p>
+<figure>
+<img src="evidence/midjourney-stills-0407.jpg" alt="Midjourney mood board grid of ornate retro-futurist character portraits with caption Every shot starts as a still image." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=247s">4:07</a>.</strong> Every shot begins as a curated Midjourney v7 still built from mood boards and profile codes rather than "prompt engineering" wording.</figcaption>
+</figure>
+<figure>
+<img src="evidence/storyboard-canvas-0455.jpg" alt="Large behind-the-scenes storyboard board from Alexandru Mihai showing Patchwright, Client, DEVICE, and UI shot grids." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=295s">4:55</a>.</strong> Cinematographer and lead animator Alexandru Mihai’s massive storyboard canvas tracking shots, angles, UI graphics, and continuity across <em>The Patchwright</em>.</figcaption>
+</figure>
+<ul>
+<li><strong>Nano Banana as virtual Photoshop (<a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=247s">4:07</a>):</strong> Kitbashes jewelry/costume pieces, composites characters into empty rooms, and generates alternate camera angles while locking ~90% of final color grading into the still.</li>
+<li><strong>Why no upscaler (<a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=315s">5:15</a>):</strong> Roughly 80% of tutorials finish with an upscaler; London skips them entirely and adds <strong>film grain</strong> because upscalers amplify synthetic artifacts and leave skin looking waxy.</li>
+<li><strong>≤15s video assembly &amp; culling (<a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=375s">6:15</a>):</strong> Animates stills in Kling / Seedance (capped at 12–15s until July 2026) and discards most takes when eyelines drift or props jump.</li>
+</ul>
+<details class="reading-block check"><summary><strong>Check:</strong> test one 480p/native clip with subtle film grain side-by-side against an AI-upscaled version<span class="hint">Watch skin texture and background edges</span></summary><div class="body"><p>Compare skin pores, eyelashes, and fine fabric patterns. If upscaling introduces plastic smoothness or hallucinated shimmer, keep native resolution + subtle 35mm grain (unless your deliverable strictly requires 4K crispness, as noted in <a href="../ai-animation-ready-stills/guide.html">G2 · Animation-ready stills</a>).</p></div></details>
+
+<h2 id="tradeoffs">3 · Crew growth, distribution, and unresolved critiques</h2>
+<p class="takeaway">Theatrical ambition brought back a human crew—and exposed open debates over eligibility, visual continuity, and training data.</p>
+<p>As shorts moved from narrated solo pieces (<em>Wood Nuts</em>) to lip-synced dialogue, London added co-writers, cinematographer/animator Alexandru Mihai, composers, an editor, and a Foley artist recording real leather and boots, self-distributing <em>Gods Don’t Give Gifts</em> on Markiplier’s <em>Iron Lung</em> theatrical model (<a href="https://www.youtube.com/watch?v=YufAFiNBupg&amp;t=537s">8:57</a>). At the same time, the Academy Animation branch disqualified the feature, critics flagged shifting faces and borrowed Gilliam/Caro aesthetics, and training-data compensation remains unsettled.</p>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Craft stage</th><th scope="col">Gossip Goblin practice</th></tr></thead>
+<tbody>
+<tr><td>Concept &amp; taste</td><td>Midjourney v7 mood boards + profile codes instead of magic prompt formulas</td></tr>
+<tr><td>Shot staging</td><td>Composite characters into empty rooms + generate alternate angles in Nano Banana</td></tr>
+<tr><td>Color &amp; texture</td><td>Bake ~90% of color grade into stills; add film grain instead of AI upscalers</td></tr>
+<tr><td>Dialogue assembly</td><td>Direct real studio voice cast first; cull ≤12–15s Kling/Seedance takes aggressively</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=YufAFiNBupg"><em>How Gossip Goblin Made an AI Movie for Theaters | AI Filmmaker</em></a> by Adventure Masters (Don Bodin, 12:24, published 2026-12-03). Transcript recovered via CLI; 4 frames inspected and hashed in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/how-gossip-goblin-made-an-ai-movie-for-theaters-ai-filmmaker.md</code>.</li>
+<li><strong>Not executed here:</strong> No Midjourney, Nano Banana, Kling, Seedance, or film-grain render ran in this session. No browser UI check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../blender-2-5d-projection/guide.html">← G4 · 2.5D painted sets</a>
+<a href="../animation-guide-hub/guide.html">Back to Start · Guide map →</a>
+</nav>
+</main>
+</body>
+</html>

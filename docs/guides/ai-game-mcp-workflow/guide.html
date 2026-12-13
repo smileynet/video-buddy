@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build 3D Unreal &amp; Blender Games Phase-by-Phase With Claude Code MCP · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../ai-3d-game-dev-hub/guide.html">AI 3D game development</a> · G1</p>
+<ul class="suite-nav" aria-label="AI 3D game development guides">
+<li><a href="../ai-3d-game-dev-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../ai-game-mcp-workflow/guide.html" aria-current="page">G1 · UE5 &amp; Blender MCP</a></li>
+<li><a href="../ai-game-characters-and-rigs/guide.html">G2 · Characters &amp; rigs</a></li>
+<li><a href="../ai-3d-character-animation/guide.html">G3 · AI motion animation</a></li>
+<li><a href="../ai-game-levels-and-vfx/guide.html">G4 · Levels &amp; spell VFX</a></li>
+<li><a href="../gpt-astra-fal-3d-prototype/guide.html">G5 · GPT-6.3 Astra prototypes</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#before">Before you start</a>
+<a href="#steps">Steps 1–5</a>
+<a href="#iterate">60/40 iteration</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Build 3D Unreal &amp; Blender games phase-by-phase with Claude Code MCP</h1>
+<p class="lead">Based on <a href="https://www.youtube.com/watch?v=UnH-VNylUS8">Ben c Studio’s <em>How to Actually Build Good Video Games With AI</em></a> (14:37, published 19 November 2026). Prepared 13 December 2026 for a solo developer who wants Claude Code to model props in Blender, assemble levels in Unreal Engine 5.8, and iterate visually instead of writing blind one-shot code.</p>
+
+<div class="caution">
+<strong>Read before you start:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Paid subscription &amp; store fees:</strong> Claude Code requires a paid plan (the creator uses the <code>$20/mo</code> Pro tier to avoid API credit burn). Publishing on Steam carries a <code>$100</code> Steam Direct fee per app (recoupable after <code>$1,000</code> gross revenue; clarifying the creator’s uncertainty at <a href="https://www.youtube.com/watch?v=UnH-VNylUS8&amp;t=105s">1:45</a>).</li>
+<li><strong>Unexpanded config link:</strong> The exact <code>.mcp.json</code> snippet and Unreal plugin command strings live in the creator’s external Claude artifact link (not expanded on screen). Current official package names verified on 13 Dec 2026 are noted below under <em>For your setup</em>.</li>
+<li><strong>Version control warning:</strong> Unreal Engine 5.8’s native MCP server is experimental and gives an agent live write access to actors, materials, and levels—commit with Git or Perforce before each session.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Giving the coding agent "hands" and "eyes" via MCP</h2>
+<p>Most failed AI game demos ask a model to write an entire game in raw code without ever seeing the 3D scene. Connecting Blender and Unreal Engine through Model Context Protocol (MCP) servers lets Claude build models, place actors, render viewport screenshots, and compare them against your reference images before moving on.</p>
+<div class="contrast">
+<div class="bad"><strong>Blind one-shot code</strong><p>Claude guesses coordinates, lighting, and asset scale in text files. You spend hours fixing broken geometry and flat lighting after the fact.</p></div>
+<div class="good"><strong>MCP + phased references</strong><p>Claude builds in Blender and Unreal, checks its own viewport screenshot against numbered references (<code>ref-01</code>, <code>ref-02</code>), and pauses after each phase for playtesting.</p></div>
+</div>
+<details>
+<summary>Compare game-dev agent stacks (UE5 + MCP vs. free Godot harness)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Fit</th><th scope="col">Setup &amp; upkeep</th><th scope="col">Cost / licences</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td><strong>UE 5.8 + Blender + Claude Code MCP</strong> (this guide)</td><td>Photoreal / moody 3D FPS or horror targeting PC/Steam</td><td>Install UE 5.8+, Blender 3.0+, <code>uv</code>, <code>mcp-for-blender</code>, Epic’s Claude plugin</td><td>UE5 free up to revenue threshold; Blender GPL; <code>mcp-for-blender</code> GPL-3.0+; Claude Pro <code>$20/mo</code>; Steam Direct <code>$100</code></td><td>You want Unreal lighting/materials and live viewport MCP inspection</td></tr>
+<tr><td><strong>Godot 4 + Blender + WASD Engine</strong> (<a href="../ai-game-characters-and-rigs/guide.html">G2</a>)</td><td>Lightweight indie 3D/2D games with MakeHuman rigs</td><td>Clone open-source <code>WASD-Engine</code> (pre-configures Godot 4, Blender, CC0 libs)</td><td>Godot MIT; WASD Engine GPL-3.0; AI subscription or API</td><td>You have modest hardware or prefer lightweight open-source tooling</td></tr>
+<tr><td><strong>Headless Blender + Unity CLI</strong> (<a href="../ai-game-levels-and-vfx/guide.html">G4</a>)</td><td>Code-driven gray-box maps, kits, and custom shaders</td><td>CLI scripting; no live UE5 MCP required</td><td>Unity Personal free below threshold; Blender free; AI plan</td><td>You prefer deterministic C#/Python build scripts over editor MCP clicks</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Comparison is our framing, checked 13 Dec 2026.</p>
+</details>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p><strong>Recommended starting point:</strong> wire Blender and Unreal 5.8 MCP first, verify both respond in <code>/mcp</code>, draft your phased <code>build-prompt.md</code> inside regular Claude chat alongside numbered references, and execute <strong>Phase 1 only</strong> before playtesting.</p>
+<figure>
+<svg viewBox="0 0 900 130" role="img" aria-labelledby="mcp-flow-title mcp-flow-desc">
+<title id="mcp-flow-title">Five-step MCP game development loop</title>
+<desc id="mcp-flow-desc">Step 1 set up VS Code and Claude Code. Step 2 connect Blender via mcp-for-blender. Step 3 connect Unreal Engine 5.8 native MCP. Step 4 brain-dump and generate a phased build-prompt.md in Claude chat with numbered references. Step 5 build one phase at a time in Claude Code with viewport screenshot self-checks and Git rollbacks.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#edf5ff">
+<rect x="10" y="24" width="146" height="66" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="83" y="52" text-anchor="middle" font-weight="700">1 · VS Code</text><text x="83" y="72" text-anchor="middle" font-size="11" fill="#b8cee6">+ Claude Code ext</text>
+<rect x="188" y="24" width="152" height="66" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="264" y="52" text-anchor="middle" font-weight="700">2 · Blender MCP</text><text x="264" y="72" text-anchor="middle" font-size="11" fill="#b8cee6">uvx + .mcp.json</text>
+<rect x="372" y="24" width="158" height="66" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="451" y="52" text-anchor="middle" font-weight="700">3 · UE 5.8 MCP</text><text x="451" y="72" text-anchor="middle" font-size="11" fill="#b8cee6">All Tool Sets + plugin</text>
+<rect x="562" y="24" width="154" height="66" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/><text x="639" y="52" text-anchor="middle" font-weight="700">4 · Plan in Chat</text><text x="639" y="72" text-anchor="middle" font-size="11" fill="#b8cee6">build-prompt.md + refs</text>
+<rect x="748" y="24" width="142" height="66" rx="10" fill="#174a3f" stroke="#449c85" stroke-width="2"/><text x="819" y="52" text-anchor="middle" font-weight="700">5 · Phase 1 → Iterate</text><text x="819" y="72" text-anchor="middle" font-size="11" fill="#cbf5e6">screenshot &amp; Git check</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M156 57 L184 57"/><path d="M340 57 L368 57"/><path d="M530 57 L558 57"/><path d="M716 57 L744 57"/>
+</g>
+</svg>
+<figcaption><strong>Source workflow synthesized.</strong> Steps 1–3 wire the editors once; Steps 4–5 separate high-level planning (Claude chat) from phased execution (Claude Code + MCP).</figcaption>
+</figure>
+<ul class="map">
+<li><strong>Workspace</strong>One project folder holds UE5, <code>build-prompt.md</code>, and <code>references/</code>.</li>
+<li><strong>Two MCP bridges</strong>Blender stays open for 3D props; Unreal stays open for levels/gameplay.</li>
+<li><strong>Plan outside Code</strong>Brain-dump + attach references in Claude chat first.</li>
+<li><strong>60/40 loop</strong>First build hits ~60%; spend 40% on small screenshot-backed fixes.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> before downloading Unreal 5.8, sketch a one-paragraph game brief and collect 3–5 numbered reference images (<code>ref-01.jpg</code>, <code>ref-02.jpg</code>) so your planning prompt is ready as soon as <code>/mcp</code> shows both servers green.</div>
+
+<h2 id="before">Before you start</h2>
+<ul>
+<li><strong>Tools:</strong> Visual Studio Code (free), official <strong>Claude Code</strong> extension + paid Claude subscription (<code>$20/mo</code> Pro recommended by creator over API billing), <strong>Blender 3.0+</strong>, <strong><code>uv</code></strong>, <strong>Unreal Engine 5.8+</strong> (first release with native MCP), and <strong>Git for Windows</strong> (required on Windows by Epic’s Claude Code plugin).</li>
+<li><strong>Hardware reality:</strong> Running Unreal Engine 5.8, Blender, and VS Code simultaneously requires enough RAM/VRAM for live 3D viewports.</li>
+</ul>
+
+<h2 id="steps">Steps 1–5: Wire MCP, lock your plan, and build Phase 1</h2>
+
+<h3>Steps 1–2 · Set up VS Code and connect Blender via MCP</h3>
+<p><strong>Do:</strong> Create one game project folder, open it in VS Code, install the official Claude Code extension, install Blender and <code>uv</code>, run <code>uvx mcp-for-blender setup</code> (spoken as "MCP-4-Blender" in the video; the real PyPI package is <a href="https://github.com/ahujasid/mcp-for-blender"><code>mcp-for-blender</code></a> <span class="tag docs">For your setup</span>), enable the <code>MCP for Blender</code> add-on in Blender Preferences, click <em>Start MCP Server</em> in the <code>N</code> sidebar, and add <code>.mcp.json</code> at your project root. <span class="tag src">In the video</span></p>
+<p><strong>Why:</strong> Keeping Blender open with its MCP server running lets Claude generate and inspect props directly instead of writing unverified geometry code.</p>
+<p><strong>Check:</strong> Restart VS Code and run <code>/mcp</code> in Claude Code; Blender appears as connected.</p>
+<p><strong>If this fails:</strong> Confirm Blender is actually open with <em>Start MCP Server</em> clicked; if Blender closes, Claude’s MCP connection pauses immediately.</p>
+<details class="reading-block action"><summary><strong>Do:</strong> Exact Windows/macOS commands to install <code>uv</code> and <code>mcp-for-blender</code><span class="hint">Clarifies the spoken package name from 3:45–5:10</span></summary><div class="body"><ol>
+<li>Install <code>uv</code>: on macOS run <code>brew install uv</code>; on Windows install via Astral’s PowerShell installer and open a fresh terminal.</li>
+<li>Install the Blender MCP integration: <code>uvx mcp-for-blender setup</code> (note: Whisper transcribed "MCP-4-Blender"; <code>mcp-for-blender</code> is the current <code>ahujasid</code> package, GPL-3.0-or-later).</li>
+<li>In Blender: <em>Edit &gt; Preferences &gt; Add-ons</em>, enable the MCP add-on, hover over the 3D Viewport, press <code>N</code>, and click <em>Start MCP Server</em>.</li>
+</ol></div></details>
+
+<h3>Step 3 · Connect Unreal Engine 5.8+ native MCP</h3>
+<p><strong>Do:</strong> Create a <code>Games &gt; First Person</code> project inside the same VS Code folder, enable <strong>Model Context Protocol</strong> and <strong>All Tool Sets</strong> under <em>Edit &gt; Plugins</em>, restart Unreal, run <code>modelcontextprotocol.startserver</code> and <code>modelcontextprotocol.generateclientconfig claudecode</code> in Unreal’s bottom <code>CMD</code> box, and install Epic’s Claude Code plugin (<code>/plugin install unreal-engine-skills-for-claude-code@claude-plugins-official</code> <span class="tag docs">For your setup</span>). <span class="tag src">In the video</span></p>
+<p><strong>Why:</strong> Without <strong>All Tool Sets</strong> enabled, Claude connects to Unreal with zero callable editor tools (<a href="https://www.youtube.com/watch?v=UnH-VNylUS8&amp;t=400s">6:40</a>).</p>
+<p><strong>Check:</strong> Run <code>/mcp</code> to verify both Blender and Unreal are connected, then ask Claude: <code>"list all actors in the current level"</code>. It must return actual actors from your open map.</p>
+<p><strong>If this fails:</strong> On Windows, verify <strong>Git for Windows</strong> is installed before running <code>/plugin install</code>, or check <em>Edit &gt; Editor Preferences &gt; General &gt; Model Context Protocol</em> to enable <em>Auto Start Server</em> (default port <code>8000</code>).</p>
+
+<h3>Step 4 · Plan first in Claude chat with numbered references</h3>
+<figure>
+<img src="evidence/idea-checklist-0817.jpg" alt="Slide titled Step 4 Plan First: Get the whole idea out, listing five checked items: Genre + vibe, Camera + controls, Levels, What makes it scary?, and The goal." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=UnH-VNylUS8&amp;t=497s">8:17</a>.</strong> Step 4 checklist before writing any code: dump genre, controls, levels, tension mechanics, and core goal into standard Claude chat first.</figcaption>
+</figure>
+<figure>
+<img src="evidence/build-prompt-0905.jpg" alt="Prompt box titled Ask for the build prompt instructing Claude chat to turn the idea and attached references into one detailed build prompt for Claude Code with Blender MCP, Unreal MCP, small phases, and post-phase screenshot comparison." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=UnH-VNylUS8&amp;t=545s">9:05</a>.</strong> The exact Step 4 prompt requesting a phased design document that explicitly ties Blender models and Unreal lighting to <code>ref-01</code>, <code>ref-02</code>, and post-phase screenshots.</figcaption>
+</figure>
+<figure>
+<img src="evidence/gdd-layout-0923.jpg" alt="Illustrative VS Code explorer showing backrooms-game folder containing references/ and build-prompt.md with five sections: 01 Levels, 02 Lighting + materials, 03 Player controls, 04 Models to create, 05 Small build phases." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=UnH-VNylUS8&amp;t=563s">9:23</a>.</strong> Save the generated game design document as <code>build-prompt.md</code> at the project root alongside your <code>references/</code> folder.</figcaption>
+</figure>
+<p><strong>Do:</strong> In regular Claude chat (not Claude Code), brain-dump your full idea, attach numbered reference images (<code>ref-01.jpg</code>, <code>ref-02.jpg</code>) and reference video clips, run the build-prompt request above, and save the result as <code>build-prompt.md</code>.</p>
+<p><strong>Check:</strong> <code>build-prompt.md</code> contains explicit levels, lighting/material rules, player controls, a Blender asset list, and small reviewable phases referencing <code>ref-XX</code> filenames.</p>
+<p><strong>If this fails:</strong> If the generated plan lumps the whole game into one giant phase, ask Claude chat to split Phase 1 down to a single playable room and movement controller.</p>
+
+<h3>Step 5 · Mirror <code>references/</code> and execute Phase 1 only</h3>
+<figure>
+<img src="evidence/references-folder-1020.jpg" alt="Illustrative VS Code view highlighting references/ containing ref-01.jpg, ref-02.jpg, ref-03.jpg, and reference-video.mp4 next to build-prompt.md." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=UnH-VNylUS8&amp;t=620s">10:20</a>.</strong> Give Claude Code the exact same numbered files inside <code>references/</code> that you showed Claude chat during planning.</figcaption>
+</figure>
+<p><strong>Do:</strong> Copy your numbered images and reference video into <code>references/</code>, keep Blender and Unreal MCP servers running, and send: <code>"read build-prompt.md and the references folder and build phase one only and then stop and show me"</code>.</p>
+<p><strong>Check:</strong> Unreal launches a playable Phase 1 viewport you can walk through yourself, and Claude has posted a comparison against your references.</p>
+<p><strong>If this fails:</strong> Do not proceed to Phase 2. Commit or duplicate the folder first, then apply the targeted iteration habits below.</p>
+
+<h2 id="iterate">60/40 iteration: six habits that fix the last 40%</h2>
+<p class="takeaway">Expect the first build to get ~60% of the way there; the remaining 40% comes from tight, visual, single-scope edits backed by Git.</p>
+<ol>
+<li><strong>Be concrete, not vague:</strong> Replace "make it look better" with exact lighting/material specs ("dim, yellow-green fluorescent tubes, some flickering").</li>
+<li><strong>Screenshot and circle defects:</strong> Paste a viewport grab directly into Claude Code, circle the flaw, and compare against <code>ref-03</code>.</li>
+<li><strong>2–3 changes per prompt max:</strong> Asking for 10 fixes at once drops roughly half of them.</li>
+<li><strong>Force self-checks:</strong> End prompts with <em>"After you make the change, take a viewport screenshot and compare it to the reference image before you tell me you're done."</em></li>
+<li><strong>Commit before big swings:</strong> Use Git (or duplicate the project folder) before risky edits so rollbacks are instant.</li>
+<li><strong>Escalate loops back to chat:</strong> When Claude Code gets stuck in circles, diagnose the bug in Claude chat and bring back a fresh focused prompt.</li>
+</ol>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need…</th><th scope="col">Action / command</th></tr></thead>
+<tbody>
+<tr><td>Install Blender MCP bridge</td><td><code>uvx mcp-for-blender setup</code> → enable add-on → <code>N</code> sidebar → Start MCP Server</td></tr>
+<tr><td>Start UE 5.8 MCP server</td><td><code>modelcontextprotocol.startserver</code> then <code>modelcontextprotocol.generateclientconfig claudecode</code></td></tr>
+<tr><td>Smoke-test Unreal connection</td><td><code>/mcp</code> → ask Claude: <code>"list all actors in the current level"</code></td></tr>
+<tr><td>Kick off Phase 1 safely</td><td><code>"read build-prompt.md and references/ and build phase one only, then stop and show me"</code></td></tr>
+<tr><td>Force visual self-check</td><td><code>"After the change, take a viewport screenshot and compare it to ref-XX before finishing."</code></td></tr>
+</tbody>
+</table></div>
+
+<h2>Optional worked example: one-room Phase 1 test (proposed)</h2>
+<div class="caution"><strong>Proposed only — not executed:</strong> This bounded exercise has not been run against Unreal 5.8 here.</div>
+<p><strong>Purpose &amp; prerequisites:</strong> Test the full MCP loop in ~20 minutes without building a full game. Requires VS Code, Claude Code, Blender 3.0+, UE 5.8+, and 3 reference photos of a single corridor.</p>
+<p><strong>Next action:</strong> Follow Steps 1–5 to generate one lit hallway with one Blender-modeled fluorescent fixture and one desk, playtest in First Person, and run one screenshot-and-compare fix round. Next, see <a href="../ai-game-characters-and-rigs/guide.html">G2 · Characters &amp; rigs</a> to avoid primitive NPCs.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=UnH-VNylUS8"><em>How to Actually Build Good Video Games With AI</em></a> by Ben c Studio (14:37, published 2026-11-19). Transcript recovered via CLI; 4 source frames visually inspected and hashed in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/how-to-actually-build-good-video-games-with-ai.md</code>.</li>
+<li><strong>Researched corrections (2026-12-13):</strong> Clarified spoken "MCP-4-Blender" to PyPI/GitHub <code>ahujasid/mcp-for-blender</code> (GPL-3.0-or-later); verified UE 5.8 native MCP plugin names (<code>Model Context Protocol</code>, <code>All Tool Sets</code>, local port <code>8000</code>, and <code>unreal-engine-skills-for-claude-code@claude-plugins-official</code>); verified Steam Direct <code>$100</code> per-app fee.</li>
+<li><strong>Not executed here:</strong> No Unreal 5.8, Blender MCP, or Steamworks run occurred in this session; exact contents of the creator’s external Claude artifact link were not fetched. No browser UI check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../ai-3d-game-dev-hub/guide.html">← Start · Guide map</a>
+<a href="../ai-game-characters-and-rigs/guide.html">G2 · Characters &amp; rigs →</a>
+</nav>
+</main>
+</body>
+</html>

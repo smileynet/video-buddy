@@ -1,0 +1,76 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "9Po8TjqUbg8",
+      "url": "https://www.youtube.com/watch?v=9Po8TjqUbg8",
+      "title": "GPT-6.3 Astra | MAJOR Upgrades for 3D Game Dev!",
+      "channel": "fal",
+      "duration_seconds": 552,
+      "role": "primary teaching source; captions and 5 inspected frames",
+      "source_json_sha256": "facf966c9f6016c5fd1c4d2c75dfed71fb08f612d15e8e4a3a01ecce6b397358",
+      "transcript_json_sha256": "c2af5537aafe5a1375f136d31e3e4b044b77bb5394c2007f6eab93ba90a51c0f",
+      "finalized_note": "vb-workspace/notes/gpt-6-3-astra-major-upgrades-for-3d-game-dev.md"
+    }
+  ],
+  "source_gaps": [
+    "Channel promotional demo; GPT-6.3 Astra and fal.ai/mcp credit/token costs are undisclosed.",
+    "Generated Blender Python and Three.js game scripts are not published in a source repo."
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "Codex GPT-6.3 Astra + fal.ai/mcp execution",
+    "astraboy-sky-circuit.vercel.app code audit",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/concept-directions-0035.jpg",
+      "source_video": "9Po8TjqUbg8",
+      "source_seconds": 35.5,
+      "bytes": 242191,
+      "sha256": "fcb91ec39f8f6c6481039ea383ffbc8b3bcb591b10536a9c7b07ff78709c557e",
+      "role": "CLI-selected source frame; visually inspected: Sunburst Max vs Seedream 5.5 Solar Kite turnaround"
+    },
+    {
+      "path": "evidence/expressions-parts-0104.jpg",
+      "source_video": "9Po8TjqUbg8",
+      "source_seconds": 64.8,
+      "bytes": 236653,
+      "sha256": "7bff26b927a14176a46a5795c74329cbc81e69f8f5b621abdaf7ccd874b927a5",
+      "role": "CLI-selected source frame; visually inspected: expressions and articulated parts callout sheet"
+    },
+    {
+      "path": "evidence/wing-mechanics-0110.jpg",
+      "source_video": "9Po8TjqUbg8",
+      "source_seconds": 70.3,
+      "bytes": 224422,
+      "sha256": "72ecf9b29b01229841951e49ea7366dbd13d3322c7b27d0672fcb625302a9763",
+      "role": "CLI-selected source frame; visually inspected: stowed/extending/open exploded flight-pack diagram"
+    },
+    {
+      "path": "evidence/blender-uv-rig-0238.jpg",
+      "source_video": "9Po8TjqUbg8",
+      "source_seconds": 159.0,
+      "bytes": 246155,
+      "sha256": "9ace28b4fece5bad2fe5f987a5fe4b6825770a3000a36926ff791c9fd04965f4",
+      "role": "CLI-selected source frame; visually inspected: Blender 5.2.3 UV layout and sail vertex groups"
+    },
+    {
+      "path": "evidence/solar-turbine-0539.jpg",
+      "source_video": "9Po8TjqUbg8",
+      "source_seconds": 339.6,
+      "bytes": 169284,
+      "sha256": "10cb0afd626224be2d8d69d5915eaa5c45f67a9205b8fdcb7b596244358335e9",
+      "role": "CLI-selected source frame; visually inspected: Solar Turbine Three.js prop and course concepts"
+    }
+  ]
+}

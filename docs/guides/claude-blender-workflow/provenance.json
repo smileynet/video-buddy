@@ -7,6 +7,18 @@
   {
    "url": "https://www.youtube.com/watch?v=oiVnIoRoDV0",
    "guide": "../claude-3d-documentary/"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=Kub0f5EK_tc",
+   "guide": "../claude-earth-documentaries/"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=a23gfI0mVqw",
+   "guide": "../threejs-greybox-ai-video/"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=H5YzNSF2j0U",
+   "guide": "../claude-blender-to-threejs/"
   }
  ],
  "researched": {

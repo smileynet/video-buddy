@@ -1,0 +1,81 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "UnH-VNylUS8",
+      "url": "https://www.youtube.com/watch?v=UnH-VNylUS8",
+      "title": "How to Actually Build Good Video Games With AI",
+      "channel": "Ben c Studio",
+      "duration_seconds": 877,
+      "role": "primary teaching source; captions and 4 inspected frames",
+      "source_json_sha256": "35a2be02e09a8cf5d25ea154da9c04797a11f63b499335206ba6840c12eb3fe5",
+      "transcript_json_sha256": "e1d8e1afc7359c5870583d1a3d7aaf4f1682cfd2dca1570c2801098ae7c89b91",
+      "finalized_note": "vb-workspace/notes/how-to-actually-build-good-video-games-with-ai.md"
+    }
+  ],
+  "source_gaps": [
+    "Exact .mcp.json and plugin install string sit in an external Claude artifact URL not expanded on screen.",
+    "Steamworks packaging and fee details were only summarized at high level; Steam Direct $100 fee added from researched primary docs."
+  ],
+  "researched": [
+    {
+      "claim": "mcp-for-blender (ahujasid/mcp-for-blender, GPL-3.0-or-later) is the current PyPI package name for uvx mcp-for-blender setup.",
+      "urls": ["https://github.com/ahujasid/mcp-for-blender"],
+      "checked": "2026-12-13"
+    },
+    {
+      "claim": "Unreal Engine 5.8 ships experimental Model Context Protocol + All Tool Sets editor plugins (default local port 8000) paired with unreal-engine-skills-for-claude-code.",
+      "urls": ["https://github.com/WASDEngine/WASD-Engine"],
+      "checked": "2026-12-13"
+    }
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "live Unreal Engine 5.8 or mcp-for-blender execution",
+    "external Claude artifact link inspection",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/idea-checklist-0817.jpg",
+      "source_video": "UnH-VNylUS8",
+      "source_seconds": 497.6,
+      "bytes": 112034,
+      "sha256": "44c436f5d4d4006448dfd7374cee0eee766e3e355e64e95da6dc77b7f1c1e699",
+      "role": "CLI-selected source frame; visually inspected: 5-item Step 4 idea checklist"
+    },
+    {
+      "path": "evidence/build-prompt-0905.jpg",
+      "source_video": "UnH-VNylUS8",
+      "source_frame": "frame_00545860.jpg",
+      "source_seconds": 545.9,
+      "bytes": 208098,
+      "sha256": "ce3e74276e4a2291bf2f6aaab11ca0b9ea793735412714ae788b2d821f46f8eb",
+      "role": "CLI-selected source frame; visually inspected: Step 4 Claude chat build prompt"
+    },
+    {
+      "path": "evidence/gdd-layout-0923.jpg",
+      "source_video": "UnH-VNylUS8",
+      "source_seconds": 563.4,
+      "bytes": 135202,
+      "sha256": "ea2a2fc0e632d6066dd6b6b8d622b1caa3dc6a01fa4422f3bdba2c0b2718d96f",
+      "role": "CLI-selected source frame; visually inspected: build-prompt.md layout in VS Code"
+    },
+    {
+      "path": "evidence/references-folder-1020.jpg",
+      "source_video": "UnH-VNylUS8",
+      "source_seconds": 620.4,
+      "bytes": 126152,
+      "sha256": "f6b01b7d600f7897b00a44f333750e8e9f4a5839c4cb18f0b383c8fd7f163b74",
+      "role": "CLI-selected source frame; visually inspected: references/ folder mirror in VS Code"
+    }
+  ]
+}

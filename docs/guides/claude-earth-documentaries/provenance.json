@@ -1,0 +1,84 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "Kub0f5EK_tc",
+      "url": "https://www.youtube.com/watch?v=Kub0f5EK_tc",
+      "title": "How I Make 3D Earth Documentaries With Claude + Blender (Full Workflow)",
+      "channel": "Leverage Wolf",
+      "duration_seconds": 456,
+      "role": "primary teaching source; captions and 5 inspected frames",
+      "source_json_sha256": "e6f6cd60cd66e4868decd8d05b72087b233b8d615e948f461d4ee1587f6a25d4",
+      "transcript_json_sha256": "60c3e525d5da7fe61f2ce3b2a3f9dff7d1a16d9a06c3eb971b8b0c978ca6bec5",
+      "finalized_note": "vb-workspace/notes/how-i-make-3d-earth-documentaries-with-claude-blender-full-workflow.md"
+    }
+  ],
+  "caption_provenance": "YouTube captions recovered by CLI; spoken 'Noah' / 'Mount Aaya' verified against description and 3:28 frame as NOAA ETOPO 2022 and Mauna Kea (10,211 m USGS).",
+  "source_gaps": [
+    "Packaged Claude skill/code sits in a paid Skool community (ai-animation-skills-1645).",
+    "Specific TTS and forced-alignment tool for the 122 word timestamps is not named."
+  ],
+  "researched": [
+    {
+      "claim": "NOAA ETOPO 2022 Global Relief Model is CC0-1.0 public domain and distributed as 15-, 30-, and 60-arc-second GeoTIFF and NetCDF datasets.",
+      "urls": ["https://www.ncei.noaa.gov/products/etopo-global-relief-model"],
+      "checked": "2026-12-13"
+    }
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "NOAA ETOPO 2022 tile download or Blender terrain displacement",
+    "word-timestamp alignment or FFmpeg composition",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/impossible-question-0110.jpg",
+      "source_video": "Kub0f5EK_tc",
+      "source_seconds": 70.4,
+      "bytes": 301902,
+      "sha256": "790fcfe3ead27a346931b00a9c11578d52e79914ed4e58b6ec74759af6e5fc9a",
+      "role": "CLI-selected source frame; visually inspected: Step 1 map questions and NOAA ETOPO 2022 credit"
+    },
+    {
+      "path": "evidence/hawaii-height-grid-0151.jpg",
+      "source_video": "Kub0f5EK_tc",
+      "source_seconds": 111.8,
+      "bytes": 448519,
+      "sha256": "3751c18b683c180123440ef280ac02b737ac99aa375ed1528b5f942ee987e7f0",
+      "role": "CLI-selected source frame; visually inspected: Hawaii height matrix in meters"
+    },
+    {
+      "path": "evidence/twenty-shots-0328.jpg",
+      "source_video": "Kub0f5EK_tc",
+      "source_seconds": 208.8,
+      "bytes": 321283,
+      "sha256": "99ce44711cc4d5bd40ea268f14cb365f3c15ee6923a9849f1875c92f6a825826",
+      "role": "CLI-selected source frame; visually inspected: 20-shot storyboard and USGS Mauna Kea 10,211m figure"
+    },
+    {
+      "path": "evidence/three-shot-rules-0340.jpg",
+      "source_video": "Kub0f5EK_tc",
+      "source_seconds": 220.2,
+      "bytes": 248493,
+      "sha256": "da0999ff26a0b406f87c09c053f509c956f6299146c5c3b56c40937c1322c9cb",
+      "role": "CLI-selected source frame; visually inspected: 3 rules for every shot card"
+    },
+    {
+      "path": "evidence/save-pictures-0543.jpg",
+      "source_video": "Kub0f5EK_tc",
+      "source_seconds": 343.9,
+      "bytes": 324697,
+      "sha256": "b5d4cc7c60771c7094d68574ab03c723e5fec8d9e059ffe71989dc8c87597765",
+      "role": "CLI-selected source frame; visually inspected: PNG frame sequence strip"
+    }
+  ]
+}

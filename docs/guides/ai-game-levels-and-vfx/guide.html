@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Gray-Box-First 3D Maps &amp; Layered Spell VFX With AI · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../ai-3d-game-dev-hub/guide.html">AI 3D game development</a> · G4</p>
+<ul class="suite-nav" aria-label="AI 3D game development guides">
+<li><a href="../ai-3d-game-dev-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../ai-game-mcp-workflow/guide.html">G1 · UE5 &amp; Blender MCP</a></li>
+<li><a href="../ai-game-characters-and-rigs/guide.html">G2 · Characters &amp; rigs</a></li>
+<li><a href="../ai-3d-character-animation/guide.html">G3 · AI motion animation</a></li>
+<li><a href="../ai-game-levels-and-vfx/guide.html" aria-current="page">G4 · Levels &amp; spell VFX</a></li>
+<li><a href="../gpt-astra-fal-3d-prototype/guide.html">G5 · GPT-6.3 Astra prototypes</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#graybox">1 · Gray-box maps</a>
+<a href="#props">2 · Kits vs. Meshy</a>
+<a href="#vfx">3 · Particles vs. meshes vs. code</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Design gray-box-first 3D maps and layered spell VFX with AI</h1>
+<p class="lead">Combines Imaginate’s Episode 1 (<a href="https://www.youtube.com/watch?v=hmOUrpNCoxA"><em>I Made Magic Spells for My Game With AI</em></a>, 7:16) and Episode 2 (<a href="https://www.youtube.com/watch?v=cs2DxQdUD5M"><em>I Designed a Map for My Game</em></a>, 7:01). Prepared 13 December 2026 for game builders structuring readable 3D levels and picking performant spell VFX methods.</p>
+
+<div class="caution">
+<strong>Scope &amp; tool disclosures:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Unpublished source scripts:</strong> Neither video links a public repo for <code>MonasteryBuilder.cs</code>, the headless Unity/Blender CLI scripts, or the Unity spell shaders.</li>
+<li><strong>Paid vs. free routes:</strong> The creator used Claude Opus 5.5, ChatGPT/GPT image generation, and Meshy AI alongside free Unity Personal and Blender; our route table below shows free local equivalents (Krita/GIMP, Poly Haven, Material Maker).</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Playable geometry first, layered art second</h2>
+<p>Painting concept art before blocking a level breaks doorways, jump gaps, and sightlines. In the same way, picking one VFX technique for every spell trades away either GPU frame rate or crisp style. Both episodes enforce one design rule: <strong>build the playable contract first, then layer the right art or shader method on top</strong>.</p>
+<div class="contrast">
+<div class="bad"><strong>Concept-first &amp; one-tool VFX</strong><p>Ramps turn too steep, props ignore climb rules, and stacked particle emitters choke multiplayer GPU fill rate.</p></div>
+<div class="good"><strong>Code gray-box + matched VFX layers</strong><p>Code enforces <code>&lt;=1 m</code> cover / <code>&gt;=3 m</code> walls, paint-overs lock to cameras, and spells mix particles, UV-scrolling meshes, and code bolts.</p></div>
+</div>
+<details>
+<summary>Compare level &amp; VFX production routes</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Job</th><th scope="col">In the videos</th><th scope="col">Free / open alternative</th></tr></thead>
+<tbody>
+<tr><td>Map gray-boxing &amp; architectural kits</td><td>Code-built Unity blocks (<code>MonasteryBuilder.cs</code>) + scripted Blender kits</td><td>Unity / Godot <code>CSG</code> or code builders + Blender Python kits (free)</td></tr>
+<tr><td>Tileable stone/wall PBR maps</td><td>ChatGPT flat square tiles + code-derived Normal/AO/Roughness/Height</td><td><a href="../material-maker-stylized-tiles/guide.html">Material Maker</a> (MIT, free) or Poly Haven (CC0)</td></tr>
+<tr><td>One-off decorative props</td><td>Meshy AI image-to-3D → decimate &amp; de-light in Blender</td><td>Local <a href="../blender-ai-addons/guide.html#props">TripoSR / TRELLIS</a> or free Poly Haven/Sketchfab CC0 models</td></tr>
+<tr><td>White-on-black seamless VFX masks</td><td>GPT image generation</td><td>Krita/GIMP hand-painted tiling streaks or procedural Material Maker masks</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Comparison is our framing, checked 13 Dec 2026.</p>
+</details>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p><strong>Map rule:</strong> write the gray-box in code with a height linter (<code>0 ambiguous heights</code>), lock 21 camera paint-overs to that exact geometry, derive PBR maps from flat tiles, and use scripted Blender kits for walkable/repeating pieces while reserving image-to-3D for polished decorative one-offs. <strong>VFX rule:</strong> use particles for chaotic debris/explosions, UV-scrolling painted meshes for clean cones/trails, and recursive code for crackling bolts.</p>
+<figure>
+<svg viewBox="0 0 900 175" role="img" aria-labelledby="lvl-vfx-title lvl-vfx-desc">
+<title id="lvl-vfx-title">Map building and spell VFX decision paths</title>
+<desc id="lvl-vfx-desc">Top track: code-generated gray box with height lint feeds layout-locked paint-overs and style guide, which split into scripted Blender structural kits and polished Meshy one-off props. Bottom track: layered spells choose particles for sparks and explosions, UV-scrolling meshes for cones and shields, and recursive midpoint code for lightning.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="12.5" fill="#edf5ff">
+<rect x="14" y="16" width="196" height="60" rx="9" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="112" y="42" text-anchor="middle" font-weight="700">1 · Code Gray Box</text><text x="112" y="61" text-anchor="middle" font-size="11" fill="#b8cee6">&lt;=1m / &gt;=3m lint</text>
+<rect x="242" y="16" width="204" height="60" rx="9" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="344" y="42" text-anchor="middle" font-weight="700">2 · Locked Paint-Overs</text><text x="344" y="61" text-anchor="middle" font-size="11" fill="#b8cee6">21 views → style sheet</text>
+<rect x="478" y="16" width="190" height="60" rx="9" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="573" y="42" text-anchor="middle" font-weight="700">3 · Derived PBR</text><text x="573" y="61" text-anchor="middle" font-size="11" fill="#b8cee6">Normal, AO, Smooth, Snow</text>
+<rect x="700" y="16" width="186" height="60" rx="9" fill="#174a3f" stroke="#449c85" stroke-width="2"/><text x="793" y="42" text-anchor="middle" font-weight="700">4 · Kits vs. Meshy</text><text x="793" y="61" text-anchor="middle" font-size="11" fill="#cbf5e6">play = code; decor = 3D</text>
+<rect x="14" y="102" width="268" height="56" rx="9" fill="#112036" stroke="#e6bd70" stroke-width="2"/><text x="148" y="126" text-anchor="middle" font-weight="700">Particles → sparks, dust, debris</text><text x="148" y="145" text-anchor="middle" font-size="11" fill="#b8cee6">chaotic volume; higher overdraw</text>
+<rect x="314" y="102" width="280" height="56" rx="9" fill="#112036" stroke="#74afff" stroke-width="2"/><text x="454" y="126" text-anchor="middle" font-weight="700">UV-Scrolling Mesh → cones, trails</text><text x="454" y="145" text-anchor="middle" font-size="11" fill="#b8cee6">crisp style, steady GPU, 1-color swap</text>
+<rect x="626" y="102" width="260" height="56" rx="9" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="756" y="126" text-anchor="middle" font-weight="700">Recursive Code → lightning</text><text x="756" y="145" text-anchor="middle" font-size="11" fill="#b8cee6">20 Hz re-roll + glow + core</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M210 46 L238 46"/><path d="M446 46 L474 46"/><path d="M668 46 L696 46"/>
+</g>
+</svg>
+<figcaption><strong>Source workflow synthesized.</strong> Levels keep block dimensions sacred; spell VFX choose between particles, scrolling meshes, and procedural bolts per layer.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>Gray-box lint</strong>Enforce <code>&lt;=1 m</code> hop-on vs. <code>&gt;=3 m</code> walls with zero ambiguity.</li>
+<li><strong>Paint-overs</strong>Lock every wall/ramp before rendering 21 camera concepts.</li>
+<li><strong>3D split</strong>Scripted Blender kits for walkable blocks; polished Meshy for decor.</li>
+<li><strong>Spell layers</strong>Core + trail + sparks + ground light + scorch across 3 methods.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> before asking an AI for level art or textures, add a 10-line height-lint check to your gray-box builder so every block is either clearly climbable (<code>&lt;=1 m</code>) or clearly a wall (<code>&gt;=3 m</code>).</div>
+
+<h2 id="graybox">1 · Gray-box maps: code builders, height lints, and locked paint-overs</h2>
+<p class="takeaway">Generate your playable arena as named code blocks first, lint climb heights automatically, and forbid concept paint-overs from moving any wall or ramp.</p>
+<figure>
+<img src="evidence/monastery-builder-0117.jpg" alt="Split screen showing C# code in MonasteryBuilder.cs with Slab, Box, Both, WedgeBoth, BuildMountain calls beside a gray grid arena in Unity." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=cs2DxQdUD5M&amp;t=77s">1:17</a>.</strong> <code>MonasteryBuilder.cs</code> creates every slab, ramp (<code>WedgeBoth</code>), and courtyard bed in code with readable names so layout edits rebuild cleanly.</figcaption>
+</figure>
+<figure>
+<img src="evidence/graybox-height-lint-0146.jpg" alt="Diagram titled You know at a glance showing a 1m hop block marked climb, a forbidden 1-3m hatched band with a crossed-out 2m box, a 3m wall marked no, and console output lint: 0 ambiguous heights (239 boxes)." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=cs2DxQdUD5M&amp;t=106s">1:46</a>.</strong> Hard readability contract enforced by code: nothing exists between <code>1 m</code> and <code>3 m</code> (<code>0 ambiguous heights (239 boxes)</code>).</figcaption>
+</figure>
+<p>Once the four height zones (catacombs, ground courtyard, middle ledges, bell-tower top) played well, Imaginate fed 21 gray-box camera screenshots into ChatGPT with one strict rule: <strong>lock the layout—keep every wall, ramp, and height identical, change only materials</strong> (<a href="https://www.youtube.com/watch?v=cs2DxQdUD5M&amp;t=118s">1:58</a> <span class="tag src">In the video</span>). Those 21 paintings distilled into one color/stone/roof style guide.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> add a height-band lint and run one layout-locked paint-over on a gray-box camera<span class="hint">Catches unreadable cover before modeling starts</span></summary><div class="body"><ol>
+<li>Check every collider/obstacle height in your gray-box script: flag any box taller than <code>1.0 m</code> and shorter than <code>3.0 m</code> unless explicitly marked as a stair/ramp.</li>
+<li>Screenshot one gameplay sightline and prompt an image editor: <em>"Paint medieval stone and snow over this gray-box screenshot. Keep every wall edge, ramp slope, and doorway opening in the exact same pixels."</em></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> overlay the gray-box wireframe on the paint-over—cover tops and doorway edges line up<span class="hint">Zero drifting staircases or shrunk arches</span></summary><div class="body"><p>Toggle the gray-box and concept image at 50% opacity. If the AI narrowed a doorway or flattened a staircase, regenerate with an explicit layout-lock instruction.</p></div></details>
+
+<h2 id="props">2 · 3D assets: scripted Blender kits vs. polished image-to-3D props</h2>
+<p class="takeaway">Script walkable and repeating geometry in Blender from gray-box dimensions; reserve image-to-3D for decorative one-offs after decimation and de-lighting.</p>
+<ul>
+<li><strong>Scripted Blender kits (<a href="https://www.youtube.com/watch?v=cs2DxQdUD5M&amp;t=287s">4:47</a>):</strong> Roofs, keeps, bell tower, and cliffs read the gray-box block dimensions and build real geometry on top—preserving jump distances and hitboxes.</li>
+<li><strong>Image-to-3D + Blender polish (<a href="https://www.youtube.com/watch?v=cs2DxQdUD5M&amp;t=320s">5:20</a>):</strong> Used Meshy AI for 9 non-walkable props (bell, lanterns, torches, statue, crates, shrub), then cleaned every prop in Blender: decimate high polycounts, strip baked-in lighting/shadows, and recolor to the style guide.</li>
+</ul>
+
+<h2 id="vfx">3 · Spell VFX: particles vs. UV-scrolling meshes vs. recursive code</h2>
+<p class="takeaway">Match each spell layer to its cheapest, cleanest technique instead of forcing particles or meshes to do everything.</p>
+<figure>
+<img src="evidence/particles-vs-mesh-0523.jpg" alt="Side-by-side Unity comparison of Fireball Particles on the left (fuller, cloudier explosion) versus Mesh + texture on the right (sharp, storybook flame sheets)." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=hmOUrpNCoxA&amp;t=323s">5:23</a>.</strong> Fireball side-by-side: particles create chaotic volumetric bursts; painted mesh + scrolling shader yields crisp, stylized flames at steady GPU cost.</figcaption>
+</figure>
+<figure>
+<img src="evidence/gust-jump-cone-0547.jpg" alt="Side-by-side Gust Jump comparison: 15 particle emitters on the left versus a clean painted cone shader on the right." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=hmOUrpNCoxA&amp;t=347s">5:47</a>.</strong> Gust Jump comparison: ~15 particle cannons vs. one scrolling-UV cone (widened and near-camera faded so first-person view stays clear).</figcaption>
+</figure>
+<figure>
+<img src="evidence/force-lightning-0420.jpg" alt="First-person hands casting Force Lightning made of jagged blue-glow and white-core bolts hitting capsule targets with ground scorches." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=hmOUrpNCoxA&amp;t=260s">4:20</a>.</strong> Trick 3 (code-drawn lightning): recursively subdivide midpoint offsets 20×/sec in two passes (soft blue glow + white core), layered with particle sparks and floor scorch.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Method</th><th scope="col">How it works</th><th scope="col">Performance &amp; iteration</th><th scope="col">Best used for</th></tr></thead>
+<tbody>
+<tr><td><strong>1 · Particles</strong></td><td>~15 emitters spawning procedural spiral/noise sprites</td><td>CPU per-particle updates + GPU alpha overdraw stack up fast with multiple casters; recoloring means editing ~15 emitters</td><td>Sparks, dust, debris, explosions, chaotic smoke</td></tr>
+<tr><td><strong>2 · Mesh + UV-scroll shader</strong></td><td>White-on-black tiling mask on cone/sphere; scroll U + V; black→alpha, edge fade, additive blend, near-camera fade</td><td>Constant low GPU cost regardless of busyness; swap whole spell palette with one color/texture</td><td>Wind tornadoes, shields, rings, crisp stylized trails</td></tr>
+<tr><td><strong>3 · Recursive code bolts</strong></td><td>Subdivide line midpoints randomly ~20×/sec (glow + white core) + sparks + scorch</td><td>Fast line/mesh redraws; combines code silhouette with particle impact</td><td>Electricity, lightning beams, energy arcs</td></tr>
+</tbody>
+</table></div>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> first-person wind cone blocks the camera or particles turn into dark smeared blobs?<span class="hint">Two concrete fixes from the video</span></summary><div class="body"><ol>
+<li><strong>Mesh hugging/blocking camera:</strong> Widen the cone around the player and multiply alpha by camera-distance fade so nearby fragments vanish cleanly (<a href="https://www.youtube.com/watch?v=hmOUrpNCoxA&amp;t=220s">3:40</a>).</li>
+<li><strong>Dark lumpy particle smoke:</strong> Switch from opaque/alpha-blended round puffs to additive/soft-edge sprites, or offload the main body to a scrolling flame mesh and keep particles only for trailing embers.</li>
+</ol></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Design rule</th><th scope="col">Concrete target</th></tr></thead>
+<tbody>
+<tr><td>Climbable vs. wall height lint</td><td><code>&lt;= 1 m</code> hop-on cover; <code>&gt;= 3 m</code> walls; zero boxes in <code>1–3 m</code></td></tr>
+<tr><td>Map 3D route choice</td><td>Walkable/cover/repeating = scripted Blender; decorative one-offs = polished image-to-3D</td></tr>
+<tr><td>Image-to-3D cleanup</td><td>Decimate polycount, remove baked shading, recolor to style sheet</td></tr>
+<tr><td>VFX method choice</td><td>Chaotic debris = particles; readable cones/trails = scrolling-UV mesh; bolts = recursive code</td></tr>
+</tbody>
+</table></div>
+
+<h2>Optional worked example: height-linted arena + scrolling-UV cone (proposed)</h2>
+<div class="caution"><strong>Proposed only — not executed:</strong> Not built inside Unity or Godot in this session.</div>
+<p><strong>Next action:</strong> Write a small gray-box builder with a <code>1 m / 3 m</code> height assert and one scrolling-UV additive cone shader using a white-on-black streak mask. For fast browser-first prototypes instead of Unity/Godot, see <a href="../gpt-astra-fal-3d-prototype/guide.html">G5 · GPT-6.3 Astra prototypes</a>.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary sources:</strong> <a href="https://www.youtube.com/watch?v=hmOUrpNCoxA"><em>I Made Magic Spells for My Game With AI</em></a> (Ep 1, 7:16, 2026-11-24; 3 frames inspected) and <a href="https://www.youtube.com/watch?v=cs2DxQdUD5M"><em>I Designed a Map for My Game</em></a> (Ep 2, 7:01, 2026-11-26; 2 frames inspected) by Imaginate. Hashes in <code>provenance.json</code>.</li>
+<li><strong>Not executed here:</strong> Unity, Blender, Meshy, and shader code were not executed in this session. No browser UI check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../ai-3d-character-animation/guide.html">← G3 · AI motion animation</a>
+<a href="../gpt-astra-fal-3d-prototype/guide.html">G5 · GPT-6.3 Astra prototypes →</a>
+</nav>
+</main>
+</body>
+</html>

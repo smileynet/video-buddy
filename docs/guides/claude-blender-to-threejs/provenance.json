@@ -1,0 +1,82 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "H5YzNSF2j0U",
+      "url": "https://www.youtube.com/watch?v=H5YzNSF2j0U",
+      "title": "The Secret Workflow That Makes Claude a 3D Genius",
+      "channel": "Chase AI",
+      "duration_seconds": 906,
+      "role": "primary teaching source; captions and 5 inspected frames",
+      "source_json_sha256": "377c1e5a3a7a312eff57ff96a52843f9b0ed139dfa6d49d1846400f10150bfba",
+      "transcript_json_sha256": "3c2441e730adff0f4199c172270bfa31cfafd5b6a5910439f5cdfed361c2b67c",
+      "finalized_note": "vb-workspace/notes/the-secret-workflow-that-makes-claude-a-3d-genius.md"
+    }
+  ],
+  "source_gaps": [
+    "Generated parts.py and Three.js files were not executed or inspected line-by-line locally."
+  ],
+  "researched": [
+    {
+      "claim": "cth9191/blender-to-web is MIT licensed (448 stars, pushed 2026-12-03) and ships blender-by-parts + blender-to-web skills.",
+      "urls": ["https://github.com/cth9191/blender-to-web"],
+      "checked": "2026-12-13"
+    }
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "cth9191/blender-to-web skill execution in Blender 5.2+",
+    "Higgsfield MCP GPU rental or Three.js web export",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/parts-json-views-0447.jpg",
+      "source_video": "H5YzNSF2j0U",
+      "source_seconds": 287.8,
+      "bytes": 292579,
+      "sha256": "d7af5873bf91a9c19048fa2ad33cd9e45edb86e12e864b6db2e491f05cc4a4a3",
+      "role": "CLI-selected source frame; visually inspected: orthographic flat views and parts.json dimension snippet"
+    },
+    {
+      "path": "evidence/ortho-prompt-0452.jpg",
+      "source_video": "H5YzNSF2j0U",
+      "source_seconds": 292.3,
+      "bytes": 300310,
+      "sha256": "3a2bd92e1d21ffdd42f3f682eae005b9fad7af6e0072363857a2471527b2b333",
+      "role": "CLI-selected source frame; visually inspected: orthographic view generation prompt"
+    },
+    {
+      "path": "evidence/poly-budgets-1045.jpg",
+      "source_video": "H5YzNSF2j0U",
+      "source_seconds": 645.8,
+      "bytes": 315196,
+      "sha256": "33b834296732a6c33cb01b2da8e1e059c028ffe1250ade3899f4abbe337f9a69",
+      "role": "CLI-selected source frame; visually inspected: 3.0M Blender vs 1.66M vs 350K web triangle cuts"
+    },
+    {
+      "path": "evidence/orrin-threejs-cutaway-1243.jpg",
+      "source_video": "H5YzNSF2j0U",
+      "source_seconds": 763.7,
+      "bytes": 288368,
+      "sha256": "95971f33c5a147b620784cd790b111d70f8c0f8469f332412939df0a14ebc46c",
+      "role": "CLI-selected source frame; visually inspected: interactive ORRIN Engine Three.js cutaway"
+    },
+    {
+      "path": "evidence/six-step-overview-1347.jpg",
+      "source_video": "H5YzNSF2j0U",
+      "source_seconds": 827.1,
+      "bytes": 397102,
+      "sha256": "4a4c0e6c7de57cd44c607e2711e22c58c4cf84195fa3d655d15df2af6932dd13",
+      "role": "CLI-selected source frame; visually inspected: 6-step pipeline metrics summary"
+    }
+  ]
+}

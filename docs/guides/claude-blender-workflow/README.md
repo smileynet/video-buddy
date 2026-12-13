@@ -1,6 +1,10 @@
 # Combined Claude Code + Blender workflow guide
 
-Open `guide.html` directly. It combines two source guides, [`../claude-blender-cartoons/`](../claude-blender-cartoons/README.md) (Leverage Wolf, short cartoons) and [`../claude-3d-documentary/`](../claude-3d-documentary/README.md) (Mr omi, long data documentaries). It covers the seven stages both routes share, when to use each route, how to combine them, and a third, partly tested route: drawn 2D characters standing as cards in a real-scale 3D room.
+Open `guide.html` directly. It combines the core cartoon and documentary guides ([`../claude-blender-cartoons/`](../claude-blender-cartoons/README.md) and [`../claude-3d-documentary/`](../claude-3d-documentary/README.md)), our tested Route C sprite-card spike, and cross-links to three companion routes added on 2026-12-13:
+
+- [`../claude-earth-documentaries/`](../claude-earth-documentaries/README.md) (Route D: NOAA ETOPO 2022 elevation documentaries)
+- [`../threejs-greybox-ai-video/`](../threejs-greybox-ai-video/README.md) (Route E: Three.js + HyperFrames grey-box animatics for AI video)
+- [`../claude-blender-to-threejs/`](../claude-blender-to-threejs/README.md) (Route F: multi-agent Blender builds ported to interactive Three.js)
 
 ## Retained material
 

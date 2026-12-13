@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direct AI Video Faster With Three.js &amp; HyperFrames Grey-Box Animatics · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../claude-blender-workflow/guide.html">Claude + 3D video</a> · Three.js grey-box</p>
+<ul class="suite-nav" aria-label="Claude + 3D video workflow guides">
+<li><a href="../claude-blender-workflow/guide.html">Start · Route picker</a></li>
+<li><a href="../claude-blender-cartoons/guide.html">Cartoons</a></li>
+<li><a href="../claude-3d-documentary/guide.html">3D Docs</a></li>
+<li><a href="../claude-earth-documentaries/guide.html">Earth Docs</a></li>
+<li><a href="../threejs-greybox-ai-video/guide.html" aria-current="page">Three.js Grey Box</a></li>
+<li><a href="../claude-blender-to-threejs/guide.html">Blender → Three.js</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#steps">Steps 1–5</a>
+<a href="#benchmark">Blender vs. Three.js</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Direct AI video faster with Three.js and HyperFrames grey-box animatics</h1>
+<p class="lead">Based on <a href="https://www.youtube.com/watch?v=a23gfI0mVqw">Chase AI’s <em>Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta</em></a> (12:46, published 10 December 2026). Prepared 13 December 2026 for creators steering AI video models with 3D camera blocking who want faster iteration than opening Blender.</p>
+
+<div class="caution">
+<strong>Read before spending credits:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Sponsored video &amp; hosted costs:</strong> Sponsored by Higgsfield. Each <code>1080p</code> <strong>HappyWan</strong> render takes <code>~50 min</code> and <code>100 credits</code> (capped at <code>1080p</code> vs. Seedance 2.5’s <code>4K</code>), plus Claude Opus 5.5 API/subscription usage (<code>$11.48</code> + <code>$4.55</code> API-eq. in the creator’s benchmark).</li>
+<li><strong>External prompt links:</strong> Full prompt files live on the creator’s Higgsfield post (<code>higgsfield.ai/ab/xenqja</code>); key <code>step-2-grey-box.md</code> and HappyWan prompt excerpts are transcribed directly from inspected video frames below.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Grey-box motion blocking vs. final-pixel 3D rendering</h2>
+<p>In <a href="../claude-3d-documentary/guide.html">our 3D documentary guide</a>, Blender wins because Blender renders the <em>final pixels</em>. When a 3D scene is only a <strong>silent motion-and-camera reference</strong> for a generative video model like HappyWan or Seedance, Blender’s modelling fidelity is wasted—pure JavaScript in <strong>Three.js</strong> + <a href="https://github.com/heygen-com/hyperframes"><strong>HyperFrames</strong></a> (<code>Apache-2.0</code>, <code>npx hyperframes</code> <span class="tag docs">For your setup</span>) renders the exact same camera cuts in almost half the wall time.</p>
+<div class="contrast">
+<div class="good"><strong>Use Three.js + HyperFrames when…</strong><p>You only need metric camera framing, lens, hard cuts, and color-coded blocking blobs to steer an AI video generator.</p></div>
+<div class="bad"><strong>Keep Blender when…</strong><p>Your 3D render itself goes straight into the final video (documentaries, cartoons, or <a href="../claude-blender-to-threejs/guide.html">hero CAD assets</a>) without a video generator painting over it.</p></div>
+</div>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p>Push every creative edit as far upstream as possible where changes are cheap: lock the shot list in text, lock camera/timing in a flat metric Three.js MP4 (<code>1920×1080</code>, <code>24 fps</code>), lock locations as empty still photos, assemble one multi-reference prompt that explicitly overrides the grey-box’s blocky look, and fix single broken shots via <code>480p</code> tests + <code>FFmpeg</code> splicing.</p>
+<figure>
+<img src="evidence/five-step-pipeline-1112.jpg" alt="Overview slide showing Claude + Three.js 5 steps: 01 shot list, 02 grey box contact sheet, 03 creature and character references, 04 prompt, 05 render + fix." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=672s">11:12</a>.</strong> The five-step steering chain from shot list → Three.js contact sheet → reference sheets → 12-shot HappyWan render.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>1 · Shot list</strong>Dictate idea + film refs → timestamped beat chart.</li>
+<li><strong>2 · Three.js box</strong>Metric <code>1080p 24fps</code> MP4 via <code>npx hyperframes</code> + contact sheet.</li>
+<li><strong>3 · Empty plates</strong>Generate character sheets + <em>empty, still</em> location photos.</li>
+<li><strong>4–5 · Render &amp; splice</strong>Multi-ref prompt (480p triage optional) + FFmpeg single-shot fix.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> write a 4-shot list first (time, action, camera move) and render a flat-color Three.js grey-box MP4 with <code>npx hyperframes</code> before touching any paid video generator credits.</div>
+
+<h2 id="steps">Steps 1–5: Lock blocking cheap, then steer the video generator</h2>
+
+<h3>Step 1–2 · Shot list to metric Three.js grey-box MP4</h3>
+<figure>
+<img src="evidence/step2-template-0601.jpg" alt="Prompt template step-2-grey-box.md instructing Three.js and npx hyperframes to render 1920x1080 24fps silent metric grey-box animatic with flat per-subject colors, simple FX shapes, hard cuts, frame sheet, and NOTES.md." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=361s">6:01</a>.</strong> The exact <code>step-2-grey-box.md</code> contract: true meter dimensions, flat grey world, unique flat color per subject, simple FX shapes (orange discs for fire, white puffs for spray), hard cuts, and a frame-per-shot sheet.</figcaption>
+</figure>
+<p>Do not leave Step 2 until camera timing and framing feel 100% right (<a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=373s">6:13</a> <span class="tag src">In the video</span>). Changing a creature’s move in Three.js took <code>14.3 min</code> (<code>$4.55</code> API-eq.); re-rendering 1080p HappyWan costs <code>100 credits</code> and <code>~50 min</code>.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> inspect Three.js blocking frames before generating any reference art<span class="hint">Require a 1-frame-per-shot contact sheet + NOTES.md</span></summary><div class="body"><ol>
+<li>Specify <code>1920×1080</code>, <code>24 fps</code>, silent MP4 rendered via <code>npx hyperframes</code> (<code>heygen-com/hyperframes</code>, Apache-2.0).</li>
+<li>Require Claude to inspect its own rendered contact sheet and fix unreadable silhouettes before showing you the MP4.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> every hard cut lands on the exact shot-list second and scales match real meters<span class="hint">Verify person-to-monster scale in the contact sheet</span></summary><div class="body"><p>Confirm the orange human proxy is ~<code>1.7–1.8 m</code> tall relative to doorways, railings, and the creature—video generators inherit true-scale framing directly from <code>@video1</code>.</p></div></details>
+
+<h3>Step 3–4 · Empty location plates and the proxy-override prompt</h3>
+<figure>
+<img src="evidence/happywan-70-inputs-0819.jpg" alt="HappyWan interface highlight showing up to 70 inputs in one generation: 50 reference images and 10 reference videos." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=499s">8:19</a>.</strong> Multi-reference video models like HappyWan accept up to <code>70</code> inputs (<code>50</code> images + <code>10</code> videos), letting every shot’s empty location and hero turnaround ride along.</figcaption>
+</figure>
+<p>Generate empty, character-free location photos with matching overcast lighting (via Nano Banana 3 or GPT Image 2.6), then bind everything inside a detailed prompt (<code>11,182</code> characters in the demo at <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=530s">8:50</a>): explicitly instruct the model that the lumpy grey mass in <code>@video1</code> only controls <strong>position, size, and motion</strong>—never inherit its flat shading or thin jointed limbs—while <code>@image1–@image9</code> govern anatomy, wardrobe, macro eye detail, and moody lighting.</p>
+
+<h3>Step 5 · 480p triage and FFmpeg single-shot splicing</h3>
+<figure>
+<img src="evidence/greybox-edit-cost-0531.jpg" alt="Benchmark card comparing before/after grey-box edits (14.3 min, $4.55 at API prices) and HappyWan 1080p render (~50 min, 100 credits each)." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=331s">5:31</a>.</strong> Measure edits upstream: a 14-minute grey-box tweak saves a 50-minute / 100-credit 1080p video rerender.</figcaption>
+</figure>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> one shot out of twelve breaks in the 1080p video render?<span class="hint">Generate only that 2–3s clip and splice via FFmpeg</span></summary><div class="body"><ol>
+<li>If credit-constrained, preview timing at <code>480p</code> first to catch translation errors before spending 100 credits on <code>1080p</code> (<a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=614s">10:14</a>).</li>
+<li>When only Shot 3 glitches (<a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=633s">10:33</a>), regenerate just that short shot and let Claude splice it into the master MP4 with free <strong>FFmpeg</strong>—alongside grain, color grade, or black bars.</li>
+</ol></div></details>
+
+<h2 id="benchmark">Head-to-head benchmark: Three.js vs. Blender grey-box</h2>
+<figure>
+<img src="evidence/threejs-vs-blender-1158.jpg" alt="Four-panel comparison showing Three.js grey box and resulting HappyWan film on top versus Blender grey box and resulting HappyWan film on bottom for the crane shot." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=718s">11:58</a>.</strong> Side-by-side result: the Three.js grey box (top) and Blender grey box (bottom) yield comparable 1080p HappyWan crane shots.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Metric (25s, 12-shot brief)</th><th scope="col">Three.js + HyperFrames</th><th scope="col">Blender</th></tr></thead>
+<tbody>
+<tr><td>Original grey-box build</td><td>~40 min (<code>$11.48</code> API-eq.)</td><td>75 min (<code>$15</code> API-eq.)</td></tr>
+<tr><td>Single edit round</td><td>14.3 min (<code>$4.55</code> API-eq.)</td><td>18 min</td></tr>
+<tr><td>Total wall time</td><td><strong>54 min</strong></td><td>94 min</td></tr>
+<tr><td>Token volume (cache reads lowered cost gap)</td><td><strong>3M tokens</strong></td><td>47M tokens</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need…</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td>Deterministic JS-to-MP4 renderer</td><td><code>npx hyperframes</code> (<code>heygen-com/hyperframes</code>, Apache-2.0)</td></tr>
+<tr><td>Keep grey-box shapes from leaking</td><td>State explicitly in prompt: <code>@video1</code> = position/motion only; anatomy &amp; light = <code>@imageN</code></td></tr>
+<tr><td>Fix 1 bad beat without full rerender</td><td>Generate only the broken shot → splice with FFmpeg</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=a23gfI0mVqw"><em>Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta</em></a> by Chase AI (12:46, published 2026-12-10; sponsored by Higgsfield). Local Whisper transcript (captions hit YouTube 429) and 5 frames inspected; hashes in <code>provenance.json</code>. Note: spoken "HappyOne" / "C-Dance 2.5" verified as <strong>HappyWan</strong> / <strong>Seedance 2.5</strong>. Finalized note: <code>vb-workspace/notes/forget-blender-threejs-claude-is-the-new-ai-video-meta.md</code>.</li>
+<li><strong>Researched (2026-12-13):</strong> <code>heygen-com/hyperframes</code> (Apache-2.0 license, <code>npx hyperframes</code>, Three.js composition support).</li>
+<li><strong>Not executed here:</strong> Neither <code>npx hyperframes</code>, Higgsfield MCP, HappyWan, nor the benchmark itself was run here. No browser UI check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../claude-earth-documentaries/guide.html">← Earth Docs</a>
+<a href="../claude-blender-to-threejs/guide.html">Blender → Three.js →</a>
+</nav>
+</main>
+</body>
+</html>

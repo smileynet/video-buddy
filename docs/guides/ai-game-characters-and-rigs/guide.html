@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix AI-Slop Game Characters With MakeHuman, Clothing Helpers &amp; Motion Clips · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.ours{background:#34264f;border-color:#8b6bc4;color:#eadcff}
+.source{border-top:1px solid #344e70;padding-top:10px;font-size:.88rem;color:#a8bdd7}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../ai-3d-game-dev-hub/guide.html">AI 3D game development</a> · G2</p>
+<ul class="suite-nav" aria-label="AI 3D game development guides">
+<li><a href="../ai-3d-game-dev-hub/guide.html">Start · Guide map</a></li>
+<li><a href="../ai-game-mcp-workflow/guide.html">G1 · UE5 &amp; Blender MCP</a></li>
+<li><a href="../ai-game-characters-and-rigs/guide.html" aria-current="page">G2 · Characters &amp; rigs</a></li>
+<li><a href="../ai-3d-character-animation/guide.html">G3 · AI motion animation</a></li>
+<li><a href="../ai-game-levels-and-vfx/guide.html">G4 · Levels &amp; spell VFX</a></li>
+<li><a href="../gpt-astra-fal-3d-prototype/guide.html">G5 · GPT-6.3 Astra prototypes</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#body">1 · Body &amp; face</a>
+<a href="#armour">2 · Clothing &amp; armour</a>
+<a href="#clips">3 · Clip glue code</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Fix AI-slop game characters with MakeHuman, clothing helpers, and motion clips</h1>
+<p class="lead">Based on <a href="https://www.youtube.com/watch?v=6w_6iDnvrrw">WASD Engine’s <em>Why Your Game Characters Look Like AI Slop (And How to Fix It)</em></a> (5:47, published 1 December 2026). Prepared 13 December 2026 for developers whose coding agents build rigid capsule-and-sphere characters instead of deformable 3D rigs.</p>
+
+<div class="caution">
+<strong>Read before you choose a route:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Two unresolved gaps in the source run:</strong> The single-prompt MakeHuman build left character faces unrigged (mouths do not move during dialogue) and hit reactions frontal-only (defenders turn to face an incoming blow before reacting). Both need follow-up prompts or blendshapes.</li>
+<li><strong>Licence split (checked 13 Dec 2026):</strong> MakeHuman’s <em>software code</em> is <code>AGPL-3.0</code>, but its <em>exported assets</em> (base mesh, morphs, clothes, hair, textures) and Quaternius’s Universal Animation Library are <strong>CC0</strong>—safe for commercial games without AGPL obligations. <code>WASD-Engine</code> itself is <code>GPL-3.0</code>.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Tool-backed character pipeline vs. pure-code primitives</h2>
+<p>The video pits <strong>Fable 5.2</strong> against itself on the exact same single prompt with zero follow-ups: once writing pure Three.js code from scratch, and once inside <a href="https://github.com/WASDEngine/WASD-Engine">WASD Engine</a> (Godot 4 + Blender + GIMP + Poly Haven + ambientCG + 56 add-ons including MakeHuman). Giving the agent parametric character tools removes primitive geometry completely—while revealing the real rigging and gameplay glue the agent still has to solve.</p>
+<div class="contrast">
+<div class="bad"><strong>Code-only (Three.js primitives)</strong><p>Sphere head, capsule limbs, rigid rotating joints, box eyebrows, numeric keyframe IK poses, and custom cloth code (<a href="https://www.youtube.com/watch?v=6w_6iDnvrrw&amp;t=47s">0:47</a>).</p></div>
+<div class="good"><strong>Tool-backed (Blender + MakeHuman + Quaternius)</strong><p>Slider-tuned deformable anatomy with fingers, a 53-bone standard rig, weighted armour cut from helper meshes, and 30 retargeted motion clips.</p></div>
+</div>
+<details>
+<summary>Alternative character routes &amp; licence comparison</summary>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Fit</th><th scope="col">Setup &amp; upkeep</th><th scope="col">Cost / licences</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td><strong>MakeHuman + Blender + Quaternius</strong> (recommended free start)</td><td>Deformable stylized/realistic humans with standard 53-bone skeleton</td><td>Install Blender + MakeHuman add-on + Quaternius pack (or clone <code>WASD-Engine</code>)</td><td>MakeHuman assets &amp; Quaternius clips <strong>CC0</strong>; Blender GPL; <code>WASD-Engine</code> GPL-3.0</td><td>You want free commercial-safe humanoids your agent can customize via sliders</td></tr>
+<tr><td><strong>Mixamo auto-rigger &amp; clips</strong></td><td>Fast humanoids from uploaded custom meshes</td><td>Web upload/download round trip</td><td>Free to use with Adobe account; characters/clips not CC0</td><td>You already modeled a non-MakeHuman hero mesh and need quick mocap</td></tr>
+<tr><td><strong>Generated Image-to-3D + AI mocap</strong> (<a href="../ai-3d-character-animation/guide.html">G3</a>)</td><td>Non-human creatures or bespoke stylized rigs</td><td>Requires retopology, UVs, rigging, and Kimodo/GEM-X setup</td><td>Variable credits or local GPU VRAM</td><td>Your cast is non-human (wizards in robes, monsters) where MakeHuman doesn’t fit</td></tr>
+</tbody>
+</table></div>
+<p class="origin">Comparison is our framing, checked 13 Dec 2026.</p>
+</details>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p><strong>Recommended starting point:</strong> stop asking coding agents to write character geometry in Three.js/Unity C#. Hand the agent a MakeHuman base mesh in Blender for body + 53-bone skeleton, cut armour from MakeHuman’s off-skin helper surfaces, delete hidden skin underneath, and retarget CC0 Quaternius clips with gameplay glue code.</p>
+<figure>
+<img src="evidence/wasd-tool-stack-0018.jpg" alt="WASD Engine tool overview card showing pre-installed Godot 4, Blender, GIMP, SuperCollider, ElevenLabs, Nano Banana 2.1, Poly Haven, ambientCG, and 56 Godot and Blender add-ons including MakeHuman." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=6w_6iDnvrrw&amp;t=18s">0:18</a>.</strong> Giving the agent traditional gamedev software (Godot 4, Blender, MakeHuman, Poly Haven, ambientCG) replaces hand-coded spheres with real asset pipelines.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 900 130" role="img" aria-labelledby="char-flow-title char-flow-desc">
+<title id="char-flow-title">Four-stage MakeHuman and Quaternius character pipeline</title>
+<desc id="char-flow-desc">Stage 1: set age, muscle, and weight sliders in MakeHuman for a 53-bone body. Stage 2: slice custom armour from MakeHuman clothing helper surfaces and delete hidden skin. Stage 3: texture armour from Poly Haven CC0 photos. Stage 4: map Quaternius clips to the 53-bone rig and add hit windows, wind-up pauses, pose crops, and walk-block blends.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#edf5ff">
+<rect x="12" y="24" width="196" height="66" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="110" y="52" text-anchor="middle" font-weight="700">1 · MakeHuman body</text><text x="110" y="72" text-anchor="middle" font-size="11.5" fill="#b8cee6">sliders + 53-bone rig</text>
+<rect x="240" y="24" width="204" height="66" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="342" y="52" text-anchor="middle" font-weight="700">2 · Helper-mesh armour</text><text x="342" y="72" text-anchor="middle" font-size="11.5" fill="#b8cee6">slice + delete hidden skin</text>
+<rect x="476" y="24" width="184" height="66" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="568" y="52" text-anchor="middle" font-weight="700">3 · Poly Haven maps</text><text x="568" y="72" text-anchor="middle" font-size="11.5" fill="#b8cee6">scripted linen/leather</text>
+<rect x="692" y="24" width="196" height="66" rx="10" fill="#174a3f" stroke="#449c85" stroke-width="2"/><text x="790" y="52" text-anchor="middle" font-weight="700">4 · Quaternius + glue</text><text x="790" y="72" text-anchor="middle" font-size="11.5" fill="#cbf5e6">hitboxes, parries, blends</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M208 57 L236 57"/><path d="M444 57 L472 57"/><path d="M660 57 L688 57"/>
+</g>
+</svg>
+<figcaption><strong>Source breakdown synthesized.</strong> MakeHuman supplies anatomy and skeleton; the agent still authors the armour, textures, bone map, and gameplay clip glue.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>Body</strong>One MakeHuman rig parameterized into young knight and old master.</li>
+<li><strong>Face</strong>Swappable eyes/hair/skin, but unrigged mouths need a follow-up fix.</li>
+<li><strong>Armour</strong>Cut from hidden clothing helper surfaces; delete skin underneath.</li>
+<li><strong>Motion</strong>30 Quaternius clips mapped by bone table + 4 gameplay code fixes.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> inspect your current character code. If limbs are separate rigid cylinders or spheres rotating around pivot points, move character creation into Blender + MakeHuman before adding another line of procedural IK.</div>
+
+<h2 id="body">1 · Body &amp; face: parametric sliders vs. sphere-and-capsule primitives</h2>
+<p class="takeaway">MakeHuman eliminates manual human modeling and hand-coded skeletons, though its default character export leaves the face static.</p>
+<figure>
+<img src="evidence/code-only-primitives-0047.jpg" alt="Gameplay screenshot of the Three.js code-only knight fight showing rigid capsule-and-sphere characters in an arena." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=6w_6iDnvrrw&amp;t=47s">0:47</a>.</strong> Code-only baseline in Three.js: separate spheres, cylinders, and stretched capsules that rotate rigidly instead of deforming across joints.</figcaption>
+</figure>
+<p>With MakeHuman inside Blender (<a href="https://www.youtube.com/watch?v=6w_6iDnvrrw&amp;t=78s">1:18–2:22</a> <span class="tag src">In the video</span>), Fable reused one base mesh for both the young knight and old master by adjusting age, muscle, and weight sliders, inheriting proper hands, fingers, and a <strong>53-bone skeleton</strong>. Eyes, eyebrows, skin, and hair came from MakeHuman’s library—still far better than primitive spheres, though lacking facial bones or blendshapes for speaking.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> swap one primitive character for two MakeHuman presets sharing one 53-bone rig<span class="hint">Verify slider variation + shared skeleton</span></summary><div class="body"><ol>
+<li>Ask your agent (or open MakeHuman in Blender) to export two characters from the same base rig—one lean/young, one broad/older—keeping identical bone hierarchy.</li>
+<li>If characters speak in close-up dialogue, explicitly prompt for jaw/mouth blendshapes (shape keys) in the same export pass rather than relying on the default body rig. <span class="tag ours">Our guidance</span></li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> shoulders, elbows, and fingers bend as one continuous mesh without rigid cylinder seams<span class="hint">Test by rotating an elbow bone 90°</span></summary><div class="body"><p>In Blender Pose Mode, rotate the forearm and hand bones. The sleeve/arm mesh should deform smoothly rather than exposing floating spherical joint caps.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> speaking NPCs keep frozen mouths?<span class="hint">Add simple jaw bone or viseme shape keys after base export</span></summary><div class="body"><p>MakeHuman’s base game skeleton prioritizes locomotion over facial animation. Either enable a MakeHuman facial rig preset before exporting or add 2–3 mouth-open shape keys driven by dialogue audio volume.</p></div></details>
+
+<h2 id="armour">2 · Clothing &amp; armour: slice helper surfaces and delete hidden skin</h2>
+<p class="takeaway">When a character library lacks medieval armour, cut weighted garments from MakeHuman’s off-skin helper meshes and delete covered body faces.</p>
+<figure>
+<img src="evidence/makehuman-armor-0529.jpg" alt="In-game screenshot of Fable 5.2 + WASD Engine showing the knight in blue lion surcoat and steel armour clashing swords with Master Aldric." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=6w_6iDnvrrw&amp;t=329s">5:29</a>.</strong> MakeHuman supplied no medieval armour; Fable cut the chain mail and surcoat from MakeHuman’s hidden clothing helper surfaces, deleted covered body mesh, and textured with Poly Haven linen/leather.</figcaption>
+</figure>
+<p>Every MakeHuman body includes hidden offset helper surfaces designed for fitting clothes (<a href="https://www.youtube.com/watch?v=6w_6iDnvrrw&amp;t=155s">2:35</a> <span class="tag src">In the video</span>). Fable cut chain mail and the blue lion surcoat out of those surfaces—automatically inheriting skeletal skin weights—then added steel plates, gloves, boots, and scripted Poly Haven CC0 linen/leather textures. To prevent skin poking through during fast sword swings, Fable deleted every hidden body face under the knight’s armour, keeping only the head.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> build one piece of fitted armour from a duplicated body shell and delete covered faces<span class="hint">Inherits vertex weights automatically</span></summary><div class="body"><ol>
+<li>Use MakeHuman’s clothing helper mesh (or duplicate the rigged torso faces, inflate slightly along normals, and keep the armature modifier + vertex groups).</li>
+<li>Delete body vertices completely covered by boots, tunic, or chestplate—keeping a small overlap margin at neck and wrists so gaps never open at extreme poses.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> play a full dodge roll and overhead swing with zero skin poke-through<span class="hint">Check shoulders, elbows, and knees</span></summary><div class="body"><p>Extreme animations expose clipping first. Scrub through a dodge roll and overhead slash; no bare skin polygons should flicker through the tunic or armour.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> armour tears away from the torso during swings?<span class="hint">Transfer Weights from body mesh before deleting hidden skin</span></summary><div class="body"><p>If you modeled custom plates instead of cutting MakeHuman’s helper mesh, run Blender’s <em>Data Transfer</em> modifier (Vertex Data → Vertex Groups, Nearest Face Interpolated) from the rigged body to the armour <em>before</em> deleting covered body faces.</p></div></details>
+
+<h2 id="clips">3 · Animation: Quaternius clips plus four pieces of gameplay glue</h2>
+<p class="takeaway">Ready-made CC0 motion clips beat numeric IK poses, provided your agent writes the timing, telegraphing, pose-cropping, and upper/lower blend code clips omit.</p>
+<figure>
+<img src="evidence/poses-vs-clips-0504.jpg" alt="Side-by-side comparison titled Animation: fitting clips to a fight, showing Fable 5.2 only (poses typed in as numbers) versus Fable 5.2 + WASD Engine (Motion: ready-made clips, Fable's work: making them fit)." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=6w_6iDnvrrw&amp;t=304s">5:04</a>.</strong> MakeHuman does not animate; it gives you a standard 53-bone rig that Quaternius’s ~30 free CC0 combat clips fit once bone names are mapped.</figcaption>
+</figure>
+<p>After mapping Quaternius bone names to MakeHuman’s 53 bones, Fable had to solve four gameplay gaps clips cannot supply (<a href="https://www.youtube.com/watch?v=6w_6iDnvrrw&amp;t=224s">3:44–5:10</a> <span class="tag src">In the video</span>):</p>
+<ol>
+<li><strong>Exact hit windows:</strong> Ran each sword clip in a test scene to measure exact timestamps when the blade cuts, enabling damage only during that window.</li>
+<li><strong>Parry telegraphing:</strong> Paused the master’s swing halfway through wind-up for ~0.5 seconds with a blade glint so the player has time to tap block/parry.</li>
+<li><strong>Repurposed missing states:</strong> No surrender clip existed, so Fable played a "kneeling to repair" clip, stopped on one knee, and straightened the spine in code.</li>
+<li><strong>Layered walking + blocking:</strong> Combined legs from the walk clip with arms from the shield-hold clip so fighters can advance while guarding.</li>
+</ol>
+<details class="reading-block check"><summary><strong>Check:</strong> blade hitboxes match visual swings and defenders react in the right direction<span class="hint">Watch for the frontal-reaction shortcut</span></summary><div class="body"><p>Test both attacking and getting hit from behind. In the video’s one-shot run, Quaternius only had frontal hit reactions, so defenders snapped to face the blow first—ask for directional hit reactions or procedural spine recoil if combat supports backstabs.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> clips twist limbs like pretzels after import?<span class="hint">Check bone roll and rest-pose mapping table</span></summary><div class="body"><p>Matching bone names is only step one; verify source and target skeletons share a T-pose or A-pose rest orientation and retarget through Godot’s <code>BoneMap</code> / Blender’s retarget constraints rather than raw Euler copy.</p></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Problem</th><th scope="col">Fix in this workflow</th></tr></thead>
+<tbody>
+<tr><td>Stiff capsule limbs</td><td>Replace code primitives with MakeHuman 53-bone parametric rig</td></tr>
+<tr><td>Commercial licence worry</td><td>MakeHuman <em>software</em> is AGPL-3.0, but exported characters &amp; Quaternius clips are <strong>CC0</strong></td></tr>
+<tr><td>Missing medieval armour</td><td>Cut meshes from MakeHuman’s off-skin clothing helper surfaces (keeps weights)</td></tr>
+<tr><td>Skin poking through cloth</td><td>Delete hidden body geometry under armour (keep only visible head/hands)</td></tr>
+<tr><td>Clips lack hitboxes/tells</td><td>Measure blade arc frames in a test scene; add 0.5s wind-up pause + upper/lower body blends</td></tr>
+</tbody>
+</table></div>
+
+<h2>Optional worked example: one MakeHuman + Quaternius test fighter (proposed)</h2>
+<div class="caution"><strong>Proposed only — not executed:</strong> This exercise has not been run locally here.</div>
+<p><strong>Purpose &amp; prerequisites:</strong> Verify bone mapping and clip blending on one character in ~30 minutes using free Blender, MakeHuman, Godot 4, and Quaternius’s CC0 Universal Animation Library (no paid tools).</p>
+<p><strong>Next action:</strong> Export one MakeHuman fighter, delete hidden torso faces under a cut tunic helper mesh, map 4 Quaternius clips (idle, walk, sword slash, block) in Godot, and test a 0.5s wind-up pause. Need bespoke non-human animations instead? Continue to <a href="../ai-3d-character-animation/guide.html">G3 · AI motion animation</a>.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=6w_6iDnvrrw"><em>Why Your Game Characters Look Like AI Slop (And How to Fix It)</em></a> by WASD Engine (5:47, published 2026-12-01). Transcript and 4 frames inspected; hashes in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/why-your-game-characters-look-like-ai-slop-and-how-to-fix-it.md</code>.</li>
+<li><strong>Researched licences (2026-12-13):</strong> <code>WASDEngine/WASD-Engine</code> (GPL-3.0); MakeHuman AGPL-3.0 software vs. CC0 exported assets; Quaternius Universal Animation Library (CC0 1.0).</li>
+<li><strong>Not executed here:</strong> No live WASD Engine, Blender, MakeHuman, or Godot build ran in this session. No browser UI check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../ai-game-mcp-workflow/guide.html">← G1 · UE5 &amp; Blender MCP</a>
+<a href="../ai-3d-character-animation/guide.html">G3 · AI motion animation →</a>
+</nav>
+</main>
+</body>
+</html>

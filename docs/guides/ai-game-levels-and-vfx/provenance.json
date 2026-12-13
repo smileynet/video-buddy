@@ -1,0 +1,85 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "hmOUrpNCoxA",
+      "url": "https://www.youtube.com/watch?v=hmOUrpNCoxA",
+      "title": "I Made Magic Spells for My Game With AI",
+      "channel": "Imaginate",
+      "duration_seconds": 436,
+      "role": "primary source (spell VFX comparison, Ep 1)",
+      "source_json_sha256": "84d0c1745dfab6058b40d08621ebee6b324b677eeb19a47077f87265bea4b16d",
+      "transcript_json_sha256": "b490bdcc40fcb7caee862b3e6c0cde57bc90daa70d9299e93071d35274007111",
+      "finalized_note": "vb-workspace/notes/i-made-magic-spells-for-my-game-with-ai.md"
+    },
+    {
+      "video_id": "cs2DxQdUD5M",
+      "url": "https://www.youtube.com/watch?v=cs2DxQdUD5M",
+      "title": "I Designed a Map for My Game",
+      "channel": "Imaginate",
+      "duration_seconds": 421,
+      "role": "primary source (gray-box level design & 3D split, Ep 2)",
+      "source_json_sha256": "2e26fa75342d7f30e2244bee37ea4ab7bf5d2a694ede7d22628ab544e8b99f97",
+      "transcript_json_sha256": "8f7e28f56ea393aef34082d354b66bc4059915349c000061ccb9b370d44ce665",
+      "finalized_note": "vb-workspace/notes/i-designed-a-map-for-my-game.md"
+    }
+  ],
+  "source_gaps": [
+    "Unity MonasteryBuilder.cs, Blender kit scripts, and spell shaders are not published in a linked repository."
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "Unity, Blender, or Meshy execution",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/monastery-builder-0117.jpg",
+      "source_video": "cs2DxQdUD5M",
+      "source_seconds": 77.5,
+      "bytes": 283771,
+      "sha256": "945ade32475fa70f393ac1becafdff70c167fbe74afa9becec0d84d819f71058",
+      "role": "CLI-selected source frame; visually inspected: MonasteryBuilder.cs gray-box code and arena"
+    },
+    {
+      "path": "evidence/graybox-height-lint-0146.jpg",
+      "source_video": "cs2DxQdUD5M",
+      "source_seconds": 107.0,
+      "bytes": 170704,
+      "sha256": "db11369553af52c5b5caf45608cbd61f554adcc5d740c93ef8deaca60a07237b",
+      "role": "CLI-selected source frame; visually inspected: <=1m vs >=3m height diagram and 239-box lint"
+    },
+    {
+      "path": "evidence/force-lightning-0420.jpg",
+      "source_video": "hmOUrpNCoxA",
+      "source_seconds": 260.5,
+      "bytes": 185443,
+      "sha256": "33345af36d89e1d75e55de14409ba9a16a431b08d526ad4d61185c8598b48cb7",
+      "role": "CLI-selected source frame; visually inspected: code-drawn recursive Force Lightning"
+    },
+    {
+      "path": "evidence/particles-vs-mesh-0523.jpg",
+      "source_video": "hmOUrpNCoxA",
+      "source_seconds": 323.3,
+      "bytes": 185320,
+      "sha256": "ba9234b737ae057433d59409846f25efcfa4e86af70a81a72dc9493ad45a3a4b",
+      "role": "CLI-selected source frame; visually inspected: Fireball particles vs mesh+texture comparison"
+    },
+    {
+      "path": "evidence/gust-jump-cone-0547.jpg",
+      "source_video": "hmOUrpNCoxA",
+      "source_seconds": 347.8,
+      "bytes": 150410,
+      "sha256": "b36bb2a086093abad9231d88c557f2179004a70cec9f7ca0f69060b900d27db5",
+      "role": "CLI-selected source frame; visually inspected: Gust Jump particles vs scrolling-UV cone"
+    }
+  ]
+}

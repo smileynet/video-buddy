@@ -1,0 +1,79 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "6w_6iDnvrrw",
+      "url": "https://www.youtube.com/watch?v=6w_6iDnvrrw",
+      "title": "Why Your Game Characters Look Like AI Slop (And How to Fix It)",
+      "channel": "WASD Engine",
+      "duration_seconds": 347,
+      "role": "primary teaching source; captions and 4 inspected frames",
+      "source_json_sha256": "575d2528f824775af14384aa29f2f463e5711e0da4d1e03817eb8c97a56a3932",
+      "transcript_json_sha256": "f0d31486c65c1850a1c4007ea46f44efe76c9964bf4b4114e82e9a66d38db02d",
+      "finalized_note": "vb-workspace/notes/why-your-game-characters-look-like-ai-slop-and-how-to-fix-it.md"
+    }
+  ],
+  "source_gaps": [
+    "Single-prompt run left MakeHuman character faces unrigged (no mouth movement) and hit reactions frontal-only.",
+    "Exact Godot/Blender retargeting scripts inside WASD Engine were not inspected line-by-line here."
+  ],
+  "researched": [
+    {
+      "claim": "WASDEngine/WASD-Engine is GPL-3.0.",
+      "urls": ["https://github.com/WASDEngine/WASD-Engine"],
+      "checked": "2026-12-13"
+    },
+    {
+      "claim": "MakeHuman source code is AGPL-3.0 while exported characters/meshes/clothes/textures are CC0; Quaternius Universal Animation Library is CC0 1.0.",
+      "urls": ["https://github.com/WASDEngine/WASD-Engine"],
+      "checked": "2026-12-13"
+    }
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "live WASD Engine, MakeHuman, Blender, or Godot build",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/wasd-tool-stack-0018.jpg",
+      "source_video": "6w_6iDnvrrw",
+      "source_seconds": 18.2,
+      "bytes": 215423,
+      "sha256": "37708940b7f3a975deaf2d765718a00469fbeb363ebefb7347bbcfb5494e5ca6",
+      "role": "CLI-selected source frame; visually inspected: WASD Engine pre-installed tool stack card"
+    },
+    {
+      "path": "evidence/code-only-primitives-0047.jpg",
+      "source_video": "6w_6iDnvrrw",
+      "source_seconds": 47.8,
+      "bytes": 257028,
+      "sha256": "9b2f3dc7d35da3bf4d055c0681fb2f25dfa943668c24325a08a4c237d4a49696",
+      "role": "CLI-selected source frame; visually inspected: Three.js code-only knight built from basic shapes"
+    },
+    {
+      "path": "evidence/poses-vs-clips-0504.jpg",
+      "source_video": "6w_6iDnvrrw",
+      "source_seconds": 304.2,
+      "bytes": 264737,
+      "sha256": "29d4332ccd19e30b15c7483364ddf50444a1c81425d25d1b8a865e33123afe96",
+      "role": "CLI-selected source frame; visually inspected: side-by-side numeric poses vs. Quaternius clips"
+    },
+    {
+      "path": "evidence/makehuman-armor-0529.jpg",
+      "source_video": "6w_6iDnvrrw",
+      "source_seconds": 329.0,
+      "bytes": 318318,
+      "sha256": "d94b5b033152020cd9f43c48189a381821260f10ad7dbfb23171b15647df8c6a",
+      "role": "CLI-selected source frame; visually inspected: knight armour built over MakeHuman helper surfaces"
+    }
+  ]
+}

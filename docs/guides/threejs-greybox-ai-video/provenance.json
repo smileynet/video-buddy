@@ -1,0 +1,83 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "a23gfI0mVqw",
+      "url": "https://www.youtube.com/watch?v=a23gfI0mVqw",
+      "title": "Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta",
+      "channel": "Chase AI",
+      "duration_seconds": 766,
+      "role": "primary teaching source; local Whisper transcript and 5 inspected frames",
+      "source_json_sha256": "1eb95bc62d983e2ca4bd23be22a0e92f05407837f32b760770a419749c99a84e",
+      "transcript_json_sha256": "82e29508e80f146a40df4bd73608977f9194a628190911f84dd9e6391297d94b",
+      "finalized_note": "vb-workspace/notes/forget-blender-threejs-claude-is-the-new-ai-video-meta.md"
+    }
+  ],
+  "caption_provenance": "YouTube captions returned HTTP 429; CLI transcribed audio locally with Whisper. Spoken 'HappyOne' and 'C-Dance 2.5' verified as HappyWan and Seedance 2.5 from description/frames.",
+  "source_gaps": [
+    "Sponsored by Higgsfield; full prompt templates sit on higgsfield.ai/ab/xenqja."
+  ],
+  "researched": [
+    {
+      "claim": "heygen-com/hyperframes is Apache-2.0 licensed and runs via npx hyperframes / npm i -g hyperframes.",
+      "urls": ["https://github.com/heygen-com/hyperframes"],
+      "checked": "2026-12-13"
+    }
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "npx hyperframes or Three.js animatic execution",
+    "HappyWan 480p/1080p video generation or benchmark reproduction",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/greybox-edit-cost-0531.jpg",
+      "source_video": "a23gfI0mVqw",
+      "source_seconds": 331.3,
+      "bytes": 198454,
+      "sha256": "ad925d6a2b8039e1ca655bc9ea85b583405f2ac4de691354031fad573d81bf4d",
+      "role": "CLI-selected source frame; visually inspected: grey-box edit time/API cost and HappyWan 1080p cost"
+    },
+    {
+      "path": "evidence/step2-template-0601.jpg",
+      "source_video": "a23gfI0mVqw",
+      "source_seconds": 361.9,
+      "bytes": 272970,
+      "sha256": "3024f0dc669cb2b642a092005a67fa48be248e2a83562e6fbe6efeef98272447",
+      "role": "CLI-selected source frame; visually inspected: step-2-grey-box.md prompt template"
+    },
+    {
+      "path": "evidence/happywan-70-inputs-0819.jpg",
+      "source_video": "a23gfI0mVqw",
+      "source_seconds": 499.8,
+      "bytes": 186183,
+      "sha256": "37b20fa35f4b339bde285dd3c740c8ddeb0f6828af51603f3feb7d9db5249602",
+      "role": "CLI-selected source frame; visually inspected: HappyWan 70-input capacity UI"
+    },
+    {
+      "path": "evidence/five-step-pipeline-1112.jpg",
+      "source_video": "a23gfI0mVqw",
+      "source_seconds": 672.1,
+      "bytes": 194876,
+      "sha256": "d5b3152aa8fad8e7199818163475e7bb858f4a9a487d5072b3117cb0e14f5676",
+      "role": "CLI-selected source frame; visually inspected: 5-step pipeline summary with contact sheets"
+    },
+    {
+      "path": "evidence/threejs-vs-blender-1158.jpg",
+      "source_video": "a23gfI0mVqw",
+      "source_seconds": 718.0,
+      "bytes": 198351,
+      "sha256": "735c970bc121d9d1a35428cae33fcf55a50d6ebbb913ea310698be2478d2ac0a",
+      "role": "CLI-selected source frame; visually inspected: Three.js vs Blender grey box and final HappyWan frames"
+    }
+  ]
+}

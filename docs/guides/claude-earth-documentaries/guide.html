@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make 3D Earth &amp; Terrain Documentaries With Claude, NOAA ETOPO 2022 &amp; Blender · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.suite-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.suite-nav a{display:inline-block;padding:6px 11px;border-radius:999px;background:#13263e;border:1px solid #355275;color:#cfe2fb;text-decoration:none;font-size:.84rem;font-weight:600}
+.suite-nav a:hover{background:#1c3656;border-color:#5b84b8}
+.suite-nav a[aria-current="page"]{background:#244b78;border-color:#84b9ff;color:#ffffff}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.origin{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#a7bed9;margin:0 0 6px}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}table{min-width:520px}}
+@media(max-width:480px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../claude-blender-workflow/guide.html">Claude + 3D video</a> · Earth Docs</p>
+<ul class="suite-nav" aria-label="Claude + 3D video workflow guides">
+<li><a href="../claude-blender-workflow/guide.html">Start · Route picker</a></li>
+<li><a href="../claude-blender-cartoons/guide.html">Cartoons</a></li>
+<li><a href="../claude-3d-documentary/guide.html">3D Docs</a></li>
+<li><a href="../claude-earth-documentaries/guide.html" aria-current="page">Earth Docs</a></li>
+<li><a href="../threejs-greybox-ai-video/guide.html">Three.js Grey Box</a></li>
+<li><a href="../claude-blender-to-threejs/guide.html">Blender → Three.js</a></li>
+</ul>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#data">1–2 · Question &amp; NOAA data</a>
+<a href="#clock">3–4 · Word clock &amp; 20 shots</a>
+<a href="#render">5–7 · Plug trick, stills gate &amp; render</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Make 3D Earth documentaries with Claude, NOAA ETOPO 2022, and Blender</h1>
+<p class="lead">Based on <a href="https://www.youtube.com/watch?v=Kub0f5EK_tc">Leverage Wolf’s <em>How I Make 3D Earth Documentaries With Claude + Blender (Full Workflow)</em></a> (7:36, published 12 December 2026). Prepared 13 December 2026 for creators building geographic/elevation explainers from real public-domain height grids without an AI video generator.</p>
+
+<div class="caution">
+<strong>Before you plan around this:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Paid community vs. open method:</strong> The creator’s packaged <code>3D Earth Documentaries</code> skill lives inside a paid Skool community (<code>ai-animation-skills-1645</code>), while the full 7-step method is walked through openly in the video.</li>
+<li><strong>Unpublished internals &amp; render time:</strong> Exact Python/Blender scripts and the TTS/word-alignment tool are not named or published. Rendering <code>1,272</code> frames for a 53s opening took <code>~6s/frame</code> on a standard non-gaming laptop (<code>~1 day</code> for an 8-minute film).</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Elevation-driven 3D maps vs. assembled asset explainers</h2>
+<p>Unlike <a href="../claude-3d-documentary/guide.html">Mr omi’s assembled documentary route</a> (which mixes stock footage, 2D chart templates, and downloaded Sketchfab interiors), Leverage Wolf’s Earth documentary builds one continuous 3D terrain mesh directly from <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model"><strong>NOAA ETOPO 2022</strong></a> (<code>CC0-1.0</code> public domain global relief GeoTIFF/NetCDF <span class="tag docs">For your setup</span>) and drives camera cuts from word-level voiceover timestamps.</p>
+<div class="contrast">
+<div class="bad"><strong>AI video generator</strong><p>Invents fake coastlines and mountain heights; unusable when viewers expect real geography and cited numbers.</p></div>
+<div class="good"><strong>NOAA ETOPO 2022 + Blender</strong><p>Every submarine trench and island chain sits at real latitude/longitude; ocean drainage is one animated sea-level variable.</p></div>
+</div>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p><strong>Seven steps:</strong> (1) pick a place and an unfilmable question, (2) pull a regional NOAA ETOPO 2022 height grid and exaggerate Z carefully while citing published peaks, (3) write a source-locked script and extract word-by-word timestamps, (4) cut every <code>2–3s</code> with constant camera motion, changing light, and cut SFX, (5) animate sea level as a single Z-height plane, (6) inspect one still per shot in <code>~90s</code> to fix horizon/sun/title bugs, and (7) render individual PNGs before adding labels and auto-ducked audio.</p>
+<ul class="map">
+<li><strong>1–2 · Real map</strong>NOAA ETOPO 2022 (<code>1.3M</code> cells for Hawaii) + USGS peak rule.</li>
+<li><strong>3–4 · Clock &amp; cuts</strong>122 word timestamps drive 20 shots in 53s (every 2–3s).</li>
+<li><strong>5–6 · Plug &amp; stills</strong>One Z-number drains the sea; 20 stills catch flaws in 90s.</li>
+<li><strong>7 · Frame render</strong>Save pictures, not one video; composite labels + ducked music.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> write one unfilmable geographic question ("What if the Mediterranean dried up?", "What’s under Greenland’s ice?") and verify your three core figures against USGS or NOAA before opening Blender.</div>
+
+<h2 id="data">Steps 1–2 · Impossible question and NOAA ETOPO 2022 terrain</h2>
+<p class="takeaway">Stretch terrain heights 7–10× so submarine relief reads clearly on screen, but always print published survey numbers—never smoothed grid heights.</p>
+<figure>
+<img src="evidence/impossible-question-0110.jpg" alt="Step 1 UI showing two map cards: What's under the ice? and highlighted What if this sea was empty? with NOAA ETOPO 2022 credit." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Kub0f5EK_tc&amp;t=70s">1:10</a>.</strong> Pick a question nobody can shoot with a camera—under ice sheets, drained ocean basins, or ice-age floods.</figcaption>
+</figure>
+<figure>
+<img src="evidence/hawaii-height-grid-0151.jpg" alt="Color-coded elevation matrix around Hawaii showing green land elevations (up to 4082m) and blue seafloor depths (down to -5591m) with caption One cell = one spot." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Kub0f5EK_tc&amp;t=111s">1:51</a>.</strong> NOAA ETOPO 2022 acts like a giant elevation spreadsheet (<code>~1.3 million</code> cells around Hawaii; available as 15-, 30-, and 60-arc-second GeoTIFF/NetCDF under <code>CC0-1.0</code>).</figcaption>
+</figure>
+<details class="reading-block check"><summary><strong>Check:</strong> on-screen altitudes cite primary surveys (e.g., USGS), not the smoothed Blender grid<span class="hint">Grid interpolation under-reads Mauna Kea by ~90 m</span></summary><div class="body"><p>The creator notes two honest constraints (<a href="https://www.youtube.com/watch?v=Kub0f5EK_tc&amp;t=126s">2:06</a>): true-scale Earth terrain looks nearly flat from orbit so heights are stretched <code>7–10×</code>, and grid sampling shaves ~90 m off Mauna Kea. Rule: <strong>"No source, no number."</strong></p></div></details>
+
+<h2 id="clock">Steps 3–4 · Word-timestamp clock and 20 shots in 53 seconds</h2>
+<p class="takeaway">Extract exact start/end timestamps for every spoken word so cuts land on cue every 2–3 seconds, and never leave a camera or light static.</p>
+<figure>
+<img src="evidence/twenty-shots-0328.jpg" alt="20-thumbnail storyboard grid for Hawaii Without the Ocean showing Mauna Kea 10,211m base-to-peak USGS vs Everest 8,849m above sea level and progressive sea-level drop from -2,741m to -6,000m." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Kub0f5EK_tc&amp;t=208s">3:28</a>.</strong> 20 shots in 53 seconds (one every <code>2–3s</code>), timed to 122 word timestamps so sea-level labels drop on exact spoken numbers.</figcaption>
+</figure>
+<figure>
+<img src="evidence/three-shot-rules-0340.jpg" alt="Three rules for every shot card: Camera never stops, Light changes, Every cut has a sound." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Kub0f5EK_tc&amp;t=220s">3:40</a>.</strong> Every shot only needs camera start, camera end, and sun position—obeying all three rules to avoid screensaver pacing.</figcaption>
+</figure>
+
+<h2 id="render">Steps 5–7 · Single-number ocean plug, 90s stills gate, and PNG frames</h2>
+<p class="takeaway">Drain the ocean by animating one plane’s Z height, catch world edges and glare on 20 quick stills, and render individual image frames.</p>
+<figure>
+<img src="evidence/save-pictures-0543.jpg" alt="Contact strip of rendered PNG frame sequences with headline Save pictures, not one big video file." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=Kub0f5EK_tc&amp;t=343s">5:43</a>.</strong> Output numbered image frames first (<code>1,272</code> frames for 53s) so crashes never lose finished shots; composite labels, grade, and voice-ducked audio in a final pass.</figcaption>
+</figure>
+<ul>
+<li><strong>One-number sea level (<a href="https://www.youtube.com/watch?v=Kub0f5EK_tc&amp;t=242s">4:02</a>):</strong> Slide a flat blue water plane’s Z height downward—slow at first so coastlines widen visibly, then fast so the abyssal floor drops away (slide up instead for floods).</li>
+<li><strong>90-second stills check (<a href="https://www.youtube.com/watch?v=Kub0f5EK_tc&amp;t=297s">4:57</a>):</strong> Rendering 1 still per shot took ~90s and immediately caught visible map-box edges, sun reflection glare in frame, needle-spiked seamounts from excessive Z-stretch, and oversized titles clipping off-screen.</li>
+</ul>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> underwater peaks look like sharp needles or square map edges show in frame?<span class="hint">Dial vertical stretch down and move the sun behind the camera</span></summary><div class="body"><p>Fix all four stills-gate issues before overnight rendering: lower Z exaggeration from 10× toward 5–7×, pull cameras inward or add dark museum/horizon backdrops, move the sun behind the camera axis, and wrap long titles.</p></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Step</th><th scope="col">Rule / resource</th></tr></thead>
+<tbody>
+<tr><td>Elevation dataset</td><td><a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a> (<code>CC0-1.0</code>, 15/30/60 arc-sec GeoTIFF &amp; NetCDF)</td></tr>
+<tr><td>Data honesty</td><td>Stretch heights <code>7–10×</code> for readability; cite published USGS/NOAA stats on screen</td></tr>
+<tr><td>Shot pacing</td><td>122 word timestamps → 20 shots in 53s; camera moves, light shifts, cut gets SFX</td></tr>
+<tr><td>Render safety</td><td>Check 1 still per shot (~90s) → render PNG frames → add labels + voice-ducked audio</td></tr>
+</tbody>
+</table></div>
+
+<h2>Optional worked example: single-box NOAA terrain still (proposed)</h2>
+<div class="caution"><strong>Proposed only — not executed:</strong> No NOAA GeoTIFF download or Blender terrain script ran here.</div>
+<p><strong>Next action:</strong> Download one small regional GeoTIFF tile from NOAA NCEI’s Grid Extract tool (e.g., Oahu/Hawaii), displace a subdivided plane in Blender using a Python script, and render two diagnostic stills at <code>5×</code> and <code>8×</code> Z-stretch with a flat blue sea plane at <code>z=0</code> and <code>z=-3000</code>.</p>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<ul>
+<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=Kub0f5EK_tc"><em>How I Make 3D Earth Documentaries With Claude + Blender (Full Workflow)</em></a> by Leverage Wolf (7:36, published 2026-12-12). Transcript and 5 frames inspected; hashes in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/how-i-make-3d-earth-documentaries-with-claude-blender-full-workflow.md</code>.</li>
+<li><strong>Researched (2026-12-13):</strong> NOAA ETOPO 2022 verified as <code>CC0-1.0</code> public domain via NOAA NCEI (15/30/60 arc-second GeoTIFF &amp; NetCDF).</li>
+<li><strong>Not executed here:</strong> No NOAA download, Blender terrain script, TTS alignment, or FFmpeg pass ran in this session.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Guide set">
+<a href="../claude-3d-documentary/guide.html">← 3D Docs</a>
+<a href="../threejs-greybox-ai-video/guide.html">Three.js Grey Box →</a>
+</nav>
+</main>
+</body>
+</html>

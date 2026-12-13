@@ -1,0 +1,72 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-13",
+  "sources": [
+    {
+      "video_id": "8DZr7wgc0sI",
+      "url": "https://www.youtube.com/watch?v=8DZr7wgc0sI",
+      "title": "Animating 3D models using AI",
+      "channel": "Imaginate",
+      "duration_seconds": 388,
+      "role": "primary teaching source; captions and 3 inspected frames",
+      "source_json_sha256": "eeaa41039175112611ecf30e7ae73d7f2a5cd24be3afe73e22c48df55a63e549",
+      "transcript_json_sha256": "15492f5013c972a2b90ea01904a2dd3c4d09fcbc9c5118a4639e8f94e40b3962",
+      "finalized_note": "vb-workspace/notes/animating-3d-models-using-ai.md"
+    }
+  ],
+  "caption_provenance": "YouTube captions recovered by CLI; spoken 'Kemo do' and 'GemX' verified against description links nv-tlabs/kimodo and NVlabs/GEM-X.",
+  "source_gaps": [
+    "Exact Blender/Unity retargeting and finger-grafting scripts are not published in a linked repo."
+  ],
+  "researched": [
+    {
+      "claim": "nv-tlabs/kimodo code is Apache-2.0 with separate gated Hugging Face/Meta-Llama checkpoint terms; ~17 GB VRAM full GPU or <3 GB with TEXT_ENCODER_DEVICE=cpu.",
+      "urls": ["https://github.com/nv-tlabs/kimodo"],
+      "checked": "2026-12-13"
+    },
+    {
+      "claim": "NVlabs/GEM-X code is Apache-2.0 with weights under NVIDIA Open Model License Agreement; CUDA GPU recommended with CPU/ONNX Runtime option.",
+      "urls": ["https://github.com/NVlabs/GEM-X"],
+      "checked": "2026-12-13"
+    }
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-13",
+      "result": "Passed (verified at suite validation step)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "local Kimodo or GEM-X inference",
+    "Blender/Unity retargeting or finger-graft execution",
+    "live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/before-capsules-0116.jpg",
+      "source_video": "8DZr7wgc0sI",
+      "source_seconds": 76.5,
+      "bytes": 227142,
+      "sha256": "8d145cfae68a4c2fdd7120ad3ef9f56adc71b2a256651a8e400a70d122064822",
+      "role": "CLI-selected source frame; visually inspected: capsule stand-ins before third-person wizard animation"
+    },
+    {
+      "path": "evidence/in-game-casts-0525.jpg",
+      "source_video": "8DZr7wgc0sI",
+      "source_seconds": 325.4,
+      "bytes": 256759,
+      "sha256": "4c22db5b7ff268e6cc360af59e7f7333cadd3806d1b3997fcde1a42cb60547fe",
+      "role": "CLI-selected source frame; visually inspected: multiplayer match running blended wizard animations"
+    },
+    {
+      "path": "evidence/final-wizard-0617.jpg",
+      "source_video": "8DZr7wgc0sI",
+      "source_seconds": 377.3,
+      "bytes": 314953,
+      "sha256": "a725a178680a914ae02258128a6b2f1aa053ae3a0c72830c555531e5d91616fc",
+      "role": "CLI-selected source frame; visually inspected: animated wizard idle with Kimodo body + GEM-X fingers"
+    }
+  ]
+}
