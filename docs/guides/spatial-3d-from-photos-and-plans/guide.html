@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn room photos and floor plans into walkable 3D spaces and editable CAD/Blender models · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.map{grid-template-columns:1fr}table{min-width:520px}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Spatial 3D &amp; Blender · Photos &amp; floor plans</p>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#topic-1">1 · Walkable staging apps</a>
+<a href="#topic-2">2 · Semantic CAD &amp; open BIM</a>
+<a href="#topic-3">3 · 3-Check Spatial Audit</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Turn room photos and floor plans into walkable 3D spaces (and editable CAD/Blender models)</h1>
+<p class="lead">Examines two first-party spatial-AI previews—<a href="https://www.youtube.com/watch?v=bhfZ-GUJEI4">Joe from OpenAI’s <em>Redesign your home with GPT-6.3 Astra</em></a> (1:19, 11 December 2026) and <a href="https://www.youtube.com/watch?v=P_dkjVsUUlw">FORMAS AI’s <em>Introducing Cartesian by FORMAS.AI</em></a> (0:57, 15 September 2026)—alongside open, immediately runnable local CAD/BIM and photo-to-3D routes. Prepared 14 December 2026.</p>
+
+<div class="caution">
+<strong>Access gates and geometry limits upfront:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Waitlist &amp; paid hosted gating:</strong> <a href="https://www.formas.ai/cartesian">Cartesian by FORMAS.AI</a> is a preview waitlist with no public pricing or verifiable <code>.3dm</code>/<code>.skp</code> export audit. OpenAI’s walkthrough uses paid <strong>GPT-6.3 Astra Persistent</strong> (<code>2h 31m 17s</code> build + <code>13m 47s</code> to publish to ChatGPT Sites) with undisclosed token cost.</li>
+<li><strong>Inferred vs. measured spaces:</strong> The Astra staging app explicitly notes that ceiling heights, exterior window views, and unphotographed rooms are <em>estimates</em>, and tight third-person camera turns briefly expose adjoining cutaway rooms.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Choose by output: client staging tour, open BIM/CAD, or photo mesh</h2>
+<p>Turning photos and 2D plans into 3D solves two very different jobs: <strong>interactive client/buyer staging</strong> (web walkthroughs and quick furniture swaps) versus <strong>editable architectural/game geometry</strong> (true-scale walls, openings, and clean exports). Do not wait on a closed waitlist when open local tools already cover your actual target:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Fit</th><th scope="col">Setup &amp; licence</th><th scope="col">Cost / hardware constraint</th><th scope="col">Choose when</th></tr></thead>
+<tbody>
+<tr><td><strong>Blender + <a href="https://bonsaibim.org/">Bonsai</a> (<code>IfcOpenShell</code>)</strong> <span class="tag docs">Recommended free local CAD</span></td><td>Parametric walls, doors, windows, sections, and <code>.ifc</code> / <code>.glb</code> export</td><td>Bonsai (<code>GPL-3.0-or-later</code>); IfcOpenShell core (<code>LGPL-3.0-or-later</code>); Blender 4.x/5.x</td><td>$0; manual tracing over imported floor plan image</td><td>You need true dimensions, clean hierarchy, and immediate offline ownership</td></tr>
+<tr><td><strong><a href="https://www.sweethome3d.com/">Sweet Home 3D</a> or <a href="https://github.com/laanlabs/openPlan3D"><code>laanlabs/openPlan3D</code></a></strong></td><td>Fast 2D floor-plan drawing with instant 3D interior walkthrough</td><td>Sweet Home 3D (<code>GPL-2.0+</code>); <code>openPlan3D</code> (<code>MIT</code>, SvelteKit + Three.js)</td><td>$0; check separate licences on third-party furniture packs</td><td>You want a simple local floor-plan editor or MIT web starter today</td></tr>
+<tr><td><strong>GPT-6.3 Astra Persistent + ChatGPT Sites</strong> (<a href="https://www.youtube.com/watch?v=bhfZ-GUJEI4">Video 1</a>)</td><td>Interactive buyer-tour web app + <code>.glb</code> export from listing photos + plan</td><td>Hosted ChatGPT (Persistent mode + Sites)</td><td>Paid ChatGPT tier; <code>~2.5 h</code> wait; unphotographed rooms are estimates</td><td>You want zero-code interactive staging from 4+ photos and a plan</td></tr>
+<tr><td><strong>Local neural photo-to-3D (<code>naver/dust3r</code> or <code>facebookresearch/vggt</code>)</strong></td><td>Dense 3D point clouds/meshes from raw uncalibrated photos alone</td><td><code>DUSt3R</code> weights: <code>CC BY-NC-SA 4.0</code>; <code>VGGT-1B</code>: <code>CC BY-NC 4.0</code> (or gated <code>VGGT-1B-Commercial</code>)</td><td><code>~4–8 GB</code> VRAM minimum; <code>12–40+ GB</code> for larger multi-view scenes</td><td>You have only raw photos (no plan) and obey weight-licence limits</td></tr>
+<tr><td><strong>Cartesian by FORMAS.AI</strong> (<a href="https://www.youtube.com/watch?v=P_dkjVsUUlw">Video 2</a>)</td><td>Relationship-aware AEC NURBS/CAD (<code>.3dm</code>, <code>.skp</code>) &amp; urban site context</td><td>Closed preview waitlist (<code>formas.ai/cartesian</code>)</td><td>Undisclosed; not yet publicly testable</td><td>Evaluating future AI-native Rhino/SketchUp/BIM workflows</td></tr>
+</tbody>
+</table></div>
+<p class="eyebrow" style="margin-top:8px">Local/open comparison researched 14 December 2026 against primary repositories and docs.</p>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p>Match your input to the right reconstruction path, then run a <strong>3-Check Spatial Audit</strong> before trusting dimensions, unobserved rooms, or exported meshes inside Blender, Three.js, or CAD.</p>
+<figure>
+<svg viewBox="0 0 900 185" role="img" aria-labelledby="sp-flow-title sp-flow-desc">
+<title id="sp-flow-title">Routing photos and floor plans to 3D and auditing the output</title>
+<desc id="sp-flow-desc">Inputs (floor plan plus room photos, raw photos only, or urban site boundaries) branch into either conversational web staging (GPT-6.3 Astra + Sites), open parametric BIM (Blender + Bonsai or openPlan3D), or neural photo reconstruction (DUSt3R or VGGT), followed by a 3-Check Spatial Audit (dimension anchor, unobserved-room check, and export topology check).</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#edf5ff">
+<rect x="14" y="52" width="180" height="80" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="104" y="82" text-anchor="middle" font-weight="700">1 · Inputs</text><text x="104" y="102" text-anchor="middle" font-size="11" fill="#b8cee6">Plan + photos, raw stills,</text><text x="104" y="118" text-anchor="middle" font-size="11" fill="#b8cee6">or site coordinates</text>
+<rect x="242" y="14" width="235" height="48" rx="9" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="359" y="36" text-anchor="middle" font-weight="700">Plan + Photos → Staging / BIM</text><text x="359" y="53" text-anchor="middle" font-size="11" fill="#b8cee6">Bonsai / openPlan3D or Astra + Sites</text>
+<rect x="242" y="70" width="235" height="48" rx="9" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="359" y="92" text-anchor="middle" font-weight="700">Photos Only → Neural 3D</text><text x="359" y="109" text-anchor="middle" font-size="11" fill="#b8cee6">VGGT / DUSt3R (check NC weights)</text>
+<rect x="242" y="126" width="235" height="48" rx="9" fill="#112036" stroke="#e6bd70" stroke-width="2"/><text x="359" y="148" text-anchor="middle" font-weight="700">AEC / Urban → Semantic CAD</text><text x="359" y="165" text-anchor="middle" font-size="11" fill="#b8cee6">Bonsai IFC now · Cartesian waitlist</text>
+<rect x="530" y="36" width="354" height="112" rx="10" fill="#174a3f" stroke="#449c85" stroke-width="2"/><text x="707" y="68" text-anchor="middle" font-weight="700">3 · Mandatory Spatial Audit</text><text x="707" y="92" text-anchor="middle" font-size="11.5" fill="#cbf5e6">1. Dimension anchor vs. known doorway/wall</text><text x="707" y="112" text-anchor="middle" font-size="11.5" fill="#cbf5e6">2. Flag estimated / unphotographed rooms</text><text x="707" y="132" text-anchor="middle" font-size="11.5" fill="#cbf5e6">3. Inspect .glb / .ifc / .3dm scale &amp; mesh</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M194 76 L238 40"/><path d="M194 92 L238 94"/><path d="M194 108 L238 148"/>
+<path d="M477 38 L526 76"/><path d="M477 94 L526 94"/><path d="M477 150 L526 112"/>
+</g>
+</svg>
+<figcaption><strong>Workflow router:</strong> pick a path that matches what inputs you actually hold, then validate geometry before putting it in front of a buyer, contractor, or game engine.</figcaption>
+</figure>
+<ul class="map">
+<li><strong>1 · Staging web apps</strong>Turn listing photos + plan into 3-camera buyer tours and <code>.glb</code>.</li>
+<li><strong>2 · Semantic CAD/BIM</strong>Keep wall/opening/clearance relationships vs. polygon soup.</li>
+<li><strong>3 · Spatial audit</strong>Check one real dimension, unphotographed estimates, and mesh export.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> decide whether you need <em>visual staging</em> (show a client how a furnished room feels) or <em>dimensional accuracy</em> (remodeling, fabrication, or game collisions). Never treat an AI-estimated walkthrough as a measured blueprint.</div>
+
+<h2 id="topic-1">1 · Walkable staging apps and ChatGPT Sites (<code>bhfZ-GUJEI4</code>)</h2>
+<p class="takeaway">One long-running GPT-6.3 Astra Persistent prompt turned four apartment photos and a floor plan into a shareable Three.js-style staging studio—complete with a Blender <code>.glb</code> export and clear self-reported estimation caveats.</p>
+<figure>
+<img src="evidence/astra-room-refs-0017.jpg" alt="Modal titled 2016 Blossom Blvd showing five reference thumbnails: Living room, Kitchen, Primary bedroom, Hall, and Floor plan, with a Go to living room button." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=bhfZ-GUJEI4&amp;t=17s">0:17</a>.</strong> Input bundle: four listing photos plus one floor plan, linked back to matched 3D camera spots via <code>Property references</code>.</figcaption>
+</figure>
+<figure>
+<img src="evidence/astra-dollhouse-palettes-0024.jpg" alt="3D cutaway dollhouse of 2016 Blossom Blvd showing First person, Third person, and Floor plan modes, five layout presets at bottom, and Color palette swatches on the right." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=bhfZ-GUJEI4&amp;t=24s">0:24</a>.</strong> Dollhouse cutaway (<code>1</code>) with layout presets (<code>Original</code>, <code>Minimalist</code>, <code>Maximalist</code>, <code>Mid-century</code>, <code>Live &amp; work</code>) and color palettes (<code>Pearl</code>, <code>Jewel</code>, etc.).</figcaption>
+</figure>
+<figure>
+<img src="evidence/astra-third-person-art-0033.jpg" alt="Sims-style third-person avatar walking through the living room with a bottom-left 2D minimap and right-hand Art inspector for uploading custom wall artwork." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=bhfZ-GUJEI4&amp;t=33s">0:33</a>.</strong> Third-person mode (<code>2</code>) with floor-click/WASD navigation, minimap, and <code>Upload artwork</code> wall placement; key <code>3</code> switches to first-person eye level.</figcaption>
+</figure>
+<figure>
+<img src="evidence/astra-prompt-caveats-0100.jpg" alt="ChatGPT transcript showing GPT-6.3 Astra Persistent worked for 2h 31m 17s, listing ready-to-share buyer tour, editable .glb for Blender, and caveats about estimated ceiling height and unphotographed rooms." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=bhfZ-GUJEI4&amp;t=60s">1:00</a>.</strong> Behind the scenes: <code>2h 31m 17s</code> autonomous run producing an offline Mac/web studio, <code>.glb</code> export for Blender, and explicit warnings about inferred dimensions and unphotographed rooms.</figcaption>
+</figure>
+<figure>
+<img src="evidence/astra-sites-share-0113.jpg" alt="ChatGPT screen after Turn this into a Sites worked for 13m 47s, showing 2016 Blossom Blvd published with Share button and Export Buyer tour workflow." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=bhfZ-GUJEI4&amp;t=73s">1:13</a>.</strong> Follow-up <code>"Turn this into a Sites"</code> (<code>13m 47s</code>) publishes a shareable URL with <code>Export → Buyer tour</code> custom camera/artwork links.</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> structure a staging prompt around camera views, editable state, and an offline export<span class="hint">Works for GPT-6.3 Astra Persistent or a local Three.js / openPlan3D starter</span></summary><div class="body"><ol>
+<li>Provide at least one scaled floor plan alongside room photos named by room (<code>living-room.jpg</code>, <code>hall.jpg</code>).</li>
+<li>Require three explicit camera modes (<code>1</code> dollhouse, <code>2</code> third-person scale check, <code>3</code> eye-level first person) plus a <code>.glb</code> export so you are not locked inside a hosted viewer.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> stand at each photo’s matched viewpoint and inspect cutaway wall clipping<span class="hint">Verify photo fidelity vs. inferred rooms</span></summary><div class="body"><p>Confirm furniture scale matches the third-person avatar’s height (<code>~1.7 m</code>) and mark rooms with no input photos (such as bathrooms) as estimated.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> you need a free local floor-plan walkthrough without a 2.5-hour hosted run?<span class="hint">Use openPlan3D (MIT) or Sweet Home 3D (GPL)</span></summary><div class="body"><p>Draw or trace the plan directly in <a href="https://www.sweethome3d.com/">Sweet Home 3D</a> for desktop walkthroughs, or fork <a href="https://github.com/laanlabs/openPlan3D"><code>laanlabs/openPlan3D</code></a> (MIT, Three.js) if you need an embeddable web viewer you own outright.</p></div></details>
+
+<h2 id="topic-2">2 · Relationship-aware CAD and open BIM (<code>P_dkjVsUUlw</code> vs. Bonsai)</h2>
+<p class="takeaway">The key architectural idea in Cartesian is semantic relationships—windows belong to walls and clearances satisfy code—which open-source Bonsai + IfcOpenShell already delivers in Blender today without a waitlist.</p>
+<figure>
+<img src="evidence/cartesian-cut-through-0017.jpg" alt="Cartesian UI showing a live architectural Cut Through section of the Santiago Bernabeu stadium roof truss and tiered blue seating bowls." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=P_dkjVsUUlw&amp;t=17s">0:17</a>.</strong> <code>CUT THROUGH</code> live sectioning over structured stadium geometry (<code>03 / SANTIAGO BERNABÉU · MADRID</code>).</figcaption>
+</figure>
+<figure>
+<img src="evidence/cartesian-access-study-0023.jpg" alt="Cartesian urban site selection at 40.416782 N 3.703507 W in Madrid over Google 3D Tiles with OpenStreetMap street approach vectors labeled Access Study." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=P_dkjVsUUlw&amp;t=23s">0:23</a>.</strong> Urban site framing combining Google 3D Tiles and OpenStreetMap street approaches (<code>ACCESS STUDY</code>) before massing.</figcaption>
+</figure>
+<figure>
+<img src="evidence/cartesian-image-to-space-0039.jpg" alt="Cartesian Image to Space 3D reconstruction of a tree inside a sunken colorful circular seating amphitheater with swings." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=P_dkjVsUUlw&amp;t=39s">0:39</a>.</strong> <code>IMAGE TO SPACE</code> (<code>05 / TREE OF LIFE</code>) lifts a scene into editable 3D geometry before rendering a grounded visualization (<code>0:44</code>).</figcaption>
+</figure>
+<figure>
+<img src="evidence/cartesian-use-space-0044.jpg" alt="Cartesian photoreal visualization inside the sunken Tree of Life amphitheater showing striped colored wall, swings, and seated people." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=P_dkjVsUUlw&amp;t=44s">0:44</a>.</strong> Grounded visualization inside the same circular space.</figcaption>
+</figure>
+<div class="contrast">
+<div class="good"><strong>Structured CAD / BIM (Bonsai IFC, Rhino, Cartesian)</strong><p>Walls own openings, assemblies stay separable, sections cut cleanly, and exports preserve hierarchy (<code>.ifc</code>, <code>.3dm</code>, <code>.skp</code>).</p></div>
+<div class="bad"><strong>Raw neural meshes (DUSt3R / VGGT / blob AI)</strong><p>Fused triangles/points with no wall-vs-window semantics; great for quick visual blocking, painful to dimension or edit directly.</p></div>
+</div>
+<details class="reading-block action"><summary><strong>Try:</strong> trace a floor plan in Blender + Bonsai (<code>IfcOpenShell</code>) for true IFC wall/door relationships<span class="hint">Our open local alternative while Cartesian is on waitlist</span></summary><div class="body"><ol>
+<li>Import your 2D floor plan image into Blender as a reference plane and calibrate its scale to one known room width or doorway (<code>~0.9 m</code>).</li>
+<li>Install the free <a href="https://bonsaibim.org/">Bonsai</a> extension (GPL-3.0-or-later) to place parametric <code>IfcWall</code>, <code>IfcWindow</code>, and <code>IfcDoor</code> elements—giving you clean cutaways and export to <code>.ifc</code> or <code>.glb</code>.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> moving or resizing a wall carries its hosted window opening cleanly<span class="hint">Tests semantic relationships vs. static mesh</span></summary><div class="body"><p>Toggle a live section cut through the building: solid wall fills and clean window openings should appear without z-fighting or hollow shell tears.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> you have only raw photos and no floor plan at all?<span class="hint">Reconstruct reference geometry first, then trace over it</span></summary><div class="body"><p>Run <a href="https://github.com/facebookresearch/vggt"><code>facebookresearch/vggt</code></a> or <a href="https://github.com/naver/dust3r"><code>naver/dust3r</code></a> locally (watch non-commercial checkpoint licences unless using <code>VGGT-1B-Commercial</code>), import the point/mesh output into Blender as an underlay, and trace clean walls over it in Bonsai or standard Blender meshes.</p></div></details>
+
+<h2 id="topic-3">3 · The 3-Check Spatial Audit before downstream use <span class="tag docs">Our guidance</span></h2>
+<p class="takeaway">Any AI-reconstructed 3D space looks convincing in a flythrough video; run three quick checks before sending a <code>.glb</code> or <code>.3dm</code> to a client, game engine, or contractor.</p>
+<details class="reading-block action"><summary><strong>Try:</strong> inspect every generated or exported <code>.glb</code> / <code>.ifc</code> in Blender’s Outliner and Measure tool<span class="hint">Takes under 5 minutes</span></summary><div class="body"><ol>
+<li><strong>Dimension anchor:</strong> measure one standard interior doorway (expect <code>~0.8–0.9 m</code> wide, <code>~2.0–2.1 m</code> high) and one main room span against the original plan.</li>
+<li><strong>Unobserved-room audit:</strong> list every room that lacked input photos and tag it as estimated rather than measured.</li>
+<li><strong>Export topology audit:</strong> open the exported <code>.glb</code> in Blender, check object separation (can you select a chair without selecting the floor?), check triangle count, and check backface normals.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> scale error is within your task tolerance and furniture sits cleanly on the floor plane<span class="hint">Catch floating props or giant doorways early</span></summary><div class="body"><p>In a walkthrough, camera clipping through thin cutaway walls or stretched unphotographed rooms stands out immediately when you orbit from above in Blender.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> the exported <code>.glb</code> is one fused mesh or scaled 10× wrong?<span class="hint">Re-scale uniformly in Blender or rebuild the shell cleanly</span></summary><div class="body"><p>Apply uniform scale in Blender (<code>Ctrl+A → Scale</code>) against your doorway anchor, or keep only the verified wall layout and swap in CC0 furniture/materials from Poly Haven or our <a href="../ai-game-characters-and-rigs/guide.html">asset workflows</a>.</p></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need…</th><th scope="col">Tool or check</th></tr></thead>
+<tbody>
+<tr><td>Free local parametric floor plan → BIM/CAD</td><td>Blender + <a href="https://bonsaibim.org/">Bonsai (<code>IfcOpenShell</code>)</a> (<code>GPL-3.0+</code> / <code>LGPL-3.0+</code>)</td></tr>
+<tr><td>Free MIT web floor-plan walkthrough starter</td><td><a href="https://github.com/laanlabs/openPlan3D"><code>laanlabs/openPlan3D</code></a> (SvelteKit + Three.js) or <a href="https://www.sweethome3d.com/">Sweet Home 3D</a> (<code>GPL-2.0+</code>)</td></tr>
+<tr><td>AI buyer tour + <code>.glb</code> from listing photos</td><td>ChatGPT <code>GPT-6.3 Astra Persistent</code> + <code>Sites</code> (paid tier; verify estimated rooms)</td></tr>
+<tr><td>Local raw-photos → 3D mesh underlay</td><td><code>VGGT</code> (check <code>VGGT-1B-Commercial</code> vs. <code>CC BY-NC 4.0</code>) or <code>DUSt3R</code> (<code>CC BY-NC-SA 4.0</code>)</td></tr>
+<tr><td>Before trusting any AI 3D export</td><td>3-Check Audit: doorway scale anchor · unobserved-room flag · <code>.glb</code> hierarchy/mesh check</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-14)</summary>
+<ul>
+<li><strong>Primary source 1:</strong> <a href="https://www.youtube.com/watch?v=bhfZ-GUJEI4"><em>Redesign your home with GPT-6.3 Astra</em></a> by Joe from OpenAI (1:19, published 2026-12-11). Caption transcript + 5 frames inspected (<code>0:17</code>, <code>0:24</code>, <code>0:33</code>, <code>1:00</code>, <code>1:13</code>); hashes in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/redesign-your-home-with-gpt-6-3-astra.md</code>.</li>
+<li><strong>Primary source 2:</strong> <a href="https://www.youtube.com/watch?v=P_dkjVsUUlw"><em>Introducing Cartesian by FORMAS.AI | Anything to 3D</em></a> by FORMAS AI (0:57, published 2026-09-15; waitlist preview). Music/title-card reel; 4 frames inspected (<code>0:17</code>, <code>0:23</code>, <code>0:39</code>, <code>0:44</code>); hashes in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/introducing-cartesian-by-formas-ai-anything-to-3d.md</code>.</li>
+<li><strong>Researched (2026-12-14):</strong> Bonsai / <code>IfcOpenShell</code> (GPL-3.0-or-later / LGPL-3.0-or-later), Sweet Home 3D (GPL-2.0+), <code>laanlabs/openPlan3D</code> (MIT), <code>naver/dust3r</code> (CC BY-NC-SA 4.0, 8–24+ GB VRAM), and <code>facebookresearch/vggt</code> (<code>VGGT-1B</code> CC BY-NC 4.0 vs. gated <code>VGGT-1B-Commercial</code>, 4–8 GB min to 12–40+ GB VRAM).</li>
+<li><strong>Not executed here:</strong> Neither ChatGPT Persistent/Sites, Cartesian (waitlist), Bonsai, openPlan3D, DUSt3R, nor VGGT was installed or executed live here. No live browser viewport check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Related guides">
+<a href="../gpt-astra-fal-3d-prototype/guide.html">← G5 · Astra 3D game prototypes</a>
+<a href="../ai-3d-game-dev-hub/guide.html">AI 3D game-dev hub →</a>
+</nav>
+</main>
+</body>
+</html>

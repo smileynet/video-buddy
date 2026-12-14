@@ -186,6 +186,7 @@ footer{color:var(--muted);font-size:.92rem}
 <li>The docs describe <code>/doctor</code> as a checkup of installation, settings, extensions and CLAUDE.md; they don't spell out the three questions. <code>/doctor prompt-audit</code> (v2.1.283+) audits CLAUDE.md, rules and skills.</li>
 <li>Deny rules for <code>Bash(...)</code> commands are easy to get around (for example through <code>sh -c</code>); treat them as a guard rail, not a security boundary.</li>
 <li><code>/import codex</code> (also <code>gemini</code> or <code>cursor</code>) brings instructions, MCP servers, commands, subagents and skills over from another agent; Cursor import needs v2.1.265+.</li>
+<li>Keep generation guidelines in <code>CLAUDE.md</code> separate from automated PR review rules in <code>REVIEW.md</code> (read from the default branch by Claude Code Review and <code>/code-review</code>)—see <a href="../agent-code-review-and-invariants/guide.html">Agent code review &amp; invariants</a>.</li>
 </ul></div>
 <details><summary>Why lean matters, in the speaker's words, and what we haven't checked</summary>
 <p>He frames the study as proof that a good agent file is “lean enough” and throws away what is useless. We have not read the ETH Zurich study; the 3% and 20% figures are as he quoted them. The direction (shorter, non-duplicated, non-derivable instructions) matches the documentation's own advice to keep CLAUDE.md concise.</p>
@@ -354,6 +355,7 @@ footer{color:var(--muted);font-size:.92rem}
 <li><code>/loop</code> repeats only while the session is open.</li>
 <li>Claude Code asks for approval before using servers from a project <code>.mcp.json</code> in interactive sessions.</li>
 <li>Headless runs support <code>--output-format json</code> and <code>--allowedTools</code> for scripted use.</li>
+<li>For multi-round PR review without 50-round intent drift or style nits, pair Finder+Verifier checks with repo-local <code>REVIEW.md</code> rules in <a href="../agent-code-review-and-invariants/guide.html#topic-2">Agent code review &amp; invariants</a>.</li>
 </ul></div>
 <p class="invideo"><strong>In the video:</strong> <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2470s">41:10</a> skills, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2565s">42:45</a> <code>/batch</code> and <code>/simplify</code>, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2659s">44:19</a> <code>/loop</code> and MCP, <a href="https://www.youtube.com/watch?v=P3TCZ2xrvbo&amp;t=2721s">45:21</a> headless.</p>
 <p class="topic-foot"><a href="#topics">Back to the six topics</a><a href="#t6">Next: Use it beyond code</a><a href="#keep-handy">Look up a command</a></p>

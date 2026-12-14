@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep AI-generated code trustworthy: leaf scoping, Finder+Verifier review, and REVIEW.md · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.start{background:#1b3154;border:1px solid #3c5a80;border-left:4px solid #a8bfff;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.92rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.contrast>div{background:#0e1e33;border:1px solid #345075;border-radius:10px;padding:14px 16px}
+.contrast .good{border-top:3px solid #6bd2b4}
+.contrast .bad{border-top:3px solid #e6bd70}
+.contrast strong{display:block;margin-bottom:6px;font-size:.95rem}
+.contrast .good strong{color:#96e4ca}
+.contrast .bad strong{color:#f0d398}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.src{background:#173d66;border-color:#4d87c9;color:#dceeff}
+.tag.docs{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.contrast,.map{grid-template-columns:1fr}table{min-width:520px}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Coding agents · Code review &amp; invariants</p>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#fits">Where this fits</a>
+<a href="#glance">At a glance</a>
+<a href="#topic-1">1 · Leaf vs. invariants</a>
+<a href="#topic-2">2 · Three review metrics</a>
+<a href="#topic-3">3 · Finder + Verifier &amp; REVIEW.md</a>
+<a href="#keep-handy">Keep handy</a>
+</nav>
+</header>
+<main>
+<h1>Keep AI-generated code trustworthy: leaf scoping, Finder+Verifier review, and <code>REVIEW.md</code></h1>
+<p class="lead">Synthesizes <a href="https://www.youtube.com/watch?v=ghg9q7ptPtg">Anthropic’s <em>Claude Code Review, explained</em></a> (6:57, 10 December 2026) and <a href="https://www.youtube.com/watch?v=aDiFBrINouA&amp;t=35s">Jonathan Blow on <em>Why LLMs Can’t Reason About Code</em></a> (18:16, 10 December 2026). Prepared 14 December 2026 for developers deciding what code agents may safely own—and how to review PRs without 50-round drift or noisy nits.</p>
+
+<div class="caution">
+<strong>Plan gates and evidence limits upfront:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Managed Code Review requires Claude Team or Enterprise:</strong> <a href="https://claude.com/product/code-review">Claude Code Review</a> is a paid managed GitHub service on Team and Enterprise plans; individual Pro/Max users do not get the hosted PR service automatically, though the architecture (Finder+Verifier passes, diff scoping, and <code>REVIEW.md</code>) works in local or open-source harnesses.</li>
+<li><strong>Self-reported vs. qualitative claims:</strong> Anthropic’s figures (<code>&lt;1%</code> findings marked incorrect, <code>65% → 78%</code> first-round pass rate, <code>&gt;40%</code> fewer reverts) are first-party measurements on Anthropic’s monorepo; Blow’s critique comes from an unbenchmarked podcast interview referencing ChatGPT <code>5.6</code> High.</li>
+</ul>
+</div>
+
+<section class="box context" id="fits" aria-labelledby="fits-title">
+<p class="eyebrow">Where this fits</p>
+<h2 id="fits-title">Generation speed shifts the bottleneck to invariants and review</h2>
+<p>Coding agents type far faster than humans, so two failure modes hit together: agents bloat simple logic until global invariants break (<a href="https://www.youtube.com/watch?v=aDiFBrINouA&amp;t=35s">Blow, 0:35</a>), and PR queues outrun human skimming while ad-hoc review bots bury real bugs under style nits (<a href="https://www.youtube.com/watch?v=ghg9q7ptPtg&amp;t=84s">Anthropic, 1:24–3:08</a>). Pick a review route that fits your repository and plan:</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Fit</th><th scope="col">Setup &amp; upkeep</th><th scope="col">Cost / plan constraints</th><th scope="col">First action</th></tr></thead>
+<tbody>
+<tr><td><strong>Local CLI <code>/code-review</code> + <code>REVIEW.md</code> + linters</strong> <span class="tag docs">Recommended start</span></td><td>Solo developers or small teams already using Claude Code / Codex locally</td><td>Add a concise <code>REVIEW.md</code> + deterministic <code>pre-commit</code> / CI formatters</td><td>Included in existing agent plan/API; zero extra PR-bot hosting</td><td>Run your linters first, then ask a separate clean session to review only the diff against <code>REVIEW.md</code></td></tr>
+<tr><td><strong>Managed Claude Code Review</strong></td><td>Teams on GitHub facing high daily PR volume who want zero bot maintenance</td><td>Enable per repo; commit <code>REVIEW.md</code> to the default branch</td><td><strong>Claude Team or Enterprise plan</strong> required; advisory check run (not hard merge block)</td><td>Turn it on for one repo with default bug focus before adding custom rules</td></tr>
+<tr><td><strong>Open-source <code>The-PR-Agent/pr-agent</code> or DIY Finder+Verifier subagents</strong></td><td>Custom CI pipelines, multi-model teams, or local/self-hosted model constraints</td><td>Deploy GitHub Action / webhook or multi-agent workflow script</td><td><strong>MIT</strong> open-source code; you pay model API tokens and operate CI</td><td>Split read-only parallel Finder prompts from an independent Verifier that re-reads surrounding code</td></tr>
+</tbody>
+</table></div>
+<p class="eyebrow" style="margin-top:8px">Comparison is our framing, checked against Anthropic docs and The-PR-Agent on 14 Dec 2026.</p>
+</section>
+
+<section class="box overview" id="glance" aria-labelledby="glance-title">
+<h2 id="glance-title">The whole approach at a glance</h2>
+<p>Combine both perspectives into one contract: <strong>keep global-invariant code tight and human-governed</strong> while delegating bounded leaf tasks to agents; then <strong>filter every agent PR through deterministic linters, parallel Finders, independent Verifiers, and diff-scoped re-reviews</strong> tuned against real incidents rather than nit volume.</p>
+<figure>
+<svg viewBox="0 0 900 175" role="img" aria-labelledby="cr-flow-title cr-flow-desc">
+<title id="cr-flow-title">Leaf boundary plus Finder and Verifier code review loop</title>
+<desc id="cr-flow-desc">Step 1: classify task as bounded leaf or invariant-heavy core. Step 2: deterministic linters handle style. Step 3: parallel Finder agents inspect diff and surrounding context through separate lenses. Step 4: Verifier agents re-read code to drop false positives, nits, and pre-existing bugs. Step 5: follow-up passes review only changed lines and sweep the whole PR for repeated bug patterns guided by REVIEW.md.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#87bdff"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#edf5ff">
+<rect x="12" y="34" width="155" height="84" rx="10" fill="#112036" stroke="#7da4ff" stroke-width="2"/><text x="89" y="64" text-anchor="middle" font-weight="700">1 · Scope Task</text><text x="89" y="84" text-anchor="middle" font-size="11" fill="#b8cee6">Leaf vs. invariant core</text><text x="89" y="101" text-anchor="middle" font-size="11" fill="#b8cee6">CLAUDE.md guides build</text>
+<rect x="192" y="34" width="146" height="84" rx="10" fill="#112036" stroke="#69cfbe" stroke-width="2"/><text x="265" y="64" text-anchor="middle" font-weight="700">2 · CI Linters</text><text x="265" y="84" text-anchor="middle" font-size="11" fill="#b8cee6">Format, types, secrets</text><text x="265" y="101" text-anchor="middle" font-size="11" fill="#b8cee6">Zero LLM nits</text>
+<rect x="363" y="34" width="160" height="84" rx="10" fill="#112036" stroke="#c8a3eb" stroke-width="2"/><text x="443" y="64" text-anchor="middle" font-weight="700">3 · Finders</text><text x="443" y="84" text-anchor="middle" font-size="11" fill="#b8cee6">Parallel lens agents</text><text x="443" y="101" text-anchor="middle" font-size="11" fill="#b8cee6">Diff + surrounding code</text>
+<rect x="548" y="34" width="165" height="84" rx="10" fill="#174a3f" stroke="#449c85" stroke-width="2"/><text x="630" y="64" text-anchor="middle" font-weight="700">4 · Verifiers</text><text x="630" y="84" text-anchor="middle" font-size="11" fill="#cbf5e6">True? Matters? New?</text><text x="630" y="101" text-anchor="middle" font-size="11" fill="#cbf5e6">Consensus filter</text>
+<rect x="738" y="34" width="150" height="84" rx="10" fill="#112036" stroke="#e6bd70" stroke-width="2"/><text x="813" y="64" text-anchor="middle" font-weight="700">5 · Re-review</text><text x="813" y="84" text-anchor="middle" font-size="11" fill="#b8cee6">Only new diff lines</text><text x="813" y="101" text-anchor="middle" font-size="11" fill="#b8cee6">Sweep bug class + REVIEW.md</text>
+</g>
+<g stroke="#87bdff" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M167 76 L188 76"/><path d="M338 76 L359 76"/><path d="M523 76 L544 76"/><path d="M713 76 L734 76"/>
+</g>
+</svg>
+<figcaption><strong>Synthesis of both sources:</strong> scope what agents write (Stage 1), keep style rules in deterministic tools (Stage 2), and gate AI comments behind Finder + Verifier consensus and diff-scoped re-review (Stages 3–5).</figcaption>
+</figure>
+<ul class="map">
+<li><strong>1 · Scope by invariants</strong>Delegate bounded leaf tasks; guard global invariants and data sync.</li>
+<li><strong>2 · Measure 3 outcomes</strong>Score incident recall, action rate, and rounds to merge—not comment count.</li>
+<li><strong>3 · Verify &amp; steer</strong>Filter noise with Verifier agents and repo-local <code>REVIEW.md</code> rules.</li>
+</ul>
+</section>
+
+<div class="start"><strong>Start here:</strong> take your last merged PR or next feature and mark every changed function as either <em>leaf</em> (self-contained inputs/outputs) or <em>invariant-coupled</em> (shares state, ordering, or acceleration indices with other modules).</div>
+
+<h2 id="topic-1">1 · Draw the leaf-vs-invariant boundary before generating code</h2>
+<p class="takeaway">Generating 30,000 lines where 1,000 suffice creates superlinear maintenance debt—because correctness means preserving every cross-cutting invariant, not just passing a syntax check.</p>
+<figure>
+<img src="evidence/vibe-coding-card-0041.jpg" alt="Podcast frame with on-screen definition of Vibe Coding: Writing software by prompting an AI and accepting its output without closely reading the code." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=aDiFBrINouA&amp;t=41s">0:41</a> (right after the <code>0:35</code> superlinear complexity point).</strong> Accepting 30× code bloat makes understanding &gt;100× harder because module interactions grow non-linearly.</figcaption>
+</figure>
+<figure>
+<img src="evidence/invariant-card-1005.jpg" alt="Podcast frame defining Invariant: A condition a program relies on that must hold at all times, such as an acceleration structure staying in sync with the data it indexes." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=aDiFBrINouA&amp;t=605s">10:05</a>.</strong> A program is correct only when every change respects global invariants—data layout assumptions, index sync, and concurrency ordering.</figcaption>
+</figure>
+<div class="contrast">
+<div class="good"><strong>Where LLMs help (“leaf functionality”)</strong><p>Shader permutations (<code>8-bit int</code> vs. <code>16-bit float</code>), throwaway <code>30–40</code> line Excel VBA scripts, or declarative scene files behind a fixed API—clear spec, minimal shared state, easy human verification (<a href="https://www.youtube.com/watch?v=aDiFBrINouA&amp;t=199s">3:19–7:52</a>).</p></div>
+<div class="bad"><strong>Where blind generation breaks</strong><p>Intertwined core gameplay rules, hybrid turn/real-time state, or coupled acceleration structures—plus trusting “thinking mode” projections that flip up or down on invented reasons (<a href="https://www.youtube.com/watch?v=aDiFBrINouA&amp;t=801s">13:21</a>).</p></div>
+</div>
+<details class="reading-block action"><summary><strong>Try:</strong> extract a thin leaf boundary before letting an agent write bulk variants<span class="hint">Write or lock the interface and invariants first</span></summary><div class="body"><ol>
+<li>State the shared invariants explicitly (e.g., “index array must stay sorted with primary table”; “all prices stored as integer minor units except JPY”).</li>
+<li>Have the agent implement only the bounded leaf functions or data variants against that contract—never ask it to invent or rewrite core state coordination unreviewed.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> can you inspect the diff size and verify every invariant in one sitting?<span class="hint">Watch for disproportionate line growth</span></summary><div class="body"><p>If a small change balloons into thousands of generated lines or duplicates an existing abstraction, discard/rewind instead of layering patches on top.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> agent reasoning drifts as you iterate on edge cases?<span class="hint">Stop patching in a bloated thread; fix the contract or finish the last 5% yourself</span></summary><div class="body"><p>Blow notes that iterating on subtle corner cases in long threads degrades output quality (<a href="https://www.youtube.com/watch?v=aDiFBrINouA&amp;t=434s">7:14</a>). Reset context with a tighter spec or write the tricky invariant check directly.</p></div></details>
+
+<h2 id="topic-2">2 · Tune code review on three outcomes—and stop 50-round intent drift</h2>
+<p class="takeaway">Scoring a reviewer only on “did it catch bugs” rewards flagging everything; when an AI author obeys every nit, reviews spiral up to 50 rounds and warp the PR’s original intent.</p>
+<figure>
+<img src="evidence/dueling-bots-0139.jpg" alt="Diagram showing four uncoordinated bots (leos-bot Looks good, priyas-bot Do not merge, sams-bot Split this, juns-bot Keep as one) giving conflicting commands on one checkout PR." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ghg9q7ptPtg&amp;t=99s">1:39</a>.</strong> When PRs jump from 2,500 to &gt;30,000 daily changes, stacking 6–10 ad-hoc bots produces contradictory noise.</figcaption>
+</figure>
+<figure>
+<img src="evidence/bugs-vs-nits-0218.jpg" alt="Grid of reviewer bot cards mixing severe bugs (Any user can read any order, Yen has no cents, Retries still charge twice) with trivial nits (Drop the blank line, Prefer single quotes, Wrap at 80 columns)." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ghg9q7ptPtg&amp;t=138s">2:18</a>.</strong> Real bugs (<code>Yen has no cents</code>, <code>Retries still charge twice</code>) get buried under formatting nits that CI linters should handle.</figcaption>
+</figure>
+<figure>
+<img src="evidence/fifty-round-drift-0401.jpg" alt="Flow chart of a PR spiraling from Round 1 Rework checkout to Round 2 Fix yen totals, Round 9 Rename Cart type, Round 21 Swap the logger, Round 37 Move the config, and Round 50 Rewrite email templates." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ghg9q7ptPtg&amp;t=241s">4:01</a>.</strong> Agent-author + agent-reviewer loops reached 50 rounds when re-reviews kept flagging untouched Round-1 code. Scoping follow-ups to new changes and sweeping bug patterns raised first-round passes from <code>65%</code> to <code>78%</code>.</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> build a 5-case incident eval and track your own review loop metrics<span class="hint">Apply Anthropic’s DIY tuning recipe (<a href="https://www.youtube.com/watch?v=ghg9q7ptPtg&amp;t=350s">5:50</a>)</span></summary><div class="body"><ol>
+<li>Collect 3–5 real bugs from past regressions or incidents in your repo and test whether your review prompt/tool catches them.</li>
+<li>Measure two counter-weights: <strong>action rate</strong> (share of comments fixed vs. ignored/rejected) and <strong>rounds to pass</strong>.</li>
+<li>On Round 2+, pass only the incremental commit diff and instruct the reviewer to hunt for all instances of any newly found bug class across the PR at once.</li>
+</ol></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> Round 2 comments address only the fix, not pre-existing untouched code<span class="hint">Confirm intent drift stays zero</span></summary><div class="body"><p>Verify the PR’s final diff still matches its original ticket scope—no unrequested logger swaps, config moves, or template rewrites.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> your agent keeps chasing style suggestions across commits?<span class="hint">Strip style rules out of LLM review prompts and enforce them in pre-commit/CI</span></summary><div class="body"><p>Move line wrapping, import sorting, and formatting to deterministic hooks (<code>ruff</code>, <code>prettier</code>, <code>pre-commit</code>) so the reviewer never wastes a round on them.</p></div></details>
+
+<h2 id="topic-3">3 · Earn trust with Finder + Verifier consensus and <code>REVIEW.md</code></h2>
+<p class="takeaway">Finders hallucinate; putting independent Verifier agents behind them cut false positives below 1%, while repo-local <code>REVIEW.md</code> keeps project rules out of the base model.</p>
+<figure>
+<img src="evidence/finder-verifier-0444.jpg" alt="Diagram showing order.price * 100 annotated with three findings: Anyone can edit, Yen has no cents, and Rename price." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ghg9q7ptPtg&amp;t=284s">4:44</a>.</strong> Verifier agents test every Finder candidate against three questions: <em>Is this actually wrong? Does it matter (not a nit)? Did this PR introduce it?</em></figcaption>
+</figure>
+<figure>
+<img src="evidence/under-one-percent-0505.jpg" alt="Chart reading Code Review findings at Anthropic: less than 1% marked incorrect by our engineers (Source: Bringing Code Review to Claude Code, Mar 9, 2026)." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ghg9q7ptPtg&amp;t=305s">5:05</a>.</strong> Anthropic reports <code>&lt;1%</code> of findings marked incorrect by engineers, with merged PRs doubling and revert rates dropping <code>&gt;40%</code> from June to September.</figcaption>
+</figure>
+<figure>
+<img src="evidence/review-md-0542.jpg" alt="Diagram showing our-repo using REVIEW.md with three rules: Ship behind a flag, Skip src/gen, Use our logger, separate from your-repo." width="1280" height="720" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ghg9q7ptPtg&amp;t=342s">5:42</a>.</strong> Put repo-specific invariants and exclusions in <code>REVIEW.md</code> so general review models stay unpolluted.</figcaption>
+</figure>
+<details class="reading-block action"><summary><strong>Try:</strong> add a minimal <code>REVIEW.md</code> at repo root (or test a two-step Finder → Verifier prompt)<span class="hint">Keep <code>CLAUDE.md</code> for building and <code>REVIEW.md</code> for reviewing</span></summary><div class="body"><pre><code># REVIEW.md
+## Flag as important
+- New API or state transitions missing an integration test or rollback path.
+- Silent exception swallowing or unvalidated external input.
+- Currency/unit assumptions (e.g., multiplying zero-decimal currencies by 100).
+
+## Skip (handled elsewhere)
+- Formatting, import order, and line length (enforced by pre-commit / CI).
+- Generated files under src/gen/ or vendor/.</code></pre>
+<p><strong>For your setup</strong> <span class="tag docs">Researched</span>: In Claude Code, both managed PR Code Review and local <code>/code-review</code> read <code>REVIEW.md</code> from the repository’s default branch—so merge <code>REVIEW.md</code> to <code>main</code> before testing it on a feature branch.</p></div></details>
+<details class="reading-block check"><summary><strong>Check:</strong> every flagged comment names a concrete failure mode or invariant violation<span class="hint">Reject vague “clean up slop” rules</span></summary><div class="body"><p>Confirm a clean Verifier pass drops pre-existing issues and style preferences before anything reaches the author.</p></div></details>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> on an individual plan without managed Team/Enterprise Code Review?<span class="hint">Run the exact same pattern locally or via MIT PR-Agent</span></summary><div class="body"><p>Run two clean subagent passes locally: (1) parallel read-only Finders inspecting diff + surrounding files against <code>REVIEW.md</code>, then (2) a skeptical Verifier subagent instructed to disprove each candidate against real file contents before reporting it. Or deploy <a href="https://github.com/The-PR-Agent/pr-agent"><code>The-PR-Agent/pr-agent</code></a> (MIT) in CI.</p></div></details>
+
+<h2 id="keep-handy">Keep handy</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When you need to…</th><th scope="col">Rule or file</th></tr></thead>
+<tbody>
+<tr><td>Decide if AI should write a module</td><td>Leaf function behind clear contract → delegate; invariant-coupled core → human-owned or tightly test-locked</td></tr>
+<tr><td>Stop multi-round agent PR drift</td><td>Re-review only changed lines on Round 2+; sweep whole PR for repeated bug patterns in one pass</td></tr>
+<tr><td>Separate build rules from review rules</td><td><code>CLAUDE.md</code> / <code>AGENTS.md</code> = how to build; <code>REVIEW.md</code> (on default branch) = what to flag or skip</td></tr>
+<tr><td>Cut false-positive review alerts</td><td>Require an independent Verifier pass to re-read code and prove the bug is true, consequential, and new</td></tr>
+<tr><td>Avoid LLM nitpicking</td><td>Enforce style, imports, and secrets in deterministic CI / <code>pre-commit</code> hooks, not review prompts</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sources">Sources and execution details</h2>
+<details>
+<summary>Open provenance and verification status (checked 2026-12-14)</summary>
+<ul>
+<li><strong>Primary source 1:</strong> <a href="https://www.youtube.com/watch?v=ghg9q7ptPtg"><em>Claude Code Review, explained</em></a> by Claude (6:57, published 2026-12-10). Full caption transcript checked (<code>transcript_ghg9q7ptPtg.json</code> restored spoken figures clipped in draft render) and 6 frames visually inspected; hashes in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/claude-code-review-explained.md</code>.</li>
+<li><strong>Primary source 2:</strong> <a href="https://www.youtube.com/watch?v=aDiFBrINouA&amp;t=35s"><em>Jonathan Blow on Why LLMs Can’t Reason About Code</em></a> by Jonathan Blow Clips (18:16, published 2026-12-10; excerpt from <em>The Based Academy</em> podcast). Local Whisper transcript (YouTube captions hit 429) and 2 overlay frames inspected; hashes in <code>provenance.json</code>. Finalized note: <code>vb-workspace/notes/jonathan-blow-on-why-llms-can-t-reason-about-code.md</code>.</li>
+<li><strong>Researched (2026-12-14):</strong> <a href="https://claude.com/product/code-review">Claude Code Review</a> docs (Team &amp; Enterprise plan requirement, default-branch <code>REVIEW.md</code> lookup, advisory check runs) and <a href="https://github.com/The-PR-Agent/pr-agent"><code>The-PR-Agent/pr-agent</code></a> (MIT license).</li>
+<li><strong>Not executed here:</strong> Neither managed Claude Code Review, local <code>/code-review</code>, nor <code>PR-Agent</code> was run on a live PR in this session. No live browser viewport check or reader trial has run yet.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Related guides">
+<a href="../claude-code-hidden-features/guide.html">← Claude Code six habits</a>
+<a href="../deepseek-superagent/guide.html">DeepSeek Super-agent →</a>
+</nav>
+</main>
+</body>
+</html>

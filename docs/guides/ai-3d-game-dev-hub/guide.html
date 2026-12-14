@@ -106,6 +106,8 @@ th{color:#edf5ff;background:#0e1e33}
 
 <div class="caution"><strong>Readiness &amp; scope note:</strong> All six source videos were ingested, transcribed, visually frame-inspected, and finalized into workspace notes, and open-source repository licences and specs were checked on 13 December 2026. None of the Unreal, Unity, Godot, Kimodo, GEM-X, or fal MCP builds were executed live in this session, and no reader has tried these guides yet. See <a href="#status">What has been checked</a>.</div>
 
+<div class="caution"><strong>Leaf vs. core invariants guardrail:</strong> When delegating 3D game code to agents, keep AI focused on bounded leaf tasks (props, shader permutations, helper tools) and lock core gameplay state and invariants under human ownership or automated tests—see <a href="../agent-code-review-and-invariants/guide.html#topic-1">Agent code review &amp; invariants</a>.</div>
+
 <h2 id="choose">1 · Choose a guide by what you're building</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">You want to…</th><th scope="col">Open</th><th scope="col">You'll come away with</th></tr></thead>
@@ -184,6 +186,7 @@ th{color:#edf5ff;background:#0e1e33}
 <div class="cards">
 <div class="card"><h3><a href="../texturing-workflows-hub/guide.html">3D texturing &amp; materials</a></h3><p>Blender fast trim mapping, Material Maker stylized PBR materials, Cycles baking, and Ucupaint.</p></div>
 <div class="card"><h3><a href="../blender-ai-addons/guide.html">Blender AI add-ons</a></h3><p>Evaluate AI add-ons for retopology, UV unwrapping, props, depth, and video motion capture.</p></div>
+<div class="card"><h3><a href="../spatial-3d-from-photos-and-plans/guide.html">Spatial 3D from photos &amp; plans</a></h3><p>Compare GPT-6.3 Astra staging, Cartesian, and free local Blender + Bonsai / openPlan3D interior routes.</p></div>
 </div>
 
 <nav class="suite-footer" aria-label="Guide set">

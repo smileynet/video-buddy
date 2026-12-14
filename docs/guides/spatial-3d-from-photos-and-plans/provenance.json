@@ -1,0 +1,140 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-14",
+  "sources": [
+    {
+      "video_id": "bhfZ-GUJEI4",
+      "url": "https://www.youtube.com/watch?v=bhfZ-GUJEI4",
+      "title": "Redesign your home with GPT-6.3 Astra",
+      "channel": "Joe from OpenAI",
+      "duration_seconds": 79,
+      "role": "primary walkable 3D staging app, ChatGPT Sites, and .glb export showcase",
+      "source_json_sha256": "7ab3f3eb0123771f9e853b30d7d495ec60d11f49180f387a16995b7a8f96f493",
+      "transcript_json_sha256": "f731da715fd19af50bf6bc2e1e1e7190d2f35ef45b02819fc094163ab74117bf",
+      "finalized_note": "vb-workspace/notes/redesign-your-home-with-gpt-6-3-astra.md"
+    },
+    {
+      "video_id": "P_dkjVsUUlw",
+      "url": "https://www.youtube.com/watch?v=P_dkjVsUUlw",
+      "title": "Introducing Cartesian by FORMAS.AI | Anything to 3D",
+      "channel": "FORMAS AI",
+      "duration_seconds": 57,
+      "role": "primary relationship-aware spatial CAD (.3dm/.skp) and urban site preview reel",
+      "source_json_sha256": "3c2b85143fe7a7ca90c430eed7cf7d1ddde99aa2d303e52edb4361ed90e64db8",
+      "transcript_json_sha256": "506b4ac9287eb664dc5f1b5d36a21a32c1e16db126b15cdb8ad7673161e2b69d",
+      "finalized_note": "vb-workspace/notes/introducing-cartesian-by-formas-ai-anything-to-3d.md"
+    }
+  ],
+  "caption_provenance": "bhfZ-GUJEI4 captions fetched directly; P_dkjVsUUlw has music and on-screen title cards only (caption placeholder 'Thank you.'), with workflow verified from extracted frames.",
+  "source_gaps": [
+    "Cartesian (formas.ai/cartesian) is waitlist-only with no public pricing or verifiable .3dm/.skp export mesh audit.",
+    "GPT-6.3 Astra Persistent run (2h 31m 17s) does not disclose token cost and explicitly estimates unphotographed rooms, ceilings, and exterior views."
+  ],
+  "researched": [
+    {
+      "claim": "Bonsai is GPL-3.0-or-later (IfcOpenShell core LGPL-3.0-or-later) for parametric OpenBIM in Blender; Sweet Home 3D is GPL-2.0+; laanlabs/openPlan3D is MIT (SvelteKit + Three.js).",
+      "urls": [
+        "https://bonsaibim.org/",
+        "https://www.sweethome3d.com/",
+        "https://github.com/laanlabs/openPlan3D"
+      ],
+      "checked": "2026-12-14"
+    },
+    {
+      "claim": "naver/dust3r is CC BY-NC-SA 4.0 (non-commercial, ~8 GB min / 24+ GB recommended VRAM); facebookresearch/vggt VGGT-1B weights are CC BY-NC 4.0 while VGGT-1B-Commercial permits commercial use via gated approval (~4-8 GB min to 12-40+ GB VRAM for long streams).",
+      "urls": [
+        "https://github.com/naver/dust3r",
+        "https://github.com/facebookresearch/vggt"
+      ],
+      "checked": "2026-12-14"
+    }
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-14",
+      "result": "Passed (HTML parse, zero raw Markdown leaks, relative links/anchors, and SHA-256 checks)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "GPT-6.3 Astra Persistent / ChatGPT Sites 3D staging run or .glb export",
+    "Cartesian preview (waitlist-gated)",
+    "Bonsai / IfcOpenShell, openPlan3D, Sweet Home 3D, DUSt3R, or VGGT execution",
+    "Live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/astra-room-refs-0017.jpg",
+      "source_video": "bhfZ-GUJEI4",
+      "source_seconds": 17.7,
+      "bytes": 196383,
+      "sha256": "e2a931d0a7db620e73637eac645d21c39ee13d40563d9d5499d858099a820875",
+      "role": "CLI-selected source frame; visually inspected: 4 room photos + floor plan input modal"
+    },
+    {
+      "path": "evidence/astra-dollhouse-palettes-0024.jpg",
+      "source_video": "bhfZ-GUJEI4",
+      "source_seconds": 24.271,
+      "bytes": 216448,
+      "sha256": "14a486ffb31eec7b24c78fa58d1d62334f1feb59c023d46cddfc10ee7bbbc4a6",
+      "role": "CLI-selected source frame; visually inspected: 3D floor-plan dollhouse with layouts and palettes"
+    },
+    {
+      "path": "evidence/astra-third-person-art-0033.jpg",
+      "source_video": "bhfZ-GUJEI4",
+      "source_seconds": 33.771,
+      "bytes": 289422,
+      "sha256": "b785b8caf0fba2551bbf74745eedb828cb193d92610d1e486b2262720dd297cd",
+      "role": "CLI-selected source frame; visually inspected: third-person walk mode, minimap, and art upload"
+    },
+    {
+      "path": "evidence/astra-prompt-caveats-0100.jpg",
+      "source_video": "bhfZ-GUJEI4",
+      "source_seconds": 60.699,
+      "bytes": 217151,
+      "sha256": "750913415a5cf4f10521bc8370bd1824d1a0a18ce9e39f606ac791db0a4b5cfb",
+      "role": "CLI-selected source frame; visually inspected: GPT-6.3 Astra Persistent 2h31m run, .glb export, and caveats"
+    },
+    {
+      "path": "evidence/astra-sites-share-0113.jpg",
+      "source_video": "bhfZ-GUJEI4",
+      "source_seconds": 73.199,
+      "bytes": 181751,
+      "sha256": "a5ff653a84f6e68694884b851a9ae3a1872bddc3bea50e95724b46fc9005e3fd",
+      "role": "CLI-selected source frame; visually inspected: ChatGPT Sites publish and buyer tour export"
+    },
+    {
+      "path": "evidence/cartesian-cut-through-0017.jpg",
+      "source_video": "P_dkjVsUUlw",
+      "source_seconds": 17.517,
+      "bytes": 470500,
+      "sha256": "78a91e444ac5971e0f433a2b0a36175bf1f04d7a7d6e1214957cd98059ed5897",
+      "role": "CLI-selected source frame; visually inspected: Cartesian CUT THROUGH stadium section"
+    },
+    {
+      "path": "evidence/cartesian-access-study-0023.jpg",
+      "source_video": "P_dkjVsUUlw",
+      "source_seconds": 23.083,
+      "bytes": 571543,
+      "sha256": "37815a400bb9c33f11d494d2a73530a77228b007c9458b52eae9ca83e7ab96d3",
+      "role": "CLI-selected source frame; visually inspected: Google 3D Tiles + OSM urban Access Study"
+    },
+    {
+      "path": "evidence/cartesian-image-to-space-0039.jpg",
+      "source_video": "P_dkjVsUUlw",
+      "source_seconds": 39.05,
+      "bytes": 393819,
+      "sha256": "1f2c4675232cd53bac4efbb759238346cf93abcacefc262f1a4f070c1beb3ffb",
+      "role": "CLI-selected source frame; visually inspected: IMAGE TO SPACE editable 3D scene"
+    },
+    {
+      "path": "evidence/cartesian-use-space-0044.jpg",
+      "source_video": "P_dkjVsUUlw",
+      "source_seconds": 44.917,
+      "bytes": 386129,
+      "sha256": "ad2ec8846c230287b5bb61c50cbea798fd4272bb0326eb3d6c51f2ac412a6786",
+      "role": "CLI-selected source frame; visually inspected: photoreal visualization inside the Tree of Life amphitheater"
+    }
+  ]
+}

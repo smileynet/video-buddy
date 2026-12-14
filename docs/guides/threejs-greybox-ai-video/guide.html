@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Direct AI Video Faster With Three.js &amp; HyperFrames Grey-Box Animatics · Video Buddy</title>
+<title>Direct AI Video Faster With Three.js, HyperFrames, and C++ Grey-Box Animatics · Video Buddy</title>
 <style>
 :root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
 *{box-sizing:border-box}
@@ -86,42 +86,42 @@ th{color:#edf5ff;background:#0e1e33}
 </head>
 <body>
 <header>
-<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../claude-blender-workflow/guide.html">Claude + 3D video</a> · Three.js grey-box</p>
+<p class="eyebrow"><a href="../index.html">All guides</a> · <a href="../claude-blender-workflow/guide.html">Claude + 3D video</a> · Code grey-box</p>
 <ul class="suite-nav" aria-label="Claude + 3D video workflow guides">
 <li><a href="../claude-blender-workflow/guide.html">Start · Route picker</a></li>
 <li><a href="../claude-blender-cartoons/guide.html">Cartoons</a></li>
 <li><a href="../claude-3d-documentary/guide.html">3D Docs</a></li>
 <li><a href="../claude-earth-documentaries/guide.html">Earth Docs</a></li>
-<li><a href="../threejs-greybox-ai-video/guide.html" aria-current="page">Three.js Grey Box</a></li>
+<li><a href="../threejs-greybox-ai-video/guide.html" aria-current="page">Code Grey Box</a></li>
 <li><a href="../claude-blender-to-threejs/guide.html">Blender → Three.js</a></li>
 </ul>
 <nav class="jump-nav" aria-label="On this page">
 <a href="#fits">Where this fits</a>
 <a href="#glance">At a glance</a>
 <a href="#steps">Steps 1–5</a>
-<a href="#benchmark">Blender vs. Three.js</a>
+<a href="#benchmark">C++ vs. Three.js vs. Blender</a>
 <a href="#keep-handy">Keep handy</a>
 </nav>
 </header>
 <main>
-<h1>Direct AI video faster with Three.js and HyperFrames grey-box animatics</h1>
-<p class="lead">Based on <a href="https://www.youtube.com/watch?v=a23gfI0mVqw">Chase AI’s <em>Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta</em></a> (12:46, published 10 December 2026). Prepared 13 December 2026 for creators steering AI video models with 3D camera blocking who want faster iteration than opening Blender.</p>
+<h1>Direct AI video faster with lightweight code grey-box animatics</h1>
+<p class="lead">Based on two Chase AI walkthroughs: <a href="https://www.youtube.com/watch?v=a23gfI0mVqw"><em>Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta</em></a> (12:46, 10 December 2026) and <a href="https://www.youtube.com/watch?v=ezoixH2YtUQ"><em>GPT 6.3 Astra + C++ = Disgustingly Good AI Videos</em></a> (14:07, 14 December 2026). Updated 14 December 2026 for creators steering AI video models with metric 3D camera blocking faster than opening Blender.</p>
 
 <div class="caution">
 <strong>Read before spending credits:</strong>
 <ul style="margin:.4em 0 0;padding-left:20px">
-<li><strong>Sponsored video &amp; hosted costs:</strong> Sponsored by Higgsfield. Each <code>1080p</code> <strong>HappyWan</strong> render takes <code>~50 min</code> and <code>100 credits</code> (capped at <code>1080p</code> vs. Seedance 2.5’s <code>4K</code>), plus Claude Opus 5.5 API/subscription usage (<code>$11.48</code> + <code>$4.55</code> API-eq. in the creator’s benchmark).</li>
-<li><strong>External prompt links:</strong> Full prompt files live on the creator’s Higgsfield post (<code>higgsfield.ai/ab/xenqja</code>); key <code>step-2-grey-box.md</code> and HappyWan prompt excerpts are transcribed directly from inspected video frames below.</li>
+<li><strong>Sponsored videos &amp; hosted costs:</strong> Both videos promote Higgsfield (affiliate links in descriptions) and Chase AI Plus. Each <code>1080p</code> <strong>HappyWan</strong> render takes <code>~50 min</code> and <code>100 credits</code> (capped at <code>1080p</code> vs. Seedance 2.5’s <code>4K</code>), separate from coding-agent API usage (<code>$11.48 + $4.55</code> API-eq. in the Three.js run; <code>$6.07–$12.86</code> API-eq. in the Astra C++ / Three.js / Blender test).</li>
+<li><strong>External templates &amp; repos:</strong> The Three.js prompt templates sit on Higgsfield (<code>higgsfield.ai/ab/xenqja</code>); the C++ starter and <em>WHITEOUT</em> prompts are open source at <a href="https://github.com/cth9191/cpp-motion-guide"><code>cth9191/cpp-motion-guide</code></a> (MIT).</li>
 </ul>
 </div>
 
 <section class="box context" id="fits" aria-labelledby="fits-title">
 <p class="eyebrow">Where this fits</p>
-<h2 id="fits-title">Grey-box motion blocking vs. final-pixel 3D rendering</h2>
-<p>In <a href="../claude-3d-documentary/guide.html">our 3D documentary guide</a>, Blender wins because Blender renders the <em>final pixels</em>. When a 3D scene is only a <strong>silent motion-and-camera reference</strong> for a generative video model like HappyWan or Seedance, Blender’s modelling fidelity is wasted—pure JavaScript in <strong>Three.js</strong> + <a href="https://github.com/heygen-com/hyperframes"><strong>HyperFrames</strong></a> (<code>Apache-2.0</code>, <code>npx hyperframes</code> <span class="tag docs">For your setup</span>) renders the exact same camera cuts in almost half the wall time.</p>
+<h2 id="fits-title">Thin code grey-box DSLs vs. full Blender rendering</h2>
+<p>In <a href="../claude-3d-documentary/guide.html">our 3D documentary guide</a>, Blender wins because Blender renders the <em>final pixels</em>. When a 3D scene is only a <strong>silent motion-and-camera reference</strong> for a generative video model like HappyWan or Seedance, Blender’s modelling fidelity is wasted. You can steer the same camera cuts faster with either <strong>Three.js + <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a></strong> (<code>Apache-2.0</code>, cross-platform JS) or Chase’s prebuilt <a href="https://github.com/cth9191/cpp-motion-guide"><strong>C++ Motion Guide</strong></a> (<code>MIT</code>, Windows DirectX/HLSL + macOS Metal + CPU fallback) <span class="tag docs">For your setup</span>.</p>
 <div class="contrast">
-<div class="good"><strong>Use Three.js + HyperFrames when…</strong><p>You only need metric camera framing, lens, hard cuts, and color-coded blocking blobs to steer an AI video generator.</p></div>
-<div class="bad"><strong>Keep Blender when…</strong><p>Your 3D render itself goes straight into the final video (documentaries, cartoons, or <a href="../claude-blender-to-threejs/guide.html">hero CAD assets</a>) without a video generator painting over it.</p></div>
+<div class="good"><strong>Use a code grey-box starter when…</strong><p>You only need metric camera framing, focal lengths, hard cuts, and color-coded blocking blobs to steer an AI video generator—especially across multi-shot revisions.</p></div>
+<div class="bad"><strong>Keep Blender when…</strong><p>Your 3D render itself goes straight into the final video (documentaries, cartoons, or <a href="../claude-blender-to-threejs/guide.html">hero CAD assets</a>), or you are already fluent rigging complex characters inside Blender.</p></div>
 </div>
 </section>
 
@@ -163,48 +163,77 @@ th{color:#edf5ff;background:#0e1e33}
 </figure>
 <p>Generate empty, character-free location photos with matching overcast lighting (via Nano Banana 3 or GPT Image 2.6), then bind everything inside a detailed prompt (<code>11,182</code> characters in the demo at <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=530s">8:50</a>): explicitly instruct the model that the lumpy grey mass in <code>@video1</code> only controls <strong>position, size, and motion</strong>—never inherit its flat shading or thin jointed limbs—while <code>@image1–@image9</code> govern anatomy, wardrobe, macro eye detail, and moody lighting.</p>
 
-<h3>Step 5 · 480p triage and FFmpeg single-shot splicing</h3>
+<h3>Step 5 · 480p triage, FFmpeg single-shot splicing, and cutting early reveals</h3>
 <figure>
 <img src="evidence/greybox-edit-cost-0531.jpg" alt="Benchmark card comparing before/after grey-box edits (14.3 min, $4.55 at API prices) and HappyWan 1080p render (~50 min, 100 credits each)." width="960" height="540" loading="lazy">
 <figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=331s">5:31</a>.</strong> Measure edits upstream: a 14-minute grey-box tweak saves a 50-minute / 100-credit 1080p video rerender.</figcaption>
 </figure>
-<details class="reading-block recovery"><summary><strong>If stuck:</strong> one shot out of twelve breaks in the 1080p video render?<span class="hint">Generate only that 2–3s clip and splice via FFmpeg</span></summary><div class="body"><ol>
-<li>If credit-constrained, preview timing at <code>480p</code> first to catch translation errors before spending 100 credits on <code>1080p</code> (<a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=614s">10:14</a>).</li>
-<li>When only Shot 3 glitches (<a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=633s">10:33</a>), regenerate just that short shot and let Claude splice it into the master MP4 with free <strong>FFmpeg</strong>—alongside grain, color grade, or black bars.</li>
+<figure>
+<img src="evidence/hold-wide-shot-edit-0519.jpg" alt="Comparison card titled Hold the wide shot (Last 129 frames): Test guide Shot 12 shows a second link falling beside the soldier, while Finished film Shot 11 stays wide across the lake." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame (<a href="https://www.youtube.com/watch?v=ezoixH2YtUQ&amp;t=319s">5:19</a> in the C++ follow-up).</strong> Sometimes the best fix deletes a shot instead of generating more: Chase cut Shot 12 (the premature close-up reveal) and held Shot 11 across the final <code>129</code> frames.</figcaption>
+</figure>
+<details class="reading-block recovery"><summary><strong>If stuck:</strong> one shot out of twelve breaks or reveals the ending too early?<span class="hint">Preview at 480p, cut/extend in FFmpeg, or regenerate just one 5s clip</span></summary><div class="body"><ol>
+<li>If credit-constrained, preview timing at <code>480p</code> first to catch pacing or translation errors before spending 100 credits on <code>1080p</code> (<a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=614s">10:14</a>; <a href="https://www.youtube.com/watch?v=ezoixH2YtUQ&amp;t=630s">10:30</a>).</li>
+<li>When only one beat glitches (<a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=633s">10:33</a>) or a final shot spoils the scale (<a href="https://www.youtube.com/watch?v=ezoixH2YtUQ&amp;t=319s">5:19</a>), regenerate only that short shot—or cut it and hold the wide shot—and splice with free <strong>FFmpeg</strong> alongside grain and color grading.</li>
 </ol></div></details>
 
-<h2 id="benchmark">Head-to-head benchmark: Three.js vs. Blender grey-box</h2>
+<h2 id="benchmark">Head-to-head benchmarks: C++ Motion Guide vs. Three.js vs. Blender</h2>
+<p>In the 10 December test (<a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=718s">11:58</a>), Three.js + HyperFrames cut wall time from <code>94 min</code> (<code>47M</code> tokens) in Blender to <code>54 min</code> (<code>3M</code> tokens). Four days later (<a href="https://www.youtube.com/watch?v=ezoixH2YtUQ&amp;t=61s">1:01</a>), Chase ran a three-way 12-shot <em>WHITEOUT</em> test using <strong>GPT-6.3 Astra</strong> against a prebuilt lightweight C++ renderer (<a href="https://github.com/cth9191/cpp-motion-guide"><code>cth9191/cpp-motion-guide</code></a>, MIT), plus an Astra vs. Claude Opus 5.5 <em>RISE</em> run (<a href="https://www.youtube.com/watch?v=ezoixH2YtUQ&amp;t=69s">1:09</a>).</p>
 <figure>
-<img src="evidence/threejs-vs-blender-1158.jpg" alt="Four-panel comparison showing Three.js grey box and resulting HappyWan film on top versus Blender grey box and resulting HappyWan film on bottom for the crane shot." width="960" height="540" loading="lazy">
-<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=718s">11:58</a>.</strong> Side-by-side result: the Three.js grey box (top) and Blender grey box (bottom) yield comparable 1080p HappyWan crane shots.</figcaption>
+<img src="evidence/cpp-vs-threejs-blender-0101.jpg" alt="Benchmark card for WHITEOUT 12 shots, one revision with GPT-6.3 Astra Fast: C++ took 10m 16s ($6.07), Three.js took 14m 27s ($9.45), Blender took 16m 30s ($12.86)." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ezoixH2YtUQ&amp;t=61s">1:01</a>.</strong> Same PC, same 12-shot brief and one revision under GPT-6.3 Astra Fast. Note the footer: C++ renderer preinstalled; API estimates exclude setup and video credits.</figcaption>
+</figure>
+<figure>
+<img src="evidence/astra-vs-opus-rise-0109.jpg" alt="Benchmark card for RISE separate test on the same C++ starter: GPT-6.3 Astra Codex took 11m 42s ($7.75) versus Claude Opus 5.5 Claude Code at 60m 34s ($14.33)." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ezoixH2YtUQ&amp;t=69s">1:09</a>.</strong> Separate <em>RISE</em> test on the same C++ starter: Astra in Codex finished in <code>11m 42s</code> (<code>$7.75</code>) vs. Opus 5.5 in Claude Code at <code>60m 34s</code> (<code>$14.33</code>), with visibly cleaner crane framing.</figcaption>
+</figure>
+<figure>
+<img src="evidence/cpp-whiteout-shot07-1300.jpg" alt="Side-by-side frame showing the C++ grey-box monster eye on the left and the finished 1080p HappyWan shot 07/11 on the right." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=ezoixH2YtUQ&amp;t=780s">13:00</a>.</strong> Shot 07 / 11: the minimal C++ blocking mesh drives scale, gaze, and tank position cleanly into the 1080p HappyWan frame.</figcaption>
 </figure>
 <div class="table-wrap"><table>
-<thead><tr><th scope="col">Metric (25s, 12-shot brief)</th><th scope="col">Three.js + HyperFrames</th><th scope="col">Blender</th></tr></thead>
+<thead><tr><th scope="col"><em>WHITEOUT</em> 12-shot + 1 revision (Astra Fast)</th><th scope="col">C++ Motion Guide</th><th scope="col">Three.js + HyperFrames</th><th scope="col">Blender (EEVEE)</th></tr></thead>
 <tbody>
-<tr><td>Original grey-box build</td><td>~40 min (<code>$11.48</code> API-eq.)</td><td>75 min (<code>$15</code> API-eq.)</td></tr>
-<tr><td>Single edit round</td><td>14.3 min (<code>$4.55</code> API-eq.)</td><td>18 min</td></tr>
-<tr><td>Total wall time</td><td><strong>54 min</strong></td><td>94 min</td></tr>
-<tr><td>Token volume (cache reads lowered cost gap)</td><td><strong>3M tokens</strong></td><td>47M tokens</td></tr>
+<tr><td>Build + review + revision</td><td><strong>10m 16s</strong> (<code>51</code> reqs)</td><td>14m 27s (<code>71</code> reqs)</td><td>16m 30s (<code>92</code> reqs)</td></tr>
+<tr><td>Est. Fast API cost (excludes setup/video)</td><td><strong>$6.07</strong></td><td>$9.45</td><td>$12.86</td></tr>
+<tr><td>Pure export median (3 runs, no AI agent)</td><td><strong>14.8 s</strong></td><td>23.8 s</td><td>109.0 s</td></tr>
+<tr><td>Local toolchain requirement</td><td>MSVC (Win) or Xcode CLT (Mac) + FFmpeg</td><td>Node.js (<code>npx hyperframes</code>)</td><td>Blender + Python</td></tr>
 </tbody>
 </table></div>
+<figure>
+<img src="evidence/threejs-vs-blender-1158.jpg" alt="Four-panel comparison showing Three.js grey box and resulting HappyWan film on top versus Blender grey box and resulting HappyWan film on bottom for the crane shot." width="960" height="540" loading="lazy">
+<figcaption><strong>Source frame, <a href="https://www.youtube.com/watch?v=a23gfI0mVqw&amp;t=718s">11:58</a>.</strong> Side-by-side result from the first video: Three.js grey box (top) and Blender grey box (bottom) yield comparable 1080p HappyWan crane shots.</figcaption>
+</figure>
+
+<div class="caution">
+<strong>Why C++ won in that benchmark — and what it means for you</strong> <span class="tag docs">Researched</span><br>
+Inspecting <a href="https://github.com/cth9191/cpp-motion-guide/blob/main/BENCHMARK.md"><code>BENCHMARK.md</code></a> (checked 14 December 2026) surfaces two facts the video headline omits:
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Prebuilt domain DSL vs. raw boilerplate:</strong> Pure rendering was only <code>~9 s</code> faster than Three.js (<code>14.8 s</code> vs. <code>23.8 s</code>). As the repo explicitly notes, <em>“We did not test an equally customized Three.js starter.”</em> The C++ run gave Astra a precompiled shared library (<code>engine/api.hpp</code> + <code>scene.hpp</code> with <code>box</code>, <code>tube</code>, <code>ball</code>, <code>beam</code>, <code>camera</code>) so each film is one compact declarative <code>film.cpp</code>. Giving an agent a thin, stable scene DSL—not C++ syntax itself—eliminated ~20–40 round trips.</li>
+<li><strong>Local smoke test on Windows 11 (NVIDIA RTX 5070, 14 Dec 2026):</strong> Cloning <code>cth9191/cpp-motion-guide</code> and running <code>python doctor.py</code> confirmed MSVC x64 + FFmpeg readiness; <code>python guide.py alpine</code> built <code>Guide.dll</code> in <code>3.68 s</code>, built <code>alpine</code> in <code>2.27 s</code>, and exported <code>120</code> 1080p <code>bt709</code> frames in <strong><code>2.081 s</code> cold</strong> and <strong><code>1.723 s</code> warm</strong>.</li>
+</ul>
+</div>
 
 <h2 id="keep-handy">Keep handy</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">When you need…</th><th scope="col">Action</th></tr></thead>
 <tbody>
-<tr><td>Deterministic JS-to-MP4 renderer</td><td><code>npx hyperframes</code> (<code>heygen-com/hyperframes</code>, Apache-2.0)</td></tr>
+<tr><td>Cross-platform browser JS grey-box</td><td><code>npx hyperframes</code> (<code>heygen-com/hyperframes</code>, Apache-2.0)</td></tr>
+<tr><td>Fastest prebuilt native GPU grey-box</td><td><code>cth9191/cpp-motion-guide</code> (MIT; Windows DX/HLSL + Mac Metal + CPU; check <code>python doctor.py</code> first)</td></tr>
 <tr><td>Keep grey-box shapes from leaking</td><td>State explicitly in prompt: <code>@video1</code> = position/motion only; anatomy &amp; light = <code>@imageN</code></td></tr>
-<tr><td>Fix 1 bad beat without full rerender</td><td>Generate only the broken shot → splice with FFmpeg</td></tr>
+<tr><td>Fix 1 bad beat or premature reveal</td><td>Delete/hold wide shot or regenerate only the broken 5s shot → splice with FFmpeg</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="sources">Sources and execution details</h2>
 <details>
-<summary>Open provenance and verification status (checked 2026-12-13)</summary>
+<summary>Open provenance and verification status (checked 2026-12-14)</summary>
 <ul>
-<li><strong>Primary source:</strong> <a href="https://www.youtube.com/watch?v=a23gfI0mVqw"><em>Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta</em></a> by Chase AI (12:46, published 2026-12-10; sponsored by Higgsfield). Local Whisper transcript (captions hit YouTube 429) and 5 frames inspected; hashes in <code>provenance.json</code>. Note: spoken "HappyOne" / "C-Dance 2.5" verified as <strong>HappyWan</strong> / <strong>Seedance 2.5</strong>. Finalized note: <code>vb-workspace/notes/forget-blender-threejs-claude-is-the-new-ai-video-meta.md</code>.</li>
-<li><strong>Researched (2026-12-13):</strong> <code>heygen-com/hyperframes</code> (Apache-2.0 license, <code>npx hyperframes</code>, Three.js composition support).</li>
-<li><strong>Not executed here:</strong> Neither <code>npx hyperframes</code>, Higgsfield MCP, HappyWan, nor the benchmark itself was run here. No browser UI check or reader trial has run yet.</li>
+<li><strong>Primary source 1 (Three.js):</strong> <a href="https://www.youtube.com/watch?v=a23gfI0mVqw"><em>Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta</em></a> by Chase AI (12:46, 2026-12-10; sponsored by Higgsfield). Local Whisper transcript + 5 inspected frames; finalized note: <code>vb-workspace/notes/forget-blender-threejs-claude-is-the-new-ai-video-meta.md</code>.</li>
+<li><strong>Primary source 2 (C++ Motion Guide):</strong> <a href="https://www.youtube.com/watch?v=ezoixH2YtUQ"><em>GPT 6.3 Astra + C++ = Disgustingly Good AI Videos</em></a> by Chase AI (14:07, 2026-12-14; sponsored by Higgsfield). Caption transcript + 4 additional inspected frames; finalized note: <code>vb-workspace/notes/gpt-6-3-astra-c-disgustingly-good-ai-videos.md</code>.</li>
+<li><strong>Researched (2026-12-13 / 2026-12-14):</strong> <code>heygen-com/hyperframes</code> (Apache-2.0) and <code>cth9191/cpp-motion-guide</code> (MIT, incl. <code>BENCHMARK.md</code>, <code>engine/api.hpp</code>, <code>engine/scene.hpp</code>, <code>WHITEOUT.md</code>).</li>
+<li><strong>Executed locally (2026-12-14):</strong> Ran <code>python doctor.py</code> and <code>python guide.py alpine</code> inside <code>.references/cpp-motion-guide</code> on Windows 11 (NVIDIA GeForce RTX 5070, MSVC x64, Python 3.10.11): engine compiled in <code>3.68 s</code>, film in <code>2.27 s</code>, 120-frame 1080p MP4 exported in <code>2.081 s</code> cold / <code>1.723 s</code> warm.</li>
+<li><strong>Not executed here:</strong> Neither <code>npx hyperframes</code>, Higgsfield MCP, HappyWan video generation, nor the full 12-shot <em>WHITEOUT</em> / <em>RISE</em> agent benchmarks ran here. No browser UI check or reader trial has run yet.</li>
 </ul>
 </details>
 

@@ -1,6 +1,6 @@
 {
   "guide": "guide.html",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "sources": [
     {
       "video_id": "a23gfI0mVqw",
@@ -8,34 +8,59 @@
       "title": "Forget Blender. ThreeJS + Claude Is The NEW AI Video Meta",
       "channel": "Chase AI",
       "duration_seconds": 766,
-      "role": "primary teaching source; local Whisper transcript and 5 inspected frames",
+      "role": "primary Three.js + HyperFrames teaching source; local Whisper transcript and 5 inspected frames",
       "source_json_sha256": "1eb95bc62d983e2ca4bd23be22a0e92f05407837f32b760770a419749c99a84e",
       "transcript_json_sha256": "82e29508e80f146a40df4bd73608977f9194a628190911f84dd9e6391297d94b",
       "finalized_note": "vb-workspace/notes/forget-blender-threejs-claude-is-the-new-ai-video-meta.md"
+    },
+    {
+      "video_id": "ezoixH2YtUQ",
+      "url": "https://www.youtube.com/watch?v=ezoixH2YtUQ",
+      "title": "GPT 6.3 Astra + C++ = Disgustingly Good AI Videos",
+      "channel": "Chase AI",
+      "duration_seconds": 847,
+      "role": "primary C++ Motion Guide + WHITEOUT/RISE benchmark source; caption transcript and 4 inspected frames",
+      "source_json_sha256": "6f7a2d6b7c8ba01a0aee76b0bcf0f57b5b3e6005458579144b01c366dee8daaa",
+      "transcript_json_sha256": "5e04f18287feba41909ac57b0660b8347a38f95b319ffbbdc758d5af1597d1b0",
+      "finalized_note": "vb-workspace/notes/gpt-6-3-astra-c-disgustingly-good-ai-videos.md"
     }
   ],
-  "caption_provenance": "YouTube captions returned HTTP 429; CLI transcribed audio locally with Whisper. Spoken 'HappyOne' and 'C-Dance 2.5' verified as HappyWan and Seedance 2.5 from description/frames.",
+  "caption_provenance": "a23gfI0mVqw captions returned HTTP 429 and fell back to local Whisper; ezoixH2YtUQ captions fetched directly. Spoken 'HappyOne' and 'C-Dance 2.5' verified as HappyWan and Seedance 2.5 from descriptions/frames.",
   "source_gaps": [
-    "Sponsored by Higgsfield; full prompt templates sit on higgsfield.ai/ab/xenqja."
+    "Both videos are sponsored by Higgsfield; Three.js prompt templates sit on higgsfield.ai/ab/xenqja.",
+    "WHITEOUT and RISE agent benchmarks are single runs (n=1) and BENCHMARK.md notes no equally customized Three.js starter was tested."
   ],
   "researched": [
     {
       "claim": "heygen-com/hyperframes is Apache-2.0 licensed and runs via npx hyperframes / npm i -g hyperframes.",
       "urls": ["https://github.com/heygen-com/hyperframes"],
       "checked": "2026-12-13"
+    },
+    {
+      "claim": "cth9191/cpp-motion-guide is MIT licensed, supports Windows DirectX/HLSL, macOS Metal, and CPU fallback, and BENCHMARK.md reports export-only medians (14.8s C++, 23.8s Three.js, 109.0s Blender EEVEE) plus that no equivalent customized Three.js starter was tested.",
+      "urls": [
+        "https://github.com/cth9191/cpp-motion-guide",
+        "https://github.com/cth9191/cpp-motion-guide/blob/main/BENCHMARK.md"
+      ],
+      "checked": "2026-12-14"
     }
   ],
   "executed": [
     {
+      "check": "cth9191/cpp-motion-guide doctor.py and alpine cold/warm render",
+      "env": "Windows 11 x64, Python 3.10.11, MSVC x64, FFmpeg libx264, NVIDIA GeForce RTX 5070, 2026-12-14",
+      "result": "Passed: engine build 3.6781s, alpine film build 2.2664s, 120-frame 1080p 24fps bt709 MP4 export 2.0806s cold / 1.723s warm"
+    },
+    {
       "check": "Static HTML, link, fragment, and SHA-256 validation",
-      "env": "Windows 11, Python 3, 2026-12-13",
-      "result": "Passed (verified at suite validation step)"
+      "env": "Windows 11, Python 3, 2026-12-14",
+      "result": "Passed (HTML parse, zero raw Markdown leaks, relative links/anchors, and SHA-256 checks)"
     }
   ],
   "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
   "not_tested": [
     "npx hyperframes or Three.js animatic execution",
-    "HappyWan 480p/1080p video generation or benchmark reproduction",
+    "HappyWan 480p/1080p video generation or full 12-shot WHITEOUT/RISE agent benchmark reproduction",
     "live browser viewport rendering or reader outcomes"
   ],
   "files": [
@@ -78,6 +103,38 @@
       "bytes": 198351,
       "sha256": "735c970bc121d9d1a35428cae33fcf55a50d6ebbb913ea310698be2478d2ac0a",
       "role": "CLI-selected source frame; visually inspected: Three.js vs Blender grey box and final HappyWan frames"
+    },
+    {
+      "path": "evidence/cpp-vs-threejs-blender-0101.jpg",
+      "source_video": "ezoixH2YtUQ",
+      "source_seconds": 61.369,
+      "bytes": 211083,
+      "sha256": "9dbfb50f2df7d5c5b5458877ea3ed6e89455cae09a61b1fc83dd9e70187ebdc2",
+      "role": "CLI-selected source frame; visually inspected: WHITEOUT 12-shot benchmark (C++ vs Three.js vs Blender)"
+    },
+    {
+      "path": "evidence/astra-vs-opus-rise-0109.jpg",
+      "source_video": "ezoixH2YtUQ",
+      "source_seconds": 69.834,
+      "bytes": 210541,
+      "sha256": "d8be5d0823ccbba231fe56080d937927f1f8ad46113c18160293e507c123a45b",
+      "role": "CLI-selected source frame; visually inspected: RISE benchmark (GPT-6.3 Astra vs Claude Opus 5.5)"
+    },
+    {
+      "path": "evidence/hold-wide-shot-edit-0519.jpg",
+      "source_video": "ezoixH2YtUQ",
+      "source_seconds": 319.541,
+      "bytes": 182068,
+      "sha256": "43a1d93789778f2e97083fc71b1d8f92a79824fbfc734de525c2402c8900ecab",
+      "role": "CLI-selected source frame; visually inspected: cutting Shot 12 to hold Shot 11 across last 129 frames"
+    },
+    {
+      "path": "evidence/cpp-whiteout-shot07-1300.jpg",
+      "source_video": "ezoixH2YtUQ",
+      "source_seconds": 780.866,
+      "bytes": 157498,
+      "sha256": "c40f95cfca3216260abc788aa3f924dac240be19c3865db15a786e5959d0182c",
+      "role": "CLI-selected source frame; visually inspected: C++ grey box vs finished 1080p HappyWan Shot 07/11"
     }
   ]
 }

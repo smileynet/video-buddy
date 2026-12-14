@@ -1,0 +1,124 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-14",
+  "sources": [
+    {
+      "video_id": "ghg9q7ptPtg",
+      "url": "https://www.youtube.com/watch?v=ghg9q7ptPtg",
+      "title": "Claude Code Review, explained",
+      "channel": "Claude",
+      "duration_seconds": 417,
+      "role": "primary multi-agent code review, incident eval, intent drift, Finder+Verifier, and REVIEW.md source",
+      "source_json_sha256": "a4da61ba0d9e224751a2d36f59b54ef6fe9c4cb9258829a6cd4a6270eadd2a49",
+      "transcript_json_sha256": "7431f995128e247fa3bd9459712a60f521af69cc08a14a0cf5a0bbade5f9eb1d",
+      "finalized_note": "vb-workspace/notes/claude-code-review-explained.md"
+    },
+    {
+      "video_id": "aDiFBrINouA",
+      "url": "https://www.youtube.com/watch?v=aDiFBrINouA&t=35s",
+      "title": "Jonathan Blow on Why LLMs Can't Reason About Code",
+      "channel": "Jonathan Blow Clips",
+      "duration_seconds": 1096,
+      "role": "primary conceptual critique on superlinear complexity, leaf functions vs global invariants, and thinking-mode sycophancy",
+      "source_json_sha256": "59bbaf1b091093c6de8239227e7195fb5aef154de73b4b30804e3928acec16e1",
+      "transcript_json_sha256": "0fd4246d5811280cf64c898a75d3a9c741b3c4162d7831c0b8b9f90da401cbbe",
+      "finalized_note": "vb-workspace/notes/jonathan-blow-on-why-llms-can-t-reason-about-code.md"
+    }
+  ],
+  "caption_provenance": "ghg9q7ptPtg captions fetched directly (spoken numbers verified against transcript_ghg9q7ptPtg.json); aDiFBrINouA captions hit HTTP 429 and fell back to local Whisper.",
+  "source_gaps": [
+    "Managed Claude Code Review metrics (<1% incorrect, 65%->78% 1-round pass, >40% fewer reverts) are self-reported first-party Anthropic figures.",
+    "Blow's sales-projection anecdote reflects an unbenchmarked test on ChatGPT 5.6 High."
+  ],
+  "researched": [
+    {
+      "claim": "Managed Claude Code Review is available on Claude Team and Enterprise plans; REVIEW.md is read from the repository's default branch by managed Code Review and local /code-review.",
+      "urls": ["https://claude.com/product/code-review"],
+      "checked": "2026-12-14"
+    },
+    {
+      "claim": "Open-source PR-Agent transitioned to community organization The-PR-Agent/pr-agent under the MIT License.",
+      "urls": ["https://github.com/The-PR-Agent/pr-agent"],
+      "checked": "2026-12-14"
+    }
+  ],
+  "executed": [
+    {
+      "check": "Static HTML, link, fragment, and SHA-256 validation",
+      "env": "Windows 11, Python 3, 2026-12-14",
+      "result": "Passed (HTML parse, zero raw Markdown leaks, relative links/anchors, and SHA-256 checks)"
+    }
+  ],
+  "ui_observations": "Authored and statically checked; no live browser viewport inspection ran in this session.",
+  "not_tested": [
+    "Managed Claude Code Review on GitHub Team/Enterprise",
+    "Local /code-review or The-PR-Agent/pr-agent execution on a live PR",
+    "Live browser viewport rendering or reader outcomes"
+  ],
+  "files": [
+    {
+      "path": "evidence/dueling-bots-0139.jpg",
+      "source_video": "ghg9q7ptPtg",
+      "source_seconds": 99.306,
+      "bytes": 201940,
+      "sha256": "f2d5e0f42ed038c60553e238f2d19d9314248993bef5959e99489865fee65d47",
+      "role": "CLI-selected source frame; visually inspected: dueling PR bots giving conflicting commands"
+    },
+    {
+      "path": "evidence/bugs-vs-nits-0218.jpg",
+      "source_video": "ghg9q7ptPtg",
+      "source_seconds": 138.174,
+      "bytes": 200725,
+      "sha256": "200310ef818b3132c8f2f46e54c368fdd9df62df7abdc3b044a03b37d10e8dee",
+      "role": "CLI-selected source frame; visually inspected: real bugs buried under formatting nits"
+    },
+    {
+      "path": "evidence/fifty-round-drift-0401.jpg",
+      "source_video": "ghg9q7ptPtg",
+      "source_seconds": 241.8,
+      "bytes": 192286,
+      "sha256": "8bf0b4d79f471f022808e63cd9737f7c978000ca87cfdde7efa2422a7cf89cf7",
+      "role": "CLI-selected source frame; visually inspected: 50-round review-fix intent drift"
+    },
+    {
+      "path": "evidence/finder-verifier-0444.jpg",
+      "source_video": "ghg9q7ptPtg",
+      "source_seconds": 284.586,
+      "bytes": 175374,
+      "sha256": "767b44233d1be0aaf093b0d3cb395bcd64a86a202ef42a8d4ea59e12a8c47072",
+      "role": "CLI-selected source frame; visually inspected: order.price * 100 finder/verifier check"
+    },
+    {
+      "path": "evidence/under-one-percent-0505.jpg",
+      "source_video": "ghg9q7ptPtg",
+      "source_seconds": 305.627,
+      "bytes": 187355,
+      "sha256": "5b958af0d26c5f5ed69204489b2488928d8bbda4bfbf3f6a6281e59b5a5a2a08",
+      "role": "CLI-selected source frame; visually inspected: <1% findings marked incorrect chart"
+    },
+    {
+      "path": "evidence/review-md-0542.jpg",
+      "source_video": "ghg9q7ptPtg",
+      "source_seconds": 342.762,
+      "bytes": 176258,
+      "sha256": "76b79b06b637816e00bfb02177d04e95e52d03e3c7db1ee84ce5d93364b6cffd",
+      "role": "CLI-selected source frame; visually inspected: repo-specific REVIEW.md rules"
+    },
+    {
+      "path": "evidence/vibe-coding-card-0041.jpg",
+      "source_video": "aDiFBrINouA",
+      "source_seconds": 41.115,
+      "bytes": 178263,
+      "sha256": "2282927368ffbb7d300fa70d4bed8fd0aa903d813766399c1090071e58e56e85",
+      "role": "CLI-selected source frame; visually inspected: Vibe Coding definition card"
+    },
+    {
+      "path": "evidence/invariant-card-1005.jpg",
+      "source_video": "aDiFBrINouA",
+      "source_seconds": 605.758,
+      "bytes": 175162,
+      "sha256": "95bc267313c762f6e9e5576ff068147cc0e304d1b4a53b31b3512088df2bd81a",
+      "role": "CLI-selected source frame; visually inspected: Invariant definition card"
+    }
+  ]
+}
