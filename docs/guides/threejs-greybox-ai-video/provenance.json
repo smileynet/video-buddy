@@ -43,6 +43,18 @@
         "https://github.com/cth9191/cpp-motion-guide/blob/main/BENCHMARK.md"
       ],
       "checked": "2026-12-14"
+    },
+    {
+      "claim": "Open local video conditioning alternatives: Wan-Video/Wan2.1 and ali-vilab/VACE (Apache-2.0 code/weights; 1.3B fits 12GB VRAM, 14B requires 24GB+ or ComfyUI offload), ComfyUI (GPL-3.0) + ComfyUI-WanVideoWrapper (Apache-2.0), raysan5/raylib (zlib); Lightricks/LTX-Video repo is Apache-2.0 while LTX-2.x weights carry a <$10M ARR community license and target 32GB+ VRAM.",
+      "urls": [
+        "https://github.com/Wan-Video/Wan2.1",
+        "https://github.com/ali-vilab/VACE",
+        "https://github.com/Comfy-Org/ComfyUI",
+        "https://github.com/kijai/ComfyUI-WanVideoWrapper",
+        "https://github.com/raysan5/raylib",
+        "https://github.com/Lightricks/LTX-Video"
+      ],
+      "checked": "2026-12-14"
     }
   ],
   "executed": [

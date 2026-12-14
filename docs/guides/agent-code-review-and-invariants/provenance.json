@@ -40,6 +40,18 @@
       "claim": "Open-source PR-Agent transitioned to community organization The-PR-Agent/pr-agent under the MIT License.",
       "urls": ["https://github.com/The-PR-Agent/pr-agent"],
       "checked": "2026-12-14"
+    },
+    {
+      "claim": "Roll-your-own review & invariant primitives verified: ast-grep (MIT), opengrep (LGPL-2.1), reviewdog (MIT), anthropics/claude-code-action (MIT), tach-org/tach (MIT), import-linter (BSD-2-Clause), and HypothesisWorks/hypothesis (MPL-2.0).",
+      "urls": [
+        "https://github.com/ast-grep/ast-grep",
+        "https://github.com/opengrep/opengrep",
+        "https://github.com/reviewdog/reviewdog",
+        "https://github.com/anthropics/claude-code-action",
+        "https://github.com/tach-org/tach",
+        "https://github.com/HypothesisWorks/hypothesis"
+      ],
+      "checked": "2026-12-14"
     }
   ],
   "executed": [

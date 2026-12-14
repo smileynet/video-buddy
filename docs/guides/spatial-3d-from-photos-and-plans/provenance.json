@@ -47,6 +47,18 @@
         "https://github.com/facebookresearch/vggt"
       ],
       "checked": "2026-12-14"
+    },
+    {
+      "claim": "Roll-your-own spatial CAD, splat walkthrough, and urban context primitives verified: build123d (Apache-2.0), CadQuery (Apache-2.0), mcneel/rhino3dm (MIT), CubiCasa5k (CC BY-NC 4.0), furnishup/blueprint3d (MIT), COLMAP (BSD-3-Clause), gsplat (Apache-2.0), playcanvas/supersplat (MIT), GaussianSplats3D (MIT), OSMnx (MIT), 3DTilesRendererJS (Apache-2.0), and blosm (GPL-2.0+).",
+      "urls": [
+        "https://github.com/build123d/build123d",
+        "https://github.com/mcneel/rhino3dm",
+        "https://github.com/nerfstudio-project/gsplat",
+        "https://github.com/playcanvas/supersplat",
+        "https://github.com/gboeing/osmnx",
+        "https://github.com/NASA-AMMOS/3DTilesRendererJS"
+      ],
+      "checked": "2026-12-14"
     }
   ],
   "executed": [

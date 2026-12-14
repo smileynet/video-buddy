@@ -217,6 +217,15 @@ th{color:#edf5ff;background:#0e1e33}
 <details class="reading-block check"><summary><strong>Check:</strong> every flagged comment names a concrete failure mode or invariant violation<span class="hint">Reject vague “clean up slop” rules</span></summary><div class="body"><p>Confirm a clean Verifier pass drops pre-existing issues and style preferences before anything reaches the author.</p></div></details>
 <details class="reading-block recovery"><summary><strong>If stuck:</strong> on an individual plan without managed Team/Enterprise Code Review?<span class="hint">Run the exact same pattern locally or via MIT PR-Agent</span></summary><div class="body"><p>Run two clean subagent passes locally: (1) parallel read-only Finders inspecting diff + surrounding files against <code>REVIEW.md</code>, then (2) a skeptical Verifier subagent instructed to disprove each candidate against real file contents before reporting it. Or deploy <a href="https://github.com/The-PR-Agent/pr-agent"><code>The-PR-Agent/pr-agent</code></a> (MIT) in CI.</p></div></details>
 
+<details>
+<summary>Roll-your-own stack (zero Team/Enterprise or SaaS bot lock-in)</summary>
+<p>You can assemble Anthropic’s Finder+Verifier + Blow’s invariant-boundary pattern from permissive open-source primitives:</p>
+<ul>
+<li><strong>Zero-token deterministic layer:</strong> Use <a href="https://github.com/ast-grep/ast-grep"><code>ast-grep</code></a> (<code>MIT</code>) for structural AST rules and whole-PR bug-pattern sweeps, <a href="https://github.com/opengrep/opengrep"><code>Opengrep</code></a> (<code>LGPL-2.1</code> fork of Semgrep CE, avoiding proprietary Semgrep Rules v1.0), <a href="https://github.com/tach-org/tach"><code>tach</code></a> (<code>MIT</code>) or <code>import-linter</code> (<code>BSD-2-Clause</code>) to lock leaf-vs-core imports, and <a href="https://github.com/HypothesisWorks/hypothesis"><code>Hypothesis</code></a> (<code>MPL-2.0</code>) / <code>proptest</code> for property-based invariant checks.</li>
+<li><strong>DIY Finder → Verifier → PR comments:</strong> Run parallel Finder prompts over <code>git diff &lt;last_reviewed_sha&gt;..HEAD</code> + <code>REVIEW.md</code> (using local Ollama/vLLM or <a href="https://github.com/anthropics/claude-code-action"><code>anthropics/claude-code-action</code></a> <code>MIT</code>), filter findings through a skeptical Verifier prompt, and pipe RDJSON output to <a href="https://github.com/reviewdog/reviewdog"><code>reviewdog</code></a> (<code>MIT</code>) so only new, diff-scoped, verified comments post inline.</li>
+</ul>
+</details>
+
 <h2 id="keep-handy">Keep handy</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">When you need to…</th><th scope="col">Rule or file</th></tr></thead>
