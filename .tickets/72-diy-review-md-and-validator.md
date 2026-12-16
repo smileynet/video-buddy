@@ -1,7 +1,7 @@
 ---
 id: "72"
 title: "Adopt REVIEW.md, tools/validate_guides.py, and invariant tests"
-status: in_progress
+status: done
 blocked_by: []
 priority: high
 validation_criteria:
@@ -14,7 +14,14 @@ tags: ["diy-oss"]
 
 ## Acceptance criteria
 
-- [ ] Repo-root `REVIEW.md` exists and captures `video-buddy`-specific invariants and skip paths.
-- [ ] `tools/validate_guides.py` checks HTML tag balance, raw Markdown leaks, relative links/anchors/images, and `provenance.json` SHA-256/byte integrity.
-- [ ] `tests/test_validate_guides.py` and `tests/test_invariants.py` pass under `uv run pytest`.
-- [ ] `pre-commit` passes on all added files.
+- [x] Repo-root `REVIEW.md` exists and captures `video-buddy`-specific invariants and skip paths.
+- [x] `tools/validate_guides.py` checks HTML tag balance, raw Markdown leaks, relative links/anchors/images, and `provenance.json` SHA-256/byte integrity.
+- [x] `tests/test_validate_guides.py` and `tests/test_invariants.py` pass under `uv run pytest`.
+- [x] `pre-commit` passes on all added files.
+
+## Resolution (2026-12-16)
+
+Added repo-root REVIEW.md, stdlib tools/validate_guides.py, and unit/invariant tests.
+
+### Verification
+1. ✓ REVIEW.md, tools/validate_guides.py, tests/test_validate_guides.py, and tests/test_invariants.py pass pytest and pre-commit — "11 passed in pytest (tests/test_validate_guides.py + tests/test_invariants.py), validate_guides.py OK on 4 HTML pages and 3 provenance files, pre-commit passed"
