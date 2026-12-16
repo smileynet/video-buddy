@@ -1,7 +1,7 @@
 ---
 id: "76"
 title: "Spike build123d, rhino3dm, ifcopenshell, and headless Blender export"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
