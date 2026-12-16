@@ -1,7 +1,7 @@
 ---
 id: "78"
 title: "Spike cpp-motion-guide depth/ids passes, FFmpeg splice, and ComfyUI/VACE schema"
-status: open
+status: in_progress
 blocked_by: ["72"]
 priority: medium
 validation_criteria:
