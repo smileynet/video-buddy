@@ -120,4 +120,4 @@ Provider progress: research29 complete; YOLOE32 has bounded text/visual findings
 | 77 | Author code-first-cad-and-spatial-walkthroughs guide with companions | ✅ done |
 | 78 | Spike cpp-motion-guide depth/ids passes, FFmpeg splice, and ComfyUI/VACE schema | ✅ done |
 | 79 | Author diy-local-ai-video-conditioning Body B guide | ✅ done |
-| 80 | Register DIY guides in hubs/index and run full validation suite | open |
+| 80 | Register DIY guides in hubs/index and run full validation suite | in_progress |

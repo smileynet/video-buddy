@@ -1,7 +1,7 @@
 ---
 id: "80"
 title: "Register DIY guides in hubs/index and run full validation suite"
-status: open
+status: in_progress
 blocked_by: ["75", "77", "79"]
 priority: high
 validation_criteria:
