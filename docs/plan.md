@@ -103,3 +103,21 @@ Research 24 is complete: [decision register](agents/research/open-questions.md),
 User priority: research29, then eligible provider comparisons30–34 alongside original model23. Gemini30, Ai2 31, YOLOE32, hosted DINO-X33 and NVIDIA34 must be explicitly measured, blocked or deferred before integration review28. No universal market coverage claim follows from the original shortlist.
 
 Provider progress: research29 complete; YOLOE32 has bounded text/visual findings;31 now has Molmo2 plusGUI/video specialist NF4 probes; dense trajectory and native-video qualification remain25/26.30/33 have no matching key after checked project/mise/HFCLI lookup;34 lacks a running supported reasoner endpoint. HF_TOKEN is saved in ignored.env.local and authenticated; distinct hosted API access remains unverified. Review28 retains these dependencies.
+
+## Unplanned tickets
+
+| ID | Work | Status |
+|---:|---|---|
+| 65 | Add a pyannote diarization worker when speaker labels are needed | open |
+| 68 | Reconcile the uncommitted in-app diarization work with its spec before committing | open |
+| 69 | Fix standards findings in the uncommitted diarization work | open |
+| 70 | Spike: Tesseract crop cross-check for exact on-screen text | open |
+| 72 | Adopt REVIEW.md, tools/validate_guides.py, and invariant tests | open |
+| 73 | Build and test DIY diff-scoped Finder-Verifier review harness | open |
+| 74 | Promote commercial-safe DIY routes and cross-links in existing guides | open |
+| 75 | Author diy-agent-code-review-pipeline Body B guide | open |
+| 76 | Spike build123d, rhino3dm, ifcopenshell, and headless Blender export | open |
+| 77 | Author code-first-cad-and-spatial-walkthroughs guide with companions | open |
+| 78 | Spike cpp-motion-guide depth/ids passes, FFmpeg splice, and ComfyUI/VACE schema | open |
+| 79 | Author diy-local-ai-video-conditioning Body B guide | open |
+| 80 | Register DIY guides in hubs/index and run full validation suite | open |
