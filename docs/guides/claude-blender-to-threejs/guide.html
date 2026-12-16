@@ -120,7 +120,7 @@ th{color:#edf5ff;background:#0e1e33}
 <p>Asking Claude to code a 250-part mechanical assembly directly in Three.js from a single image produces floating primitives because a 3D perspective picture contains no dimensions or containment envelopes. Decomposing the concept into orthographic drawings and an arithmetic-checked <code>parts.json</code> lets parallel Blender Python builders assemble exact mechanical detail—then decimate cleanly for interactive browsers.</p>
 <div class="contrast">
 <div class="bad"><strong>Direct 1-shot Three.js</strong><p>No parts list, no shared axes, overlapping geometry, and stiff low-detail silhouettes.</p></div>
-<div class="good"><strong>Orthographic spec → Blender → Three.js</strong><p><code>parts.json</code> enforces meter bounds, blind judges catch clipping against references, and web decimation preserves separable cutaway sections.</p></div>
+<div class="good"><strong>Orthographic spec → Blender → Three.js</strong><p><code>parts.json</code> enforces meter bounds, blind judges catch clipping against references, and web decimation preserves separable cutaway sections. When exact B-rep fillets or <code>.step</code>/<code>.3dm</code> interchange matter more than raw polygon scripts, generate parts with <code>build123d</code> (<code>Apache-2.0</code>) + <code>rhino3dm</code> (<code>MIT</code>) before Blender export.</p></div>
 </div>
 </section>
 
