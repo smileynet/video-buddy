@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIY Local AI Video Conditioning: Multi-Pass Depth/IDs, Wan 2.1 VACE, and FFmpeg BT.709 Splice · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.9rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+.grid-3 figure{margin:0;padding:10px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b4868}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.why{background:#12243c;border-color:#3a567d;border-left-color:#c8a3eb}
+.why>summary strong{color:#dbc4f5}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.tag.docs{background:#173d66;border-color:#4d87c9;color:#dceeff}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.map,.grid-3{grid-template-columns:1fr}table{min-width:540px}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Claude + 3D video · Local OSS conditioning</p>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#vram">12 GB vs. 24 GB VRAM</a>
+<a href="#pipeline">Pipeline overview</a>
+<a href="#step-1">1 · Render depth &amp; IDs</a>
+<a href="#step-2">2 · Inspect conditioning stills</a>
+<a href="#step-3">3 · ComfyUI VACE /prompt</a>
+<a href="#step-4">4 · FFmpeg grain &amp; BT.709</a>
+<a href="#sources">Provenance</a>
+</nav>
+</header>
+<main>
+<h1>Local AI video conditioning without cloud credits: C++ depth &amp; IDs passes, Wan 2.1 VACE, and FFmpeg <code>bt709</code></h1>
+<p class="lead">Step-by-step Body B alternative to hosted Higgsfield/HappyWan restyling shown in <a href="../threejs-greybox-ai-video/guide.html"><em>Three.js / C++ Motion Guide → AI Video</em></a>. Explains how to drive local conditioning from deterministic <code>guide</code>, <code>depth</code>, and <code>ids</code> renders on an RTX 5070 (12 GB VRAM) and finish cleanly in FFmpeg (checked 16 December 2026).</p>
+
+<div class="caution">
+<strong>Partial-readiness &amp; hardware boundary upfront:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Tested locally on NVIDIA GeForce RTX 5070 (12 GB VRAM):</strong> Multi-pass C++ renders (<code>guide</code>, <code>depth</code>, and <code>ids</code> at <code>1920×1080</code>, <code>24 fps</code>, <code>120 frames</code> in <code>1.122–2.081 s</code>), visual inspection of extracted frame-60 stills, and an <code>FFmpeg</code> concat + subtle grain + <code>h264</code>/<code>bt709</code> export verified with <code>ffprobe</code>.</li>
+<li><strong>Researched / deferred here:</strong> Neither <code>ComfyUI</code> nor multi-GB <code>Wan 2.1 VACE 1.3B</code> model checkpoints were downloaded or executed live on this workstation in this session; ComfyUI <code>POST /prompt</code> and <code>WanVideoVACEEncode</code> graph contracts were audited against upstream docs.</li>
+</ul>
+</div>
+
+<section class="box context" id="vram" aria-labelledby="vram-title">
+<p class="eyebrow">Hardware &amp; license matrix</p>
+<h2 id="vram-title">Pick your conditioning tier: 12 GB local vs. 24 GB+ vs. cloud</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Model / route</th><th scope="col">Licenses</th><th scope="col">VRAM &amp; target resolution</th><th scope="col">Best fit</th></tr></thead>
+<tbody>
+<tr><td><strong><code>Wan 2.1 VACE 1.3B</code> + <code>ComfyUI-WanVideoWrapper</code></strong> <span class="tag docs">12 GB recommended</span></td><td><code>Wan2.1</code> / <code>VACE</code> / <code>Wrapper</code> (<code>Apache-2.0</code>); <code>ComfyUI</code> (<code>GPL-3.0</code>)</td><td><code>8–12 GB</code> VRAM at <code>480p</code> (<code>832×480</code>), then upscale</td><td>RTX 5070 (12 GB) owners wanting commercial-safe local depth/mask restyling with $0 credits</td></tr>
+<tr><td><strong><code>Wan 2.1 VACE 14B</code> (offloaded)</strong></td><td><code>Apache-2.0</code></td><td><code>24 GB+</code> native (or slow CPU/RAM block offloading on 12 GB)</td><td>Workstations with 24 GB+ VRAM or overnight single-hero-shot batch renders</td></tr>
+<tr><td><strong><code>Lightricks/LTX-Video</code> (<code>LTX-2.x</code>)</strong></td><td>Code: <code>Apache-2.0</code>; LTX-2.x weights: community license (<code>&lt;$10M</code> ARR cap)</td><td><code>32 GB+</code> VRAM for top-tier LTX-2.x checkpoints</td><td>Checking commercial eligibility carefully on studio servers with large VRAM</td></tr>
+<tr><td><strong>Hosted credit services (<code>HappyWan</code> / <code>Higgsfield</code>)</strong></td><td>Commercial SaaS terms</td><td>Zero local GPU; per-shot cloud credits</td><td>One-off rush pitches when local checkpoint setup is not worth the disk footprint</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="box overview" id="pipeline" aria-labelledby="pipe-title">
+<p class="eyebrow">Multi-pass conditioning chain</p>
+<h2 id="pipe-title">Render cheap control layers once, condition at 480p, finish at 1080p BT.709</h2>
+<figure>
+<svg viewBox="0 0 880 192" role="img" aria-labelledby="vid-svg-title vid-svg-desc">
+<title id="vid-svg-title">Local Multi-Pass Greybox to Wan VACE and FFmpeg BT.709 Pipeline</title>
+<desc id="vid-svg-desc">cpp-motion-guide renders guide, depth, and ids MP4 layers on RTX 5070; depth and thresholded id masks feed WanVideo VACE Encode via ComfyUI POST /prompt at 480p; FFmpeg upscales, splices, adds film grain, and locks H.264 bt709 tags.</desc>
+<rect x="8" y="14" width="214" height="164" rx="10" fill="#112e2d" stroke="#6bd2b4" stroke-width="2"/>
+<text x="115" y="40" text-anchor="middle" fill="#96e4ca" font-size="13" font-weight="700">1 · GPU MULTI-PASS (TESTED)</text>
+<text x="115" y="66" text-anchor="middle" fill="#dce9fa" font-size="12">alpine-guide.mp4 (2.08s)</text>
+<text x="115" y="90" text-anchor="middle" fill="#dce9fa" font-size="12">alpine-depth.mp4 (1.43s)</text>
+<text x="115" y="114" text-anchor="middle" fill="#dce9fa" font-size="12">alpine-ids.mp4 (1.12s)</text>
+<text x="115" y="152" text-anchor="middle" fill="#96e4ca" font-size="11">1920×1080 · 24 fps · RTX 5070</text>
+
+<path d="M226 96 L256 96" stroke="#87bdff" stroke-width="2.5"/>
+
+<rect x="260" y="22" width="186" height="148" rx="10" fill="#142b46" stroke="#7da4ff" stroke-width="2"/>
+<text x="353" y="48" text-anchor="middle" fill="#a5ccff" font-size="13" font-weight="700">2 · PREPARE MASKS</text>
+<text x="353" y="76" text-anchor="middle" fill="#dce9fa" font-size="12">Resize depth → 832×480</text>
+<text x="353" y="100" text-anchor="middle" fill="#dce9fa" font-size="12">Key actor color from ids</text>
+<text x="353" y="124" text-anchor="middle" fill="#dce9fa" font-size="12">into control_masks</text>
+<text x="353" y="152" text-anchor="middle" fill="#a5ccff" font-size="11">Skips Depth-Anything pass</text>
+
+<path d="M450 96 L480 96" stroke="#87bdff" stroke-width="2.5"/>
+
+<rect x="484" y="22" width="194" height="148" rx="10" fill="#231c33" stroke="#c8a3eb" stroke-width="2"/>
+<text x="581" y="48" text-anchor="middle" fill="#dbc4f5" font-size="13" font-weight="700">3 · COMFYUI + VACE</text>
+<text x="581" y="76" text-anchor="middle" fill="#dce9fa" font-size="12">POST /prompt (API JSON)</text>
+<text x="581" y="100" text-anchor="middle" fill="#dce9fa" font-size="12">WanVideo VACE Encode</text>
+<text x="581" y="124" text-anchor="middle" fill="#dce9fa" font-size="12">1.3B Apache-2.0 @ 480p</text>
+<text x="581" y="152" text-anchor="middle" fill="#dbc4f5" font-size="11">API schema audited</text>
+
+<path d="M682 96 L712 96" stroke="#87bdff" stroke-width="2.5"/>
+
+<rect x="716" y="14" width="156" height="164" rx="10" fill="#13263b" stroke="#69cfbe" stroke-width="2"/>
+<text x="794" y="40" text-anchor="middle" fill="#96e4ca" font-size="13" font-weight="700">4 · FFMPEG (TESTED)</text>
+<text x="794" y="72" text-anchor="middle" fill="#dce9fa" font-size="12">Concat multi-shot clips</text>
+<text x="794" y="96" text-anchor="middle" fill="#dce9fa" font-size="12">noise grain (allf=t+u)</text>
+<text x="794" y="120" text-anchor="middle" fill="#dce9fa" font-size="12">H.264 yuv420p</text>
+<text x="794" y="152" text-anchor="middle" fill="#96e4ca" font-size="11">colorspace=bt709</text>
+</svg>
+<figcaption><strong>Why geometry-rendered depth &amp; IDs beat post-hoc estimation:</strong> Running neural depth estimators on compressed AI video introduces frame-to-frame depth shimmer; exporting <code>--pass depth</code> and <code>--pass ids</code> straight from the 3D scene keeps boundaries razor-clean.</figcaption>
+</figure>
+<ol class="map">
+<li><strong>1 · Multi-pass render</strong>Export synchronized <code>guide</code>, <code>depth</code>, and <code>ids</code> MP4s at <code>24 fps</code>.</li>
+<li><strong>2 · Visual audit</strong>Extract frame 60 stills to confirm near/far depth and flat actor masks.</li>
+<li><strong>3 · Headless VACE</strong>Feed resized depth + masks to <code>WanVideoVACEEncode</code> via <code>/prompt</code>.</li>
+<li><strong>4 · Master delivery</strong>Concat shots, add subtle grain, and lock <code>h264</code> <code>bt709</code> tags.</li>
+</ol>
+</section>
+
+<h2 id="step-1">1 · Render synchronized <code>guide</code>, <code>depth</code>, and <code>ids</code> passes on GPU</h2>
+<p class="takeaway"><code>cth9191/cpp-motion-guide</code> (<code>MIT</code>) ships native <code>--pass depth</code> and <code>--pass ids</code> targets alongside <code>--pass guide</code>—giving you aligned conditioning tracks in ~1.1–2.1 s.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> execute all three passes on the <code>alpine</code> scene <span class="tag tested">Tested on RTX 5070</span><span class="hint">Measured on NVIDIA GeForce RTX 5070 (120 frames, 1920×1080, 24 fps)</span></summary><div class="body"><pre><code>python guide.py alpine --pass guide
+python guide.py alpine --pass depth
+python guide.py alpine --pass ids</code></pre>
+<p>Measured wall-clock times on our RTX 5070 (<code>MSVC x64</code> + DirectX/HLSL film engine reused): <code>alpine-guide.mp4</code> in <code>2.081 s</code> cold / <code>1.723 s</code> warm (<code>2,697,772</code> bytes), <code>alpine-depth.mp4</code> in <code>1.428 s</code> (<code>957,284</code> bytes), and <code>alpine-ids.mp4</code> in <code>1.122 s</code> (<code>618,128</code> bytes).</p></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> guarantees pixel-locked camera trajectories across RGB beauty, depth, and segmentation masks<span class="hint">Zero temporal flickering between depth maps and foreground props</span></summary><div class="body"><p>Generating depth and semantic group IDs directly inside the deterministic renderer prevents wings, mountain ridges, or trees from jumping depth planes between frames—making diffusion restyling far more stable at lower step counts.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> all three MP4s report identical duration (<code>5.00 s</code> / <code>120</code> frames) and non-zero file sizes<span class="hint">Inspect renders/alpine/ before moving to conditioning</span></summary><div class="body"><p>Confirm <code>alpine-guide.mp4</code>, <code>alpine-depth.mp4</code>, and <code>alpine-ids.mp4</code> live in <code>renders/alpine/</code> alongside their <code>.json</code> timing metadata.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> you are using Three.js or Blender instead of <code>cpp-motion-guide</code><span class="hint">Render matching passes from WebGL render targets or Blender View Layers</span></summary><div class="body"><p>In Three.js, attach <code>MeshDepthMaterial</code> and per-object flat <code>MeshBasicMaterial</code> ID passes to the exact same camera timeline; in Blender, enable the Z/Mist and Cryptomatte or Object Index passes in Cycles/EEVEE.</p></div></details>
+
+<h2 id="step-2">2 · Inspect extracted frame stills before queueing GPU diffusion</h2>
+<p class="takeaway">Thirty seconds of inspecting extracted depth and ID stills prevents wasting a 10-minute Wan diffusion run on an all-black depth buffer or merged mask.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> extract frame 60 from all three MP4s via <code>FFmpeg</code> <span class="tag tested">Tested &amp; visually inspected</span><span class="hint">Real 1920×1080 renders captured locally on RTX 5070 (hashes verified in provenance.json)</span></summary><div class="body"><pre><code>ffmpeg -y -i renders/alpine/alpine-guide.mp4 -vf "select=eq(n\,60)" -vframes 1 -q:v 2 out/stills/alpine-guide-f60.jpg
+ffmpeg -y -i renders/alpine/alpine-depth.mp4 -vf "select=eq(n\,60)" -vframes 1 -q:v 2 out/stills/alpine-depth-f60.jpg
+ffmpeg -y -i renders/alpine/alpine-ids.mp4   -vf "select=eq(n\,60)" -vframes 1 -q:v 2 out/stills/alpine-ids-f60.jpg</code></pre>
+<div class="grid-3">
+<figure>
+<img src="evidence/alpine-guide-f60.jpg" alt="Tested local RTX 5070 frame 60 guide render showing a stylized red and white propeller airplane flying in front of snow-capped blue mountain peaks, foreground pine tree silhouettes, and a pale sun." width="1920" height="1080" loading="lazy">
+<figcaption><strong>Guide pass (frame 60, tested local render).</strong> Clean stylized low-poly prop plane, layered mountains, foreground pines, and warm sky gradient.</figcaption>
+</figure>
+<figure>
+<img src="evidence/alpine-depth-f60.jpg" alt="Tested local RTX 5070 frame 60 depth pass showing monotonic bright-near to black-far grayscale separation for trees, aircraft, and distant peaks." width="1920" height="1080" loading="lazy">
+<figcaption><strong>Depth pass (frame 60, tested local render).</strong> Monotonic inverse-depth luminance: near pines and aircraft shine light gray; far peaks fade to black.</figcaption>
+</figure>
+<figure>
+<img src="evidence/alpine-ids-f60.jpg" alt="Tested local RTX 5070 frame 60 IDs pass separating the aircraft in solid warm gold, foreground ridge in slate blue, and sky in black." width="1920" height="1080" loading="lazy">
+<figcaption><strong>IDs pass (frame 60, tested local render).</strong> Flat group segmentation: aircraft isolated in solid warm gold against slate-blue terrain and black background.</figcaption>
+</figure>
+</div>
+</div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> confirms inverse-depth contrast and clean actor color keying upfront<span class="hint">Directly maps to VACE control_video and control_masks inputs</span></summary><div class="body"><p>Inspecting <code>alpine-ids-f60.jpg</code> shows the aircraft fuselage, canopy, wings, and propeller share one solid gold ID—meaning a simple FFmpeg/PIL color-key creates an exact binary silhouette mask for subject-only diffusion without manual rotoscoping.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> near objects are bright gray in depth and actors have distinct flat RGB colors in IDs<span class="hint">Verify file sizes ~50–160 KB for 1080p stills (not tiny solid-black JPEGs)</span></summary><div class="body"><p>Expect clear tonal gradient across depth planes and sharp zero-antialiasing or clean edge boundaries on ID groups.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> <code>alpine-depth-f60.jpg</code> looks nearly uniform white or pitch black<span class="hint">Adjust your scene near/far camera clip planes before re-rendering</span></summary><div class="body"><p>Clip planes spanning <code>0.01 m</code> to <code>100,000 m</code> crush depth precision into a narrow gray band. Tighten far clip planes just behind the horizon ridge and re-run <code>--pass depth</code> (<code>~1.4 s</code>).</p></div></details>
+
+<h2 id="step-3">3 · Condition <code>Wan 2.1 VACE 1.3B</code> via headless ComfyUI <code>/prompt</code> <span class="tag docs">Researched API</span></h2>
+<p class="takeaway">Treat ComfyUI like a headless batch worker: export an API-format workflow using <code>WanVideoVACEEncode</code>, downscale control passes to <code>832×480</code> for 12 GB VRAM, and trigger jobs with <code>POST /prompt</code>.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> resize control passes to <code>480p</code> and wire <code>WanVideoVACEEncode</code> in API format<span class="hint">Audited schema for ComfyUI + kijai/ComfyUI-WanVideoWrapper (Apache-2.0); weights not downloaded here</span></summary><div class="body"><ol>
+<li>Downscale your <code>1920×1080</code> conditioning video (<code>1.778</code> aspect) to <code>832×480</code> (<code>Wan 2.1 1.3B</code> 12 GB sweet spot) before passing into ComfyUI:
+<pre><code>ffmpeg -y -i renders/alpine/alpine-depth.mp4 -vf "scale=832:480:flags=lanczos" -c:v libx264 -crf 14 out/depth_480p.mp4</code></pre></li>
+<li>In ComfyUI’s UI (<code>Settings → Enable Dev mode Options → Save (API Format)</code>), export your <a href="https://github.com/kijai/ComfyUI-WanVideoWrapper"><code>ComfyUI-WanVideoWrapper</code></a> VACE graph containing the <code>WanVideo VACE Encode</code> node, wiring <code>control_video</code> (<code>depth_480p.mp4</code>), optional <code>control_masks</code> (gold aircraft mask derived from <code>alpine-ids.mp4</code>), <code>vae</code>, <code>strength</code>, <code>vace_start_percent</code>, and <code>vace_end_percent</code>.</li>
+<li>Submit batches headlessly via HTTP <code>POST http://127.0.0.1:8188/prompt</code>:
+<pre><code>{
+  "client_id": "video-buddy-batch-01",
+  "prompt": {
+    "12": {
+      "class_type": "WanVideoVACEEncode",
+      "inputs": {
+        "vae": ["4", 0],
+        "control_video": ["10", 0],
+        "control_masks": ["11", 0],
+        "strength": 0.9,
+        "vace_start_percent": 0.0,
+        "vace_end_percent": 0.85
+      }
+    }
+  }
+}</code></pre></li>
+</ol></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> keeps generation automated, repeatable, and commercial-safe on consumer 12 GB GPUs<span class="hint">Avoids per-generation SaaS credits while preserving Apache-2.0 licensing</span></summary><div class="body"><p>Pairing C++ depth/ID maps with <code>Wan 2.1 VACE 1.3B</code> (<code>Apache-2.0</code>) keeps geometry locked at <code>832×480</code> inside <code>12 GB</code> VRAM without leaking scene frames or paying recurring subscription credits.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> inspect the exported API JSON keys before running long batches<span class="hint">Verify node IDs match [source_id, output_slot] pairs cleanly</span></summary><div class="body"><p>Run a short <code>16–33</code> frame smoke clip first to tune <code>strength</code> and <code>vace_end_percent</code> (lower <code>vace_end_percent</code> around <code>0.75–0.85</code> lets the late sampler steps soften low-poly silhouettes into painterly detail).</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> ComfyUI throws CUDA out-of-memory on a 12 GB GPU<span class="hint">Confirm 1.3B checkpoint, 480p resolution, and FP8/sequential offload</span></summary><div class="body"><p>Ensure you loaded <code>Wan2.1-VACE-1.3B</code> rather than the <code>14B</code> checkpoint, lower frame count per chunk (<code>prev_vace_embeds</code> chains shorter segments cleanly), and enable block offloading in <code>ComfyUI-WanVideoWrapper</code>.</p></div></details>
+
+<h2 id="step-4">4 · Splice clips, add subtle film grain, and lock <code>bt709</code> in <code>FFmpeg</code></h2>
+<p class="takeaway">Always re-combine multi-shot outputs outside the diffusion model in <code>FFmpeg</code>, add light temporal grain to blend upscaled surfaces, and lock explicit <code>bt709</code> color metadata.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> concatenate segments, apply subtle noise grain, and verify with <code>ffprobe</code> <span class="tag tested">Tested locally</span><span class="hint">Verified on local FFmpeg producing h264 yuv420p 1920×1080 24/1 bt709</span></summary><div class="body"><pre><code>ffmpeg -y -ss 0.0 -t 2.0 -i renders/alpine/alpine-guide.mp4 `
+  -ss 2.0 -t 2.0 -i renders/alpine/alpine-depth.mp4 `
+  -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0,noise=alls=4:allf=t+u,format=yuv420p[v]" `
+  -map "[v]" -c:v libx264 -r 24 -colorspace bt709 -color_primaries bt709 -color_trc bt709 `
+  out/splice_test.mp4
+
+ffprobe -v quiet -print_format json -show_streams out/splice_test.mp4</code></pre></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> matches web/NLE playback standards without silent gamma shifts<span class="hint">Prevents washed-out web uploads on macOS/Chrome</span></summary><div class="body"><p>Diffusion exports frequently omit VUI color tags, causing browsers to guess Rec.601 vs. Rec.709 matrices. Setting <code>bt709</code> explicitly and blending mild temporal film grain (<code>noise=alls=4:allf=t+u</code>) yields consistent contrast across upscaled shots.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> <code>ffprobe</code> prints <code>codec_name: "h264"</code>, <code>1920×1080</code>, <code>r_frame_rate: "24/1"</code>, and <code>color_space: "bt709"</code><span class="hint">Verified directly against out/splice_test.mp4 (1,925,608 bps)</span></summary><div class="body"><p>Confirm <code>pix_fmt</code> is <code>"yuv420p"</code> for universal browser and mobile compatibility.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> audio/video lengths drift or <code>concat</code> rejects mismatched stream sizes<span class="hint">Normalize scale=1920:1080,fps=24,setsar=1 inside -filter_complex before concat</span></summary><div class="body"><p>If any AI shot came out at <code>832×480</code> while transitions remain <code>1920×1080</code>, add explicit <code>scale=1920:1080:flags=lanczos,setsar=1,fps=24</code> filters on each input branch immediately before <code>concat=n=2:v=1:a=0</code>.</p></div></details>
+
+<h2 id="sources">Sources, evidence hashes, and honest verification</h2>
+<details>
+<summary>Provenance and execution status (checked 2026-12-16)</summary>
+<ul>
+<li><strong>Conceptual basis:</strong> Companion Body B workflow to <a href="../threejs-greybox-ai-video/guide.html"><em>Three.js / C++ Motion Guide → AI Video</em></a> (building on Chase AI’s Three.js and <code>cth9191/cpp-motion-guide</code> tutorials) plus our <a href="../../architecture/spikes/diy-local-video-depth-spike.md">RTX 5070 local conditioning spike report</a>.</li>
+<li><strong>Tested locally on NVIDIA GeForce RTX 5070 (12 GB):</strong> <code>python guide.py alpine --pass guide|depth|ids</code>, frame-60 JPEG extraction and visual inspection (SHA-256 hashes tracked in <code>provenance.json</code>), and <code>FFmpeg</code> concat + grain + <code>bt709</code> encoding verified with <code>ffprobe</code>.</li>
+<li><strong>Not executed here:</strong> Multi-GB <code>Wan 2.1 VACE 1.3B</code> weights and <code>ComfyUI</code> server runs were intentionally not downloaded or executed on this workstation; Section 3 reflects audited upstream schema documentation.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Related guides">
+<a href="../threejs-greybox-ai-video/guide.html">← Decision guide (Body A)</a>
+<a href="../claude-blender-workflow/guide.html">Claude + Blender 3D hub →</a>
+</nav>
+</main>
+</body>
+</html>

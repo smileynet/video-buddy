@@ -1,0 +1,65 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-16",
+  "sources": [
+    {
+      "video_id": "ezoixH2YtUQ",
+      "url": "https://www.youtube.com/watch?v=ezoixH2YtUQ",
+      "title": "GPT 6.3 Astra + C++ = Disgustingly Good AI Videos",
+      "channel": "Chase AI",
+      "duration_seconds": 847,
+      "role": "C++ Motion Guide multi-pass workflow motivation and SaaS credit contrast",
+      "source_json_sha256": "6f7a2d6b7c8ba01a0aee76b0bcf0f57b5b3e6005458579144b01c366dee8daaa",
+      "transcript_json_sha256": "5e04f18287feba41909ac57b0660b8347a38f95b319ffbbdc758d5af1597d1b0",
+      "finalized_note": "vb-workspace/notes/gpt-6-3-astra-c-disgustingly-good-ai-videos.md"
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/alpine-guide-f60.jpg",
+      "label": "Tested local RTX 5070 render (alpine --pass guide, frame 60 of 120)",
+      "bytes": 158042,
+      "sha256": "92beecb9283c1bea679706efb4fc5674e2b7c3c4f5870a37782a422a3c94cea6"
+    },
+    {
+      "path": "evidence/alpine-depth-f60.jpg",
+      "label": "Tested local RTX 5070 render (alpine --pass depth, frame 60 of 120)",
+      "bytes": 55707,
+      "sha256": "32256b74bbb243ee0c2bca0575bf48a1b9e4c8cadfd74b708a9499f271c22df1"
+    },
+    {
+      "path": "evidence/alpine-ids-f60.jpg",
+      "label": "Tested local RTX 5070 render (alpine --pass ids, frame 60 of 120)",
+      "bytes": 50202,
+      "sha256": "08aad8523613c984242c0ee1fa11d9e9d8c46a3a7ad176528f7b00caae7a2630"
+    }
+  ],
+  "researched": [
+    {
+      "claim": "ComfyUI POST /prompt API payload and kijai/ComfyUI-WanVideoWrapper WanVideoVACEEncode inputs (control_video, control_masks, ref_images, prev_vace_embeds, strength, vace_start_percent, vace_end_percent) under Apache-2.0 / GPL-3.0, plus 12 GB 480p Wan 2.1 VACE 1.3B vs 24 GB+ 14B and 32 GB+ LTX-2.x (<$10M ARR weights) VRAM boundaries.",
+      "urls": [
+        "https://github.com/Wan-Video/Wan2.1",
+        "https://github.com/ali-vilab/VACE",
+        "https://github.com/Comfy-Org/ComfyUI",
+        "https://github.com/kijai/ComfyUI-WanVideoWrapper",
+        "https://github.com/Lightricks/LTX-Video"
+      ],
+      "checked": "2026-12-16"
+    }
+  ],
+  "executed": [
+    {
+      "check": "python guide.py alpine --pass depth && --pass ids (following --pass guide)",
+      "env": "Windows 11 x64, NVIDIA GeForce RTX 5070 (12 GB), Python 3.10.11, MSVC x64, 2026-12-16",
+      "outcome": "120-frame 1080p MP4s in 1.428 s (depth, 957284 B) and 1.122 s (ids, 618128 B); visually inspected extracted frame-60 stills."
+    },
+    {
+      "check": "FFmpeg concat + noise=alls=4:allf=t+u grain + libx264 bt709 splice verification",
+      "env": "Windows 11 x64, FFmpeg Lavc63.24.100 libx264, ffprobe, 2026-12-16",
+      "outcome": "Verified splice_test.mp4: h264 High, yuv420p, 1920x1080, 24/1 fps, color_space=bt709, 4.0s (96 frames)."
+    }
+  ],
+  "not_executed": [
+    "Multi-GB Wan 2.1 VACE 1.3B/14B checkpoints and live ComfyUI /prompt runs were intentionally not downloaded or executed on this workstation."
+  ]
+}
