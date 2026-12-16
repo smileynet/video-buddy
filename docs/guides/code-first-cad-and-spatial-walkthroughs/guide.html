@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code-First CAD &amp; Spatial Walkthroughs: build123d, rhino3dm, IfcOpenShell, and Open Splats · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.9rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#c8a3eb}
+.map li:nth-child(4){border-top-color:#e6bd70}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.why{background:#12243c;border-color:#3a567d;border-left-color:#c8a3eb}
+.why>summary strong{color:#dbc4f5}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.tag.docs{background:#173d66;border-color:#4d87c9;color:#dceeff}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.map{grid-template-columns:1fr}table{min-width:540px}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · 3D &amp; spatial CAD · Code-first walkthrough</p>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#routes">Stack matrix</a>
+<a href="#pipeline">Dataflow</a>
+<a href="#step-1">1 · build123d → .3dm</a>
+<a href="#step-2">2 · ifcopenshell IFC4</a>
+<a href="#step-3">3 · Headless Blender GLB</a>
+<a href="#step-4">4 · Commercial-safe splats &amp; GIS</a>
+<a href="#sources">Provenance</a>
+</nav>
+</header>
+<main>
+<h1>Code-first CAD, OpenBIM, and spatial walkthroughs: <code>build123d</code>, <code>rhino3dm</code>, <code>IfcOpenShell</code>, and open splats</h1>
+<p class="lead">Practical Body B companion to <a href="../spatial-3d-from-photos-and-plans/guide.html"><em>From room photos &amp; floor plans to usable 3D</em></a>. Written for builders who prefer deterministic Python CAD, real <code>.3dm</code>/<code>.ifc</code>/<code>.glb</code> interchange, and permissive open spatial stacks over closed SaaS waitlists like Cartesian or black-box estimates (checked 16 December 2026).</p>
+
+<div class="caution">
+<strong>Tested locally vs. Researched external stacks:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Tested locally on Windows 11 (Python 3.13.14):</strong> Isolated <code>uv run --no-project --with ...</code> execution of <a href="companion/build123d_to_3dm.py"><code>companion/build123d_to_3dm.py</code></a> (<code>build123d 0.14.0</code> + <code>rhino3dm 9.2.0</code>), <a href="companion/ifc_wall_window.py"><code>companion/ifc_wall_window.py</code></a> (<code>ifcopenshell 0.9.0.post1</code> IFC4), and <a href="companion/blender_audit_glb.py"><code>companion/blender_audit_glb.py</code></a> (<code>Blender 5.2.5 LTS</code>), leaving repository <code>pyproject.toml</code> and <code>uv.lock</code> clean.</li>
+<li><strong>Researched only (not executed live here):</strong> <a href="https://github.com/colmap/colmap"><code>COLMAP</code></a> + <a href="https://github.com/nerfstudio-project/gsplat"><code>gsplat</code></a> + <a href="https://github.com/playcanvas/supersplat"><code>SuperSplat</code></a>, <a href="https://github.com/laanlabs/openPlan3D"><code>openPlan3D</code></a>, and <a href="https://github.com/gboeing/osmnx"><code>OSMnx</code></a> + <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS"><code>3DTilesRendererJS</code></a> are documented from upstream documentation and repo metadata without local multi-photo datasets in this session.</li>
+</ul>
+</div>
+
+<section class="box context" id="routes" aria-labelledby="routes-title">
+<p class="eyebrow">Open-source toolbox</p>
+<h2 id="routes-title">Pick the right spatial primitive by output contract</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Capability</th><th scope="col">OSS stack &amp; license</th><th scope="col">Status here</th><th scope="col">Best used when…</th></tr></thead>
+<tbody>
+<tr><td><strong>Parametric B-rep → Rhino <code>.3dm</code></strong></td><td><a href="https://github.com/build123d/build123d"><code>build123d</code></a> (<code>Apache-2.0</code>) + <a href="https://github.com/mcneel/rhino3dm"><code>rhino3dm</code></a> (<code>MIT</code>)</td><td><span class="tag tested">Tested locally</span></td><td>You want exact CSG/B-rep solids, <code>.step</code>/<code>.stl</code> exports, and native <code>UnitSystem.Meters</code> <code>.3dm</code> meshes</td></tr>
+<tr><td><strong>Semantic BIM IFC4</strong></td><td><a href="https://github.com/IfcOpenShell/IfcOpenShell"><code>IfcOpenShell</code></a> (<code>LGPL-3.0-or-later</code>)</td><td><span class="tag tested">Tested locally</span></td><td>You need machine-verifiable walls, openings, windows, and <code>HasOpenings</code>/<code>FillsVoids</code> graphs</td></tr>
+<tr><td><strong>Mesh audit &amp; web export</strong></td><td><code>Blender 5.2.5 LTS</code> headless CLI (<code>GPL-2.0+</code>)</td><td><span class="tag tested">Tested locally</span></td><td>You want automated triangle, bounding-box, and glTF 2.0 (<code>.glb</code>) checks before Three.js delivery</td></tr>
+<tr><td><strong>Commercial-safe splats</strong></td><td><code>COLMAP</code> (<code>BSD-3-Clause</code>) + <code>gsplat</code> (<code>Apache-2.0</code>) + <code>SuperSplat</code> (<code>MIT</code>)</td><td><span class="tag docs">Researched</span></td><td>You have overlapping multi-view photos and want interactive web walkthroughs without NC weights</td></tr>
+<tr><td><strong>Floor-plan &amp; GIS web apps</strong></td><td><code>openPlan3D</code> (<code>MIT</code>) · <code>OSMnx</code> (<code>MIT</code>) + <code>3DTilesRendererJS</code> (<code>Apache-2.0</code>)</td><td><span class="tag docs">Researched</span></td><td>You need editable SvelteKit/Three.js interior plans or scripted city/terrain context tiles</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="box overview" id="pipeline" aria-labelledby="pipe-title">
+<p class="eyebrow">Interchange architecture</p>
+<h2 id="pipe-title">Keep your main environment clean while chaining specialized exporters</h2>
+<figure>
+<svg viewBox="0 0 880 196" role="img" aria-labelledby="cad-svg-title cad-svg-desc">
+<title id="cad-svg-title">Isolated Code-First CAD, BIM, and Blender Export Pipeline</title>
+<desc id="cad-svg-desc">Two isolated uv ephemeral Python tracks feed build123d plus rhino3dm and ifcopenshell IFC4, converging in headless Blender glTF verification and optional openPlan3D or SuperSplat web hosting.</desc>
+<rect x="8" y="14" width="204" height="76" rx="10" fill="#142b46" stroke="#7da4ff" stroke-width="2"/>
+<text x="110" y="38" text-anchor="middle" fill="#a5ccff" font-size="13" font-weight="700">build123d + rhino3dm</text>
+<text x="110" y="59" text-anchor="middle" fill="#dce9fa" font-size="12">wall_panel.step / .stl / .3dm</text>
+<text x="110" y="78" text-anchor="middle" fill="#96e4ca" font-size="11">4.0 × 0.25 × 2.8 m verified</text>
+
+<rect x="8" y="106" width="204" height="76" rx="10" fill="#142b46" stroke="#69cfbe" stroke-width="2"/>
+<text x="110" y="130" text-anchor="middle" fill="#96e4ca" font-size="13" font-weight="700">ifcopenshell 0.9 IFC4</text>
+<text x="110" y="151" text-anchor="middle" fill="#dce9fa" font-size="12">wall_window.ifc</text>
+<text x="110" y="170" text-anchor="middle" fill="#96e4ca" font-size="11">HasOpenings &amp; FillsVoids</text>
+
+<path d="M216 52 L286 88" stroke="#87bdff" stroke-width="2.5"/>
+<path d="M216 144 L286 108" stroke="#69cfbe" stroke-width="2.5"/>
+
+<rect x="290" y="42" width="250" height="112" rx="10" fill="#112e2d" stroke="#6bd2b4" stroke-width="2"/>
+<text x="415" y="70" text-anchor="middle" fill="#96e4ca" font-size="13" font-weight="700">Blender 5.2.5 LTS Headless</text>
+<text x="415" y="94" text-anchor="middle" fill="#dce9fa" font-size="12">bpy.ops.wm.stl_import()</text>
+<text x="415" y="116" text-anchor="middle" fill="#dce9fa" font-size="12">Bounds + Triangle Count Audit</text>
+<text x="415" y="138" text-anchor="middle" fill="#dce9fa" font-size="12">Export verified wall_panel.glb</text>
+
+<path d="M544 98 L596 98" stroke="#87bdff" stroke-width="2.5"/>
+
+<rect x="600" y="28" width="270" height="140" rx="10" fill="#231c33" stroke="#c8a3eb" stroke-width="2"/>
+<text x="735" y="56" text-anchor="middle" fill="#dbc4f5" font-size="13" font-weight="700">Open Delivery Targets</text>
+<text x="735" y="84" text-anchor="middle" fill="#dce9fa" font-size="12">· Three.js / openPlan3D (MIT)</text>
+<text x="735" y="108" text-anchor="middle" fill="#dce9fa" font-size="12">· COLMAP + gsplat + SuperSplat</text>
+<text x="735" y="132" text-anchor="middle" fill="#dce9fa" font-size="12">· OSMnx + 3DTilesRendererJS</text>
+<text x="735" y="154" text-anchor="middle" fill="#dbc4f5" font-size="11">Isolated via uv --no-project --with</text>
+</svg>
+<figcaption><strong>Keep heavy native wheels isolated.</strong> Running <code>build123d</code> (OpenCascade C++ bindings) and <code>ifcopenshell</code> in ephemeral <code>uv run --no-project --with ...</code> environments protects your main repo virtualenv from transitive solver churn.</figcaption>
+</figure>
+<ol class="map">
+<li><strong>1 · B-rep to Rhino</strong>Write Python CSG with <code>build123d</code> and reload exact <code>.3dm</code> meters via <code>rhino3dm</code>.</li>
+<li><strong>2 · Semantic BIM</strong>Author <code>IfcWall</code> + opening + window relations with <code>ifcopenshell 0.9</code>.</li>
+<li><strong>3 · Blender audit</strong>Headless-import <code>.stl</code> in Blender LTS, verify meters/tris, and write <code>.glb</code>.</li>
+<li><strong>4 · Site &amp; splats</strong>Pair engineered CAD with <code>COLMAP+gsplat</code>, <code>openPlan3D</code>, or <code>OSMnx</code>.</li>
+</ol>
+</section>
+
+<h2 id="step-1">1 · Script parametric geometry in <code>build123d</code> and write native <code>.3dm</code></h2>
+<p class="takeaway">Generate exact B-rep cutouts from code in milliseconds, then round-trip tessellated meshes into Rhino’s open <code>.3dm</code> format with explicit units and user strings.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> run the isolated <code>build123d_to_3dm.py</code> companion script<span class="hint">Verified on Python 3.13.14 with build123d 0.14.0 and rhino3dm 9.2.0 (no pyproject.toml edits)</span></summary><div class="body"><p>Run <a href="companion/build123d_to_3dm.py"><code>companion/build123d_to_3dm.py</code></a> in an ephemeral environment:</p>
+<pre><code>uv run --no-project --with build123d --with rhino3dm `
+  python docs/guides/code-first-cad-and-spatial-walkthroughs/companion/build123d_to_3dm.py `
+  --out-dir .references/cad-spatial-spike/verify</code></pre>
+<p>The script constructs a <code>4.0 m × 0.25 m × 2.8 m</code> exterior wall panel with a centered <code>1.4 m × 1.2 m</code> window cutout, writes <code>wall_panel.step</code> (<code>30,252</code> bytes), <code>wall_panel.stl</code> (<code>1,684</code> bytes), and <code>wall_panel.3dm</code> (<code>8,849</code> bytes), reloads the <code>.3dm</code> file, and checks the exact bounding box.</p></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> avoids floating primitive slop and isolates a ~130 MB OpenCascade wheel stack<span class="hint">See our Cartesian analysis on coordinate truth vs. polygon guesses</span></summary><div class="body"><p>Generating cutouts via CSG boolean subtraction guarantees coplanar reveals and watertight solids instead of overlapping vertices. Using <code>uv run --no-project --with ...</code> keeps <code>cadquery-ocp-novtk</code> (<code>45.5 MiB</code>) and <code>threejs-materials</code> (<code>85.6 MiB</code>) completely outside your app’s <code>uv.lock</code>.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> readback JSON prints <code>reloaded_bbox_m: [4.0, 0.25, 2.8]</code> and <code>triangles: 32</code><span class="hint">Measured execution runtime: ~0.03 s once wheels are cached</span></summary><div class="body"><pre><code>{
+  "python": "3.13.14",
+  "build123d_version": "0.14.0",
+  "rhino3dm_version": "9.2.0",
+  "reloaded_bbox_m": [4.0, 0.25, 2.8]
+}</code></pre></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> <code>rhino3dm</code> raises <code>TypeError</code> on indexing or <code>GetBoundingBox()</code><span class="hint">Two subtle API details verified during our live Windows spike</span></summary><div class="body"><p>In <code>rhino3dm 9.2.0</code>, <code>reloaded.Objects</code> is iterable (use <code>list(reloaded.Objects)[0]</code>, not <code>Objects[0]</code>), and <code>Mesh.GetBoundingBox(True)</code> requires the <code>accurate: bool</code> argument. Both are already handled in the companion script.</p></div></details>
+
+<h2 id="step-2">2 · Author semantic IFC4 walls and openings with <code>IfcOpenShell</code></h2>
+<p class="takeaway">Raw triangles lose what a wall or window <em>is</em>; author an IFC4 file with explicit spatial containers, voids, and fillings so BIM viewers and Blender Bonsai understand every element.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> execute <code>ifc_wall_window.py</code> via <code>uv run --no-project --with ifcopenshell</code><span class="hint">Verified with ifcopenshell 0.9.0.post1 on Python 3.13.14</span></summary><div class="body"><pre><code>uv run --no-project --with ifcopenshell `
+  python docs/guides/code-first-cad-and-spatial-walkthroughs/companion/ifc_wall_window.py `
+  --out-dir .references/cad-spatial-spike/verify</code></pre>
+<p><a href="companion/ifc_wall_window.py"><code>companion/ifc_wall_window.py</code></a> creates an IFC4 project hierarchy (<code>IfcProject</code> → <code>IfcSite</code> → <code>IfcBuilding</code> → <code>IfcBuildingStorey</code>), cuts an <code>IfcOpeningElement</code> out of <code>IfcWall</code>, fills it with <code>IfcWindow</code>, writes <code>wall_window.ifc</code> (<code>4,959</code> bytes), and asserts both inverse relations (<code>wall.HasOpenings</code> and <code>window.FillsVoids</code>) survive reload.</p></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> preserves semantic schedule, quantity takeoff, and round-trip editability<span class="hint">Open the output .ifc directly in Blender + Bonsai</span></summary><div class="body"><p>Once structural walls and openings carry true IFC relationships, downstream tools like <a href="https://bonsaibim.org/">Bonsai</a> can move the window, update sections, or export schedules without re-modeling the wall by hand.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> printed JSON lists matching opening <code>GlobalId</code> strings in both inverse relations<span class="hint">Both wall_has_openings and window_fills_voids contain the same GlobalId</span></summary><div class="body"><p>Confirm exit code <code>0</code>, schema <code>"IFC4"</code>, and non-empty <code>wall_has_openings</code> and <code>window_fills_voids</code> arrays.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> older scripts fail with <code>ModuleNotFoundError: No module named 'ifcopenshell.api.void'</code><span class="hint">ifcopenshell 0.9.x consolidated void APIs into feature</span></summary><div class="body"><p>Many 2024–2025 examples call <code>void.add_opening</code> and <code>void.add_filling</code>. In <code>ifcopenshell 0.9.0.post1</code>, call <code>feature.add_feature(model, feature=opening, element=wall)</code> and <code>feature.add_filling(model, opening=opening, element=window)</code> as shown in our companion script.</p></div></details>
+
+<h2 id="step-3">3 · Headless Blender audit and glTF 2.0 (<code>.glb</code>) export</h2>
+<p class="takeaway">Never ship generated CAD straight to a web canvas without verifying scale, mesh count, and browser binary size headlessly in Blender LTS.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> import <code>wall_panel.stl</code> in Blender and write an audited <code>.glb</code><span class="hint">Tested locally on Blender 5.2.5 LTS (0.29 ms STL import, 2,132-byte GLB)</span></summary><div class="body"><pre><code>blender --background --factory-startup `
+  --python docs/guides/code-first-cad-and-spatial-walkthroughs/companion/blender_audit_glb.py `
+  -- .references/cad-spatial-spike/verify/wall_panel.stl .references/cad-spatial-spike/verify/wall_panel.glb</code></pre>
+<p><a href="companion/blender_audit_glb.py"><code>companion/blender_audit_glb.py</code></a> starts from a clean factory scene, imports the STL mesh, computes exact world bounding-box meters from <code>obj.bound_box</code>, prints triangle count and vertices as JSON, and writes <code>wall_panel.glb</code>.</p></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> catches millimeter-vs-meter unit explosions automatically before browser load<span class="hint">Catches 1000× unit mismatches in one CI assertion</span></summary><div class="body"><p>STEP/STL files from different tools frequently arrive scaled 1000× too large (millimeters read as meters). Checking <code>bbox_dims_m</code> deterministically inside headless Blender guarantees downstream Three.js or game loaders receive true meter coordinates.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> output prints <code>BLENDER_AUDIT_JSON</code> with <code>bbox_dims_m: [4.0, 0.25, 2.8]</code> and <code>glb_bytes: 2132</code><span class="hint">Match dimensions directly against your build123d parameters</span></summary><div class="body"><p>Expect <code>vertices: 16</code>, <code>triangles: 32</code>, and exit code <code>0</code>.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> an older script calls <code>bpy.ops.import_mesh.stl</code><span class="hint">Use Blender 4.x/5.x’s built-in C++ importer</span></summary><div class="body"><p>Blender removed the legacy Python STL add-on operator in modern releases. Replace <code>bpy.ops.import_mesh.stl</code> with <code>bpy.ops.wm.stl_import(filepath=...)</code>.</p></div></details>
+
+<h2 id="step-4">4 · Commercial-safe photo splats, floor plans, and GIS context <span class="tag docs">Researched</span></h2>
+<p class="takeaway">When a job genuinely needs real-site capture, editable floor plans, or surrounding blocks, stitch permissive open-source tools instead of paying recurring SaaS seats or accepting NC weights.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> choose your spatial capture or web-app starter by license and hardware<span class="hint">Documented external workflows (not executed locally on sample photo captures in this session)</span></summary><div class="body"><ul>
+<li><strong>Photorealistic commercial-safe room walkthroughs:</strong> Align overlapping site photos with <a href="https://github.com/colmap/colmap"><code>colmap/colmap</code></a> (<code>BSD-3-Clause</code>), train 3D Gaussian splats locally with <a href="https://github.com/nerfstudio-project/gsplat"><code>nerfstudio-project/gsplat</code></a> (<code>Apache-2.0</code>), trim floaters and compress in <a href="https://github.com/playcanvas/supersplat"><code>playcanvas/supersplat</code></a> (<code>MIT</code>), and render on the web with <a href="https://github.com/mkkellogg/GaussianSplats3D"><code>GaussianSplats3D</code></a> (<code>MIT</code>). Unlike <code>DUSt3R</code> (<code>CC BY-NC-SA 4.0</code>) or <code>CubiCasa5k</code> (<code>CC BY-NC 4.0</code>), every component here carries a permissive commercial license.</li>
+<li><strong>Interactive web floor-plan editor:</strong> Start from <a href="https://github.com/laanlabs/openPlan3D"><code>laanlabs/openPlan3D</code></a> (<code>MIT</code>, SvelteKit + Three.js) or <a href="https://github.com/furnishup/blueprint3d"><code>furnishup/blueprint3d</code></a> (<code>MIT</code>), then feed verified wall coordinates into <code>build123d</code>/<code>IfcOpenShell</code> scripts instead of letting vision models guess hidden rooms.</li>
+<li><strong>Urban block &amp; terrain context:</strong> Fetch street networks and building footprints with <a href="https://github.com/gboeing/osmnx"><code>gboeing/osmnx</code></a> (<code>MIT</code>), import GIS context into Blender with <a href="https://github.com/vvoovv/blosm"><code>blosm</code></a> (<code>GPL-2.0+</code>), or stream OGC 3D Tiles inside Three.js with <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS"><code>NASA-AMMOS/3DTilesRendererJS</code></a> (<code>Apache-2.0</code>).</li>
+</ul></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> keeps client deliverables commercially usable without surprise NC weight clauses<span class="hint">Always separate permissive code licenses from neural checkpoint licenses</span></summary><div class="body"><p>Many viral AI spatial demos wrap Apache/MIT code around <code>CC BY-NC</code> model weights. Checking both layers upfront prevents commercial rework later.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> inspect each upstream LICENSE file before shipping client scenes<span class="hint">Verify checkpoint weights, furniture packs, and map-tile attribution separately</span></summary><div class="body"><p>Record exact repo commit/license metadata in project provenance before bundling third-party 3D tiles, HDRIs, or splat captures into commercial builds.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> you only have 4 sparse photos with almost zero overlap<span class="hint">COLMAP needs continuous photo overlap; sparse angles require manual CAD</span></summary><div class="body"><p>Gaussian splats fail on 4 disconnected corner photos because Structure-from-Motion cannot triangulate matching keypoints. For sparse listings, trace known dimensions over a scaled plan in Bonsai or <code>build123d</code> rather than hallucinating hidden geometry.</p></div></details>
+
+<h2 id="sources">Sources, companion scripts, and verification</h2>
+<details>
+<summary>Provenance, executed CAD/BIM outputs, and researched limits (checked 2026-12-16)</summary>
+<ul>
+<li><strong>Companion scripts executed locally:</strong> <a href="companion/build123d_to_3dm.py"><code>companion/build123d_to_3dm.py</code></a>, <a href="companion/ifc_wall_window.py"><code>companion/ifc_wall_window.py</code></a>, and <a href="companion/blender_audit_glb.py"><code>companion/blender_audit_glb.py</code></a> — full measurements documented in <a href="../../architecture/spikes/diy-cad-spatial-spike.md">the CAD/BIM spike report</a>.</li>
+<li><strong>Repository hygiene check:</strong> <code>pyproject.toml</code> and <code>uv.lock</code> remained completely unmodified across all isolated <code>uv run --no-project --with ...</code> runs.</li>
+<li><strong>Researched only:</strong> <code>COLMAP + gsplat + SuperSplat</code>, <code>openPlan3D</code>, and <code>OSMnx + 3DTilesRendererJS</code> were verified against upstream repos and licenses without running sample photogrammetry or browser tile scenes locally.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Related guides">
+<a href="../spatial-3d-from-photos-and-plans/guide.html">← Photo &amp; plan decision guide (Body A)</a>
+<a href="../diy-agent-code-review-pipeline/guide.html">DIY code review pipeline →</a>
+</nav>
+</main>
+</body>
+</html>

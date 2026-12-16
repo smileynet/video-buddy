@@ -1,0 +1,67 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-16",
+  "sources": [
+    {
+      "video_id": "bhfZ-GUJEI4",
+      "url": "https://www.youtube.com/watch?v=bhfZ-GUJEI4",
+      "title": "Redesign your home with GPT-6.3 Astra",
+      "channel": "Joe from OpenAI",
+      "duration_seconds": 79,
+      "role": "Walkable spatial staging SaaS contrast baseline",
+      "source_json_sha256": "7ab3f3eb0123771f9e853b30d7d495ec60d11f49180f387a16995b7a8f96f493",
+      "transcript_json_sha256": "f731da715fd19af50bf6bc2e1e1e7190d2f35ef45b02819fc094163ab74117bf",
+      "finalized_note": "vb-workspace/notes/redesign-your-home-with-gpt-6-3-astra.md"
+    },
+    {
+      "video_id": "P_dkjVsUUlw",
+      "url": "https://www.youtube.com/watch?v=P_dkjVsUUlw",
+      "title": "Introducing Cartesian by FORMAS.AI | Anything to 3D",
+      "channel": "FORMAS AI",
+      "duration_seconds": 57,
+      "role": "Relationship-aware spatial CAD (.3dm) and urban site context motivation",
+      "source_json_sha256": "3c2b85143fe7a7ca90c430eed7cf7d1ddde99aa2d303e52edb4361ed90e64db8",
+      "transcript_json_sha256": "506b4ac9287eb664dc5f1b5d36a21a32c1e16db126b15cdb8ad7673161e2b69d",
+      "finalized_note": "vb-workspace/notes/introducing-cartesian-by-formas-ai-anything-to-3d.md"
+    }
+  ],
+  "companion_files": [
+    "companion/build123d_to_3dm.py",
+    "companion/ifc_wall_window.py",
+    "companion/blender_audit_glb.py"
+  ],
+  "researched": [
+    {
+      "claim": "Commercial-safe splats, floor-plan apps, and GIS stacks verified: COLMAP (BSD-3-Clause), gsplat (Apache-2.0), SuperSplat (MIT), GaussianSplats3D (MIT), openPlan3D (MIT), OSMnx (MIT), 3DTilesRendererJS (Apache-2.0), vs NC weights DUSt3R (CC BY-NC-SA 4.0) and CubiCasa5k (CC BY-NC 4.0).",
+      "urls": [
+        "https://github.com/colmap/colmap",
+        "https://github.com/nerfstudio-project/gsplat",
+        "https://github.com/playcanvas/supersplat",
+        "https://github.com/laanlabs/openPlan3D",
+        "https://github.com/gboeing/osmnx",
+        "https://github.com/NASA-AMMOS/3DTilesRendererJS"
+      ],
+      "checked": "2026-12-16"
+    }
+  ],
+  "executed": [
+    {
+      "check": "uv run --no-project --with build123d --with rhino3dm python companion/build123d_to_3dm.py",
+      "env": "Windows 11, Python 3.13.14, build123d 0.14.0, rhino3dm 9.2.0, 2026-12-16",
+      "outcome": "Generated wall_panel.step (30252 B), wall_panel.stl (1684 B), and wall_panel.3dm (8849 B) with verified reload bounds [4.0, 0.25, 2.8] m."
+    },
+    {
+      "check": "uv run --no-project --with ifcopenshell python companion/ifc_wall_window.py",
+      "env": "Windows 11, Python 3.13.14, ifcopenshell 0.9.0.post1, 2026-12-16",
+      "outcome": "Generated IFC4 wall_window.ifc (4959 B) with verified HasOpenings and FillsVoids inverse links."
+    },
+    {
+      "check": "blender --background --factory-startup --python companion/blender_audit_glb.py",
+      "env": "Windows 11, Blender 5.2.5 LTS, 2026-12-16",
+      "outcome": "Imported STL in 0.29 ms, verified 16 vertices / 32 triangles / [4.0, 0.25, 2.8] m bounds, exported wall_panel.glb (2132 B)."
+    }
+  ],
+  "not_executed": [
+    "COLMAP + gsplat + SuperSplat, openPlan3D, and OSMnx + 3DTilesRendererJS were not executed against local photo captures or GIS feeds in this session."
+  ]
+}
