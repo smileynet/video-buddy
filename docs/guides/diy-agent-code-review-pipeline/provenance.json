@@ -1,0 +1,62 @@
+{
+  "guide": "guide.html",
+  "checked": "2026-12-16",
+  "sources": [
+    {
+      "video_id": "ghg9q7ptPtg",
+      "url": "https://www.youtube.com/watch?v=ghg9q7ptPtg",
+      "title": "Claude Code Review, explained",
+      "channel": "Claude",
+      "duration_seconds": 417,
+      "role": "Finder+Verifier consensus, incremental diff scoping, REVIEW.md split, and eval benchmark loop",
+      "source_json_sha256": "a4da61ba0d9e224751a2d36f59b54ef6fe9c4cb9258829a6cd4a6270eadd2a49",
+      "transcript_json_sha256": "7431f995128e247fa3bd9459712a60f521af69cc08a14a0cf5a0bbade5f9eb1d",
+      "finalized_note": "vb-workspace/notes/claude-code-review-explained.md"
+    },
+    {
+      "video_id": "aDiFBrINouA",
+      "url": "https://www.youtube.com/watch?v=aDiFBrINouA&t=35s",
+      "title": "Jonathan Blow on Why LLMs Can't Reason About Code",
+      "channel": "Jonathan Blow Clips",
+      "duration_seconds": 1096,
+      "role": "Global invariants vs leaf scoping and deterministic test/boundary enforcement",
+      "source_json_sha256": "59bbaf1b091093c6de8239227e7195fb5aef154de73b4b30804e3928acec16e1",
+      "transcript_json_sha256": "0fd4246d5811280cf64c898a75d3a9c741b3c4162d7831c0b8b9f90da401cbbe",
+      "finalized_note": "vb-workspace/notes/jonathan-blow-on-why-llms-can-t-reason-about-code.md"
+    }
+  ],
+  "companion_files": [
+    "companion/diy_review.py",
+    "companion/REVIEW.example.md"
+  ],
+  "researched": [
+    {
+      "claim": "Permissive Layer-0 and PR-delivery tools verified against upstream repositories: ast-grep (MIT), Opengrep (LGPL-2.1, vs Semgrep Rules License v1.0), tach (MIT), import-linter (BSD-2-Clause), Hypothesis (MPL-2.0), reviewdog (MIT), The-PR-Agent/pr-agent (MIT), anthropics/claude-code-action (MIT).",
+      "urls": [
+        "https://github.com/ast-grep/ast-grep",
+        "https://github.com/opengrep/opengrep",
+        "https://github.com/tach-org/tach",
+        "https://github.com/HypothesisWorks/hypothesis",
+        "https://github.com/reviewdog/reviewdog",
+        "https://github.com/The-PR-Agent/pr-agent",
+        "https://github.com/anthropics/claude-code-action"
+      ],
+      "checked": "2026-12-16"
+    }
+  ],
+  "executed": [
+    {
+      "check": "uv run pytest tests/test_diy_review.py tests/test_invariants.py tests/test_validate_guides.py",
+      "env": "Windows 11, Python 3, 2026-12-16",
+      "outcome": "Verified RDJSON Finder->Verifier filtering, diff hunk parsing, slugify/fuzzy_match/Workspace invariants, and HTML/provenance validation."
+    },
+    {
+      "check": "uv run python docs/guides/diy-agent-code-review-pipeline/companion/diy_review.py --base HEAD~1 --dry-run",
+      "env": "Windows 11, Python 3, 2026-12-16",
+      "outcome": "Verified valid JSON output with review_md_loaded=true and three Finder lenses."
+    }
+  ],
+  "not_executed": [
+    "ast-grep, Opengrep, tach, reviewdog, Ollama, and live GitHub Actions PR webhook invocations were not run in this environment."
+  ]
+}

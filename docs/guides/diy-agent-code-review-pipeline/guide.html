@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIY Agent Code Review Pipeline: REVIEW.md, Invariants, and Finder+Verifier RDJSON · Video Buddy</title>
+<style>
+:root{color-scheme:dark;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#dce9fa;background:#091422}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:960px;margin:auto;padding:24px}
+header{padding-bottom:4px}
+main{background:#102136;border:1px solid #324e70;border-radius:14px;padding:32px;margin:16px auto 52px}
+h1{font-size:clamp(1.7rem,3.6vw,2.35rem);line-height:1.18;max-width:28ch;color:#edf5ff;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin-top:2.3em;padding-top:16px;border-top:3px solid #5b7eb0;color:#edf5ff}
+h3{color:#edf5ff;margin:1.2em 0 .35em;font-size:1.05rem}
+p,li{max-width:74ch}
+a{color:#87bdff}
+a:visited{color:#b9b6ff}
+a:focus-visible,summary:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
+strong{color:#edf5ff}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;font-weight:700;color:#93b6e0;margin:0 0 6px}
+.lead{font-size:1.08rem;color:#d6e7ff;margin:.4em 0 1em}
+.jump-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:6px}
+code,pre{background:#0b192b;color:#c9e3ff;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:2px 6px;overflow-wrap:anywhere;font-size:.9em}
+pre{padding:14px 16px;border:1px solid #2b4566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem;line-height:1.5;margin:12px 0}
+.box{border-radius:12px;padding:20px;margin:22px 0}
+.context{background:#13263b;border:1px solid #3a5878;border-top:4px solid #69cfbe}
+.context h2{margin:0 0 10px;padding:0;border:0}
+.overview{background:#152742;border:1px solid #405d86;border-top:4px solid #8eafff}
+.overview h2{margin:0 0 10px;padding:0;border:0}
+.caution{background:#30281c;border:1px solid #655638;border-left:4px solid #e6bd70;border-radius:10px;padding:15px 18px;margin:18px 0}
+.caution strong:first-child{color:#f2d699}
+.map{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map li{background:#112036;border:1px solid #354e73;border-top:3px solid #7da4ff;border-radius:10px;padding:12px 14px;margin:0;font-size:.9rem}
+.map li:nth-child(2){border-top-color:#69cfbe}
+.map li:nth-child(3){border-top-color:#e6bd70}
+.map li:nth-child(4){border-top-color:#c8a3eb}
+.map strong{display:block;margin-bottom:4px;color:#edf5ff}
+figure{margin:18px 0;padding:14px;background:#142b45;border:1px solid #3f6286;border-radius:12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.86rem;color:#b8cee6;margin-top:10px;line-height:1.45}
+figcaption strong{color:#e6f1ff}
+details{background:#152a43;border:1px solid #365575;border-radius:10px;padding:13px 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:#c3ddff}
+.reading-block{border:1px solid #344e70;border-left:4px solid #74afff;border-radius:8px;background:#142b46;margin:10px 0;padding:0}
+.reading-block>summary{padding:12px 16px;font-weight:400;color:inherit}
+.reading-block>summary strong{font-weight:750;color:#a5ccff}
+.reading-block .hint{display:block;font-size:.78rem;color:#a7bed9;margin-top:3px}
+.reading-block .body{border-top:1px solid #ffffff24;padding:10px 18px 14px}
+.reading-block .body ol,.reading-block .body ul{margin:0;padding-left:22px}
+.reading-block .body li{margin:6px 0}
+.check{background:#112e2d;border-color:#2f5c58;border-left-color:#6bd2b4}
+.check>summary strong{color:#96e4ca}
+.recovery{background:#30281c;border-color:#655638;border-left-color:#e6bd70}
+.recovery>summary strong{color:#f0d398}
+.why{background:#12243c;border-color:#3a567d;border-left-color:#c8a3eb}
+.why>summary strong{color:#dbc4f5}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #355475}
+th{color:#edf5ff;background:#0e1e33}
+.suite-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #344e70}
+.suite-footer a{display:inline-block;padding:8px 14px;background:#162d49;border:1px solid #3c5f87;border-radius:8px;text-decoration:none;font-weight:600}
+.suite-footer a:hover{background:#1f3d61}
+.takeaway{font-size:1.05rem;color:#edf5ff;font-weight:600}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #3c5f87;background:#162d49;color:#c9e2ff;vertical-align:1px;margin-left:3px}
+.tag.tested{background:#174a3f;border-color:#449c85;color:#cbf5e6}
+.tag.docs{background:#173d66;border-color:#4d87c9;color:#dceeff}
+@media(max-width:760px){main{margin:12px;padding:18px}header{padding:18px 18px 4px}.map{grid-template-columns:1fr}table{min-width:540px}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow"><a href="../index.html">All guides</a> · Coding agents · DIY implementation walkthrough</p>
+<nav class="jump-nav" aria-label="On this page">
+<a href="#routes">Routes &amp; costs</a>
+<a href="#architecture">Pipeline overview</a>
+<a href="#step-1">1 · Deterministic gates</a>
+<a href="#step-2">2 · REVIEW.md policy</a>
+<a href="#step-3">3 · Finder + Verifier harness</a>
+<a href="#step-4">4 · reviewdog &amp; eval loop</a>
+<a href="#sources">Provenance</a>
+</nav>
+</header>
+<main>
+<h1>Build a zero-SaaS Finder+Verifier PR review pipeline: <code>REVIEW.md</code>, AST rules, and <code>reviewdog</code> RDJSON</h1>
+<p class="lead">Walkthrough companion to <a href="../agent-code-review-and-invariants/guide.html"><em>Keep AI-generated code trustworthy</em></a>. Built for developers who want Anthropic’s diff-scoped Finder+Verifier review architecture and Jonathan Blow’s invariant boundary without buying Team/Enterprise PR hosting—using permissive open-source primitives tested in this repository (16 December 2026).</p>
+
+<div class="caution">
+<strong>Scope and what is verified in this repo right now:</strong>
+<ul style="margin:.4em 0 0;padding-left:20px">
+<li><strong>Tested locally:</strong> Repository <code>REVIEW.md</code>, property/invariant checks in <code>tests/test_invariants.py</code> (3 invariant test groups), HTML/provenance validator in <code>tools/validate_guides.py</code>, and the reference Finder→Verifier filter harness in <a href="companion/diy_review.py"><code>companion/diy_review.py</code></a> (tested via <code>pytest tests/test_diy_review.py</code> and live <code>--dry-run</code> against repo history).</li>
+<li><strong>Not executed here:</strong> Standalone binaries for <code>ast-grep</code>, <code>Opengrep</code>, <code>reviewdog</code>, <code>tach</code>, or live Ollama/PR webhook calls were not run in GitHub Actions against an open PR in this session.</li>
+</ul>
+</div>
+
+<section class="box context" id="routes" aria-labelledby="routes-title">
+<p class="eyebrow">Before installing anything</p>
+<h2 id="routes-title">Pick your zero-SaaS review route</h2>
+<p>Every route below uses the same two-stage discipline: run cheap deterministic checks before invoking any model, then pass only changed hunks plus repo policy to parallel Finders and a skeptical Verifier.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Route</th><th scope="col">Tooling &amp; licenses</th><th scope="col">Hardware / billing</th><th scope="col">When to choose</th></tr></thead>
+<tbody>
+<tr><td><strong>Local CLI / BYOK harness</strong> <span class="tag tested">Harness in repo</span></td><td><code>pre-commit</code> + <code>ast-grep</code> (<code>MIT</code>) + <code>companion/diy_review.py</code> + <code>claude -p</code> or <code>codex exec</code></td><td>Existing agent plan or PAYG tokens; runs in local terminal or CI</td><td>You already pay for Claude/OpenAI CLI tools and want diff-scoped second opinions pre-push</td></tr>
+<tr><td><strong>Self-hosted local model</strong></td><td>Same Layer-0 + <code>diy_review.py</code> piped to <code>Ollama</code> or <code>vLLM</code></td><td><code>8–12+ GB</code> VRAM for quantized coding/reasoning models; <code>$0</code> per token</td><td>Strict offline privacy, air-gapped repos, or unlimited automated review loops</td></tr>
+<tr><td><strong>Self-hosted GitHub bot</strong></td><td><a href="https://github.com/The-PR-Agent/pr-agent"><code>The-PR-Agent/pr-agent</code></a> (<code>MIT</code>) + <a href="https://github.com/reviewdog/reviewdog"><code>reviewdog</code></a> (<code>MIT</code>)</td><td>You host GitHub Action / runner and pay API tokens</td><td>Multi-contributor GitHub repo wanting automated inline PR comments and summaries</td></tr>
+<tr><td><strong>Managed Team/Enterprise service</strong></td><td><a href="https://claude.com/product/code-review">Claude Code Review</a> (hosted)</td><td>Paid Team/Enterprise seat</td><td>Zero bot maintenance matters more than custom local runners or model choice</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="box overview" id="architecture" aria-labelledby="arch-title">
+<p class="eyebrow">System architecture</p>
+<h2 id="arch-title">Four stages from pre-commit to inline PR diagnostics</h2>
+<figure>
+<svg viewBox="0 0 880 210" role="img" aria-labelledby="pipeline-svg-title pipeline-svg-desc">
+<title id="pipeline-svg-title">Zero-SaaS Finder plus Verifier Code Review Pipeline</title>
+<desc id="pipeline-svg-desc">Stage 0 deterministic checks feed git diff and REVIEW.md to three parallel Finders, a skeptical Verifier plus diff-hunk filter, and reviewdog RDJSON output.</desc>
+<rect x="8" y="12" width="188" height="176" rx="10" fill="#112e2d" stroke="#6bd2b4" stroke-width="2"/>
+<text x="102" y="38" text-anchor="middle" fill="#96e4ca" font-size="13" font-weight="700">0 · DETERMINISTIC</text>
+<text x="102" y="64" text-anchor="middle" fill="#dce9fa" font-size="12">ruff / pre-commit</text>
+<text x="102" y="86" text-anchor="middle" fill="#dce9fa" font-size="12">ast-grep / Opengrep</text>
+<text x="102" y="108" text-anchor="middle" fill="#dce9fa" font-size="12">tach import graph</text>
+<text x="102" y="130" text-anchor="middle" fill="#dce9fa" font-size="12">Invariant unit tests</text>
+<text x="102" y="164" text-anchor="middle" fill="#96e4ca" font-size="11">Zero tokens · Hard fail</text>
+
+<path d="M200 100 L226 100" stroke="#87bdff" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+<rect x="230" y="12" width="196" height="176" rx="10" fill="#142b46" stroke="#7da4ff" stroke-width="2"/>
+<text x="328" y="38" text-anchor="middle" fill="#a5ccff" font-size="13" font-weight="700">1 · PARALLEL FINDERS</text>
+<text x="328" y="64" text-anchor="middle" fill="#dce9fa" font-size="12">git diff base..HEAD + REVIEW.md</text>
+<rect x="248" y="78" width="160" height="26" rx="6" fill="#0b192b" stroke="#405d86"/>
+<text x="328" y="95" text-anchor="middle" fill="#c9e3ff" font-size="11">invariants_and_logic</text>
+<rect x="248" y="110" width="160" height="26" rx="6" fill="#0b192b" stroke="#405d86"/>
+<text x="328" y="127" text-anchor="middle" fill="#c9e3ff" font-size="11">security_and_boundaries</text>
+<rect x="248" y="142" width="160" height="26" rx="6" fill="#0b192b" stroke="#405d86"/>
+<text x="328" y="159" text-anchor="middle" fill="#c9e3ff" font-size="11">spec_and_tests</text>
+
+<path d="M430 100 L456 100" stroke="#87bdff" stroke-width="2.5"/>
+
+<rect x="460" y="12" width="204" height="176" rx="10" fill="#231c33" stroke="#c8a3eb" stroke-width="2"/>
+<text x="562" y="38" text-anchor="middle" fill="#dbc4f5" font-size="13" font-weight="700">2 · SKEPTICAL VERIFIER</text>
+<text x="562" y="66" text-anchor="middle" fill="#dce9fa" font-size="12">Re-read real code:</text>
+<text x="562" y="88" text-anchor="middle" fill="#dce9fa" font-size="12">1. Actually broken?</text>
+<text x="562" y="110" text-anchor="middle" fill="#dce9fa" font-size="12">2. Consequential (not nit)?</text>
+<text x="562" y="132" text-anchor="middle" fill="#dce9fa" font-size="12">3. Inside changed hunks?</text>
+<text x="562" y="164" text-anchor="middle" fill="#dbc4f5" font-size="11">Drops pre_existing &amp; noise</text>
+
+<path d="M668 100 L694 100" stroke="#87bdff" stroke-width="2.5"/>
+
+<rect x="698" y="12" width="174" height="176" rx="10" fill="#13263b" stroke="#69cfbe" stroke-width="2"/>
+<text x="785" y="38" text-anchor="middle" fill="#96e4ca" font-size="13" font-weight="700">3 · REVIEWDOG RDJSON</text>
+<text x="785" y="70" text-anchor="middle" fill="#dce9fa" font-size="12">diy_review.py emits</text>
+<text x="785" y="92" text-anchor="middle" fill="#dce9fa" font-size="12">standard RDJSON</text>
+<text x="785" y="122" text-anchor="middle" fill="#dce9fa" font-size="12">Inline PR comments or</text>
+<text x="785" y="144" text-anchor="middle" fill="#dce9fa" font-size="12">terminal report</text>
+<text x="785" y="166" text-anchor="middle" fill="#96e4ca" font-size="11">Sweep class once</text>
+</svg>
+<figcaption><strong>End-to-end review dataflow.</strong> Mechanical rules run first with zero LLM cost; LLM Finders stay strictly advisory over changed hunks and must survive both the skeptical Verifier and exact line filtering.</figcaption>
+</figure>
+<ol class="map">
+<li><strong>1 · Deterministic gate</strong>Move formatting, secrets, import layering, and math/path invariants out of prompts into fast tools.</li>
+<li><strong>2 · Policy split</strong>Put generation habits in <code>AGENTS.md</code> and review-only severity rules in default-branch <code>REVIEW.md</code>.</li>
+<li><strong>3 · Finder → Verifier</strong>Run three narrow Finder lenses, then reject any unverified, pre-existing, or out-of-diff finding.</li>
+<li><strong>4 · Emit &amp; measure</strong>Pipe RDJSON through <code>reviewdog</code> and benchmark against real past bugs.</li>
+</ol>
+</section>
+
+<h2 id="step-1">1 · Lock style, imports, and invariants before an LLM reads a diff</h2>
+<p class="takeaway">LLMs are noisy formatters and unreliable global invariant checkers; let deterministic tools fail fast on every rule you can express structurally.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> wire pre-commit, invariant tests, and permissive AST/boundary tools<span class="hint">Zero-token foundation running in milliseconds before agent review</span></summary><div class="body"><ol>
+<li>Verify your repository’s fast checks already catch formatting, secrets, and core data invariants: in this repo, <code>.pre-commit-config.yaml</code> enforces Ruff formatting, Ruff lint, private keys, and <code>gitleaks</code>, while <a href="../../../tests/test_invariants.py"><code>tests/test_invariants.py</code></a> locks slug idempotence, fuzzy matching, and workspace path containment.</li>
+<li>Add structural AST rules with <a href="https://github.com/ast-grep/ast-grep"><code>ast-grep</code></a> (<code>MIT</code>) for multi-file bug sweeps (for example, catching raw currency multiplication or bare <code>subprocess.run(..., shell=True)</code>) and <a href="https://github.com/opengrep/opengrep"><code>Opengrep</code></a> (<code>LGPL-2.1</code>) if you need Semgrep-syntax dataflow rules without adopting the proprietary Semgrep Rules License v1.0.</li>
+<li>Lock architectural module boundaries (so leaf helpers never import protected orchestration layers) using <a href="https://github.com/tach-org/tach"><code>tach</code></a> (<code>MIT</code>) or <code>import-linter</code> (<code>BSD-2-Clause</code>), and exercise edge-case round trips with <a href="https://github.com/HypothesisWorks/hypothesis"><code>Hypothesis</code></a> (<code>MPL-2.0</code>).</li>
+</ol>
+<pre><code>uv run pytest tests/test_invariants.py tests/test_validate_guides.py
+uv run pre-commit run --files REVIEW.md tests/test_invariants.py</code></pre>
+</div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> prevents 50-round style churn and proves global invariants instead of hoping reviewers spot them<span class="hint">Separates cheap deterministic proof from semantic bug hunting</span></summary><div class="body"><p>As Anthropic observed on monorepo bots and Jonathan Blow noted on invariant coupling, mixing formatting nits with real bugs hides critical failures and relies on fragile probabilistic reasoning for invariants that property tests or dependency graphs can enforce 100% of the time.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> pre-commit and invariant tests pass cleanly in under a second<span class="hint">Confirmed locally on Windows 11 in this repository</span></summary><div class="body"><p>Expect <code>pytest tests/test_validate_guides.py tests/test_invariants.py</code> to report <code>11 passed</code> with exit code <code>0</code> before any agent review runs.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> a property or boundary check catches an edge case in existing code<span class="hint">Fix or explicitly isolate the invariant before tweaking prompts</span></summary><div class="body"><p>Do not relax the test assertion or silence the hook inside <code>REVIEW.md</code>. Keep deterministic tests strict on invariants and let <code>REVIEW.md</code> explicitly list automated rules under <code>## Skip (handled elsewhere)</code> so LLM reviewers stop repeating them.</p></div></details>
+
+<h2 id="step-2">2 · Separate build instructions from review policy with <code>REVIEW.md</code></h2>
+<p class="takeaway">Put how agents write code in <code>AGENTS.md</code> or <code>CLAUDE.md</code>; put what review agents must flag or ignore in root <code>REVIEW.md</code>.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> commit a concise <code>REVIEW.md</code> at repository root on the default branch<span class="hint">Starter template shipped in companion/REVIEW.example.md and repo root</span></summary><div class="body"><p>Copy or adapt <a href="companion/REVIEW.example.md"><code>companion/REVIEW.example.md</code></a> to your repository’s <code>REVIEW.md</code> and merge it to <code>main</code>:</p>
+<pre><code># REVIEW.md
+## Flag as important
+- State/invariant violations (primary record updated without cache/index update).
+- Missing auth checks, unvalidated external input, or secret leakage.
+- Currency/unit assumptions (e.g., multiplying zero-decimal currencies by 100).
+- New APIs or state transitions lacking a test or rollback path.
+
+## Skip (handled elsewhere)
+- Formatting, import sorting, and line length (handled by ruff / pre-commit).
+- Generated output directories (src/gen/, dist/, vendor/).</code></pre></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> keeps generation prompts lean and makes both local harnesses and hosted tools honor repo exclusions<span class="hint">Prevents rule pollution across unrelated feature branches</span></summary><div class="body"><p>Both Claude Code’s hosted/local reviewers and our DIY <a href="companion/diy_review.py"><code>companion/diy_review.py</code></a> load root <code>REVIEW.md</code> automatically while evaluating diffs—keeping noise exclusions version-controlled next to the code.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> every bullet in <code>REVIEW.md</code> names a concrete failure mode or tool that owns the skipped check<span class="hint">Run diy_review.py --dry-run to confirm discovery</span></summary><div class="body"><pre><code>uv run python docs/guides/diy-agent-code-review-pipeline/companion/diy_review.py --base HEAD~1 --dry-run</code></pre><p>Confirm the JSON payload prints <code>"review_md_loaded": true</code> and lists all three <code>finder_lenses</code>.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> <code>review_md_loaded</code> returns <code>false</code><span class="hint">Check working directory or explicit --review-md path</span></summary><div class="body"><p>Pass <code>--repo /path/to/repo</code> and <code>--review-md REVIEW.md</code> explicitly, and make sure <code>REVIEW.md</code> exists on the checked-out base branch.</p></div></details>
+
+<h2 id="step-3">3 · Run diff-scoped Finder + Verifier consensus via <code>diy_review.py</code></h2>
+<p class="takeaway">Three focused Finder lenses propose candidates over <code>git diff</code>; a skeptical Verifier plus hunk filter drops every hallucinated or pre-existing comment.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> inspect changed hunks and verify filtering locally with dry-run, mock, and live commands<span class="hint">Stdlib-only Python harness testable with pytest before wiring any LLM</span></summary><div class="body"><ol>
+<li>Inspect how <a href="companion/diy_review.py"><code>companion/diy_review.py</code></a> scopes attention: <code>parse_changed_lines()</code> parses unified diff headers (<code>+++ b/...</code>, <code>@@ ... +start,count @@</code>) so unchanged lines never receive comments, mirroring Round-2+ incremental diff scoping.</li>
+<li>Test the filtering gate offline with a sample JSON file (<code>--mock-findings</code>) or run the unit suite (<a href="../../../tests/test_diy_review.py"><code>tests/test_diy_review.py</code></a>) to confirm pre-existing, dropped, and out-of-hunk items are discarded while kept findings serialize cleanly to RDJSON:
+<pre><code>uv run pytest tests/test_diy_review.py
+# Wire any CLI model that reads a prompt on stdin and prints JSON:
+uv run python docs/guides/diy-agent-code-review-pipeline/companion/diy_review.py `
+  --base origin/main `
+  --finder-cmd "ollama run qwen2.5-coder:14b" `
+  --verifier-cmd "claude -p --output-format json" &gt; review.rdjson</code></pre></li>
+<li>Notice that the Finder command runs once per lens (<code>invariants_and_logic</code>, <code>security_and_boundaries</code>, <code>spec_and_tests</code>) and the Verifier command inspects the combined candidates against <code>REVIEW.md</code> and the diff before emitting final diagnostics.</li>
+</ol></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> separates high-recall bug discovery from high-precision false-positive rejection<span class="hint">Directly mirrors Anthropic’s &lt;1% false-positive pattern</span></summary><div class="body"><p>Single-shot reviewer prompts either miss subtle edge cases when constrained to stay quiet or flood PRs with speculative comments when told to look hard. Splitting specialized Finders from a skeptical Verifier—then enforcing <code>verdict == "keep"</code>, <code>pre_existing == False</code>, and exact changed-line membership in deterministic Python—eliminates speculative noise even if a model over-flags.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> unit tests prove out-of-diff, rejected, and pre-existing candidates are stripped<span class="hint">Confirm JSON conforms to reviewdog RDJSON structure</span></summary><div class="body"><p>Running <code>uv run pytest tests/test_diy_review.py</code> executes 3 tests covering unified diff line extraction, filtering rules, and CLI <code>--dry-run</code> / <code>--mock-findings</code> output shape (<code>"source": {"name": "diy-finder-verifier"}</code> and <code>"diagnostics": [...]</code>).</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> your wrapped CLI prints prose or Markdown fences around JSON<span class="hint">Add a tiny wrapper enforcing --output-format json or JSON extraction</span></summary><div class="body"><p><code>invoke_json_command()</code> calls <code>json.loads()</code> on stdout. If a local Ollama model wraps its answer in triple backticks, pipe through a tiny Python stdin/stdout wrapper (or set Ollama’s JSON format option) so strict JSON reaches <code>diy_review.py</code>.</p></div></details>
+
+<h2 id="step-4">4 · Post inline comments with <code>reviewdog</code> and calibrate on a 5-bug eval</h2>
+<p class="takeaway">Pipe RDJSON into <code>reviewdog</code> for portable GitHub/local annotations, then track action rate and rounds-to-pass against real past regressions.</p>
+
+<details class="reading-block" open><summary><strong>Do:</strong> connect RDJSON to reviewdog and benchmark against 3–5 historical bugs<span class="hint">Runs identically on pull_request CI triggers or developer laptops</span></summary><div class="body"><ol>
+<li>In CI (or locally with <a href="https://github.com/reviewdog/reviewdog"><code>reviewdog</code></a> <code>MIT</code> installed), feed the RDJSON stream directly into <code>reviewdog</code>—switching only the reporter flag between local terminal review and GitHub inline PR review:
+<pre><code># Local terminal summary:
+cat review.rdjson | reviewdog -f=rdjson -reporter=local
+
+# GitHub Actions inline PR review comments:
+cat review.rdjson | reviewdog -f=rdjson -reporter=github-pr-review -filter-mode=added</code></pre></li>
+<li>Collect 3–5 concrete bugs from past commits or regression tickets in your repo (such as off-by-one chunk boundaries, unvalidated path resolution, or stale index updates) and verify whether your prompt/model pair flags them without flagging clean neighbor commits.</li>
+<li>Whenever a real bug escapes into review, add an <a href="https://github.com/ast-grep/ast-grep"><code>ast-grep</code></a> rule or invariant test if it is structural—or tighten <code>REVIEW.md</code> and instruct the reviewer to sweep the whole PR for all instances of that bug class in one round.</li>
+</ol></div></details>
+
+<details class="reading-block why"><summary><strong>Why:</strong> keeps review quality empirical and avoids locking prompts to GitHub’s REST API<span class="hint">Decouples finding generation from PR comment posting</span></summary><div class="body"><p>Because <code>diy_review.py</code> emits standard RDJSON, changing git hosts or switching between local terminal output and PR annotations requires zero Python edits—and tracking action rate prevents prompt bloat from creating annoying nits.</p></div></details>
+
+<details class="reading-block check"><summary><strong>Check:</strong> incremental Round-2 runs pass <code>git diff &lt;last_reviewed_sha&gt;..HEAD</code> cleanly<span class="hint">Confirm Round-2 comments stay inside the new fix commit</span></summary><div class="body"><p>On Round 2, pass <code>--base &lt;last_reviewed_sha&gt;</code> rather than <code>origin/main</code> so previously reviewed lines cannot trigger infinite style churn.</p></div></details>
+
+<details class="reading-block recovery"><summary><strong>If this fails:</strong> reviewdog posts comments outside the PR diff or hits GitHub permissions<span class="hint">Match -filter-mode=added and pull_request token scopes</span></summary><div class="body"><p>Use <code>-filter-mode=added</code> or <code>diff_context</code> in <code>reviewdog</code>, and on forked PRs trigger <code>reviewdog</code> from a workflow with explicit <code>pull-requests: write</code> scope rather than passing secrets to untrusted fork builds.</p></div></details>
+
+<h2 id="sources">Sources, companion files, and verification</h2>
+<details>
+<summary>Provenance, workspace deliverables, and verified checks (checked 2026-12-16)</summary>
+<ul>
+<li><strong>Conceptual basis:</strong> Built from <a href="../agent-code-review-and-invariants/guide.html"><em>Keep AI-generated code trustworthy</em></a> (synthesizing Anthropic’s <em>Claude Code Review, explained</em> and Jonathan Blow on invariants) plus primary OSS verification in <a href="../../agents/research/open-source-diy-alternatives-prior-art-2026-12.md">the DIY OSS prior-art report</a>.</li>
+<li><strong>Repository deliverables tested locally:</strong> <a href="../../../REVIEW.md"><code>REVIEW.md</code></a>, <a href="companion/REVIEW.example.md"><code>companion/REVIEW.example.md</code></a>, <a href="companion/diy_review.py"><code>companion/diy_review.py</code></a>, <a href="../../../tests/test_diy_review.py"><code>tests/test_diy_review.py</code></a>, and <a href="../../../tests/test_invariants.py"><code>tests/test_invariants.py</code></a>.</li>
+<li><strong>Commands executed and passing:</strong> <code>uv run pytest tests/test_diy_review.py tests/test_invariants.py tests/test_validate_guides.py</code>, <code>diy_review.py --base HEAD~1 --dry-run</code>, and <code>tools/validate_guides.py</code>.</li>
+<li><strong>Not executed here:</strong> Standalone <code>ast-grep</code>, <code>Opengrep</code>, <code>reviewdog</code>, and live <code>Ollama</code> / GitHub Actions webhook triggers against an open remote PR were not run on this Windows workstation.</li>
+</ul>
+</details>
+
+<nav class="suite-footer" aria-label="Related guides">
+<a href="../agent-code-review-and-invariants/guide.html">← Decision guide (Body A)</a>
+<a href="../index.html">All Video Buddy guides →</a>
+</nav>
+</main>
+</body>
+</html>
