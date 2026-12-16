@@ -114,7 +114,7 @@ Provider progress: research29 complete; YOLOE32 has bounded text/visual findings
 | 70 | Spike: Tesseract crop cross-check for exact on-screen text | open |
 | 72 | Adopt REVIEW.md, tools/validate_guides.py, and invariant tests | ✅ done |
 | 73 | Build and test DIY diff-scoped Finder-Verifier review harness | ✅ done |
-| 74 | Promote commercial-safe DIY routes and cross-links in existing guides | open |
+| 74 | Promote commercial-safe DIY routes and cross-links in existing guides | in_progress |
 | 75 | Author diy-agent-code-review-pipeline Body B guide | open |
 | 76 | Spike build123d, rhino3dm, ifcopenshell, and headless Blender export | open |
 | 77 | Author code-first-cad-and-spatial-walkthroughs guide with companions | open |

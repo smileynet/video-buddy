@@ -1,7 +1,7 @@
 ---
 id: "74"
 title: "Promote commercial-safe DIY routes and cross-links in existing guides"
-status: open
+status: in_progress
 blocked_by: []
 priority: medium
 validation_criteria:
