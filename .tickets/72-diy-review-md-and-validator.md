@@ -1,7 +1,7 @@
 ---
 id: "72"
 title: "Adopt REVIEW.md, tools/validate_guides.py, and invariant tests"
-status: open
+status: in_progress
 blocked_by: []
 priority: high
 validation_criteria:
