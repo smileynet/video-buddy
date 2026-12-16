@@ -218,7 +218,7 @@ Inspecting <a href="https://github.com/cth9191/cpp-motion-guide/blob/main/BENCHM
 <summary>Roll-your-own local stack (replace Higgsfield, HappyWan, and HyperFrames)</summary>
 <p>If you prefer owning the whole pipeline locally without Higgsfield credits or SaaS wrappers:</p>
 <ul>
-<li><strong>Local grey-box renderer:</strong> Use <a href="https://github.com/cth9191/cpp-motion-guide"><code>cth9191/cpp-motion-guide</code></a> (<code>MIT</code>, incl. <code>--pass depth</code> and <code>--pass ids</code> passes), build on <a href="https://github.com/raysan5/raylib"><code>raysan5/raylib</code></a> (<code>zlib</code>), or replace <code>HyperFrames</code> with a 40-line Three.js + headless Playwright script piped straight to <code>FFmpeg</code>.</li>
+<li><strong>Local grey-box renderer:</strong> Use <a href="https://github.com/cth9191/cpp-motion-guide"><code>cth9191/cpp-motion-guide</code></a> (<code>MIT</code>, incl. <code>--pass depth</code> and <code>--pass ids</code> passes), build on <a href="https://github.com/raysan5/raylib"><code>raysan5/raylib</code></a> (<code>zlib</code>), or replace <code>HyperFrames</code> with a 40-line Three.js + headless Playwright script piped straight to <code>FFmpeg</code>. See our tested RTX 5070 <code>--pass depth</code> / <code>--pass ids</code> stills and <code>FFmpeg</code> <code>bt709</code> splice walkthrough in <a href="../diy-local-ai-video-conditioning/guide.html"><em>DIY local AI video conditioning</em></a>.</li>
 <li><strong>Local multi-reference video conditioning:</strong> Drive <a href="https://github.com/Comfy-Org/ComfyUI"><code>Comfy-Org/ComfyUI</code></a> (<code>GPL-3.0</code>) + <a href="https://github.com/kijai/ComfyUI-WanVideoWrapper"><code>ComfyUI-WanVideoWrapper</code></a> (<code>Apache-2.0</code>) running <a href="https://github.com/Wan-Video/Wan2.1"><code>Wan2.1</code></a> + <a href="https://github.com/ali-vilab/VACE"><code>ali-vilab/VACE</code></a> (<code>Apache-2.0</code> code &amp; weights) over its local HTTP JSON API. Note: <a href="https://github.com/Lightricks/LTX-Video"><code>LTX-Video</code></a> LTX-2.x weights carry a <code>&lt;$10M</code> revenue cap and target <code>32 GB+</code> VRAM, whereas <code>Wan2.1</code> stays <code>Apache-2.0</code>.</li>
 <li><strong>Hardware boundary:</strong> On <code>12 GB</code> VRAM (such as an RTX 5070), stick to <code>Wan 2.1 1.3B</code> / <code>Wan 2.2 5B</code> or FP8/GGUF offloaded <code>14B</code> clips at <code>480p</code> (4–5 s per shot) and splice via <code>FFmpeg</code>—do not expect 70-reference <code>1080p</code> generation in one pass without <code>24 GB+</code> VRAM.</li>
 </ul>
@@ -249,6 +249,7 @@ Inspecting <a href="https://github.com/cth9191/cpp-motion-guide/blob/main/BENCHM
 
 <nav class="suite-footer" aria-label="Guide set">
 <a href="../claude-earth-documentaries/guide.html">← Earth Docs</a>
+<a href="../diy-local-ai-video-conditioning/guide.html">DIY local depth/VACE walkthrough →</a>
 <a href="../claude-blender-to-threejs/guide.html">Blender → Three.js →</a>
 </nav>
 </main>

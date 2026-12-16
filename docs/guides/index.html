@@ -99,12 +99,13 @@ a:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
 </div>
 <div class="card hub">
 <h3><a href="claude-blender-workflow/guide.html">Animated video with Claude Code, Blender &amp; Three.js</a></h3>
-<p>Start here: pick between code-drawn cartoons, assembled documentaries, elevation Earth documentaries, Three.js grey-box AI video, and Blender-to-Three.js ports. Six guides.</p>
+<p>Start here: pick between code-drawn cartoons, assembled documentaries, elevation Earth documentaries, Three.js grey-box AI video, local depth/VACE conditioning, and Blender-to-Three.js ports. Seven guides.</p>
 <ul>
 <li><a href="claude-blender-cartoons/guide.html">Make a 3D cartoon short</a> (Leverage Wolf)</li>
 <li><a href="claude-3d-documentary/guide.html">Make a long-form 3D data documentary</a> (Mr omi)</li>
 <li><a href="claude-earth-documentaries/guide.html">Make 3D Earth documentaries with NOAA ETOPO 2022</a> (Leverage Wolf)</li>
 <li><a href="threejs-greybox-ai-video/guide.html">Direct AI video faster with Three.js + HyperFrames or C++ Motion Guide</a> (Chase AI)</li>
+<li><a href="diy-local-ai-video-conditioning/guide.html">Local AI video conditioning with C++ depth/IDs passes, Wan 2.1 VACE, and FFmpeg</a> (DIY OSS)</li>
 <li><a href="claude-blender-to-threejs/guide.html">Build 250-part Blender models and port to Three.js</a> (Chase AI)</li>
 </ul>
 </div>
@@ -154,6 +155,11 @@ a:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
 <p>Separate leaf tasks from global invariants, stop 50-round PR intent drift, and tune Finder+Verifier review with <code>REVIEW.md</code>.</p>
 <p class="meta">Anthropic &amp; Jonathan Blow · <a href="agent-code-review-and-invariants/README.md">source and checks</a></p>
 </div>
+<div class="card teal">
+<h3><a href="diy-agent-code-review-pipeline/guide.html">Build a zero-SaaS Finder+Verifier PR review pipeline: <code>REVIEW.md</code>, AST rules, and <code>reviewdog</code> RDJSON</a></h3>
+<p>Wire Layer-0 deterministic gates (<code>pre-commit</code>, <code>ast-grep</code>, <code>Opengrep</code>, <code>tach</code>, <code>Hypothesis</code>) with the stdlib Finder+Verifier harness emitting <code>reviewdog</code> RDJSON.</p>
+<p class="meta">DIY OSS walkthrough · <a href="diy-agent-code-review-pipeline/README.md">source and checks</a></p>
+</div>
 </div>
 
 <h2 id="vector">Vector graphics</h2>
@@ -176,6 +182,11 @@ a:focus-visible{outline:3px solid #86c4ff;outline-offset:3px}
 <h3><a href="spatial-3d-from-photos-and-plans/guide.html">Turn room photos and floor plans into walkable 3D spaces and editable CAD/Blender models</a></h3>
 <p>Compare GPT-6.3 Astra staging and Cartesian against open local Blender + Bonsai (<code>IfcOpenShell</code>), <code>openPlan3D</code>, and DUSt3R / VGGT, with a 3-Check Spatial Audit.</p>
 <p class="meta">OpenAI, FORMAS AI &amp; open BIM · <a href="spatial-3d-from-photos-and-plans/README.md">source and checks</a></p>
+</div>
+<div class="card violet">
+<h3><a href="code-first-cad-and-spatial-walkthroughs/guide.html">Code-first CAD, OpenBIM, and spatial walkthroughs: <code>build123d</code>, <code>rhino3dm</code>, <code>IfcOpenShell</code>, and open splats</a></h3>
+<p>Author parametric <code>.step</code>/<code>.3dm</code> parts, IFC4 walls and windows, and headless Blender <code>.glb</code> audits in isolated <code>uv</code> runs—plus commercial-safe splat and GIS starters.</p>
+<p class="meta">DIY OSS walkthrough · <a href="code-first-cad-and-spatial-walkthroughs/README.md">source and checks</a></p>
 </div>
 </div>
 
