@@ -1,7 +1,7 @@
 ---
 id: "75"
 title: "Author diy-agent-code-review-pipeline Body B guide"
-status: open
+status: in_progress
 blocked_by: ["72", "73"]
 priority: high
 validation_criteria:
