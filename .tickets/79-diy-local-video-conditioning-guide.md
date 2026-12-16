@@ -1,7 +1,7 @@
 ---
 id: "79"
 title: "Author diy-local-ai-video-conditioning Body B guide"
-status: open
+status: in_progress
 blocked_by: ["78"]
 priority: medium
 validation_criteria:
