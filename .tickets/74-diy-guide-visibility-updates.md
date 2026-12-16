@@ -1,7 +1,7 @@
 ---
 id: "74"
 title: "Promote commercial-safe DIY routes and cross-links in existing guides"
-status: in_progress
+status: done
 blocked_by: []
 priority: medium
 validation_criteria:
@@ -14,7 +14,14 @@ In `spatial-3d-from-photos-and-plans/guide.html` and `agent-code-review-and-inva
 
 ## Acceptance criteria
 
-- [ ] `spatial-3d-from-photos-and-plans/guide.html` visible route table includes `COLMAP + gsplat + SuperSplat` and `build123d + rhino3dm`.
-- [ ] `agent-code-review-and-invariants/guide.html` visible route table distinguishes `Semgrep Rules v1.0` from `ast-grep` (MIT) and `Opengrep` (LGPL-2.1).
-- [ ] `blender-ai-addons/guide.html` and `claude-blender-to-threejs/guide.html` include light cross-links to programmatic CAD and splat capture.
-- [ ] `tools/validate_guides.py` and `pre-commit` pass on all modified files.
+- [x] `spatial-3d-from-photos-and-plans/guide.html` visible route table includes `COLMAP + gsplat + SuperSplat` and `build123d + rhino3dm`.
+- [x] `agent-code-review-and-invariants/guide.html` visible route table distinguishes `Semgrep Rules v1.0` from `ast-grep` (MIT) and `Opengrep` (LGPL-2.1).
+- [x] `blender-ai-addons/guide.html` and `claude-blender-to-threejs/guide.html` include light cross-links to programmatic CAD and splat capture.
+- [x] `tools/validate_guides.py` and `pre-commit` pass on all modified files.
+
+## Resolution (2026-12-16)
+
+Added DIY OSS comparison rows and cross-links across four guides.
+
+### Verification
+1. ✓ Updated guides pass tools/validate_guides.py and pre-commit — "Added COLMAP+gsplat+SuperSplat and build123d+rhino3dm rows to spatial-3d-from-photos-and-plans, ast-grep/Opengrep vs Semgrep License row to agent-code-review-and-invariants, and OSS CAD/splat pointers to blender-ai-addons and claude-blender-to-threejs; validated 4 pages + 2 provenance files via tools/validate_guides.py and pre-commit."
