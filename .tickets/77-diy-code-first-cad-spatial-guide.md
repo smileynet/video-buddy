@@ -1,7 +1,7 @@
 ---
 id: "77"
 title: "Author code-first-cad-and-spatial-walkthroughs guide with companions"
-status: open
+status: in_progress
 blocked_by: ["74", "76"]
 priority: medium
 validation_criteria:
