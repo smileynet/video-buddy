@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Video Buddy status</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1120;--panel:#111b2f;--panel2:#162540;--line:#27395a;--text:#e8eef9;--muted:#a3b3cf;--blue:#6aaeff;--blue2:#3b82e0;--cyan:#56d4f0;--ask:#ffc857;--bad:#ff8b8b;--ok:#7fe0b0;--gem-emerald:#54c99a;--gem-sapphire:#66a9ff;--gem-garnet:#e27a91;--gem-amethyst:#a98be8;--gem-citrine:#dcb85f;--r:14px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 clamp(16px,4vw,40px) 64px}
+a{color:var(--blue)}a:hover{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto}
+header{padding:28px 0 8px}
+.eyebrow{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{margin:4px 0 4px;font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.02em}
+.updated{color:var(--muted);font-size:14px;margin:0}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 22px;border-bottom:1px solid var(--line)}
+[role=tab]{font:inherit;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;min-height:44px;cursor:pointer}
+[role=tab][aria-selected=true]{color:var(--text);border-bottom-color:var(--blue)}
+h2{font-size:13px;margin:0 0 10px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+section{margin:0 0 28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card.latest{background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.card h3{margin:6px 0 6px;font-size:clamp(21px,3vw,26px);line-height:1.25}
+.card p{margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.chip{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:12.5px;color:var(--text);background:#0e1830}
+.chip.shipped{border-color:#2f6f9b}.chip.progress{border-color:#3b5fb0}.chip.blocked{border-color:var(--bad);color:var(--bad)}.chip.decision,.chip.needs{border-color:var(--ask);color:var(--ask)}.chip.learning{border-color:#6a7fb0}
+.changes{margin:8px 0 12px;padding-left:20px}.changes li{margin:3px 0}
+.try{display:inline-block;margin:4px 0 12px;padding:10px 16px;min-height:44px;border-radius:10px;background:var(--blue2);color:#fff;text-decoration:none;font-weight:600}
+.try:hover{background:#2f6fc7;color:#fff}
+details{border-top:1px solid var(--line);padding:8px 0}
+details>summary{cursor:pointer;color:var(--muted);min-height:32px}
+details.row{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:0 0 8px}
+details.row>summary{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 0;color:var(--text);min-height:44px}
+details.row .when{color:var(--muted);font-size:13px;min-width:92px}
+details.row .ttl{flex:1 1 260px}
+details.row .body{padding:0 0 14px}
+.asks{display:grid;gap:12px}
+.ask{border:1px solid var(--ask);border-radius:var(--r);padding:16px;background:#1b1a14}
+.ask h3{margin:0 0 6px;font-size:18px}
+.ask .rec{color:var(--ask);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.opts button,.tools button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.opts button:hover,.tools button:hover{border-color:var(--blue)}
+.reply{margin-top:8px;font-size:14px;color:var(--muted)}
+.reply input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.none{color:var(--muted);border:1px dashed var(--line);border-radius:var(--r);padding:14px 18px}
+.visual{margin:12px 0}
+.visual img{max-width:100%;max-height:420px;width:auto;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--line);display:block}
+.visual figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+.bar{height:14px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--cyan))}
+.pl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.steps li{flex:1 1 120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0e1830;font-size:14px}
+.steps li.done{border-color:#2f6f9b}.steps li.now{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}.steps li small{display:block;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.metrics div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0e1830}
+.metrics b{display:block;font-size:24px;color:var(--cyan)}.metrics small{color:var(--muted)}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.compare figcaption{text-align:center}
+.compare figure{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.tools input[type=search]{flex:1 1 240px;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.tools .on{border-color:var(--blue);background:#1b3256}
+.count{color:var(--muted);font-size:14px;margin:0 0 10px}
+.more{margin-top:10px}
+.stack{display:flex;height:14px;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--bg)}
+.stack i{display:block;height:100%}.s-done{background:var(--blue2)}.s-in_progress{background:var(--cyan)}.s-ready{background:var(--ok)}.s-blocked{background:#7f8fb0}.s-backlog{background:#3a4a6a}.s-cancelled{background:#667085}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:8px 0 0}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lane{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1830}
+.lane h3{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:600}
+.lane ol{margin:0;padding-left:20px;font-size:14px}.lane li{margin:4px 0}
+.tid{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#tickets .group{text-transform:none;letter-spacing:0;font-size:14px}
+.ticket-section-title{font-size:19px;margin:24px 0 10px;font-weight:650}
+.ticket-row[data-status="in_progress"]{--ticket-tone:#78e1ba}
+.ticket-row[data-status="ready"]{--ticket-tone:#a4c6ff}
+.ticket-row[data-status="blocked"]{--ticket-tone:#d8b5ff}
+.ticket-row[data-status="backlog"]{--ticket-tone:#f0a9c1}
+details.ticket-row{border-inline-start:3px solid var(--ticket-tone,var(--line))}
+details.ticket-row>summary .when{min-width:3ch}
+details.ticket-row>summary .chip{color:var(--ticket-tone,var(--muted));border-color:var(--line)}
+h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card,details.row{transition:border-color .15s}}
+@media (max-width:560px){.card{padding:16px}details.row .when{min-width:0}}
+#ticket-flow{margin-top:0}.flow-options>summary,.flow-readable>summary{cursor:pointer;min-height:44px;padding:8px 0}.flow-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 0}.flow-controls label{display:flex;align-items:center;gap:8px;min-height:44px;max-width:100%;min-width:0}.flow-controls select{font:inherit;padding:10px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;min-width:0;max-width:100%}
+.flow-view-controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0;min-width:0;max-width:100%}.flow-view-controls label{display:flex;align-items:center;gap:8px;min-height:44px;min-width:0;max-width:100%;color:var(--muted)}.flow-view-controls select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px;width:auto;min-width:0;max-width:min(65vw,360px);min-height:44px}.flow-view-controls #flow-view{width:110px}.flow-view-controls #flow-focus-ticket{width:220px;max-width:calc(100vw - 140px)}
+.flow-zoom-tools{display:flex;align-items:center;gap:6px}.flow-zoom-tools button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;min-width:44px;cursor:pointer}.flow-zoom-tools button:disabled{opacity:.5;cursor:default}
+.flow-counts,.flow-notice{font-size:14px;color:var(--muted)}.flow-notice{border-left:3px solid var(--blue);padding:10px}
+.flow-node,.flow-pick{--c:var(--line)}
+:is(.flow-node,.flow-pick)[data-state=ready],.fl-ready{--c:var(--gem-sapphire)}:is(.flow-node,.flow-pick)[data-state=in_progress],.fl-in_progress{--c:var(--gem-emerald)}.flow-node[data-state=blocked],.fl-blocked{--c:var(--gem-amethyst)}.flow-node[data-state=backlog],.fl-backlog{--c:var(--gem-garnet)}.flow-node[data-state=done],.fl-done{--c:var(--blue2)}.flow-node[data-state=cancelled]{--c:#667085}.fl-decision{--c:var(--gem-citrine)}
+.flow-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:4px 0 0}.flow-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}.flow-legend .fl-backlog{background:none;border:2px dashed var(--c)}
+.flow-edge-legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px;margin:6px 0}.flow-edge-legend span{display:flex;align-items:center;gap:7px}.edge-sample{display:inline-block;width:24px;border-top:2px solid var(--muted)}.edge-sample.sequence{border-top:2px dashed var(--gem-amethyst)}.flow-links path[data-kind=sequence]{stroke:var(--gem-amethyst);stroke-dasharray:3 5;stroke-width:2}.fa-sequence{fill:var(--gem-amethyst)}
+.flow-brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:14px 0}.flow-brief>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}.flow-brief h3{margin:0 0 6px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}.flow-brief .meta{margin:6px 0 0}
+.flow-focus-view{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:12px 0}.focus-ticket-card,.focus-neighbors{border:1px solid var(--line);border-left:4px solid var(--gem-sapphire);border-radius:12px;background:var(--panel);padding:14px;min-width:0}.focus-ticket-card{grid-column:1/-1}.focus-ticket-card[data-state=in_progress]{border-left-color:var(--gem-emerald)}.focus-ticket-card[data-state=blocked]{border-left-color:var(--gem-amethyst)}.focus-ticket-card[data-state=backlog]{border-left-color:var(--gem-garnet)}.focus-ticket-card[data-gate]{border-top:3px double var(--gem-citrine)}.focus-ticket-card h3{font-size:20px;overflow-wrap:anywhere}.focus-ticket-meta{display:flex;justify-content:space-between;gap:12px}.focus-neighbors h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}.focus-neighbors ul{list-style:none;margin:0;padding:0}.focus-neighbors li+li{margin-top:6px}.focus-neighbor{width:100%;min-height:44px;text-align:left;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;overflow-wrap:anywhere;cursor:pointer}.focus-neighbor:hover,.route-ticket:hover{border-color:var(--blue)}
+.flow-route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px;list-style:none;margin:12px 0;padding:0;counter-reset:route}.flow-route li{min-width:0}.route-ticket{--c:var(--line);display:flex;align-items:center;gap:10px;width:100%;min-height:58px;text-align:left;color:var(--text);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:9px;padding:8px;cursor:pointer}.route-ticket[data-state=ready]{--c:var(--gem-sapphire)}.route-ticket[data-state=in_progress]{--c:var(--gem-emerald)}.route-ticket[data-state=blocked]{--c:var(--gem-amethyst)}.route-ticket[data-state=backlog]{--c:var(--gem-garnet)}.route-ticket[data-state=done]{--c:var(--blue2)}.route-ticket[data-gate]{border-top:3px double var(--gem-citrine)}.route-ticket[aria-pressed=true]{outline:3px solid var(--ask);outline-offset:1px}.route-order{display:grid;place-items:center;flex:0 0 28px;height:28px;border:1px dashed var(--gem-amethyst);border-radius:50%;color:var(--gem-amethyst);font-variant-numeric:tabular-nums;font-weight:700}.route-body{display:grid;gap:2px;min-width:0}.route-body span,.route-body small{overflow-wrap:anywhere}.route-body small{color:var(--muted)}
+.flow-pick{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--text);background:none;border:0;border-left:3px solid var(--c);border-radius:6px;padding:8px 10px;margin:4px 0;min-height:44px;cursor:pointer}.flow-pick:hover{background:var(--panel2)}.flow-pick b{color:var(--c);font-variant-numeric:tabular-nums;flex:0 0 auto}.flow-pick span{min-width:0;overflow-wrap:anywhere}.flow-pick em{margin-left:auto;font-style:normal;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.flow-chain ol{display:flex;flex-wrap:wrap;gap:6px 4px;list-style:none;margin:6px 0 0;padding:0}.flow-chain li{display:flex;align-items:center;gap:4px}.flow-chain li+li::before{content:"→";color:var(--cyan)}.flow-chain button{font:inherit;font-size:13px;font-variant-numeric:tabular-nums;color:var(--text);background:#0e1830;border:1px solid var(--cyan);border-radius:99px;padding:2px 12px;min-height:32px;cursor:pointer}.flow-chain button:hover{background:var(--panel2)}
+.flow-scroll{max-height:760px;min-width:0;max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:radial-gradient(circle at 1px 1px,#1a2742 1px,transparent 0) 0 0/22px 22px,var(--bg)}
+.flow-canvas{position:relative;min-width:100%}.flow-links{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.flow-col{position:absolute;top:12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}.flow-col small{margin-left:8px;text-transform:none;letter-spacing:0;font-weight:400}
+.flow-band{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;gap:8px;padding:0 18px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600}.flow-band small{color:var(--muted);font-weight:400}
+.flow-node{position:absolute;display:flex;flex-direction:column;gap:4px;font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;color:var(--text);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;cursor:pointer;overflow:hidden;z-index:1;transition:opacity .15s,border-color .15s,box-shadow .15s}
+.flow-node[data-state=ready],.flow-node[data-state=in_progress]{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,var(--panel)),var(--panel) 70%)}
+.flow-node[data-gate]{border-top:3px double var(--gem-citrine)}
+.flow-node[data-state=backlog]{border-style:dashed;border-left-style:solid;opacity:.78}.flow-node[data-state=done],.flow-node[data-state=cancelled]{opacity:.6}
+.flow-node[data-critical=true]{border-color:color-mix(in srgb,var(--cyan) 55%,var(--line));border-left-color:var(--c)}
+.flow-node:hover{border-color:var(--blue);border-left-color:var(--c)}
+.fn-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.fn-id{color:var(--muted);font-variant-numeric:tabular-nums}.fn-state{color:var(--c);white-space:nowrap;font-weight:600}
+.fn-title{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.fn-foot{margin-top:auto;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fn-foot b{color:var(--text)}
+.flow-links path{fill:none;stroke:#465a80;stroke-width:1.6;transition:opacity .15s}.flow-links .flow-arrow{stroke:none}.fa-base{fill:#465a80}.fa-live{fill:var(--ok)}.fa-critical{fill:var(--cyan)}.fa-related{fill:var(--blue)}
+.flow-links path[data-live=true]{stroke:var(--ok);opacity:.85}.flow-links path[data-critical=true]{stroke:var(--cyan);stroke-width:2.4}.flow-links path[data-satisfied=true]{stroke-dasharray:4 5}.flow-links path[data-related=true]{stroke:var(--blue);stroke-width:3;opacity:1}
+.flow-canvas[data-preview] .flow-node[data-near=false]{opacity:.3}.flow-canvas[data-preview] path[data-near=false]{opacity:.1}
+.flow-canvas[data-selected] path[data-related=false]{opacity:.18}.flow-node[data-related=unrelated]{opacity:.35}.flow-node[data-related=before],.flow-node[data-related=after]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);border-left-color:var(--c)}.flow-node[aria-pressed=true]{outline:3px solid var(--ask);outline-offset:2px}
+#flow-content[data-view=focus] .flow-node[data-related=unrelated]{opacity:.13}#flow-content[data-view=focus] .flow-node[aria-pressed=true]{transform:translateY(-2px);box-shadow:0 0 0 2px var(--gem-sapphire)}#flow-content[data-view=route] .flow-col{color:var(--gem-amethyst)}
+.history-filters{margin:0 0 14px}.history-filters>summary{min-height:44px}
+.flow-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.flow-heading label{color:var(--muted);font-size:14px}.flow-heading select{max-width:100%}
+.flow-stage{min-width:0}
+@media(min-width:760px){.flow-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,28%);gap:14px;align-items:start}.flow-stage .flow-detail{grid-column:2;grid-row:1;position:sticky;top:12px}.flow-stage .flow-scroll{grid-column:1;grid-row:1;min-width:0}}
+.flow-detail{--detail-tone:var(--gem-sapphire);border-left:4px solid var(--detail-tone);padding:12px 16px;background:var(--panel);margin:16px 0;outline:3px solid var(--ask);outline-offset:1px}.flow-detail[data-state=in_progress]{--detail-tone:var(--gem-emerald)}.flow-detail[data-state=blocked]{--detail-tone:var(--gem-amethyst)}.flow-detail[data-state=backlog]{--detail-tone:var(--gem-garnet)}.flow-detail[data-gate]{border-top:3px double var(--gem-citrine)}.flow-detail h3{margin:0 0 8px}.flow-detail h3:focus{outline:2px solid var(--ask);outline-offset:3px}.flow-detail p{margin:8px 0}.flow-readable li{margin:8px 0}
+.flow-return-ticket{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;cursor:pointer}.flow-return-ticket:focus-visible{outline:3px solid var(--ask);outline-offset:2px}
+@media(max-width:560px){.flow-scroll{max-height:620px}}
+@media(prefers-reduced-motion:reduce){.flow-node,.flow-links path{transition:none}}
+.decision-card{margin:0 0 18px;min-width:0}
+.decision-card h3{font-size:20px;line-height:1.35;margin:0 0 8px;font-weight:650;overflow-wrap:anywhere}
+.decision-context{color:var(--muted);margin:0 0 18px}
+.decision-options{margin:0 0 20px}
+.decision-notes-label{display:block;font-size:14px;color:var(--muted)}
+#decisions>p{color:var(--muted);font-size:14px;max-width:75ch}
+.decision-option{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;min-height:44px}
+.decision-option:has(input:checked){border-color:var(--blue);background:var(--panel2)}
+.decision-option input{flex:0 0 auto;margin-top:5px;accent-color:var(--blue);width:18px;height:18px}
+.decision-option small{display:block;color:var(--muted)}
+.decision-card textarea,.decision-export textarea{display:block;width:100%;max-width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:6px;resize:vertical}
+.decision-option span{min-width:0;overflow-wrap:anywhere}
+.decision-export button{font:inherit;color:var(--bg);background:var(--blue);border:0;border-radius:9px;padding:12px 18px;min-height:44px;cursor:pointer}
+.decision-export button:disabled{opacity:.65;cursor:wait}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Status dashboard</div>
+  <h1 id="project">Project name</h1>
+  <p class="updated" id="updated"></p>
+  <div role="tablist" aria-label="Dashboard views">
+    <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+    <button role="tab" id="tab-history" aria-controls="history" aria-selected="false" tabindex="-1">All entries <span id="history-count"></span></button>
+    <button role="tab" id="tab-decisions" aria-controls="decisions" aria-selected="false" tabindex="-1">Decisions <span id="decisions-count"></span></button>
+    <button role="tab" id="tab-plan" aria-controls="plan" aria-selected="false" tabindex="-1">Plan <span id="plan-count"></span></button>
+  </div>
+</header>
+
+<main id="overview" role="tabpanel" aria-labelledby="tab-overview">
+  <section aria-labelledby="needs-h"><h2 id="needs-h">Needs you</h2><div id="needs"></div></section>
+  <section aria-labelledby="latest-h"><h2 id="latest-h">Latest</h2><div id="latest"></div></section>
+  <section aria-labelledby="recent-h"><h2 id="recent-h">Earlier</h2><div id="recent"></div>
+    <p class="more"><a href="#history" id="all-link"></a></p></section>
+</main>
+
+<main id="history" role="tabpanel" aria-labelledby="tab-history" hidden>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search all entries" aria-label="Search all entries">
+    <button type="button" id="f-needs" aria-pressed="false">Needs you</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <details class="history-filters"><summary>Filters and display options</summary>
+  <div class="tools">
+    <button type="button" id="expand">Expand all</button>
+    <button type="button" id="collapse">Collapse all</button>
+  </div>
+  <div class="tools" id="kinds" aria-label="Filter by type"></div>
+  <div class="tools" id="streams" aria-label="Filter by area"></div>
+  </details>
+  <div id="list"></div>
+</main>
+
+<main id="decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
+  <h2>Decisions</h2>
+  <p id="decision-instructions" hidden>Recommendations are draft selections. Change a choice or add another answer, then copy your answers into chat. Decisions are recorded only after you submit them in chat.</p>
+  <div id="decision-list"></div>
+  <div id="decision-export" class="card decision-export" hidden>
+    <button type="button" id="copy-decisions">Copy answers for chat</button>
+    <p id="decision-copy-status" role="status" aria-live="polite">Copying prepares a message for you to paste into chat.</p>
+    <label for="decision-reply" id="decision-reply-label" hidden>Message to paste into chat</label>
+    <textarea id="decision-reply" rows="10" readonly hidden></textarea>
+  </div>
+</main>
+
+<main id="plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+  <p class="more"><a href="#tickets-h">Browse unfinished tickets</a></p>
+  <section id="ticket-flow" aria-labelledby="flow-h"><div class="flow-heading"><h2 id="flow-h">Remaining ticket flow</h2></div><div id="flow-content"></div></section>
+  <section aria-labelledby="progress-h"><h2 id="progress-h">Progress</h2><div id="plan-progress"></div></section>
+  <section aria-labelledby="order-h"><h2 id="order-h">What comes next</h2><div id="plan-lanes"></div></section>
+  <section aria-labelledby="tickets-h"><h2 id="tickets-h">Ticket list</h2>
+    <div class="tools">
+      <input type="search" id="tq" placeholder="Search tickets" aria-label="Search tickets">
+    </div>
+    <div class="tools" id="groups" aria-label="Filter by state"></div>
+    <p class="count" id="tcount" aria-live="polite"></p>
+    <div id="tickets"></div>
+  </section>
+</main>
+</div>
+
+<script type="application/json" id="gm-config">
+{
+  "project": "Video Buddy",
+  "recentCount": 5,
+  "decisions": [
+    {
+      "id": "next-proposal-item",
+      "status": "open",
+      "question": "Which item from the 17-video review should run next?",
+      "recommended": "s1-av-qa",
+      "options": [
+        {
+          "id": "s1-av-qa",
+          "label": "Test native video understanding against sampled frames",
+          "detail": "Checks silent comparison videos where uniform frame sampling missed the key reveal."
+        },
+        {
+          "id": "muse-guide",
+          "label": "Write the combined Meta Muse Video 2 guide",
+          "detail": "Consolidates the three reviewed videos with corrected pricing and open local alternatives."
+        },
+        {
+          "id": "s2-threejs-cost",
+          "label": "Benchmark planner-plus-worker cost on a 3D web scene",
+          "detail": "Tests whether splitting planning and coding beats running a flagship model solo."
+        },
+        {
+          "id": "s3-cli-adherence",
+          "label": "Test template-driven guide authoring versus docs only",
+          "detail": "Checks first-pass conformance across fresh runs."
+        }
+      ],
+      "links": [
+        {
+          "label": "Open interactive proposal",
+          "href": "guides/proposals/2026-12-23.html"
+        }
+      ],
+      "context": "The upgraded guide workflow and 16-video review (1 members-only skipped) are finalized and published to the repo. Pick whether to run a verification experiment or author the first combined guide next.",
+      "reason": "Testing native video understanding against sampled frames directly targets the biggest verified blind spot found in the batch (silent comparison clips where keyframe sampling missed key reveals)."
+    }
+  ]
+}
+</script>
+
+<!-- Newest entry first. Add one entry per closed ticket or finished task; edit only this block and gm-config above.
+     Field rules and a worked example: references/dashboard-contract.md and assets/dashboard-example.html -->
+<script type="application/json" id="gm-entries">
+[
+  {
+    "id": "depot-workflow-and-17-video-proposal-2026-12-23",
+    "date": "2026-12-23",
+    "kind": "shipped",
+    "title": "New guide workflow and 17-video proposal ready to review",
+    "summary": "Guides now share one dark visual kit with stricter quality checks, and sixteen of seventeen submitted videos are reviewed with primary-source fact-checks and follow-up proposals.",
+    "changes": [
+      "Extracted project and repository links separately from sponsor and affiliate links on every intake.",
+      "Reviewed sixteen videos against frame evidence and source docs; one members-only video was skipped.",
+      "Queued seven guide updates, seven new guide ideas, and ten bounded experiments to test next."
+    ],
+    "workstreams": [
+      "Guides",
+      "Research"
+    ],
+    "tryIt": {
+      "label": "Open the interactive proposal",
+      "href": "guides/proposals/2026-12-23.html"
+    },
+    "visual": {
+      "type": "steps",
+      "fidelity": "live",
+      "caption": "Workflow upgrade and seventeen-video intake review",
+      "items": [
+        {
+          "label": "Upgrade guide kit",
+          "state": "done",
+          "note": "Shared theme, checks, and templates"
+        },
+        {
+          "label": "Ingest batch",
+          "state": "done",
+          "note": "16 ready, 1 members-only"
+        },
+        {
+          "label": "Challenge claims",
+          "state": "done",
+          "note": "Frames, repos, and pricing checked"
+        },
+        {
+          "label": "Pick next step",
+          "state": "now",
+          "note": "Choose a spike or new guide"
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Interactive proposal page",
+        "href": "guides/proposals/2026-12-23.html"
+      },
+      {
+        "label": "All learning guides",
+        "href": "guides/index.html"
+      },
+      {
+        "label": "Full Markdown proposal",
+        "href": "agents/research/intake-guides-spikes-proposal-2026-12-23.md"
+      }
+    ],
+    "details": "End-to-end test across seventeen YouTube submissions. Strict static checks, automated tests, and pre-commit passed; browser visual review and experiments S1 through S10 have not run yet. Leading-hyphen IDs require `--` before the ID in finalize, and silent comparison clips highlight uniform frame-sampling blind spots."
+  }
+]
+</script>
+
+<!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
+<script type="application/json" id="gm-tickets">
+{
+  "generated": "2026-12-23T17:46:50.128Z",
+  "frontier": ["07","26","27","30","33","34","21","44","61","68","69","65","70"],
+  "executionOrder": ["65","68","69","70","72","73","74","75","76","77","78","79","80"],
+  "tickets": [
+    {"id":"01","title":"Evaluate CrisperWhisper against current Whisper pipeline","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"cffba889b3865e483bfd4463b00f33018da6641f"},
+    {"id":"02","title":"Add WhisperX backend for word-level timestamps + diarization","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"1e1d536b0abe74ca0e095c01156f707d71c81069"},
+    {"id":"03","title":"Add CrisperWhisper isolated backend for verbatim + hallucination detection","status":"done","priority":"high","blocked_by":["02"],"tags":[],"body_id":"638f013185045ee5564c66290bc93821b1b980b6"},
+    {"id":"04","title":"Extend transcript JSON schema for word-level timestamps and disfluency metadata","status":"done","priority":"high","blocked_by":["02"],"tags":[],"body_id":"31c3ac5bb14328bd3609efda4a7998e6e0407733"},
+    {"id":"05","title":"Execute ASR benchmark: faster-whisper vs WhisperX vs CrisperWhisper on test corpus","status":"done","priority":"high","blocked_by":["02","03"],"tags":[],"body_id":"8aa1ae56a0f00959d6f61013833b790868be0509"},
+    {"id":"06","title":"Auto-select CrisperWhisper when monolith is reachable","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"05c73c4e40b52fcd3d75ad2d57d1954650fb3fc4"},
+    {"id":"07","title":"Re-transcribe rate-limited digest videos with CrisperWhisper on GPU","status":"open","priority":"high","blocked_by":["06"],"tags":[],"body_id":"3e49ac405bd0fa134952b37b852691507b4c730c"},
+    {"id":"08","title":"Make CrisperWhisper the default engine in workspace config","status":"open","priority":"high","blocked_by":["06","28"],"tags":[],"body_id":"aeba4d3d30c7e81c2ec4bfb72060b7aa570a306b"},
+    {"id":"09","title":"Add Vimeo source support (player URL + Referer) alongside YouTube","status":"open","priority":"medium","blocked_by":["28"],"tags":[],"body_id":"852dc56f3c72073459bbb93442a4349c9d71efb3"},
+    {"id":"10","title":"Verify downloaded video integrity with ffprobe (do not trust yt-dlp exit code)","status":"open","priority":"high","blocked_by":["28"],"tags":[],"body_id":"48aafd1c7305180cbca13c90d304359504dc0311"},
+    {"id":"11","title":"Make batch digest resumable with --download-archive + archive-vs-disk reconciliation","status":"open","priority":"medium","blocked_by":["10","28"],"tags":[],"body_id":"c45ac4722f7aa3eba3eaf15604e88f9242ddbf5f"},
+    {"id":"12","title":"Evaluate whether implementation guides improve task completion","status":"done","priority":"high","blocked_by":[],"tags":["workflow-spikes"],"body_id":"8804e5a049c4006d0a645b062d631eb5e466c723"},
+    {"id":"13","title":"Find the minimum visual evidence needed to reproduce actions","status":"done","priority":"high","blocked_by":["12"],"tags":["workflow-spikes"],"body_id":"a75a6af6eeebe3bf4c62f813bbb968373c4d85ac"},
+    {"id":"14","title":"Compare OCR for exact commands and settings","status":"done","priority":"medium","blocked_by":["13"],"tags":["workflow-spikes"],"body_id":"58cb534bad79c7e01c9b8ed9b15b0d2e8e254877"},
+    {"id":"15","title":"Compare speech paths on implementation-critical details","status":"done","priority":"medium","blocked_by":["12"],"tags":["workflow-spikes"],"body_id":"1c67a54eacfa3150d1395b236149fa0bb839b0ee"},
+    {"id":"16","title":"Choose a state store using interruption and concurrency probes","status":"done","priority":"medium","blocked_by":[],"tags":["workflow-spikes"],"body_id":"d091c04bd27d310202d808f58fe23d7f1c90cbcd"},
+    {"id":"17","title":"Evaluate evidence-preserving adaptation to a target environment","status":"done","priority":"medium","blocked_by":["12"],"tags":["workflow-spikes"],"body_id":"ae46ce9557080bef99b5eb07b6f67c1e60e61c17"},
+    {"id":"18","title":"Compare Markdown and adjacent-evidence review for blocked steps","status":"in_progress","priority":"medium","blocked_by":["12"],"tags":["workflow-spikes"],"body_id":"c80d75cb145c507da30ba129c2abfa722a0fb0d5"},
+    {"id":"19","title":"Evaluate attribution only when it changes the next action","status":"backlog","priority":"low","blocked_by":[],"tags":["workflow-spikes"],"body_id":"34671dbb69d2ecd8bcd1c8132fc566a8eba4ab06"},
+    {"id":"20","title":"Evaluate retrieval when saved solutions become hard to find","status":"backlog","priority":"low","blocked_by":[],"tags":["workflow-spikes"],"body_id":"1dee74eca5e5a4744c390c887374998b7f26a2b1"},
+    {"id":"21","title":"Measure guide versus note usability with a fresh task performer","status":"open","priority":"medium","blocked_by":[],"tags":["workflow-spikes"],"body_id":"d0cff54fcc9865317505a4b8a8363518f33b4ae1"},
+    {"id":"22","title":"Restore CLI startup in a clean checkout by resolving the missing breakdown helper","status":"done","priority":"high","blocked_by":[],"tags":["workflow-spikes"],"body_id":"ecf32dd71b718827a72ef02ef83a1c41b1ab5262"},
+    {"id":"23","title":"Compare image element models by downstream evidence jobs","status":"done","priority":"high","blocked_by":[],"tags":["workflow-spikes"],"body_id":"9b7bb3c8702f8b033299f1713d37b9b96f676510"},
+    {"id":"24","title":"Resolve open research questions before the next spike round","status":"done","priority":"urgent","blocked_by":[],"tags":["workflow-spikes"],"body_id":"2dab3f7c37e979b07db5bd0d87100877f2b0b108"},
+    {"id":"25","title":"Find complete readable subject states by seeking within video windows","status":"done","priority":"high","blocked_by":[],"tags":["workflow-spikes"],"body_id":"1eb848872a604914fb831b13229533dc082839c6"},
+    {"id":"26","title":"Compare ordered frames and video input for action evidence","status":"open","priority":"high","blocked_by":[],"tags":["workflow-spikes"],"body_id":"cc48b07f9ffc133feb37596b1ee1d2bfa14d6bf4"},
+    {"id":"27","title":"Qualify source acquisition and recovery before integration","status":"open","priority":"high","blocked_by":[],"tags":["workflow-spikes"],"body_id":"126a0e9fdd209c5d472aabd698459cde778c3b65"},
+    {"id":"28","title":"Review spike findings and decide app features and integration architecture","status":"open","priority":"high","blocked_by":["14","15","17","18","21","23","24","25","26","27","29","30","31","32","33","34","36"],"tags":["workflow-spikes"],"body_id":"26374a811345274bf9ad473c805e0ba741359fab"},
+    {"id":"29","title":"Verify current provider models and comparison eligibility","status":"done","priority":"high","blocked_by":[],"tags":["workflow-spikes"],"body_id":"8032bfec4e1a3bc62eea66219f322649f139ea5e"},
+    {"id":"30","title":"Compare Gemini region grounding and temporal evidence","status":"open","priority":"high","blocked_by":["29"],"tags":["workflow-spikes"],"body_id":"6b5e738a4e32f5af7bcadbd454e6b558058255d6"},
+    {"id":"31","title":"Compare Ai2 pointing tracking and interface grounding","status":"done","priority":"high","blocked_by":["29"],"tags":["workflow-spikes"],"body_id":"63af7b633b21ed52f28493358c3e356aab87a404"},
+    {"id":"32","title":"Compare YOLOE promptable detection and segmentation","status":"done","priority":"high","blocked_by":["29"],"tags":["workflow-spikes"],"body_id":"86f1308cf71e1abac68d30ba3128e50e25a62594"},
+    {"id":"33","title":"Compare hosted DINO-X grounding against local baselines","status":"open","priority":"high","blocked_by":["29"],"tags":["workflow-spikes"],"body_id":"db8ea865a219fa80b1b0051fcb6590af344aaf31"},
+    {"id":"34","title":"Evaluate NVIDIA reasoning for physical demonstration evidence","status":"open","priority":"high","blocked_by":["29"],"tags":["workflow-spikes"],"body_id":"249a874c1a42496760ffd3ef63cec6363f7ebf4f"},
+    {"id":"35","title":"Preserve useful low-edge code frames in frame selection","status":"open","blocked_by":["28"],"tags":["workflow-spikes"],"body_id":"97708a660711f2bca8d9d163ad81e35d08eed726"},
+    {"id":"36","title":"Spike revision boundaries for typing and scrolling without prefix budget loss","status":"done","priority":"high","blocked_by":[],"tags":["workflow-spikes"],"body_id":"ad6fb123e1e064bf78565e88d80d787a45be4d72"},
+    {"id":"37","title":"Qualify broader subject tracking only when a concrete task requires it","status":"backlog","priority":"low","blocked_by":[],"tags":["workflow-spikes"],"body_id":"0142e1120d131aee5ae7b349215bd8bc5560e35a"},
+    {"id":"38","title":"Prevent no-speech retries from publishing unsupported transcript text","status":"open","priority":"high","blocked_by":["28"],"tags":["workflow-spikes"],"body_id":"32f4d02ee4382bdebb14c4c36d380f124c19b816"},
+    {"id":"39","title":"Preserve caption origin and reference lineage in source artifacts","status":"open","priority":"high","blocked_by":["28"],"tags":["workflow-spikes"],"body_id":"9fc5fa6e7e5d3f6d5f6a6066a63e64e671df8d08"},
+    {"id":"40","title":"Qualify speech changes with human-verified commands, numbers and timing","status":"backlog","priority":"low","blocked_by":[],"tags":["workflow-spikes"],"body_id":"ba02f5fe549a8fe55491c42e6b69c12a550d5043"},
+    {"id":"41","title":"Compare Qwen3-TTS and Chatterbox-Turbo for paragraph narration","status":"done","blocked_by":[],"tags":["workflow-spikes"],"body_id":"f3266c12d0c93bd65dd965cebe8c5800b11676eb"},
+    {"id":"42","title":"Add a personal blind listening review to the dashboard","status":"done","blocked_by":[],"tags":["workflow-spikes"],"body_id":"a760dca47b56d6cb7d6f81070e298054b23b4f6a"},
+    {"id":"43","title":"Separate source teaching from optional worked examples","status":"done","blocked_by":[],"tags":["workflow-spikes"],"body_id":"38200b184912593ca9037814341f4e1aedc6d1d0"},
+    {"id":"44","title":"Explore concept-linked research and multi-source learning guides","status":"open","priority":"medium","blocked_by":[],"tags":["knowledge-management"],"body_id":"c4385f4c76bf70f0b6c397fba0fd93eda3cfc66c"},
+    {"id":"45","title":"Publish the Claude Code learning guide as rich HTML","status":"done","priority":"medium","blocked_by":[],"tags":["workflow-spikes"],"body_id":"cee7920062eb71c5fb090ef5b138d6523787986a"},
+    {"id":"46","title":"Preserve exact learner returns and qualified UI evidence in reusable guide guidance","status":"done","blocked_by":[],"tags":[],"body_id":"46461867cb1b08c5bd001842363830f8fa4cbb56"},
+    {"id":"47","title":"Measure whether Seedance honours an \"on twos\" prompt","status":"cancelled","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"0ad1049626ba71f73c8ffcc81510d199b025b1b9"},
+    {"id":"48","title":"Compare constant-speed and described-gait motion prompts","status":"cancelled","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"618486ec28d77a9f7cbac4de132cf174c3b1397f"},
+    {"id":"49","title":"Test whether declaring each reference's role changes Seedance output","status":"cancelled","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"6322f2523e31eb1204267c159229feb0150921bd"},
+    {"id":"50","title":"Measure temporal flicker from textured versus simplified references","status":"cancelled","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"18b9f88d7cffc106ac920eb2acb7a7950f63a692"},
+    {"id":"51","title":"Compare three ways to build a character turnaround","status":"cancelled","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"268fd1dae7ce61651a4bb1f311ce909b94ed63f4"},
+    {"id":"52","title":"Check whether 480p drafts preview the upscaled result faithfully","status":"cancelled","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"9023902b8ce9b7f6f6513a24022623bc07cf8753"},
+    {"id":"53","title":"Qualify a local image-to-video route for 2D keyframe-to-clip","status":"cancelled","priority":"low","blocked_by":[],"tags":["animation-guides"],"body_id":"4a6cbeda2594477242b7caa5c79034c055975162"},
+    {"id":"54","title":"Run the 2.5D projection guide with real fSpy, Ucupaint and a real painting","status":"done","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"be2baddce8d489bcdb2a0ebf2640609d7270edd3"},
+    {"id":"55","title":"Produce one Dad, Tell Me a Story banter scene through G4, G1 and G3","status":"cancelled","priority":"medium","blocked_by":["54"],"tags":["animation-guides"],"body_id":"4e583cab342b0ef0f2537a667547f3b162509ee0"},
+    {"id":"56","title":"Trial G3's review checklist with a fresh reader","status":"done","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"ea2244d4f670b14ce748f0f2af2d55a89a95d19b"},
+    {"id":"57","title":"Restore YouTube downloads by bumping the locked yt-dlp","status":"done","priority":"high","blocked_by":[],"tags":["pipeline"],"body_id":"f2912a258a1d8f1a3f945760cd7e2eaa9f61e24d"},
+    {"id":"58","title":"Make frame selection cover the whole video","status":"done","priority":"medium","blocked_by":[],"tags":["pipeline"],"body_id":"f2b4e6469e007902cafc838aa76760c5030cb02f"},
+    {"id":"59","title":"Reuse an existing transcript instead of re-transcribing on ingest","status":"done","priority":"medium","blocked_by":[],"tags":["pipeline"],"body_id":"7f66634ce4baa8fc74bf072e2c069f306a1d095b"},
+    {"id":"60","title":"Make pre-commit available from the project environment","status":"done","priority":"low","blocked_by":[],"tags":["pipeline"],"body_id":"1a2a2f203ee3c72c098c125821c786d93595f2f2"},
+    {"id":"61","title":"Relabel the animation guides' claims from the media-helper spike results","status":"open","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"c3ab19ed868603e8e8621a7543f105a31c594277"},
+    {"id":"62","title":"Replace EasyOCR with CPU RapidOCR for full-frame OCR","status":"done","priority":"medium","blocked_by":["57"],"tags":["pipeline"],"body_id":"5fcc6d318937cc3c886f702546d51578345f96f7"},
+    {"id":"63","title":"Compare RapidOCR (PP-OCRv6) with EasyOCR and Tesseract on held-out code frames","status":"done","priority":"medium","blocked_by":[],"tags":["engine-spikes"],"body_id":"287c8c3b45b7fa17d3bea1f7edf839d9c129116f"},
+    {"id":"64","title":"Compare word-timestamp engines on the S4 speech pack","status":"done","priority":"medium","blocked_by":[],"tags":["engine-spikes"],"body_id":"87e68a1714f890451bdab41d45a42129374f69c7"},
+    {"id":"65","title":"Add a pyannote diarization worker when speaker labels are needed","status":"open","priority":"low","blocked_by":[],"tags":["pipeline"],"body_id":"b2f7d955ba3d38b2249ab21b821f7f38282e4ae4"},
+    {"id":"66","title":"Raise requires-python to 3.11","status":"done","priority":"low","blocked_by":["57"],"tags":["pipeline"],"body_id":"0092c4546411fe3344786020f4a42aa062b02c45"},
+    {"id":"67","title":"Fix EasyOCR GPU failure with the locked torch 2.12 cuDNN on this machine","status":"done","priority":"medium","blocked_by":[],"tags":["pipeline"],"body_id":"8a92a19cb2161a9df261b61e2cca23b8c8ca3dab"},
+    {"id":"68","title":"Reconcile the uncommitted in-app diarization work with its spec before committing","status":"open","blocked_by":[],"tags":[],"body_id":"4d7420e03ec6336ef23ddec3416cb3e43dedc516"},
+    {"id":"69","title":"Fix standards findings in the uncommitted diarization work","status":"open","blocked_by":[],"tags":[],"body_id":"1b76b18886ddd5ff6559d5f65dbc806dd261ef2e"},
+    {"id":"70","title":"Spike: Tesseract crop cross-check for exact on-screen text","status":"open","priority":"low","blocked_by":[],"tags":["pipeline"],"body_id":"9b1227a1843aa7ce0817aa86d4836f31a61e6e73"},
+    {"id":"71","title":"Spike: depth, chair cards and surface extension for the 2.5D projection set","status":"done","priority":"medium","blocked_by":[],"tags":["animation-guides"],"body_id":"c31efc208071580786afb9678d3dded63d14f11f"},
+    {"id":"72","title":"Adopt REVIEW.md, tools/validate_guides.py, and invariant tests","status":"done","priority":"high","blocked_by":[],"tags":["diy-oss"],"body_id":"86171f72ba6a8fcb69c032a48de38b604c4f545a"},
+    {"id":"73","title":"Build and test DIY diff-scoped Finder-Verifier review harness","status":"done","priority":"high","blocked_by":[],"tags":["diy-oss"],"body_id":"c53062a8ee2a5ebb10b64f2dbfda835b1f047c66"},
+    {"id":"74","title":"Promote commercial-safe DIY routes and cross-links in existing guides","status":"done","priority":"medium","blocked_by":[],"tags":["diy-oss"],"body_id":"f81f9882bbc7a1d71f32f78bbdf4a3b6698bcaf9"},
+    {"id":"75","title":"Author diy-agent-code-review-pipeline Body B guide","status":"done","priority":"high","blocked_by":["72","73"],"tags":["diy-oss"],"body_id":"11fc4f66858b706b7f6d1821a828857922785300"},
+    {"id":"76","title":"Spike build123d, rhino3dm, ifcopenshell, and headless Blender export","status":"done","priority":"medium","blocked_by":[],"tags":["diy-oss"],"body_id":"42d2a3600c89b0cd14fadeabc851ee6cc35537d0"},
+    {"id":"77","title":"Author code-first-cad-and-spatial-walkthroughs guide with companions","status":"done","priority":"medium","blocked_by":["74","76"],"tags":["diy-oss"],"body_id":"f775ea21c63f83516bef55728d08b87c3dce7759"},
+    {"id":"78","title":"Spike cpp-motion-guide depth/ids passes, FFmpeg splice, and ComfyUI/VACE schema","status":"done","priority":"medium","blocked_by":["72"],"tags":["diy-oss"],"body_id":"e99c25cea9358ae51204fa36bb02a3bb0d2f3797"},
+    {"id":"79","title":"Author diy-local-ai-video-conditioning Body B guide","status":"done","priority":"medium","blocked_by":["78"],"tags":["diy-oss"],"body_id":"9341b332852fbbe08243da7451f46cb1521435fe"},
+    {"id":"80","title":"Register DIY guides in hubs/index and run full validation suite","status":"done","priority":"high","blocked_by":["75","77","79"],"tags":["diy-oss"],"body_id":"bafacde133f11a2d4be9a0a125bffe6b5cec4fe7"}
+  ]
+}
+</script>
+
+<script>
+"use strict";
+(function () {
+  var KINDS = { shipped: "Shipped", progress: "In progress", decision: "Decision", blocked: "Blocked", learning: "Learned" };
+  var GLYPH = { shipped: "●", progress: "◐", decision: "◆", blocked: "▲", learning: "✦" };
+  var RUNG = { wireframe: "Wireframe: nothing built yet", mocked: "Mocked: sample data", live: "Live: real data" };
+
+  function sortEntries(list) {
+    return list.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  }
+  function splitRecent(list, n) {
+    var s = sortEntries(list);
+    return { latest: s[0] || null, recent: s.slice(1, n), rest: s.slice(n) };
+  }
+  function openAsks(list) {
+    var out = [];
+    sortEntries(list).forEach(function (e) {
+      (e.asks || []).forEach(function (a) { if (a.status === "open") out.push({ entry: e, ask: a }); });
+    });
+    return out;
+  }
+  function hasOpenAsk(e) { return (e.asks || []).some(function (a) { return a.status === "open"; }); }
+  function haystack(e) {
+    var parts = [e.title, e.summary, e.details, e.date, e.kind, (e.workstreams || []).join(" "), (e.changes || []).join(" ")];
+    (e.asks || []).forEach(function (a) { parts.push(a.question, a.answer, a.recommendation); });
+    return parts.filter(Boolean).join(" ").toLowerCase();
+  }
+  function matches(e, f) {
+    if (f.kind && e.kind !== f.kind) return false;
+    if (f.stream && (e.workstreams || []).indexOf(f.stream) < 0) return false;
+    if (f.needs && !hasOpenAsk(e)) return false;
+    var q = (f.q || "").trim().toLowerCase();
+    return !q || q.split(/\s+/).every(function (w) { return haystack(e).indexOf(w) >= 0; });
+  }
+  function safeHref(h) { return /^(https?:|#|[^:]*$)/i.test(h || "") ? h : "#"; }
+
+  var STATES = { ready: "Open · can start", in_progress: "In progress", blocked: "Open · waiting", backlog: "Deferred", done: "Done", cancelled: "Cancelled" };
+  var SGLYPH = { ready: "○", in_progress: "◐", blocked: "▲", backlog: "…", done: "●", cancelled: "×" };
+  var ORDER = ["in_progress", "ready", "blocked", "backlog", "done", "cancelled"];
+  function ticketIndex(snap) { var m = Object.create(null); (snap.tickets || []).forEach(function (t) { m[t.id] = t; }); return m; }
+  function terminal(t) { return t.status === "done" || t.status === "cancelled"; }
+  // A blocker missing from the snapshot counts as unfinished, so a broken edge never hides work.
+  function waitingOn(t, idx) { return (t.blocked_by || []).filter(function (b) { return !idx[b] || idx[b].status !== "done"; }); }
+  function ticketState(t, idx) { return t.status === "open" ? (waitingOn(t, idx).length ? "blocked" : "ready") : t.status; }
+  function planningGate(t) { return terminal(t) ? null : t.gate || null; }
+  function flowState(t, idx) { var state = ticketState(t, idx), gate = planningGate(t); return state === "ready" && gate ? gate.kind : state; }
+  function byId(a, b) { return String(a.id).localeCompare(String(b.id), undefined, { numeric: true }); }
+  function planGroups(snap) {
+    var idx = ticketIndex(snap), g = {}, f = snap.frontier || [];
+    ORDER.forEach(function (k) { g[k] = []; });
+    (snap.tickets || []).forEach(function (t) { var s = ticketState(t, idx); if (g[s]) g[s].push(t); });
+    ORDER.forEach(function (k) { g[k].sort(byId); });
+    var rank = function (t) { var i = f.indexOf(t.id); return i < 0 ? f.length : i; };
+    g.ready.sort(function (a, b) { return rank(a) - rank(b) || byId(a, b); });
+    return g;
+  }
+  // Unfinished work in layers: a ticket sits one layer after its deepest unfinished blocker.
+  function planLanes(snap) {
+    var idx = ticketIndex(snap), memo = {}, g = planGroups(snap), order = g.in_progress.concat(g.ready, g.blocked, g.backlog);
+    function depth(id, seen) {
+      var t = idx[id];
+      if (!t) return 0;
+      if (t.status === "done") return -1;
+      if (memo[id] !== undefined) return memo[id];
+      if (seen[id]) return 0;
+      seen[id] = true;
+      var d = 0;
+      (t.blocked_by || []).forEach(function (b) { d = Math.max(d, depth(b, seen) + 1); });
+      delete seen[id];
+      return (memo[id] = d);
+    }
+    var lanes = [];
+    order.filter(function (t) { return t.status === "open" || t.status === "in_progress"; }).forEach(function (t) {
+      var d = depth(t.id, {}); (lanes[d] = lanes[d] || []).push(t);
+    });
+    return lanes.filter(Boolean);
+  }
+  function executionSummary(snap) {
+    var all = snap.tickets || [], index = ticketIndex(snap), byOrder = [], seen = Object.create(null), hasAuthoredOrder = Array.isArray(snap.executionOrder);
+    (hasAuthoredOrder ? snap.executionOrder : (snap.frontier || [])).forEach(function (id) { if (index[id] && !seen[id]) { seen[id] = true; byOrder.push(id); } });
+    all.slice().sort(byId).forEach(function (ticket) { if (!seen[ticket.id]) { seen[ticket.id] = true; byOrder.push(ticket.id); } });
+    var unfinished = byOrder.map(function (id) { return index[id]; }).filter(function (ticket) { return ticket && !terminal(ticket); });
+    var pending = unfinished.slice(), route = [], placed = Object.create(null);
+    while (pending.length) {
+      var at = pending.findIndex(function (ticket) { return (ticket.blocked_by || []).every(function (id) { var blocker = index[id]; return !blocker || blocker.status === "done" || terminal(blocker) || placed[id]; }); });
+      if (at < 0) at = 0;
+      var next = pending.splice(at, 1)[0]; route.push(next.id); placed[next.id] = true;
+    }
+    var frontier = Array.isArray(snap.frontier) ? snap.frontier : all.filter(function (ticket) { return ticket.status === "open"; }).map(function (ticket) { return ticket.id; });
+    var eligible = route.map(function (id) { return index[id]; }).find(function (ticket) {
+      return ticket.status === "open" && frontier.indexOf(ticket.id) >= 0 && !ticket.gate && (ticket.blocked_by || []).every(function (id) { return index[id] && index[id].status === "done"; });
+    });
+    return { order: byOrder, route: route, hasAuthoredOrder: hasAuthoredOrder, current: unfinished.find(function (ticket) { return ticket.status === "in_progress"; })?.id || null, next: eligible ? eligible.id : null };
+  }
+  function ticketFlow(snap, options) {
+    options = options || {};
+    var idx = ticketIndex(snap), all = snap.tickets || [], scopes = options.scopes || [], scope = options.scope || "all";
+    var selected = scopes.filter(function (s) { return s.id === scope; })[0], fallback = scope !== "all" && !selected;
+    if (fallback) scope = "all";
+    function matching(t) { return scope === "all" || selected.tags.some(function (tag) { return (t.tags || []).indexOf(tag) >= 0; }); }
+    function included(t) { return (options.completed || !terminal(t)) && (options.deferred !== false || t.status !== "backlog"); }
+    var visible = all.filter(function (t) { return matching(t) && included(t); });
+    if (scope !== "all" && !visible.length && all.some(function (t) { return !terminal(t) && included(t); })) {
+      scope = "all"; fallback = true; visible = all.filter(included);
+    }
+    var ids = Object.create(null), memo = Object.create(null), visiting = Object.create(null), checked = Object.create(null);
+    visible.forEach(function (t) { ids[t.id] = true; });
+    function inspect(id) {
+      if (visiting[id]) throw new Error("Ticket dependency cycle at " + id);
+      if (checked[id] || !idx[id]) return;
+      visiting[id] = true; (idx[id].blocked_by || []).forEach(inspect); delete visiting[id]; checked[id] = true;
+    }
+    all.forEach(function (t) { inspect(t.id); });
+    function depth(id) {
+      if (memo[id] !== undefined) return memo[id];
+      var d = 0; (idx[id].blocked_by || []).filter(function (id) { return ids[id]; }).forEach(function (id) { d = Math.max(d, depth(id) + 1); });
+      return (memo[id] = d);
+    }
+    var layers = [], counts = { ready: 0, in_progress: 0, blocked: 0, backlog: 0, done: 0, cancelled: 0 };
+    visible.forEach(function (t) { var d = depth(t.id); (layers[d] = layers[d] || []).push(t); counts[ticketState(t, idx)]++; });
+    layers.forEach(function (layer) { layer.sort(byId); });
+    var edges = [];
+    visible.forEach(function (t) { (t.blocked_by || []).forEach(function (id) { if (ids[id]) edges.push({ from: id, to: t.id, satisfied: idx[id].status === "done" }); }); });
+    function relations(id) {
+      var before = [], after = [];
+      function upstream(id) { if (!idx[id]) return; (idx[id].blocked_by || []).forEach(function (p) { if (before.indexOf(p) < 0) { before.push(p); upstream(p); } }); }
+      function downstream(id) { all.forEach(function (t) { if ((t.blocked_by || []).indexOf(id) >= 0 && after.indexOf(t.id) < 0) { after.push(t.id); downstream(t.id); } }); }
+      upstream(id); downstream(id);
+      return { before: before, after: after, waiting: waitingOn(idx[id], idx) };
+    }
+    var readiness = { ready: 0, in_progress: 0, blocked: 0, decision: 0, evidence: 0, backlog: 0, done: 0, cancelled: 0 };
+    visible.forEach(function (t) { readiness[flowState(t, idx)]++; });
+    var groups = scopes.map(function (s) { return { label: s.label, tickets: [] }; }), other = { label: "Other work", tickets: [] };
+    visible.forEach(function (t) { var at = scopes.findIndex(function (s) { return s.tags.some(function (tag) { return (t.tags || []).indexOf(tag) >= 0; }); }); (at < 0 ? other : groups[at]).tickets.push(t); });
+    groups.push(other); groups = groups.filter(function (g) { return g.tickets.length; });
+    var rank = { in_progress: 0, ready: 1, decision: 2, evidence: 3, blocked: 4, backlog: 5, done: 6, cancelled: 7 };
+    groups.forEach(function (g) { g.tickets.sort(function (a, b) { var state = rank[flowState(a, idx)] - rank[flowState(b, idx)]; if (state) return state; var f = snap.frontier || [], ai = f.indexOf(a.id), bi = f.indexOf(b.id); return (ai < 0 ? f.length : ai) - (bi < 0 ? f.length : bi) || byId(a, b); }); });
+    return { index: idx, visible: visible, layers: layers, groups: groups, edges: edges, counts: counts, readiness: readiness, scope: scope, fallback: fallback, elsewhere: all.filter(function (t) { return !terminal(t) && !ids[t.id]; }).length, relations: relations, execution: executionSummary(snap) };
+  }
+
+  function ticketMatches(t, f, idx) {
+    if (f.state && ticketState(t, idx) !== f.state) return false;
+    var q = (f.q || "").trim().toLowerCase(), hay = [t.id, t.title, t.status, t.priority, (t.tags || []).join(" ")].filter(Boolean).join(" ").toLowerCase();
+    return !q || q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+
+  function decisionReply(project, decisions, answers) {
+    var lines = ["Decisions for " + project];
+    decisions.filter(function (d) { return d.status !== "answered"; }).forEach(function (d, i) {
+      var answer = answers[d.id], option = d.options.filter(function (o) { return o.id === answer.choice; })[0];
+      lines.push("", (i + 1) + ". " + d.question);
+      if (d.tickets && d.tickets.length) lines.push("Tickets: " + d.tickets.join(", "));
+      lines.push("Choice: " + option.label + (option.id === d.recommended ? " (recommended)" : ""));
+      if (answer.notes.trim()) lines.push("Notes: " + answer.notes.trim());
+    });
+    return lines.join("\n");
+  }
+  function copyDecisionText(text, clipboard) {
+    return Promise.resolve().then(function () {
+      if (!clipboard || !clipboard.writeText) return false;
+      return clipboard.writeText(text).then(function () { return true; });
+    }).catch(function () { return false; });
+  }
+
+  var api = { decisionReply: decisionReply, copyDecisionText: copyDecisionText, sortEntries: sortEntries, splitRecent: splitRecent, openAsks: openAsks, matches: matches, safeHref: safeHref, planGroups: planGroups, planLanes: planLanes, ticketMatches: ticketMatches, ticketFlow: ticketFlow, executionSummary: executionSummary, flowState: flowState };
+  if (typeof window !== "undefined") window.GMDashboard = api;
+  if (typeof document === "undefined" || !document.getElementById("gm-entries")) return;
+
+  var cfg = JSON.parse(document.getElementById("gm-config").textContent);
+  var entries = JSON.parse(document.getElementById("gm-entries").textContent);
+  var tblock = document.getElementById("gm-tickets");
+  var snap = tblock ? JSON.parse(tblock.textContent) : { tickets: [] };
+  var tidx = ticketIndex(snap);
+  var RECENT = cfg.recentCount || 5;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k]; else if (k === "class") n.className = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function chip(kind) { return el("span", { class: "chip " + kind, text: GLYPH[kind] + " " + KINDS[kind] }); }
+  function link(l) { var a = el("a", { href: safeHref(l.href), text: l.label }); if (/^https?:/i.test(l.href)) a.rel = "noopener"; return a; }
+
+  function visual(v) {
+    if (!v) return null;
+    var f = el("figure", { class: "visual" });
+    if (v.type === "image") {
+      f.appendChild(el("img", { src: safeHref(v.src), alt: v.alt || "", loading: "lazy" }));
+    } else if (v.type === "compare") {
+      var g = el("div", { class: "compare" });
+      [v.before, v.after].forEach(function (s) {
+        var c = el("figure"); c.appendChild(el("img", { src: safeHref(s.src), alt: s.alt || "", loading: "lazy" }));
+        c.appendChild(el("figcaption", { text: s.label })); g.appendChild(c);
+      });
+      f.appendChild(g);
+    } else if (v.type === "progress") {
+      var pct = v.total ? Math.round(100 * v.done / v.total) : 0;
+      f.appendChild(el("div", { class: "pl" }, [el("span", { text: v.label }), el("b", { text: v.done + " of " + v.total })]));
+      var bar = el("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(v.total), "aria-valuenow": String(v.done), "aria-label": v.label });
+      var fill = el("i"); fill.style.width = pct + "%"; bar.appendChild(fill); f.appendChild(bar);
+    } else if (v.type === "steps") {
+      var ol = el("ol", { class: "steps" });
+      v.items.forEach(function (s, index) {
+        var step = el("li", { class: s.state || "", text: (s.state ? "" : (index + 1) + ". ") + s.label });
+        if (s.state) step.appendChild(el("small", { text: { done: "Done", now: "Now", next: "Next" }[s.state] }));
+        ol.appendChild(step);
+      });
+      f.appendChild(ol);
+    } else if (v.type === "metrics") {
+      var m = el("div", { class: "metrics" });
+      v.items.forEach(function (i) { m.appendChild(el("div", {}, [el("b", { text: i.value }), el("small", { text: i.label })])); });
+      f.appendChild(m);
+    }
+    if (v.caption) f.appendChild(el("figcaption", { text: v.caption }));
+    return f;
+  }
+
+  function body(e, full) {
+    var box = el("div", { class: "body" });
+    if (e.summary) box.appendChild(el("p", { text: e.summary }));
+    if (e.changes && e.changes.length) { var ul = el("ul", { class: "changes" }); e.changes.forEach(function (c) { ul.appendChild(el("li", { text: c })); }); box.appendChild(ul); }
+    var v = visual(e.visual); if (v) box.appendChild(v);
+    if (e.fidelity && e.fidelity !== "live") box.appendChild(el("p", { class: "meta", text: RUNG[e.fidelity] }));
+    if (e.try) { var t = link({ label: e.try.label, href: e.try.href }); t.className = "try"; box.appendChild(t); }
+    (e.asks || []).forEach(function (a) {
+      if (a.status === "answered") box.appendChild(el("p", { class: "meta", text: "You answered: " + a.question + " → " + a.answer }));
+      else if (!full) box.appendChild(el("p", { class: "meta", text: "Waiting on you: " + a.question }));
+    });
+    var more = (e.details || "") || (e.links && e.links.length) || (e.tickets && e.tickets.length);
+    if (more) {
+      var d = el("details", {}, [el("summary", { text: "Details and links" })]);
+      if (e.links) { var p = el("p"); e.links.forEach(function (l, i) { if (i) p.appendChild(document.createTextNode("  ·  ")); p.appendChild(link(l)); }); d.appendChild(p); }
+      if (e.tickets && e.tickets.length) d.appendChild(ticketRefs("Tickets: ", e.tickets));
+      (e.details || "").split("\n").filter(Boolean).forEach(function (t) { d.appendChild(el("p", { text: t })); });
+      box.appendChild(d);
+    }
+    return box;
+  }
+  function ticketRefs(label, ids) {
+    var p = el("p", { class: "meta" }, [document.createTextNode(label)]);
+    ids.forEach(function (id, i) {
+      if (i) p.appendChild(document.createTextNode(", "));
+      var t = tidx[id];
+      p.appendChild(t ? el("a", { href: "#t-" + id, text: id + " " + t.title }) : el("span", { text: id }));
+    });
+    return p;
+  }
+  function metaLine(e) {
+    return el("div", { class: "meta" }, [chip(e.kind), el("span", { text: e.date })].concat((e.workstreams || []).map(function (w) { return el("span", { text: "· " + w }); })));
+  }
+  function row(e, open) {
+    var s = el("summary", {}, [el("span", { class: "when", text: e.date }), el("span", { class: "ttl", text: e.title }), chip(e.kind)]);
+    if (hasOpenAsk(e)) s.appendChild(el("span", { class: "chip needs", text: "◆ Needs you" }));
+    var d = el("details", { class: "row", id: "e-" + e.id }, [s, body(e, false)]);
+    if (open) d.open = true;
+    return d;
+  }
+
+  function renderAsks() {
+    var box = $("needs"); box.textContent = "";
+    var asks = openAsks(entries);
+    var pending = (cfg.decisions || []).filter(function (d) { return d.status === "open"; });
+    pending.forEach(function (d) { box.appendChild(el("p", {}, [el("a", { href: "#decision-" + d.id, text: d.question })])); });
+    if (!asks.length && !pending.length) { box.appendChild(el("div", { class: "none", text: "Nothing needs you right now." })); return; }
+    var wrap = el("div", { class: "asks" });
+    asks.forEach(function (x) {
+      var a = x.ask, c = el("div", { class: "ask" });
+      c.appendChild(el("h3", { text: a.question }));
+      if (a.recommendation) c.appendChild(el("p", { class: "rec", text: "Recommended: " + a.recommendation }));
+      if (a.impact) c.appendChild(el("p", { class: "meta", text: a.impact }));
+      var out = el("div", { class: "reply", hidden: "" });
+      var opts = el("div", { class: "opts" });
+      (a.options || []).forEach(function (o) {
+        var b = el("button", { type: "button", text: o });
+        b.addEventListener("click", function () {
+          var text = "Re \"" + a.question + "\": " + o;
+          out.hidden = false; out.textContent = "";
+          var inp = el("input", { type: "text", readonly: "", "aria-label": "Reply to paste into chat" }); inp.value = text;
+          out.appendChild(el("div", { text: "Paste this into chat:" })); out.appendChild(inp); inp.select();
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { out.firstChild.textContent = "Copied. Paste this into chat:"; }, function () {});
+        });
+        opts.appendChild(b);
+      });
+      c.appendChild(opts); c.appendChild(out);
+      c.appendChild(el("p", { class: "meta", text: "From: " + x.entry.title }));
+      wrap.appendChild(c);
+    });
+    box.appendChild(wrap);
+  }
+
+  function renderDecisions() {
+    var decisions = (cfg.decisions || []).filter(function (d) { return d.status !== "answered"; });
+    var root = $("decision-list"), controls = Object.create(null);
+    var answered = (cfg.decisions || []).filter(function (d) { return d.status === "answered"; });
+    if (answered.length) {
+      var history = el("details", { class: "card" }, [el("summary", { text: "Answered decisions (" + answered.length + ")" })]);
+      answered.forEach(function (d) { history.appendChild(el("h3", { text: d.question })); history.appendChild(el("p", { text: d.answer })); });
+      root.parentNode.appendChild(history);
+    }
+    $("decisions-count").textContent = decisions.length ? "(" + decisions.length + ")" : "";
+    $("decision-instructions").hidden = !decisions.length;
+    if (!decisions.length) { root.appendChild(el("p", { class: "none", text: "No decisions are waiting for your input." })); return; }
+    decisions.forEach(function (d) {
+      var titleId = "decision-title-" + d.id;
+      var card = el("section", { class: "card decision-card", id: "decision-" + d.id, "aria-labelledby": titleId }, [el("h3", { id: titleId, text: d.question })]);
+      if (d.context) card.appendChild(el("p", { class: "decision-context", text: d.context }));
+      if (d.tickets && d.tickets.length) card.appendChild(ticketRefs(d.deferred ? "Deferred work: " : "Related work: ", d.tickets));
+      var radios = [];
+      var options = el("div", { class: "decision-options", role: "radiogroup", "aria-labelledby": titleId });
+      d.options.forEach(function (o) {
+        var radio = el("input", { type: "radio", name: "decision-" + d.id, id: "decision-" + d.id + "-" + o.id, value: o.id });
+        radio.checked = o.id === d.recommended;
+        var text = el("span", { text: o.label });
+        if (o.id === d.recommended) text.appendChild(el("small", { class: "rec", text: "Recommended — " + d.reason }));
+        if (o.detail) text.appendChild(el("small", { text: o.detail }));
+        options.appendChild(el("label", { class: "decision-option", for: radio.id }, [radio, text]));
+        radios.push(radio);
+      });
+      card.appendChild(options);
+      var notes = el("textarea", { id: "decision-notes-" + d.id, rows: "3", placeholder: "Add context, an alternative, or conditions…" });
+      card.appendChild(el("label", { class: "decision-notes-label", for: notes.id, text: "Additional context or another answer" })); card.appendChild(notes);
+      controls[d.id] = { radios: radios, notes: notes }; root.appendChild(card);
+    });
+    $("decision-export").hidden = false;
+    $("copy-decisions").addEventListener("click", function () {
+      var answers = Object.create(null), button = $("copy-decisions"), reply = $("decision-reply"), status = $("decision-copy-status");
+      decisions.forEach(function (d) { var c = controls[d.id]; answers[d.id] = { choice: c.radios.filter(function (r) { return r.checked; })[0].value, notes: c.notes.value }; });
+      var text = decisionReply(cfg.project || "Project", decisions, answers);
+      reply.value = text; reply.hidden = false; $("decision-reply-label").hidden = false;
+      button.disabled = true; status.textContent = "Preparing your message…";
+      copyDecisionText(text, typeof navigator === "undefined" ? null : navigator.clipboard).then(function (copied) {
+        status.textContent = copied ? "Copied. Paste your decisions into chat." : "Clipboard unavailable. Copy the selected message below and paste it into chat.";
+        if (!copied) { reply.focus(); reply.select(); }
+        button.disabled = false;
+      });
+    });
+  }
+
+  function renderOverview() {
+    var s = splitRecent(entries, RECENT);
+    renderAsks();
+    var L = $("latest"); L.textContent = "";
+    if (s.latest) {
+      var card = el("article", { class: "card latest" }, [metaLine(s.latest), el("h3", { text: s.latest.title }), body(s.latest, true)]);
+      L.appendChild(card);
+    } else L.appendChild(el("div", { class: "none", text: "No entries yet. Each finished task adds one." }));
+    var R = $("recent"); R.textContent = "";
+    s.recent.forEach(function (e) { R.appendChild(row(e, false)); });
+    $("recent-h").parentNode.hidden = !s.recent.length;
+    $("all-link").parentNode.hidden = !entries.length;
+    $("all-link").textContent = "See all " + entries.length + " entries" + (s.rest.length ? " (" + s.rest.length + " older)" : "") + " →";
+  }
+
+  var filter = { q: "", kind: "", stream: "", needs: false };
+  function renderChips(id, values, key, labels) {
+    var box = $(id); box.textContent = "";
+    values.forEach(function (v, index) {
+      var b = el("button", { type: "button", "aria-pressed": String(filter[key] === v), text: labels ? labels[v] : v });
+      if (filter[key] === v) b.className = "on";
+      b.addEventListener("click", function () { filter[key] = filter[key] === v ? "" : v; renderHistory(); box.children[index].focus({ preventScroll: true }); });
+      box.appendChild(b);
+    });
+  }
+  function renderHistory() {
+    var kinds = Object.keys(KINDS).filter(function (k) { return entries.some(function (e) { return e.kind === k; }); });
+    var streams = []; entries.forEach(function (e) { (e.workstreams || []).forEach(function (w) { if (streams.indexOf(w) < 0) streams.push(w); }); });
+    renderChips("kinds", kinds, "kind", KINDS);
+    renderChips("streams", streams.length > 1 ? streams : [], "stream");
+    $("f-needs").className = filter.needs ? "on" : ""; $("f-needs").setAttribute("aria-pressed", String(filter.needs));
+    var list = sortEntries(entries).filter(function (e) { return matches(e, filter); });
+    var L = $("list"); L.textContent = "";
+    list.forEach(function (e) { L.appendChild(row(e, false)); });
+    $("count").textContent = list.length === entries.length ? entries.length + " entries" : list.length + " of " + entries.length + " entries";
+    if (!list.length) L.appendChild(el("div", { class: "none", text: "No entries match. Clear the search or a filter." }));
+  }
+
+  function tlink(t) { return el("a", { href: "#t-" + t.id, text: t.id + " " + t.title }); }
+  function deliveredIn(id) { return sortEntries(entries).filter(function (e) { return (e.tickets || []).indexOf(id) >= 0; }); }
+  function renderPlanTop() {
+    var g = planGroups(snap), total = (snap.tickets || []).length, P = $("plan-progress"), Ln = $("plan-lanes");
+    P.textContent = ""; Ln.textContent = "";
+    if (!total) {
+      P.appendChild(el("div", { class: "none", text: "No ticket snapshot yet. Run the snapshot script to fill this tab." }));
+      $("order-h").parentNode.hidden = true; $("tickets-h").parentNode.hidden = true; return;
+    }
+    var words = ORDER.map(function (k) { return g[k].length + " " + STATES[k].toLowerCase(); }).join(", ");
+    P.appendChild(el("div", { class: "pl" }, [el("span", { text: snap.generated ? "Snapshot " + String(snap.generated).slice(0, 10) : "Snapshot" }), el("b", { text: g.done.length + " of " + total + " done" })]));
+    var bar = el("div", { class: "stack", role: "img", "aria-label": words });
+    var lg = el("div", { class: "legend" });
+    ["done", "cancelled", "in_progress", "ready", "blocked", "backlog"].forEach(function (k) {
+      if (!g[k].length) return;
+      var seg = el("i", { class: "s-" + k }); seg.style.width = (100 * g[k].length / total) + "%"; bar.appendChild(seg);
+      lg.appendChild(el("span", {}, [el("i", { class: "sw s-" + k, "aria-hidden": "true" }), document.createTextNode(SGLYPH[k] + " " + STATES[k] + " " + g[k].length)]));
+    });
+    P.appendChild(bar);
+    P.appendChild(lg);
+    var lanes = planLanes(snap);
+    $("order-h").parentNode.hidden = !lanes.length || (cfg.ticketFlow !== false && !(cfg.ticketFlow && cfg.ticketFlow.enabled === false));
+    var wrap = el("div", { class: "lanes" });
+    lanes.forEach(function (lane, i) {
+      var ol = el("ol");
+      lane.forEach(function (t) {
+        var li = el("li", {}, [tlink(t)]);
+        if (t.status === "in_progress") li.appendChild(el("span", { class: "tid", text: " · in progress" }));
+        var w = waitingOn(t, tidx); if (w.length) li.appendChild(el("span", { class: "tid", text: " · after " + w.join(", ") }));
+        ol.appendChild(li);
+      });
+      wrap.appendChild(el("div", { class: "lane" }, [el("h3", { text: i === 0 ? "Now" : i === 1 ? "Next, once those finish" : "Then, step " + (i + 1) }), ol]));
+    });
+    Ln.appendChild(wrap);
+  }
+  function renderFlow() {
+    var section = $("ticket-flow"); if (!section) return;
+    var settings = cfg.ticketFlow || {};
+    section.hidden = cfg.ticketFlow === false || settings.enabled === false;
+    if (section.hidden) return;
+    var root = $("flow-content"), controls = el("details", { class: "flow-options" }, [el("summary", { text: "Graph options and guide" })]);
+    root.textContent = "";
+    var form = el("div", { class: "flow-controls" }), viewTools = el("div", { class: "flow-view-controls" }), view = el("select", { id: "flow-view", "aria-label": "Ticket flow view" });
+    [["focus", "Focus"], ["route", "Route"], ["dag", "DAG"]].forEach(function (option) { view.appendChild(el("option", { value: option[0], text: option[1] })); });
+    view.value = settings.view || "dag";
+    viewTools.appendChild(el("label", { text: "View " }, [view]));
+    var focusSelect = el("select", { id: "flow-focus-ticket", "aria-label": "Choose any ticket to focus" });
+    viewTools.appendChild(el("label", { text: "Focus ticket " }, [focusSelect]));
+    var zoomTools = el("div", { class: "flow-zoom-tools", role: "group", "aria-label": "DAG zoom controls" });
+    var zoomOut = el("button", { type: "button", "aria-label": "Zoom out", text: "−" }), zoomIn = el("button", { type: "button", "aria-label": "Zoom in", text: "+" }), zoomReset = el("button", { type: "button", text: "Reset" }), zoomStatus = el("span", { class: "meta", "aria-live": "polite", text: "100%" });
+    zoomTools.appendChild(zoomOut); zoomTools.appendChild(zoomStatus); zoomTools.appendChild(zoomIn); zoomTools.appendChild(zoomReset); viewTools.appendChild(zoomTools);
+    var scope = el("select", { id: "flow-scope", "aria-label": "Ticket flow work stream" });
+    scope.appendChild(el("option", { value: "all", text: "All remaining work" }));
+    (settings.scopes || []).forEach(function (s) { scope.appendChild(el("option", { value: s.id, text: s.label })); });
+    scope.value = settings.defaultScope || "all";
+    $("flow-h").parentNode.appendChild(el("label", { text: "Work stream " }, [scope]));
+    var arrangement = el("select", { "aria-label": "Arrange ticket graph" });
+    arrangement.appendChild(el("option", { value: "dependencies", text: "Dependency depth" }));
+    arrangement.appendChild(el("option", { value: "workstreams", text: "Work streams" }));
+    arrangement.value = settings.groupBy || "dependencies";
+    form.appendChild(el("label", { text: "Arrange by " }, [arrangement]));
+    var completed = el("input", { type: "checkbox", id: "flow-completed" }), deferred = el("input", { type: "checkbox", id: "flow-deferred" }); deferred.checked = true;
+    form.appendChild(el("label", {}, [completed, document.createTextNode("Include done/cancelled context")]));
+    form.appendChild(el("label", {}, [deferred, document.createTextNode("Include deferred work")]));
+    controls.appendChild(form);
+    controls.appendChild(el("p", { class: "meta", text: "Focus keeps one selected ticket and its connected work in view. Route follows the suggested sequence while solid arrows preserve actual prerequisites. DAG shows prerequisite edges only. Status colors use gem tones with text labels; selection stays on the same ticket when you change views. Execution order is guidance; prerequisites still control readiness." }));
+    var notice = el("p", { class: "flow-notice", role: "status" }), summary = el("p", { class: "flow-counts" });
+    var legend = el("p", { class: "flow-legend", "aria-hidden": "true" });
+    [["ready", "Can start"], ["in_progress", "In progress"], ["decision", "Needs a decision or evidence"], ["blocked", "Waiting on tickets"], ["backlog", "Deferred"], ["done", "Done"]].forEach(function (s) { legend.appendChild(el("span", {}, [el("i", { class: "fl-" + s[0] }), document.createTextNode(s[1])])); });
+    var brief = el("div", { class: "flow-brief" }), scroll = el("div", { class: "flow-scroll", tabindex: "0", role: "region", "aria-label": "Ticket dependency flow; scroll to follow branches" });
+    var canvas = el("div", { class: "flow-canvas" }), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "flow-links"); svg.setAttribute("aria-hidden", "true");
+    scroll.appendChild(canvas);
+    var focusView = el("div", { class: "flow-focus-view", hidden: true }), routeView = el("div", { class: "flow-route-view", hidden: true });
+    var detail = el("div", { class: "flow-detail", "aria-live": "polite" }), readable = el("details", { class: "flow-readable" }, [el("summary", { text: "Read the visible prerequisite list" })]), list = el("ul"); readable.appendChild(list);
+    controls.appendChild(legend);
+    var edgeLegend = el("p", { class: "flow-edge-legend" }, [el("span", {}, [el("i", { class: "edge-sample dependency" }), document.createTextNode("Prerequisite")]), el("span", {}, [el("i", { class: "edge-sample sequence" }), document.createTextNode("Suggested sequence")])]);
+    root.appendChild(notice); root.appendChild(brief); root.appendChild(summary); root.appendChild(viewTools); root.appendChild(edgeLegend);
+    root.appendChild(focusView); root.appendChild(routeView);
+    var stage = el("div", { class: "flow-stage" }, [detail, scroll]); root.appendChild(stage);
+    root.appendChild(controls); root.appendChild(readable);
+    var model, selected = null, buttons = Object.create(null), paths = [], pos = Object.create(null), critical = Object.create(null), unlocks = Object.create(null), routeIds = [], zoom = 1;
+    var words = { ready: "Unblocked", in_progress: "In progress", blocked: "Waiting on tickets", decision: "Decision needed", evidence: "Evidence needed", backlog: "Deferred", done: "Done", cancelled: "Cancelled" };
+    var short = { ready: "Can start", in_progress: "In progress", blocked: "Waiting", decision: "Decision", evidence: "Evidence", backlog: "Deferred", done: "Done", cancelled: "Cancelled" };
+    var glyph = { ready: "○", in_progress: "◐", blocked: "▲", decision: "◆", evidence: "◆", backlog: "…", done: "●", cancelled: "×" };
+    var rank = { in_progress: 0, ready: 1, decision: 2, evidence: 3, blocked: 4, backlog: 5, done: 6, cancelled: 7 };
+    // Layout in px: node box, column/row gaps, outer padding, column header and lane label heights.
+    var W = 196, H = 96, GX = 48, GY = 14, PAD = 18, HEAD = 44, LANE = 34;
+    function svgEl(tag, attrs) { var n = document.createElementNS(svg.namespaceURI, tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); return n; }
+    function frontierAt(t) { var f = snap.frontier || [], i = f.indexOf(t.id); return i < 0 ? f.length : i; }
+    function byState(a, b) { return rank[flowState(a, model.index)] - rank[flowState(b, model.index)] || frontierAt(a) - frontierAt(b) || byId(a, b); }
+    function choose(id) {
+      selected = id; var t = model.index[id], r = model.relations(id), deps = t.blocked_by || [];
+      focusSelect.value = id;
+      detail.dataset.state = ticketState(t, model.index);
+      if (planningGate(t)) detail.dataset.gate = planningGate(t).kind; else delete detail.dataset.gate;
+      detail.textContent = ""; detail.appendChild(el("h3", { tabindex: "-1", text: id + " · " + t.title }));
+      detail.appendChild(el("p", { text: "Current" + (id === model.execution.current ? " · active ticket" : " · no active work marker") + (id === model.execution.next ? " · next eligible" : "") }));
+      var gate = planningGate(t);
+      if (gate) detail.appendChild(el("p", { class: "flow-notice", text: words[gate.kind] + ": " + gate.reason }));
+      var upstreamGates = r.before.filter(function (id) { return model.index[id] && model.index[id].status !== "done" && planningGate(model.index[id]); });
+      if (upstreamGates.length) detail.appendChild(el("p", { text: "Upstream planning gates: " + upstreamGates.map(function (id) { var gate = planningGate(model.index[id]); return id + " — " + words[gate.kind] + ": " + gate.reason; }).join("; ") }));
+      detail.appendChild(el("p", { text: "Prerequisites: " + (deps.map(function (id) { return id + " (" + (model.index[id] ? model.index[id].status : "missing from snapshot") + ")"; }).join(", ") || "none") }));
+      detail.appendChild(el("p", { text: "Still waiting on: " + (r.waiting.join(", ") || "none") }));
+      detail.appendChild(el("p", { text: "Downstream work: " + (r.after.join(", ") || "none") }));
+      var unrelated = model.visible.filter(function (ticket) { return ticket.id !== id && r.before.indexOf(ticket.id) < 0 && r.after.indexOf(ticket.id) < 0; }).length;
+      detail.appendChild(el("p", { text: "No dependency path to: " + (unrelated ? unrelated + " other visible ticket(s)" : "none in this view") + ". Shared files and external access can still constrain parallel work." }));
+      detail.appendChild(el("a", { href: "#t-" + id, text: "Open ticket details" }));
+      Object.keys(buttons).forEach(function (key) { var b = buttons[key]; b.setAttribute("aria-pressed", String(key === id)); b.dataset.related = key === id ? "selected" : r.before.indexOf(key) >= 0 ? "before" : r.after.indexOf(key) >= 0 ? "after" : "unrelated"; });
+      canvas.dataset.selected = "true"; drawEdges(); renderViews();
+    }
+    function reveal(id) {
+      if (!model.index[id]) return;
+      var ticket = model.index[id];
+      if (!buttons[id]) { scope.value = "all"; if (terminal(ticket)) completed.checked = true; render(); }
+      var b = buttons[id]; if (!b) return;
+      choose(id);
+      if (view.value === "route") {
+        detail.scrollIntoView({ block: "start" }); detail.querySelector("h3").focus({ preventScroll: true });
+      } else if (view.value === "focus") {
+        detail.scrollIntoView({ block: "start" }); detail.querySelector("h3").focus({ preventScroll: true });
+      } else { b.scrollIntoView({ block: "nearest", inline: "center" }); b.focus({ preventScroll: true }); }
+    }
+    function setZoom(value) {
+      zoom = Math.max(0.7, Math.min(1.5, Math.round(value * 10) / 10));
+      canvas.style.transform = "scale(" + zoom + ")"; canvas.style.transformOrigin = "top left";
+      zoomStatus.textContent = Math.round(zoom * 100) + "%";
+      zoomOut.disabled = zoom <= 0.7; zoomIn.disabled = zoom >= 1.5;
+    }
+    function renderViews() {
+      var focusMode = view.value === "focus", routeMode = view.value === "route";
+      focusView.hidden = !focusMode; routeView.hidden = !routeMode; scroll.hidden = focusMode || routeMode;
+      zoomTools.hidden = view.value !== "dag";
+      focusSelect.value = selected || "";
+      focusView.textContent = ""; routeView.textContent = "";
+      if (!focusMode && !routeMode) stage.insertBefore(detail, scroll);
+      if (focusMode) {
+        var ticket = selected && model.index[selected];
+        if (!ticket) focusView.appendChild(el("p", { class: "none", text: "Choose a ticket to focus on its direct prerequisites and dependent work." }));
+        else {
+          focusView.appendChild(detail);
+          var parents = (ticket.blocked_by || []).map(function (id) { return model.index[id]; }).filter(Boolean);
+          var children = model.visible.filter(function (candidate) { return (candidate.blocked_by || []).indexOf(ticket.id) >= 0; });
+          [["Immediate prerequisites", parents], ["Immediate dependent work", children]].forEach(function (group) {
+            var section = el("section", { class: "focus-neighbors" }, [el("h3", { text: group[0] })]);
+            if (!group[1].length) section.appendChild(el("p", { class: "meta", text: "None" }));
+            else {
+              var list = el("ul"); group[1].forEach(function (neighbor) {
+                var button = el("button", { type: "button", class: "focus-neighbor", text: neighbor.id + " · " + neighbor.title + " · " + words[flowState(neighbor, model.index)] });
+                button.addEventListener("click", function () { reveal(neighbor.id); }); list.appendChild(el("li", {}, [button]));
+              });
+              section.appendChild(list);
+            }
+            focusView.appendChild(section);
+          });
+        }
+      }
+      if (routeMode) {
+        var route = el("ol", { class: "flow-route", "aria-label": "Suggested execution sequence" });
+        var authoredIds = new Set(snap.executionOrder || []), frontierIds = new Set(snap.frontier || []), sequencePosition = 0, frontierPosition = 0;
+        routeIds.forEach(function (id, index) {
+          var ticket = model.index[id], state = flowState(ticket, model.index), parents = ticket.blocked_by || [];
+          var sequenced = authoredIds.has(id), frontierStep = !model.execution.hasAuthoredOrder && frontierIds.has(id);
+          var step = sequenced ? String(++sequencePosition) : frontierStep ? "F" + (++frontierPosition) : "—";
+          var button = el("button", { type: "button", class: "route-ticket", "aria-pressed": String(id === selected), "data-state": ticketState(ticket, model.index) }, [
+            el("span", { class: "route-order", text: step }),
+            el("span", { class: "route-body" }, [el("b", { text: id + " · " + short[state] }), el("span", { text: ticket.title }), el("small", { text: (sequenced ? "Plan sequence" : frontierStep ? "Native frontier" : "Unsequenced") + " · Prerequisites: " + (parents.join(", ") || "none") })])
+          ]);
+          button.dataset.sequenced = String(sequenced || frontierStep);
+          button.dataset.ticket = id;
+          if (planningGate(ticket)) button.dataset.gate = planningGate(ticket).kind;
+          button.addEventListener("click", function () { reveal(id); });
+          route.appendChild(el("li", {}, [button]));
+        });
+        var unsequencedCount = routeIds.filter(function (id) { return !authoredIds.has(id) && (model.execution.hasAuthoredOrder || !frontierIds.has(id)); }).length;
+        routeView.appendChild(el("p", { class: "meta", text: model.execution.hasAuthoredOrder ? "Suggested plan sequence, compactly listed. " + unsequencedCount + " unsequenced ticket(s) remain visible. " : "This snapshot has no authored plan order; native frontier items are marked F and other tickets are unsequenced. " + unsequencedCount + " unsequenced ticket(s) remain visible. " + "Ticket dependencies remain separately labelled on each step; prerequisites decide when a ticket can start." }));
+        if (selected) {
+          routeView.appendChild(detail);
+          var returnToRoute = el("button", { type: "button", class: "flow-return-ticket", text: "Return to selected route item" });
+          returnToRoute.addEventListener("click", function () {
+            var button = Array.from(route.querySelectorAll(".route-ticket")).find(function (candidate) { return candidate.dataset.ticket === selected; });
+            if (button) { button.scrollIntoView({ block: "center" }); button.focus({ preventScroll: true }); }
+          });
+          detail.appendChild(returnToRoute);
+        }
+        routeView.appendChild(route);
+      }
+    }
+    function preview(id) {
+      var near = Object.create(null);
+      if (id) { var r = model.relations(id); near[id] = true; r.before.concat(r.after).forEach(function (k) { near[k] = true; }); canvas.dataset.preview = "true"; } else delete canvas.dataset.preview;
+      Object.keys(buttons).forEach(function (key) { buttons[key].dataset.near = String(!id || Boolean(near[key])); });
+      paths.forEach(function (p) { p.dataset.near = String(!id || Boolean(near[p.dataset.from] && near[p.dataset.to])); });
+    }
+    function drawEdges() {
+      svg.textContent = ""; paths = [];
+      var defs = svgEl("defs", {});
+      ["base", "live", "critical", "related", "sequence"].forEach(function (kind) {
+        var marker = svgEl("marker", { id: "gm-flow-arrow-" + kind, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto" });
+        marker.appendChild(svgEl("path", { d: "M 0 0 L 10 5 L 0 10 z", class: "flow-arrow fa-" + kind })); defs.appendChild(marker);
+      });
+      svg.appendChild(defs);
+      var related = selected ? model.relations(selected) : null;
+      model.edges.forEach(function (edge) {
+        var a = pos[edge.from], b = pos[edge.to], x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x - 2, y2 = b.y + H / 2, c = Math.max(28, (x2 - x1) / 2);
+        var path = svgEl("path", { d: "M" + x1 + "," + y1 + " C" + (x1 + c) + "," + y1 + " " + (x2 - c) + "," + y2 + " " + x2 + "," + y2 });
+        var isRelated = Boolean(related && ((related.before.indexOf(edge.from) >= 0 && (related.before.indexOf(edge.to) >= 0 || edge.to === selected)) || ((edge.from === selected || related.after.indexOf(edge.from) >= 0) && related.after.indexOf(edge.to) >= 0)));
+        var source = flowState(model.index[edge.from], model.index), live = !edge.satisfied && (source === "ready" || source === "in_progress"), onChain = Boolean(critical[edge.from] && critical[edge.to]);
+        path.dataset.from = edge.from; path.dataset.to = edge.to; path.dataset.satisfied = String(edge.satisfied); path.dataset.related = String(isRelated);
+        path.dataset.live = String(live); path.dataset.critical = String(onChain);
+        path.setAttribute("marker-end", "url(#gm-flow-arrow-" + (isRelated ? "related" : onChain ? "critical" : live ? "live" : "base") + ")");
+        svg.appendChild(path); paths.push(path);
+      });
+      if (view.value === "route") {
+        var route = routeIds.filter(function (id) { return pos[id]; });
+        route.slice(1).forEach(function (id, index) {
+          var from = route[index], to = id;
+          if (model.edges.some(function (edge) { return edge.from === from && edge.to === to; })) return;
+          var a = pos[from], b = pos[to], x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x - 2, y2 = b.y + H / 2, c = Math.max(28, (x2 - x1) / 2);
+          var path = svgEl("path", { d: "M" + x1 + "," + y1 + " C" + (x1 + c) + "," + y1 + " " + (x2 - c) + "," + y2 + " " + x2 + "," + y2, "data-kind": "sequence", "data-from": from, "data-to": to });
+          path.setAttribute("marker-end", "url(#gm-flow-arrow-sequence)"); svg.appendChild(path); paths.push(path);
+        });
+      }
+    }
+    function renderBrief(chain) {
+      brief.textContent = "";
+      var starts = model.visible.filter(function (t) { var s = flowState(t, model.index); return s === "in_progress" || s === "ready"; });
+      starts.sort(function (a, b) { return (flowState(a, model.index) === "in_progress" ? 0 : 1) - (flowState(b, model.index) === "in_progress" ? 0 : 1) || unlocks[b.id] - unlocks[a.id] || frontierAt(a) - frontierAt(b) || byId(a, b); });
+      var next = el("div", { class: "flow-start" }, [el("h3", { text: "Start here" })]);
+      if (!starts.length) next.appendChild(el("p", { class: "meta", text: "Nothing in this view can start yet; follow the chain to its first unfinished prerequisite." }));
+      starts.slice(0, 4).forEach(function (t) {
+        var s = flowState(t, model.index), pick = el("button", { type: "button", class: "flow-pick", "data-state": s }, [el("b", { text: t.id }), el("span", { text: t.title }), el("em", { text: s === "in_progress" ? "in progress" : unlocks[t.id] ? "unlocks " + unlocks[t.id] : "unlocks none" })]);
+        pick.addEventListener("click", function () { reveal(t.id); }); next.appendChild(pick);
+      });
+      if (starts.length > 4) next.appendChild(el("p", { class: "meta", text: "+" + (starts.length - 4) + " more can start" }));
+      var path = el("div", { class: "flow-chain" }, [el("h3", { text: chain.length > 1 ? "Longest remaining chain · " + chain.length + " steps" : "Longest remaining chain" })]);
+      if (chain.length > 1) {
+        var ol = el("ol");
+        chain.forEach(function (id) { var b = el("button", { type: "button", title: model.index[id].title, text: id }); b.addEventListener("click", function () { reveal(id); }); ol.appendChild(el("li", {}, [b])); });
+        path.appendChild(ol);
+        path.appendChild(el("p", { class: "meta", text: "At least " + chain.length + " tickets form this prerequisite chain." }));
+      }
+      brief.appendChild(next); if (chain.length > 1) brief.appendChild(path);
+    }
+    function render() {
+      try { model = ticketFlow(snap, { scope: scope.value, scopes: settings.scopes, completed: completed.checked, deferred: deferred.checked }); }
+      catch (error) { root.textContent = "Ticket flow unavailable: " + error.message + ". The full ticket list remains below."; return; }
+      scope.value = model.scope;
+      focusSelect.textContent = "";
+      focusSelect.appendChild(el("option", { value: "", text: "Select a ticket" }));
+      (snap.tickets || []).forEach(function (ticket) { focusSelect.appendChild(el("option", { value: ticket.id, text: ticket.id + " · " + ticket.title + " · " + STATES[ticketState(ticket, model.index)] })); });
+      notice.textContent = model.fallback ? "That stream has no visible remaining work; showing all remaining work." : model.elsewhere ? model.elsewhere + " unfinished tickets are outside this view. Choose All remaining work to see them." : "";
+      notice.hidden = !notice.textContent;
+      summary.textContent = "Current: " + (model.execution.current || "none") + " · Next: " + (model.execution.next || "none") + " · " + ["ready", "in_progress", "blocked", "decision", "evidence", "backlog", "done", "cancelled"].filter(function (state) { return model.readiness[state] > 0; }).map(function (state) { return model.readiness[state] + " " + words[state].toLowerCase(); }).concat(model.visible.length + " shown").join(" · ") + ". Select a ticket to inspect it; switching views keeps that selection.";
+      canvas.textContent = ""; list.textContent = ""; buttons = Object.create(null); pos = Object.create(null); critical = Object.create(null); unlocks = Object.create(null);
+      delete canvas.dataset.selected; delete canvas.dataset.preview;
+      var idx = model.index, inView = Object.create(null), depthOf = Object.create(null);
+      model.visible.forEach(function (t) { inView[t.id] = true; unlocks[t.id] = model.relations(t.id).after.filter(function (k) { return idx[k] && !terminal(idx[k]); }).length; });
+      model.layers.forEach(function (items, d) { items.forEach(function (t) { depthOf[t.id] = d; }); });
+      function prereqs(id) { return (idx[id].blocked_by || []).filter(function (p) { return inView[p]; }); }
+      var longest = Object.create(null), via = Object.create(null), end = null;
+      function reach(id) {
+        if (longest[id] !== undefined) return longest[id];
+        if (terminal(idx[id])) return (longest[id] = 0);
+        var best = 0; via[id] = null;
+        prereqs(id).forEach(function (p) { var l = reach(p); if (l > best) { best = l; via[id] = p; } });
+        return (longest[id] = best + 1);
+      }
+      model.visible.forEach(function (t) { if (reach(t.id) > (end ? longest[end] : 0)) end = t.id; });
+      var chain = []; for (var at = end; at; at = via[at]) chain.unshift(at);
+      if (chain.length > 1) chain.forEach(function (id) { critical[id] = true; });
+      renderBrief(chain);
+      if (!model.visible.length) { canvas.style.width = ""; canvas.style.height = ""; canvas.appendChild(el("p", { class: "none", text: "No tickets in this view." })); detail.textContent = ""; return; }
+      var routeMode = view.value === "route", focusMode = view.value === "focus";
+      var routeRank = Object.create(null), authoredRank = Object.create(null);
+      model.execution.route.forEach(function (id, i) { routeRank[id] = i; });
+      (snap.executionOrder || []).forEach(function (id, i) { authoredRank[id] = i; });
+      routeIds = model.visible.map(function (ticket) { return ticket.id; }).sort(function (a, b) {
+        var ai = routeRank[a], bi = routeRank[b];
+        if (ai !== undefined && bi !== undefined) return ai - bi;
+        return (authoredRank[a] === undefined ? Number.MAX_SAFE_INTEGER : authoredRank[a]) - (authoredRank[b] === undefined ? Number.MAX_SAFE_INTEGER : authoredRank[b]) || byId(model.index[a], model.index[b]);
+      });
+      if (routeMode) routeIds.forEach(function (id, i) { depthOf[id] = i; });
+      if (focusMode && !selected) selected = model.execution.current || model.execution.next || (model.visible[0] && model.visible[0].id) || null;
+      root.dataset.view = view.value;
+      var columns = Math.max(1, routeMode ? routeIds.length : model.layers.length), byLane = !routeMode && arrangement.value === "workstreams", lanes = byLane ? model.groups : [{ label: null, tickets: model.visible }], y = HEAD;
+      lanes.forEach(function (lane, laneIndex) {
+        if (byLane) { var band = el("div", { class: "flow-band" }, [el("span", { text: lane.label }), el("small", { text: lane.tickets.length + " ticket" + (lane.tickets.length === 1 ? "" : "s") })]); band.style.top = y + "px"; if (laneIndex % 2) band.dataset.alt = "true"; canvas.appendChild(band); y += LANE; }
+        var start = y, bottom = y, byColumn = [];
+        lane.tickets.forEach(function (t) { var d = depthOf[t.id]; (byColumn[d] = byColumn[d] || []).push(t); });
+        for (var d = 0; d < columns; d++) {
+          var items = byColumn[d] || [], want = Object.create(null), cursor = start;
+          // Pull each ticket level with the average of its already-placed prerequisites so lines stay short and flat.
+          items.forEach(function (t) { var ys = prereqs(t.id).filter(function (p) { return pos[p]; }).map(function (p) { return pos[p].y; }); want[t.id] = ys.length ? ys.reduce(function (s, v) { return s + v; }, 0) / ys.length : Infinity; });
+          items.sort(function (a, b) { return rank[flowState(a, idx)] - rank[flowState(b, idx)] || want[a.id] - want[b.id] || byState(a, b); });
+          items.forEach(function (t) { var top = Math.max(cursor, isFinite(want[t.id]) ? want[t.id] : cursor); pos[t.id] = { x: PAD + d * (W + GX), y: top }; cursor = top + H + GY; bottom = Math.max(bottom, cursor); });
+        }
+        y = bottom + (byLane ? 10 : 0);
+      });
+      var width = PAD * 2 + columns * (W + GX) - GX, height = y - GY + PAD;
+      canvas.style.width = width + "px"; canvas.style.height = height + "px"; svg.setAttribute("width", String(width)); svg.setAttribute("height", String(height));
+      canvas.appendChild(svg);
+      for (var c = 0; c < columns; c++) {
+        var count = routeMode ? 1 : model.layers[c] ? model.layers[c].length : 0, head = el("div", { class: "flow-col" }, [document.createTextNode(routeMode ? "Route " + (c + 1) : "Step " + (c + 1)), el("small", { text: routeMode ? "suggested" : c ? count + " ticket" + (count === 1 ? "" : "s") : "no prerequisites in view" })]);
+        head.style.left = (PAD + c * (W + GX)) + "px"; head.style.width = W + "px"; canvas.appendChild(head);
+      }
+      model.visible.slice().sort(function (a, b) { return pos[a.id].x - pos[b.id].x || pos[a.id].y - pos[b.id].y; }).forEach(function (t) {
+        var state = ticketState(t, idx), readiness = flowState(t, idx), gate = planningGate(t), deps = t.blocked_by || [], waiting = waitingOn(t, idx), p = pos[t.id];
+        var foot = el("small", { class: "fn-foot" });
+        if (unlocks[t.id]) { foot.appendChild(document.createTextNode("Unlocks ")); foot.appendChild(el("b", { text: String(unlocks[t.id]) })); foot.appendChild(document.createTextNode(" · ")); }
+        foot.appendChild(document.createTextNode(waiting.length ? "Needs " + waiting.join(", ") : deps.length ? "Prerequisites done" : "No prerequisites"));
+        var button = el("button", { type: "button", class: "flow-node", "aria-pressed": "false", title: t.title, "aria-label": t.id + " · " + t.title + ". " + words[readiness] + (waiting.length ? "; needs " + waiting.join(", ") : "") + (unlocks[t.id] ? "; unlocks " + unlocks[t.id] : "") + (critical[t.id] ? "; on the longest remaining chain" : "") }, [
+          el("span", { class: "fn-top" }, [el("b", { class: "fn-id", text: t.id }), el("span", { class: "fn-state", text: glyph[readiness] + " " + short[readiness] })]),
+          el("strong", { class: "fn-title", text: t.title }), foot]);
+        button.dataset.ticket = t.id; button.dataset.state = state; if (gate) button.dataset.gate = gate.kind; if (critical[t.id]) button.dataset.critical = "true";
+        button.style.left = p.x + "px"; button.style.top = p.y + "px"; button.style.width = W + "px"; button.style.height = H + "px";
+        button.addEventListener("click", function () { choose(t.id); });
+        button.addEventListener("mouseenter", function () { preview(t.id); }); button.addEventListener("mouseleave", function () { preview(null); });
+        button.addEventListener("focus", function () { preview(t.id); }); button.addEventListener("blur", function () { preview(null); });
+        buttons[t.id] = button; canvas.appendChild(button);
+        list.appendChild(el("li", { text: t.id + " · " + t.title + " — " + (deps.length ? "prerequisites " + deps.join(", ") : "no prerequisites") + " · " + words[readiness] + (gate ? " · " + words[gate.kind] + ": " + gate.reason : "") }));
+      });
+      drawEdges();
+      if (selected && buttons[selected]) choose(selected); else { selected = null; detail.textContent = "Select a ticket above. Its prerequisites and downstream work will be highlighted."; renderViews(); }
+    }
+    focusSelect.addEventListener("change", function () { if (focusSelect.value) reveal(focusSelect.value); });
+    zoomOut.addEventListener("click", function () { setZoom(zoom - 0.1); });
+    zoomIn.addEventListener("click", function () { setZoom(zoom + 0.1); });
+    zoomReset.addEventListener("click", function () { setZoom(1); });
+    [view, scope, completed, deferred, arrangement].forEach(function (control) { control.addEventListener("change", render); });
+    setZoom(1); render();
+  }
+
+  function ticketRow(t) {
+    var st = ticketState(t, tidx);
+    var s = el("summary", {}, [el("span", { class: "when tid", text: t.id }), el("span", { class: "ttl", text: t.title }), el("span", { class: "chip" + (st === "blocked" ? " blocked" : ""), text: SGLYPH[st] + " " + STATES[st] })]);
+    var gate = planningGate(t);
+    if (gate) s.appendChild(el("span", { class: "chip needs", text: gate.kind === "decision" ? "Decision needed" : "Evidence needed" }));
+    if (t.priority) s.appendChild(el("span", { class: "tid", text: t.priority }));
+    var b = el("div", { class: "body" }), w = waitingOn(t, tidx);
+    var blocks = (snap.tickets || []).filter(function (o) { return (o.blocked_by || []).indexOf(t.id) >= 0; }).map(function (o) { return o.id; });
+    if (w.length) b.appendChild(ticketRefs("Waiting on: ", w));
+    if (blocks.length) b.appendChild(ticketRefs("Unblocks: ", blocks));
+    var got = deliveredIn(t.id);
+    if (got.length) {
+      var p = el("p", { class: "meta" }, [document.createTextNode("Delivered in: ")]);
+      got.forEach(function (e, i) { if (i) p.appendChild(document.createTextNode(", ")); p.appendChild(el("a", { href: "#e-" + e.id, text: e.title })); });
+      b.appendChild(p);
+    }
+    if (!b.childNodes.length) b.appendChild(el("p", { class: "meta", text: "No dependencies or delivery entries." }));
+    return el("details", { class: "row ticket-row", "data-status": st, id: "t-" + t.id }, [s, b]);
+  }
+  var tfilter = { q: "", state: "" };
+  function renderTickets() {
+    var g = planGroups(snap), total = (snap.tickets || []).length, box = $("groups");
+    box.textContent = "";
+    ORDER.forEach(function (k) {
+      if (!g[k].length) return;
+      var b = el("button", { type: "button", "aria-pressed": String(tfilter.state === k), text: STATES[k] + " " + g[k].length });
+      if (tfilter.state === k) b.className = "on";
+      var index = box.children.length;
+      b.addEventListener("click", function () { tfilter.state = tfilter.state === k ? "" : k; renderTickets(); box.children[index].focus({ preventScroll: true }); });
+      box.appendChild(b);
+    });
+    var L = $("tickets"), shown = 0, narrowed = tfilter.q || tfilter.state;
+    L.textContent = "";
+    if (!narrowed && ORDER.slice(0, 4).some(function (k) { return g[k].length; })) {
+      L.appendChild(el("h3", { class: "ticket-section-title", text: "Unfinished work" }));
+    }
+    var historyLabel = false;
+    ORDER.forEach(function (k) {
+      var list = g[k].filter(function (t) { return ticketMatches(t, tfilter, tidx); });
+      if (!list.length) return;
+      shown += list.length;
+      var holder = L;
+      if ((k === "done" || k === "cancelled") && !historyLabel) { L.appendChild(el("h3", { class: "ticket-section-title", text: "Ticket history" })); historyLabel = true; }
+      if ((k === "done" || k === "cancelled") && !narrowed) { holder = el("details", { class: "row", id: k + "-group" }, [el("summary", { text: STATES[k] + " (" + list.length + ")" })]); L.appendChild(holder); }
+      else L.appendChild(el("h3", { class: "group", text: STATES[k] + " (" + list.length + ")" }));
+      list.forEach(function (t) { holder.appendChild(ticketRow(t)); });
+    });
+    $("tcount").textContent = shown === total ? total + " tickets" : shown + " of " + total + " tickets";
+    if (!shown && total) L.appendChild(el("div", { class: "none", text: "No tickets match. Clear the search or the filter." }));
+  }
+
+  var TABS = ["overview", "history", "decisions", "plan"];
+  function show(tab, target) {
+    if (tab.indexOf("decision-") === 0) { target = tab; tab = "decisions"; }
+    TABS.forEach(function (t) {
+      $(t).hidden = t !== tab;
+      var b = $("tab-" + t); b.setAttribute("aria-selected", String(t === tab)); b.tabIndex = t === tab ? 0 : -1;
+    });
+    if (target) {
+      if (target.indexOf("e-") === 0 && !$(target)) { filter = { q: "", kind: "", stream: "", needs: false }; $("q").value = ""; renderHistory(); }
+      if (target.indexOf("t-") === 0 && !$(target)) { tfilter = { q: "", state: "" }; $("tq").value = ""; renderTickets(); }
+      var n = $(target);
+      if (n) { if (n.parentNode.id === "done-group" || n.parentNode.id === "cancelled-group") n.parentNode.open = true; if (n.tagName === "DETAILS") n.open = true; n.scrollIntoView(); }
+    }
+  }
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h.indexOf("decision-") === 0) { show("decisions", h); return; }
+    if (h.indexOf("e-") === 0) { show("history", h); return; }
+    if (h === "tickets-h") { show("plan", h); return; }
+    if (h.indexOf("t-") === 0) { show("plan", h); return; }
+    show(TABS.indexOf(h) >= 0 ? h : "overview");
+  }
+
+  $("project").textContent = cfg.project || "Project status";
+  document.title = (cfg.project || "Project") + " status";
+  var s0 = splitRecent(entries, RECENT);
+  $("updated").textContent = s0.latest ? "Updated " + s0.latest.date + " after: " + s0.latest.title : "No entries yet";
+  $("history-count").textContent = "(" + entries.length + ")";
+  $("plan-count").textContent = (snap.tickets || []).length ? "(" + snap.tickets.length + ")" : "";
+  renderDecisions(); renderOverview(); renderHistory(); renderFlow(); renderPlanTop(); renderTickets();
+
+  TABS.forEach(function (t) { $("tab-" + t).addEventListener("click", function () { location.hash = t; }); });
+  document.querySelector("[role=tablist]").addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+    var cur = TABS.filter(function (t) { return $("tab-" + t).getAttribute("aria-selected") === "true"; })[0];
+    var next = TABS[(TABS.indexOf(cur) + (ev.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+    location.hash = next; $("tab-" + next).focus();
+  });
+  $("tq").addEventListener("input", function (ev) { tfilter.q = ev.target.value; renderTickets(); });
+  $("q").addEventListener("input", function (ev) { filter.q = ev.target.value; renderHistory(); });
+  $("f-needs").addEventListener("click", function () { filter.needs = !filter.needs; renderHistory(); });
+  $("expand").addEventListener("click", function () { $("list").querySelectorAll("details.row").forEach(function (d) { d.open = true; }); });
+  $("collapse").addEventListener("click", function () { $("list").querySelectorAll("details.row").forEach(function (d) { d.open = false; }); });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
