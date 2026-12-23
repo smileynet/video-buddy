@@ -220,7 +220,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
   "decisions": [
     {
       "id": "next-proposal-item",
-      "status": "open",
+      "status": "answered",
       "question": "Which item from the 17-video review should run next?",
       "recommended": "s1-av-qa",
       "options": [
@@ -252,7 +252,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
         }
       ],
       "context": "The upgraded guide workflow and 16-video review (1 members-only skipped) are finalized and published to the repo. Pick whether to run a verification experiment or author the first combined guide next.",
-      "reason": "Testing native video understanding against sampled frames directly targets the biggest verified blind spot found in the batch (silent comparison clips where keyframe sampling missed key reveals)."
+      "reason": "Testing native video understanding against sampled frames directly targets the biggest verified blind spot found in the batch (silent comparison clips where keyframe sampling missed key reveals).",
+      "answer": "Execute all recommended next steps (S1, Meta Muse Video 2 guide, S2, S3)",
+      "answeredAt": "2026-12-23"
     }
   ]
 }
@@ -262,6 +264,80 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
      Field rules and a worked example: references/dashboard-contract.md and assets/dashboard-example.html -->
 <script type="application/json" id="gm-entries">
 [
+  {
+    "id": "muse-guide-and-s1-s3-spikes-2026-12-23",
+    "date": "2026-12-23",
+    "kind": "shipped",
+    "title": "Muse Video 2 guide published and three experiments completed",
+    "summary": "The combined Meta Muse Video 2 guide is now live with verified UI screenshots and open local alternatives, and all three top-priority experiments returned clear adopt or adapt verdicts.",
+    "changes": [
+      "Published the Muse Video 2 guide with regular pricing math, six captures, and local options.",
+      "Proved silent clips need dense frames or video input; sparse sampling missed key reveals.",
+      "Measured 3D routing costs and confirmed starter templates keep guide layouts consistent."
+    ],
+    "workstreams": [
+      "Guides",
+      "Spikes"
+    ],
+    "tryIt": {
+      "label": "Open the Meta Muse Video 2 guide",
+      "href": "guides/meta-muse-video-2-workflow/guide.html"
+    },
+    "visual": {
+      "type": "steps",
+      "fidelity": "live",
+      "caption": "All four recommended next steps completed",
+      "items": [
+        {
+          "label": "Video sampling test",
+          "state": "done",
+          "note": "Dense frames beat sparse picks"
+        },
+        {
+          "label": "Muse Video 2 guide",
+          "state": "done",
+          "note": "Published with 6 captures"
+        },
+        {
+          "label": "3D routing cost test",
+          "state": "done",
+          "note": "Solo fast model won small scenes"
+        },
+        {
+          "label": "Template adherence",
+          "state": "done",
+          "note": "Template hit full layout match"
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Meta Muse Video 2 guide",
+        "href": "guides/meta-muse-video-2-workflow/guide.html"
+      },
+      {
+        "label": "All learning guides",
+        "href": "guides/index.html"
+      },
+      {
+        "label": "Interactive 17-video proposal",
+        "href": "guides/proposals/2026-12-23.html"
+      },
+      {
+        "label": "S1 temporal evidence report",
+        "href": "architecture/spikes/s1-temporal-evidence-2026-12-23.md"
+      },
+      {
+        "label": "S2 3D model routing report",
+        "href": "architecture/spikes/s2-threejs-model-routing-2026-12-23.md"
+      },
+      {
+        "label": "S3 template adherence report",
+        "href": "architecture/spikes/s3-cli-template-adherence-2026-12-23.md"
+      }
+    ],
+    "details": "Executed S1 (Nightshoal and Round 4 3D fight clips), authored docs/guides/meta-muse-video-2-workflow/ with SHA-256 provenance, executed S2 via Claude CLI with metered USD costs (Sonnet solo $0.5601, Opus solo $1.5408, Hybrid worker $0.5106 + Opus plan in ($1.00, $1.50]), and executed S3 across 6 fresh flash subagents (template 13/13 landmarks on all 3 runs vs docs-only 8-10/13). External Gemini/OpenAI video APIs and live browser/WebGL screenshots remain untested due to missing API keys and Playwright."
+  },
   {
     "id": "depot-workflow-and-17-video-proposal-2026-12-23",
     "date": "2026-12-23",
@@ -330,7 +406,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-23T17:46:50.128Z",
+  "generated": "2026-12-23T19:31:14.183Z",
   "frontier": ["07","26","27","30","33","34","21","44","61","68","69","65","70"],
   "executionOrder": ["65","68","69","70","72","73","74","75","76","77","78","79","80"],
   "tickets": [

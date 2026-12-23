@@ -1,0 +1,58 @@
+{
+  "guide": "meta-muse-video-2-workflow",
+  "checked_date": "2026-12-23",
+  "sources": [
+    {
+      "video_id": "VNbNPngTN_I",
+      "channel": "Affiliation",
+      "role": "primary"
+    },
+    {
+      "video_id": "OdyRCvcYy9g",
+      "channel": "Dan Kieft",
+      "role": "primary"
+    },
+    {
+      "video_id": "MAkBpsgcjeY",
+      "channel": "Theoretically Media",
+      "role": "primary"
+    }
+  ],
+  "files": [
+    {
+      "path": "guide.html",
+      "bytes": 24510,
+      "sha256": "573febdccc2928ffa55b95dcecc2a3bc637e3160b86c68b9f8c1a23e9856a09c"
+    },
+    {
+      "path": "evidence/muse-promo-82-5-to-30.jpg",
+      "bytes": 192523,
+      "sha256": "79fe578b4d1868fadfa63b36835b90ace6fa9adea27aee990364ab7fac57ecba"
+    },
+    {
+      "path": "evidence/muse-edit-46-75-to-17.jpg",
+      "bytes": 180507,
+      "sha256": "93e92d02f3311c4e4d53a48fe91226a070ba3c4f2e8d9df9dda4091ce6d3c4ec"
+    },
+    {
+      "path": "evidence/muse-extend-20-refs.jpg",
+      "bytes": 190528,
+      "sha256": "7a8c7f1bfa04748fe32ab21488ddbba5f97e68e86dc47720792f9b01aa390457"
+    },
+    {
+      "path": "evidence/muse-char-sheet-ui.jpg",
+      "bytes": 211637,
+      "sha256": "fc6740e78ab6704a6832f370b782e89b1bad951061e824f2946c56ac3338fc04"
+    },
+    {
+      "path": "evidence/census-gpt-blender-mockup.jpg",
+      "bytes": 315495,
+      "sha256": "a9bd392b4c1684dae18608bb1cd931fd06eb241a3e1af0ce60d2c065fc65556a"
+    },
+    {
+      "path": "evidence/census-starlight-proteus.jpg",
+      "bytes": 386901,
+      "sha256": "04bcc6de0bda14fb3cdc8996b7a0b00f99d3cd409757d90ab17ae4ff08148252"
+    }
+  ]
+}
