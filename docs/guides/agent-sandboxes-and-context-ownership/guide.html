@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal agent sandboxes, least-privilege ACLs, and local-first context · Video Buddy</title>
+<link rel="icon" href="../assets/vb-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/vb-bar.css">
+<link rel="stylesheet" href="../assets/guide-visual.css">
+<link rel="stylesheet" href="../assets/prompts.css">
+<script defer src="../assets/guide-visual.js"></script>
+<script defer src="../assets/prompts.js"></script>
+</head>
+<body class="gd-page">
+<div class="vb-bar"><a href="../index.html" aria-label="Video Buddy guides home"><span>Video <b>Buddy</b></span></a></div>
+
+<div class="gd-subbar">
+  <div class="gd-subbar-inner">
+    <nav class="gd-nav" aria-label="Guide sections">
+      <a href="#stages">Boundaries</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#fixes">Fixes</a>
+      <a href="#routes">Routes</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#prompts">Prompt</a>
+    </nav>
+    <div class="mode-pills" role="group" aria-label="Sandbox layer selector">
+      <button type="button" class="mode-btn active" data-set-scene="s1" aria-pressed="true" data-status="Layer 1: Separate offline file storage from offline model inference (BDE_vHWeMAI).">1. Storage vs. inference</button>
+      <button type="button" class="mode-btn" data-set-scene="s2" aria-pressed="false" data-status="Layer 2: Least-privilege Home Assistant users and Tailscale ACLs (MZNovNlP-kY).">2. HA &amp; Tailscale ACLs</button>
+      <button type="button" class="mode-btn" data-set-scene="s3" aria-pressed="false" data-status="Layer 3: Cheap SSH transcript watcher done gates vs. vision polling.">3. Watcher done gate</button>
+      <button type="button" class="mode-btn" data-set-scene="s4" aria-pressed="false" data-status="Layer 4: Cloud VM sandboxes (Muse Secure VM / Sentinel) vs. local n8n/MCP.">4. Cloud vs. local</button>
+    </div>
+  </div>
+</div>
+
+<main class="gd-main" id="top">
+  <section class="gd-hero" aria-labelledby="hero-title">
+    <div class="eyebrow-pill">AGENT SYSTEMS &amp; SECURITY · THREE-SOURCE SYNTHESIS · 2026-12-23</div>
+    <h1 id="hero-title">Personal agent sandboxes, least-privilege ACLs, and local-first context</h1>
+    <p class="hero-lead">Synthesizes PEXT’s interoperability breakdown (<code>BDE_vHWeMAI</code>), James Layne’s Meta Muse setup (<code>MZNovNlP-kY</code>), and Maitis’s 21-clip showcase (<code>yHTCaBaFWxI</code>)—separating durable open-file and supervision patterns from security hazards, missing infrastructure disclosures, and training-data defaults.</p>
+    <div class="outcome-pills">
+      <div class="outcome-pill"><span class="dot dot-mint" aria-hidden="true"></span>Canonical store: local Markdown, JSON, Git</div>
+      <div class="outcome-pill"><span class="dot dot-coral" aria-hidden="true"></span>Never expose door locks to untrusted-input agents</div>
+      <div class="outcome-pill"><span class="dot dot-cyan" aria-hidden="true"></span>Prefer transcript watchers over vision polling</div>
+    </div>
+
+    <div class="sim-box" id="stages">
+      <div class="sim-head">
+        <div class="sim-title">Four security and ownership boundaries</div>
+        <div class="mode-pills" role="group" aria-label="Boundary view controls">
+          <button type="button" class="mode-btn active" data-set-scene="s1" aria-pressed="true" data-status="Layer 1: Separate offline file storage from offline model inference (BDE_vHWeMAI).">1. Storage vs. inference</button>
+          <button type="button" class="mode-btn" data-set-scene="s2" aria-pressed="false" data-status="Layer 2: Least-privilege Home Assistant users and Tailscale ACLs (MZNovNlP-kY).">2. HA &amp; Tailscale ACLs</button>
+          <button type="button" class="mode-btn" data-set-scene="s3" aria-pressed="false" data-status="Layer 3: Cheap SSH transcript watcher done gates vs. vision polling.">3. Watcher done gate</button>
+          <button type="button" class="mode-btn" data-set-scene="s4" aria-pressed="false" data-status="Layer 4: Cloud VM sandboxes (Muse Secure VM / Sentinel) vs. local n8n/MCP.">4. Cloud vs. local</button>
+        </div>
+      </div>
+
+      <div class="sim-stage" id="sim-stage" data-scene="s1">
+        <div class="sim-scene" data-scene-id="s1">
+          <div class="sim-art">
+            <pre class="diff-panel"><span class="diff-line diff-meta">BDE_vHWeMAI · Context portability (checked 2026-12-23)</span>
+<span class="diff-line diff-add">+ kepano/interoperable (MIT): “Interoperability requires no permission”</span>
+<span class="diff-line diff-add">+ Canonical store: Markdown, JSON, SQLite + Git history</span>
+<span class="diff-line diff-add">+ Optional adapters: MCP servers / read-only APIs</span>
+<span class="diff-line diff-del">- Corporate letter (interoperable-context.org): no deadlines/tests</span>
+<span class="diff-line diff-del">- Trap: “offline folder = zero login / zero API key”</span></pre>
+          </div>
+          <div class="sim-verdict" data-tone="warn">
+            <span class="verdict-badge">Common myth</span>
+            <h3>Offline storage does not mean offline inference</h3>
+            <ul class="verdict-points">
+              <li><strong>Reality:</strong> Cloud LLM agents still require logins/API keys and transmit local file contents externally.</li>
+              <li><strong>Local inference cost:</strong> True offline privacy requires local weights + GPU/VRAM trade-offs.</li>
+              <li><strong>Keep:</strong> Own plain files first (<em>File over app</em>); treat MCP/cloud memory as replaceable adapters.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-scene" data-scene-id="s2">
+          <div class="sim-art">
+            <pre class="diff-panel"><span class="diff-line diff-meta">MZNovNlP-kY · Home Assistant &amp; Tailscale hazard</span>
+<span class="diff-line diff-del">- Risky: Full Disk Access + Always allow + admin HA token</span>
+<span class="diff-line diff-del">  Exposed in UI: Front Door Lock, Gate, Backdoor Grate</span>
+<span class="diff-line diff-add">+ Safe: Dedicated HA user (non-security lights only)</span>
+<span class="diff-line diff-add">+ Safe: Tailscale ACL (tag:agent -&gt; single HA IP:port)</span>
+<span class="diff-line diff-add">+ Safe: Human approval gate before any physical or spend action</span></pre>
+          </div>
+          <div class="sim-verdict" data-tone="bad">
+            <span class="verdict-badge">Critical risk</span>
+            <h3>Untrusted text plus admin tokens equals physical compromise</h3>
+            <ul class="verdict-points">
+              <li><strong>Attack chain:</strong> Indirect prompt injection in email, Reddit, or web pages → computer-use/HA token → unlock door or lateral SSH.</li>
+              <li><strong>Minimum fix:</strong> Isolate HA permissions and block SSH/lock endpoints at the Tailscale ACL layer.</li>
+              <li><strong>Pricing check:</strong> Video says <code>$20/$16</code> is a “30% upcharge” (+25% mathematically) and shows <code>James · Ultra</code>, not Pro.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-scene" data-scene-id="s3">
+          <div class="sim-art">
+            <pre class="diff-panel"><span class="diff-line diff-meta">Cheap supervision pattern (worker-status.py)</span>
+<span class="diff-line diff-add">+ Watch remote worker JSONL transcript over narrow SSH</span>
+<span class="diff-line diff-add">+ Two-check done gate: turn_ended AND unchanged file x2 checks</span>
+<span class="diff-line diff-add">+ Silent while working; escalate only on error or blocker</span>
+<span class="diff-line diff-del">- Avoid: polling desktop screenshots with frontier vision tokens</span></pre>
+          </div>
+          <div class="sim-verdict" data-tone="good">
+            <span class="verdict-badge">High leverage</span>
+            <h3>Supervise expensive agents with deterministic watchers</h3>
+            <ul class="verdict-points">
+              <li><strong>Token savings:</strong> Text/JSONL state checks cut polling overhead dramatically compared with screenshot vision loops.</li>
+              <li><strong>Untested deliverable catch:</strong> Prompt asked for <code>tetris.html</code>, delivered <code>voltfall.html</code>, and audio/storage remained untested.</li>
+              <li><strong>Adapt:</strong> Pair watcher alerts with an explicit test command before marking work done.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-scene" data-scene-id="s4">
+          <div class="sim-art">
+            <pre class="diff-panel"><span class="diff-line diff-meta">yHTCaBaFWxI · Cloud VM vs. open local stacks</span>
+<span class="diff-line diff-add">+ Meta Muse: Secure VM + host-side Sentinel credential daemon</span>
+<span class="diff-line diff-add">+ Open repos: facebookincubator/muse-gadget-sdk,</span>
+<span class="diff-line diff-add">  wobsoriano/portal-muse &amp; muse-gadget-psp (Apache 2.0)</span>
+<span class="diff-line diff-del">- Training default: trajectories train models unless opted out</span>
+<span class="diff-line diff-ctx">  (Settings &gt; Data controls &gt; Help improve our AI models)</span></pre>
+          </div>
+          <div class="sim-verdict" data-tone="warn">
+            <span class="verdict-badge">Default caveat</span>
+            <h3>Opt out of model training and verify undisclosed stacks</h3>
+            <ul class="verdict-points">
+              <li><strong>Real pricing (2026-12-23):</strong> Free (metered), Power <code>$20/mo</code> (~500M tokens/wk), Maximum <code>$100/mo</code> (~3B tokens/wk).</li>
+              <li><strong>Funnel warning:</strong> Outskill free live workshops upsell paid cohorts (<code>$120–$4,000+</code>); X-clip compilations are not controlled tests.</li>
+              <li><strong>Local alternatives:</strong> n8n (Sustainable Use License), Home Assistant + local LLM/MCP, Tailscale + narrow bridges.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="sim-live" id="sim-live" role="status">Layer 1: Separate offline file storage from offline model inference (BDE_vHWeMAI).</p>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="section-kicker kicker-amber">01 · Inspected frame evidence</div>
+    <h2>Security, tier, and hidden-stack catches from keyframes</h2>
+    <div class="grid-2">
+      <figure class="card">
+        <img class="media-img" src="evidence/interoperable-md-quote.jpg" alt="Screenshot of interoperable.md stating Interoperability requires no permission" loading="lazy">
+        <figcaption class="media-cap"><strong><code>BDE_vHWeMAI</code> · 0:36.</strong> <code>interoperable.md</code> quote verified on screen and via <code>kepano/interoperable</code> (MIT, 2026-12-23).</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/ha-locks-exposed.jpg" alt="Home Assistant dashboard showing Front Door Lock, Gate, and Backdoor Grate switches" loading="lazy">
+        <figcaption class="media-cap"><strong><code>MZNovNlP-kY</code> · 11:14.</strong> Dashboard exposes <code>Front Door Lock</code>, <code>Gate</code>, and <code>Backdoor Grate</code>—unacceptable behind broad agent tokens.</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/claude-ultra-tier-ui.jpg" alt="Claude interface sidebar reading James Ultra with Fable 5.2 model selected" loading="lazy">
+        <figcaption class="media-cap"><strong><code>MZNovNlP-kY</code> · 25:23.</strong> UI shows <code>James · Ultra</code> (<code>Fable 5.2</code>), contradicting narration referring to a Pro plan.</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/autolane-curbside-car.jpg" alt="Curbside delivery vehicle clearly marked autolane 606732" loading="lazy">
+        <figcaption class="media-cap"><strong><code>yHTCaBaFWxI</code> · 0:14.</strong> Vehicle door reads <code>autolane 606732</code>—supervised curbside delivery OS, not a general self-driving lunch bot.</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/ipad-tailscale-mcp-bridge.jpg" alt="iPhone Notes app describing a custom iPad computer-use server bridged over Tailscale via MCP with get_screen and issue_actions" loading="lazy">
+        <figcaption class="media-cap"><strong><code>yHTCaBaFWxI</code> · 12:07.</strong> Discloses a custom user-built iPad computer-use server bridged over Tailscale via MCP (<code>get_screen</code> / <code>issue_actions</code>).</figcaption>
+      </figure>
+    </div>
+
+    <div class="trace-grid">
+      <figure class="trace" data-verdict="Skip">
+        <figcaption>yHTCaBaFWxI · 8:59</figcaption>
+        <div><span>Claim:</span> Allergen dog-treat removal (“Full Test”)</div>
+        <div><span>Pixels:</span> Generic stock/AI B-roll, zero cart UI</div>
+        <strong><em>Skip</em>Never trust safety claims without real UI proof</strong>
+      </figure>
+      <figure class="trace" data-verdict="Verified">
+        <figcaption>MZNovNlP-kY · device SDK</figcaption>
+        <div><span>Claim:</span> Muse Home Link (~30¢ bridge)</div>
+        <div><span>Check:</span> <code>facebookincubator/muse-gadget-sdk</code> verified</div>
+        <strong><em>Verified</em>Could only pause/volume YouTube Music</strong>
+      </figure>
+      <figure class="trace" data-verdict="Claim">
+        <figcaption>BDE_vHWeMAI · 1:15</figcaption>
+        <div><span>Claim:</span> Local folder = zero login / zero API key</div>
+        <div><span>Gap:</span> Omits cloud LLM inference transport</div>
+        <strong><em>Claim</em>Storage locality ≠ inference locality</strong>
+      </figure>
+    </div>
+  </section>
+
+  <section id="fixes">
+    <div class="section-kicker kicker-coral">02 · Common issues and fixes</div>
+    <h2>Symptoms and single plain fixes</h2>
+    <div class="fix-grid">
+      <article class="fix-card">
+        <div class="mini-code">
+          <span class="diff-line diff-del">Agent reads untrusted web/email + HA admin</span>
+          <span class="diff-line diff-add">HA lights-only user + Tailscale ACL</span>
+        </div>
+        <div class="fix-body">
+          <h3>Physical-access prompt injection</h3>
+          <p class="fix-line"><strong>Fix:</strong> Remove lock/alarm/gate entities from agent tokens and restrict network reach via Tailscale ACLs.</p>
+        </div>
+      </article>
+      <article class="fix-card">
+        <div class="mini-code">
+          <span class="diff-line diff-del">Hosted AI memory traps notes in API</span>
+          <span class="diff-line diff-add">Local Markdown/JSON/Git canonical store</span>
+        </div>
+        <div class="fix-body">
+          <h3>Vendor context lock-in</h3>
+          <p class="fix-line"><strong>Fix:</strong> Keep canonical facts in plain repo files; require lossless user export from any hosted app.</p>
+        </div>
+      </article>
+      <article class="fix-card">
+        <div class="mini-code">
+          <span class="diff-line diff-del">Agent polls screenshots continuously</span>
+          <span class="diff-line diff-add">SSH JSONL watcher + 2-check done gate</span>
+        </div>
+        <div class="fix-body">
+          <h3>Runaway monitoring token burn</h3>
+          <p class="fix-line"><strong>Fix:</strong> Confirm turn ended and file unchanged across two polls before escalating with vision.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="routes">
+    <div class="section-kicker kicker-cyan">03 · Route comparison</div>
+    <h2>Personal agent runtime options</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Route</th><th scope="col">Isolation model</th><th scope="col">Cost / license</th><th scope="col">Privacy / opt-out</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Meta Muse</strong> (cloud VM)</td><td>Muse Secure VM + Sentinel credential daemon</td><td>Free (metered), Power <code>$20/mo</code>, Max <code>$100/mo</code></td><td>Opt out of model training in Data controls</td></tr>
+          <tr><td><strong>Local Markdown + Git + CLI agent</strong></td><td>OS user + explicit repo boundaries</td><td>Local storage <code>$0</code>; model API or local GPU</td><td>Cloud models still transmit read files</td></tr>
+          <tr><td><strong>Home Assistant + local LLM/MCP</strong></td><td>Dedicated HA user + Tailscale ACL</td><td>Open source (Apache 2.0) + local hardware</td><td>Full local inference possible</td></tr>
+          <tr><td><strong>n8n self-hosted + narrow webhooks</strong></td><td>Containerized workflow credentials</td><td>Sustainable Use License</td><td>Explicit per-node data egress</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="section-kicker kicker-mint">04 · Decisions</div>
+    <h2>Adopt, adapt, spike, and skip decisions</h2>
+    <div class="decision-grid">
+      <article class="decision adopt">
+        <p class="kicker">Adopt</p>
+        <h3>Reuse directly</h3>
+        <ul>
+          <li>Canonical local Markdown, JSON, SQLite + Git.</li>
+          <li>Sentinel-style credential isolation &amp; approval cards.</li>
+          <li>Two-check JSONL watcher done gates.</li>
+        </ul>
+      </article>
+      <article class="decision adapt">
+        <p class="kicker">Adapt</p>
+        <h3>Tailor safely</h3>
+        <ul>
+          <li>Least-privilege HA user + Tailscale ACLs.</li>
+          <li>Persistent Spaces/dashboards over daily re-prompting.</li>
+          <li>Narrow MCP device bridges with explicit confirmation.</li>
+        </ul>
+      </article>
+      <article class="decision spike">
+        <p class="kicker">Spike</p>
+        <h3>Test before trusting</h3>
+        <ul>
+          <li>Cross-agent 10-note vault portability test.</li>
+          <li>HA ACL check (<code>light.turn_on</code> 200; <code>lock.unlock</code> denied).</li>
+          <li>Allergen safety test across 20 real product pages.</li>
+        </ul>
+      </article>
+      <article class="decision skip">
+        <p class="kicker">Skip</p>
+        <h3>Reject outright</h3>
+        <ul>
+          <li><code>Always allow</code> + Full Disk Access + admin HA tokens.</li>
+          <li>Unverified X-clip reels pitched as “Full Tests”.</li>
+          <li>High-ticket countdown upsell workshops (Outskill).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="prompts">
+    <div class="section-kicker kicker-cyan">05 · Reusable prompt</div>
+    <h2>Agent sandbox and context-ownership audit prompt</h2>
+    <div class="prompt-box">
+      <details>
+        <summary>Audit a personal agent setup for lock-in and prompt-injection blast radius</summary>
+        <pre data-copy="Copy prompt">Audit this personal AI agent setup: [DESCRIBE STORAGE, MODEL, TOOLS, AND NETWORK].
+Report:
+1. Storage locality vs. inference locality (where files rest vs. where model tokens execute).
+2. Proprietary context or memory lock-in (check whether lossless Markdown/JSON export works).
+3. Prompt-injection blast radius: list every write/physical/spend action reachable if untrusted web or email text hijacks the agent.
+4. Smallest hardening fix: least-privilege tokens, ACL isolation, confirmation cards, and training opt-out toggle.
+5. One falsifiable check proving privileged actions fail closed while benign actions succeed.</pre>
+      </details>
+    </div>
+  </section>
+
+  <details>
+    <summary>Sources, repos, and verification boundaries (2026-12-23)</summary>
+    <ul>
+      <li><strong><code>BDE_vHWeMAI</code> (PEXT, 2026-12-08):</strong> <code>kepano/interoperable</code> (MIT), <code>interoperable.md</code>, <code>interoperable-context.org</code>. Note: <code>vb-workspace/notes/why-obsidian-just-went-to-war-with-big-tech.md</code>.</li>
+      <li><strong><code>MZNovNlP-kY</code> (James Layne, 2026-12-11):</strong> <code>facebookincubator/muse-gadget-sdk</code>; SpaceX Cursor→Grok Build rebrand (Nov 30, 2026) verified. Note: <code>vb-workspace/notes/meta-muse-can-do-way-more-than-you-think-5-advanced-tips.md</code>.</li>
+      <li><strong><code>yHTCaBaFWxI</code> (Maitis, 2026-12-18):</strong> <code>wobsoriano/portal-muse</code> &amp; <code>muse-gadget-psp</code> (Apache 2.0 core), Outskill funnel caveat. Note: <code>vb-workspace/notes/21-crazy-things-meta-muse-can-do-that-chatgpt-claude-can-t-full-test.md</code>.</li>
+      <li><strong>Related guides:</strong> <a href="../deepseek-superagent/guide.html">Dispatcher in front of coding agents</a> · <a href="../claude-code-hidden-features/guide.html">Claude Code habits</a>.</li>
+      <li><strong>Execution boundary:</strong> No live Home Assistant / Tailscale ACL test or Muse Secure VM security audit was run here. Browser visual inspection of this HTML guide was not run in this session.</li>
+    </ul>
+  </details>
+
+  <footer>
+    <a href="../index.html">&#8592; All Video Buddy guides</a>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</main>
+</body>
+</html>

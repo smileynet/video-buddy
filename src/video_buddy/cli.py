@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -20,7 +21,11 @@ from .config import CliWorkspaceArgs, ResolvedContext, resolve_context_from_sour
 from .correlate.repo import correlate_video
 from .fetch.article import fetch_article
 from .fetch.youtube import extract_video_id, fetch_video
-from .frames.capture import capture_video_frames, write_frames_metadata
+from .frames.capture import (
+    capture_video_frames,
+    is_low_speech_transcript,
+    write_frames_metadata,
+)
 from .frames.ocr import apply_ocr_to_metadata
 from .models import (
     inspect_cache,
@@ -120,6 +125,12 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["rapidocr", "tesseract"],
         help="Force a specific OCR engine.",
     )
+    frames_parser.add_argument(
+        "--contact-sheet",
+        choices=["auto", "always", "off"],
+        default="auto",
+        help="Build a full-timeline 4x4 timestamped contact sheet (auto escalates on silent/low-speech videos).",
+    )
     frames_parser.set_defaults(handler=_handle_frames)
 
     correlate_parser = subparsers.add_parser(
@@ -208,6 +219,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--engine",
         choices=["rapidocr", "tesseract"],
         help="Force a specific OCR engine.",
+    )
+    ingest_parser.add_argument(
+        "--contact-sheet",
+        choices=["auto", "always", "off"],
+        default="auto",
+        help="Build a full-timeline 4x4 timestamped contact sheet (auto escalates on silent/low-speech videos).",
     )
     ingest_parser.add_argument(
         "--template",
@@ -383,9 +400,112 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+_HYPHEN_ID_COMMANDS = frozenset(
+    {
+        "transcribe",
+        "diarize",
+        "frames",
+        "correlate",
+        "render",
+        "extract-concepts",
+        "finalize",
+    }
+)
+_LEADING_HYPHEN_VIDEO_ID_RE = re.compile(r"^-[A-Za-z0-9_-]{10}$")
+_OPTIONS_WITH_VALUE = frozenset(
+    {
+        "--workspace",
+        "--intermediates",
+        "--notes",
+        "--media",
+        "--model-cache",
+        "--repo-clone-root",
+        "--templates",
+        "--config",
+        "--backend",
+        "--video-json",
+        "--source-json",
+        "--whisper-model",
+        "--whisper-engine",
+        "--device",
+        "--compute-type",
+        "--max-frames",
+        "--ocr",
+        "--engine",
+        "--contact-sheet",
+        "--template",
+        "--media-file",
+        "--num-speakers",
+        "--speaker-threshold",
+        "--diarization-threads",
+        "--segmentation-model",
+        "--embedding-model",
+        "-w",
+    }
+)
+
+
+def _normalize_leading_hyphen_ids(argv: list[str] | None) -> list[str] | None:
+    if argv is None or "--" in argv:
+        return argv
+    cmd_idx = None
+    for idx, token in enumerate(argv):
+        if token in _HYPHEN_ID_COMMANDS:
+            cmd_idx = idx
+            break
+    if cmd_idx is None:
+        return argv
+    rest: list[str] = []
+    hyphen_ids: list[str] = []
+    skip_next = False
+    for token in argv[cmd_idx + 1 :]:
+        if skip_next:
+            rest.append(token)
+            skip_next = False
+            continue
+        if token in _OPTIONS_WITH_VALUE:
+            rest.append(token)
+            skip_next = True
+            continue
+        if _LEADING_HYPHEN_VIDEO_ID_RE.match(token):
+            hyphen_ids.append(token)
+            continue
+        rest.append(token)
+    if not hyphen_ids:
+        return argv
+    return [*argv[: cmd_idx + 1], *rest, "--", *hyphen_ids]
+
+
+def _should_build_contact_sheet(
+    mode: str,
+    captions: list[dict] | None,
+    duration_s: float | int | None,
+) -> tuple[bool, bool]:
+    if mode == "always":
+        return True, False
+    if mode == "off":
+        return False, False
+    low_speech = is_low_speech_transcript(captions, duration_s)
+    return low_speech, low_speech
+
+
+def _load_captions_for_video(
+    video_id: str, payload: dict, workspace
+) -> list[dict] | None:
+    transcript_path = workspace.transcript_json(video_id)
+    if transcript_path.is_file():
+        from .transcribe.pipeline import read_transcript
+
+        return read_transcript(transcript_path)
+    return payload.get("captions")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
-    args = parser.parse_args(argv)
+    normalized = _normalize_leading_hyphen_ids(
+        list(argv) if argv is not None else sys.argv[1:]
+    )
+    args = parser.parse_args(normalized)
     handler = getattr(args, "handler", None)
     if handler is None:
         parser.print_help(sys.stderr)
@@ -574,6 +694,12 @@ def _handle_frames(args: argparse.Namespace) -> int:
             or context.config.youtube.cookies_from_browser
             or None
         )
+        captions = _load_captions_for_video(video_id, payload, context.workspace)
+        should_sheet, low_speech = _should_build_contact_sheet(
+            getattr(args, "contact_sheet", "auto"),
+            captions,
+            payload.get("duration"),
+        )
         metadata = capture_video_frames(
             video_id,
             media_dir=context.workspace.media_for(video_id),
@@ -583,7 +709,10 @@ def _handle_frames(args: argparse.Namespace) -> int:
             cookies_from_browser=cookies,
             ffmpeg_bin=tool_cfg.ffmpeg,
             scene_detection_max_duration_s=cfg.scene_detection_max_duration_s,
+            contact_sheet=should_sheet,
         )
+        if low_speech:
+            metadata["low_speech_escalated"] = True
         metadata = _apply_ocr(args, context, video_id, metadata)
         metadata_path = context.workspace.frames_meta(video_id)
         write_frames_metadata(metadata_path, metadata)
@@ -729,6 +858,14 @@ def _handle_ingest(args: argparse.Namespace) -> int:
         existing_breakdown = _find_breakdown(context.workspace, "", video_id)
 
         if not args.no_frames:
+            captions_for_sheet = _load_captions_for_video(
+                video_id, payload, context.workspace
+            )
+            should_sheet, low_speech = _should_build_contact_sheet(
+                getattr(args, "contact_sheet", "auto"),
+                captions_for_sheet,
+                payload.get("duration"),
+            )
             metadata = capture_video_frames(
                 video_id,
                 media_dir=context.workspace.media_for(video_id),
@@ -740,7 +877,10 @@ def _handle_ingest(args: argparse.Namespace) -> int:
                 or None,
                 ffmpeg_bin=context.config.tools.ffmpeg,
                 scene_detection_max_duration_s=context.config.frames.scene_detection_max_duration_s,
+                contact_sheet=should_sheet,
             )
+            if low_speech:
+                metadata["low_speech_escalated"] = True
             metadata = _apply_ocr(args, context, video_id, metadata)
             metadata_path = context.workspace.frames_meta(video_id)
             write_frames_metadata(metadata_path, metadata)
@@ -1118,6 +1258,8 @@ def _load_render_payload(source_id: str, source_json_path: Path, workspace) -> d
         if frames_meta_path.exists():
             frames_meta = json.loads(frames_meta_path.read_text(encoding="utf-8"))
             payload = {**payload, "frames": frames_meta.get("frames", [])}
+            if frames_meta.get("contact_sheet"):
+                payload["contact_sheet"] = frames_meta["contact_sheet"]
     return payload
 
 

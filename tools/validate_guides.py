@@ -75,6 +75,11 @@ class GuideHTMLValidator(HTMLParser):
         self.nav_missing_label = 0
         self.buttons_missing_type: list[str] = []
         self.buttons_missing_aria_pressed: list[str] = []
+        self.has_vb_bar = False
+        self.has_gd_subbar = False
+        self.has_gd_hero = False
+        self.has_status_live_region = False
+        self.has_interactive_controls = False
         self.headings: list[tuple[str, str]] = []
         self.heading_codes: list[tuple[str, str]] = []
         self._active_title_or_heading: str | None = None
@@ -87,8 +92,17 @@ class GuideHTMLValidator(HTMLParser):
         if elem_id := attr_map.get("id"):
             self.ids.add(elem_id)
 
-        if tag == "body" and "gd-page" in (attr_map.get("class") or "").split():
+        class_tokens = set((attr_map.get("class") or "").split())
+        if tag == "body" and "gd-page" in class_tokens:
             self.is_depot_styled = True
+        if "vb-bar" in class_tokens:
+            self.has_vb_bar = True
+        if "gd-subbar" in class_tokens:
+            self.has_gd_subbar = True
+        if "gd-hero" in class_tokens:
+            self.has_gd_hero = True
+        if (attr_map.get("role") or "").strip().lower() == "status":
+            self.has_status_live_region = True
 
         if tag == "style":
             self.style_tag_count += 1
@@ -132,6 +146,7 @@ class GuideHTMLValidator(HTMLParser):
             self.nav_missing_label += 1
 
         if tag == "button" and (INTERACTIVE_DATA_ATTRS & set(attr_map)):
+            self.has_interactive_controls = True
             marker = next(iter(sorted(INTERACTIVE_DATA_ATTRS & set(attr_map))))
             if (attr_map.get("type") or "").lower() != "button":
                 self.buttons_missing_type.append(marker)
@@ -260,6 +275,16 @@ def _check_depot_parser(page: Path, parser: GuideHTMLValidator) -> list[str]:
     for attr in parser.buttons_missing_aria_pressed:
         errors.append(
             f"{page}: [depot] interactive button ({attr}) missing aria-pressed"
+        )
+    if not parser.has_vb_bar:
+        errors.append(f"{page}: [depot] missing .vb-bar top return bar")
+    if not parser.has_gd_subbar:
+        errors.append(f"{page}: [depot] missing .gd-subbar sticky navigation bar")
+    if not parser.has_gd_hero:
+        errors.append(f"{page}: [depot] missing .gd-hero hero container")
+    if parser.has_interactive_controls and not parser.has_status_live_region:
+        errors.append(
+            f'{page}: [depot] interactive controls present without a role="status" live region'
         )
     return errors
 

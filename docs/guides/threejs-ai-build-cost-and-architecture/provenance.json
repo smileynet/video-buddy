@@ -1,0 +1,53 @@
+{
+  "guide": "threejs-ai-build-cost-and-architecture",
+  "checked_date": "2026-12-23",
+  "sources": [
+    {
+      "video_id": "BayOupeBCAU",
+      "channel": "Shipbench",
+      "role": "primary"
+    },
+    {
+      "video_id": "SNiOGPa752Q",
+      "channel": "Matt Wolfe",
+      "role": "primary"
+    }
+  ],
+  "files": [
+    {
+      "path": "guide.html",
+      "bytes": 22275,
+      "sha256": "fcb9162d581ac7dd897c3aa826e62a1f1a45c17b0c8081106c683c77771f175c"
+    },
+    {
+      "path": "evidence/xikhar-sumie-scene.jpg",
+      "bytes": 199763,
+      "sha256": "032a654b1839f985c4d4dfa1b719eb64691eea6cffdc085c518a5d6cf6d1d1bc"
+    },
+    {
+      "path": "evidence/cold-signal-title-only.jpg",
+      "bytes": 198311,
+      "sha256": "7f7c0ef8ba403eb947ffaa2e742529d8c9e08b2512f95bd0a281ebb08f5c6df4"
+    },
+    {
+      "path": "evidence/lightning-cost-receipt.jpg",
+      "bytes": 273128,
+      "sha256": "96f3c33d60ce51e8316f3a452e774230b73bc21f7b6c9711cac10c451ada62a7"
+    },
+    {
+      "path": "evidence/cathedral-ice-opus-receipt.jpg",
+      "bytes": 210896,
+      "sha256": "af306dd9cc3250e769ef786f88aa217b8b6b5431085f9e1bba4b086c209b30ad"
+    },
+    {
+      "path": "evidence/aftershock-early-access.jpg",
+      "bytes": 294347,
+      "sha256": "f20a604451c2143dad68259d3cb0f2524ca8674e8ab0ce45f6d7a1e7f1390420"
+    },
+    {
+      "path": "evidence/sagrada-6404-objects.jpg",
+      "bytes": 265734,
+      "sha256": "aba6e6e0d8ef84ddaf6ee191398e67d00a38815c73dbfd95ea0d1927242074b4"
+    }
+  ]
+}

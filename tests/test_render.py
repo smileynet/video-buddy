@@ -46,6 +46,22 @@ def test_render_note_groups_referenced_links_with_fallback() -> None:
     assert "`social_or_sponsor` [patreon.com](https://patreon.com/example)" in note
 
 
+def test_render_note_includes_contact_sheet_in_visual_notes() -> None:
+    note = render_note(
+        {
+            "video_id": "abc123def45",
+            "title": "Silent Clip",
+            "channel": "Chan",
+            "captions": [],
+            "contact_sheet": "contact_sheet.jpg",
+            "frames": [],
+        }
+    )
+
+    assert "### Full-Timeline Contact Sheet" in note
+    assert "![contact_sheet.jpg](media/abc123def45/contact_sheet.jpg)" in note
+
+
 def test_render_note_for_article_includes_full_text() -> None:
     note = render_note(
         {

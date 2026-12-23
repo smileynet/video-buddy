@@ -11,6 +11,85 @@ from ..fetch.yt_dlp_opts import apply_youtube_auth
 
 FRAME_NAME_PATTERN = re.compile(r"^frame_(\d+)\.jpg$")
 VIDEO_SUFFIXES = {".mp4", ".mkv", ".mov", ".webm", ".m4v"}
+_NON_SPEECH_LINE_RE = re.compile(
+    r"(\[(?:music|applause|laughter|silence|cheering|noise)\]|"
+    r"\((?:music|applause|laughter|silence)\)|"
+    r"transcribed by|subtitles by|translated by|captioned by)",
+    re.IGNORECASE,
+)
+
+
+def is_low_speech_transcript(
+    captions: list[dict] | None, duration_s: float | int | None
+) -> bool:
+    """Return True when a video has negligible meaningful speech (likely silent/music)."""
+    duration = float(duration_s or 0.0)
+    if not captions:
+        return duration >= 20.0 or duration <= 0.0
+    if duration < 20.0:
+        return False
+    words = 0
+    for cap in captions:
+        text = str(cap.get("intended_text") or cap.get("text") or "").strip()
+        if not text:
+            continue
+        cleaned = _NON_SPEECH_LINE_RE.sub("", text)
+        cleaned = re.sub(r"[¶♪♫\s]+", " ", cleaned).strip()
+        # Ignore ultra-short stray punctuation/artifacts.
+        tokens = [tok for tok in cleaned.split() if any(ch.isalnum() for ch in tok)]
+        if len(tokens) == 1 and tokens[0].lower() in {"i", "a", "the", "uh", "um"}:
+            continue
+        words += len(tokens)
+    return (words / duration) < 0.15
+
+
+def build_contact_sheet(
+    frame_paths: list[Path],
+    output_path: Path,
+    *,
+    cols: int = 4,
+    rows: int = 4,
+    tile_width: int = 480,
+) -> list[str]:
+    """Assemble up to cols*rows evenly spaced frames into a timestamped JPEG grid."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    ordered = sorted(frame_paths)
+    if not ordered:
+        return []
+    slots = max(1, cols * rows)
+    if len(ordered) <= slots:
+        chosen = ordered
+    else:
+        step = (len(ordered) - 1) / (slots - 1)
+        chosen = [ordered[round(i * step)] for i in range(slots)]
+
+    with Image.open(chosen[0]) as sample:
+        sw, sh = sample.size
+    tile_height = max(1, int(round(tile_width * (sh / sw)))) if sw else 270
+    actual_rows = (len(chosen) + cols - 1) // cols
+    canvas = Image.new(
+        "RGB", (cols * tile_width, actual_rows * tile_height), color=(6, 7, 12)
+    )
+    draw = ImageDraw.Draw(canvas)
+    font = ImageFont.load_default()
+    timestamps: list[str] = []
+
+    for idx, frame_path in enumerate(chosen):
+        ts_label = format_timestamp_human(parse_timestamp_ms(frame_path))
+        timestamps.append(ts_label)
+        x = (idx % cols) * tile_width
+        y = (idx // cols) * tile_height
+        with Image.open(frame_path) as im:
+            tile = im.convert("RGB").resize((tile_width, tile_height))
+        canvas.paste(tile, (x, y))
+        badge_w = max(56, len(ts_label) * 9 + 14)
+        draw.rectangle([x + 6, y + 6, x + 6 + badge_w, y + 26], fill=(6, 7, 12))
+        draw.text((x + 12, y + 10), ts_label, fill=(57, 255, 143), font=font)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(output_path, format="JPEG", quality=85)
+    return timestamps
 
 
 def format_duration(seconds: int | float | None) -> str:
@@ -310,6 +389,7 @@ def capture_video_frames(
     timeout: int = 600,
     ffmpeg_bin: str | None = None,
     scene_detection_max_duration_s: int = 600,
+    contact_sheet: bool = False,
 ) -> dict:
     media_dir.mkdir(parents=True, exist_ok=True)
     download_dir = media_dir / "_download"
@@ -338,7 +418,13 @@ def capture_video_frames(
             if source_path != destination_path:
                 shutil.copy2(source_path, destination_path)
             frame["path"] = str(destination_path)
-        return {
+        sheet_name: str | None = None
+        sheet_timestamps: list[str] = []
+        if contact_sheet and extracted:
+            sheet_path = media_dir / "contact_sheet.jpg"
+            sheet_timestamps = build_contact_sheet(extracted, sheet_path)
+            sheet_name = sheet_path.name
+        result = {
             "video_id": video_id,
             "total_extracted": len(extracted),
             "total_selected": len(selected),
@@ -358,6 +444,10 @@ def capture_video_frames(
                 for frame in selected
             ],
         }
+        if sheet_name:
+            result["contact_sheet"] = sheet_name
+            result["contact_sheet_timestamps"] = sheet_timestamps
+        return result
     finally:
         shutil.rmtree(download_dir, ignore_errors=True)
         shutil.rmtree(raw_frames_dir, ignore_errors=True)

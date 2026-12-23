@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost and architecture trade-offs for AI-built Three.js scenes · Video Buddy</title>
+<link rel="icon" href="../assets/vb-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/vb-bar.css">
+<link rel="stylesheet" href="../assets/guide-visual.css">
+<link rel="stylesheet" href="../assets/prompts.css">
+<script defer src="../assets/guide-visual.js"></script>
+<script defer src="../assets/prompts.js"></script>
+</head>
+<body class="gd-page">
+<div class="vb-bar"><a href="../index.html" aria-label="Video Buddy guides home"><span>Video <b>Buddy</b></span></a></div>
+
+<div class="gd-subbar">
+  <div class="gd-subbar-inner">
+    <nav class="gd-nav" aria-label="Guide sections">
+      <a href="#stages">Architectures</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#fixes">Fixes</a>
+      <a href="#routes">Routes</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#prompts">Prompt</a>
+    </nav>
+    <div class="mode-pills" role="group" aria-label="Architecture stage selector">
+      <button type="button" class="mode-btn active" data-set-scene="s1" aria-pressed="true" data-status="Stage 1: Zero-asset procedural Three.js scenes (gremlin-church MIT, navis).">1. Zero-asset</button>
+      <button type="button" class="mode-btn" data-set-scene="s2" aria-pressed="false" data-status="Stage 2: Hybrid Blender/CC0 .glb assets versus paid 3D MCP tiers.">2. Hybrid assets</button>
+      <button type="button" class="mode-btn" data-set-scene="s3" aria-pressed="false" data-status="Stage 3: Locally measured Spike S2 model-routing cost results.">3. Spike S2 costs</button>
+      <button type="button" class="mode-btn" data-set-scene="s4" aria-pressed="false" data-status="Stage 4: Real proof bar, pricing cliffs, and proxy/vendor risks.">4. Proof bar</button>
+    </div>
+  </div>
+</div>
+
+<main class="gd-main" id="top">
+  <section class="gd-hero" aria-labelledby="hero-title">
+    <div class="eyebrow-pill">AI 3D · COST &amp; ARCHITECTURE · TESTED 2026-12-23</div>
+    <h1 id="hero-title">Cost and architecture trade-offs for AI-built Three.js scenes</h1>
+    <p class="hero-lead">Compares viral AI Three.js showcases from Shipbench (<code>BayOupeBCAU</code>) and Matt Wolfe (<code>SNiOGPa752Q</code>) against inspected repositories, build receipts, and our own metered Claude CLI Spike S2 run so you can choose the cheapest architecture that clears real quality and licensing bars.</p>
+    <div class="outcome-pills">
+      <div class="outcome-pill"><span class="dot dot-mint" aria-hidden="true"></span>Spike S2: Sonnet 5.5 solo $0.56 vs. Opus $1.54</div>
+      <div class="outcome-pill"><span class="dot dot-amber" aria-hidden="true"></span>Astra cliff: $8/$40 jumps to $16/$60 &gt;272K</div>
+      <div class="outcome-pill"><span class="dot dot-coral" aria-hidden="true"></span>AA-Omniscience hallucination: 64% (Astra)</div>
+    </div>
+
+    <div class="sim-box" id="stages">
+      <div class="sim-head">
+        <div class="sim-title">Architecture choices and measured cost breakdown</div>
+        <div class="mode-pills" role="group" aria-label="Stage view controls">
+          <button type="button" class="mode-btn active" data-set-scene="s1" aria-pressed="true" data-status="Stage 1: Zero-asset procedural Three.js scenes (gremlin-church MIT, navis).">1. Zero-asset</button>
+          <button type="button" class="mode-btn" data-set-scene="s2" aria-pressed="false" data-status="Stage 2: Hybrid Blender/CC0 .glb assets versus paid 3D MCP tiers.">2. Hybrid assets</button>
+          <button type="button" class="mode-btn" data-set-scene="s3" aria-pressed="false" data-status="Stage 3: Locally measured Spike S2 model-routing cost results.">3. Spike S2 costs</button>
+          <button type="button" class="mode-btn" data-set-scene="s4" aria-pressed="false" data-status="Stage 4: Real proof bar, pricing cliffs, and proxy/vendor risks.">4. Proof bar</button>
+        </div>
+      </div>
+
+      <div class="sim-stage" id="sim-stage" data-scene="s1">
+        <div class="sim-scene" data-scene-id="s1">
+          <div class="sim-art">
+            <pre class="diff-panel"><span class="diff-line diff-meta">Located MIT &amp; zero-asset references (checked 2026-12-23)</span>
+<span class="diff-line diff-add">+ Token-Gremlin/gremlin-church (MIT): Pipeline, Controls,</span>
+<span class="diff-line diff-add">  PlanarReflection, Soundscape</span>
+<span class="diff-line diff-add">+ winchxyz/navis: single-HTML cathedral + Web Audio</span>
+<span class="diff-line diff-ctx">  (check LICENSE before reusing winchxyz/navis)</span>
+<span class="diff-line diff-add">+ Live URLs verified: vivarium-12.vercel.app, formula.mindblown.ai</span></pre>
+          </div>
+          <div class="sim-verdict" data-tone="good">
+            <span class="verdict-badge">Fastest prototype</span>
+            <h3>Zero-asset procedural works best for mood dioramas</h3>
+            <ul class="verdict-points">
+              <li><strong>Strength:</strong> No external downloads, tiny cold payloads, modular JS architecture (<code>Pipeline</code> / <code>Controls</code> / <code>Soundscape</code>).</li>
+              <li><strong>Limit:</strong> Weak for organic hero characters, exact historical proportions, and heavy iGPU fragment cost when shader loops stack.</li>
+              <li><strong>False-positive note:</strong> CLI matched <code>gremlin-church/src/main.js</code> to the <em>Cold Signal</em> FPS frame (0.82)—visually caught as bogus.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-scene" data-scene-id="s2">
+          <div class="sim-art">
+            <pre class="diff-panel"><span class="diff-line diff-meta">Asset origin trade-offs</span>
+<span class="diff-line diff-add">+ Local CC0 / scripted: MakeHuman + Quaternius + Blender bpy -&gt; .glb</span>
+<span class="diff-line diff-add">+ Multi-model split: Fable 5.2 coord + Opus 5.5 + Seedream + Tripo</span>
+<span class="diff-line diff-del">- Hi3D free tier: blocks downloads &amp; commercial use (~$19.90/mo Pro)</span>
+<span class="diff-line diff-del">- Tripo free tier: non-commercial + attribution (~$20/mo Pro)</span>
+<span class="diff-line diff-ctx">Note: Meng To’s Souls-like tutorial (znEcf7Mxt7U) took 3 days</span></pre>
+          </div>
+          <div class="sim-verdict" data-tone="warn">
+            <span class="verdict-badge">Licensing trap</span>
+            <h3>Separate code licenses from generated 3D mesh terms</h3>
+            <ul class="verdict-points">
+              <li><strong>Hidden costs:</strong> Free 3D MCP tiers block commercial shipping; Pro plans run ~$20/mo on top of coding-agent API bills.</li>
+              <li><strong>Blender bridge:</strong> Keep LLMs writing Three.js UI/engine logic while Blender <code>bpy</code> or CC0 libraries supply clean hero geometry.</li>
+              <li><strong>Cross-link:</strong> See <a href="../claude-blender-to-threejs/guide.html">Blender-to-Three.js specs</a> and <a href="../ai-game-characters-and-rigs/guide.html">MakeHuman + Quaternius</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-scene" data-scene-id="s3">
+          <div class="sim-art">
+            <pre class="diff-panel"><span class="diff-line diff-meta">Spike S2 metered Claude CLI run (2-file lighthouse diorama)</span>
+<span class="diff-line diff-add">Arm A · Sonnet 5.5 solo:   $0.5601 · 188.3 s · 12/12 · 628 L</span>
+<span class="diff-line diff-ctx">Arm B · Opus 5.5 solo:     $1.5408 · 337.7 s · 12/12 · 727 L</span>
+<span class="diff-line diff-del">Arm C · Opus plan-&gt;Sonnet: ($1.00, $1.50] plan + $0.5106 build</span>
+<span class="diff-line diff-ctx">Base prompt cache overhead: ~$0.33 on a 1-turn Opus OK probe</span></pre>
+          </div>
+          <div class="sim-verdict" data-tone="good">
+            <span class="verdict-badge">Tested locally</span>
+            <h3>Solo Sonnet wins small scenes; amortize planners on big ones</h3>
+            <ul class="verdict-points">
+              <li><strong>Why hybrid lost here:</strong> Planning on Opus saved only <code>$0.05</code> on the Sonnet worker while adding <code>&gt;$1.00</code> of Opus planner cost.</li>
+              <li><strong>Opus edge:</strong> Built richer geometry (<code>31</code> vs <code>25</code>) and more GLSL lines (<code>157</code> vs <code>110</code>), at <code>2.75×</code> the cost.</li>
+              <li><strong>Boundary:</strong> Syntax (<code>node --check</code>) and structural checks passed; live WebGL screenshot grading did not run (no Playwright).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sim-scene" data-scene-id="s4">
+          <div class="sim-art">
+            <pre class="diff-panel"><span class="diff-line diff-meta">Pricing cliffs, conflicts, and proof-bar checks</span>
+<span class="diff-line diff-del">- GPT-6.3 Astra: $8/$40 (&lt;272K) jumps to $16/$60 (&gt;272K)</span>
+<span class="diff-line diff-del">- AA-Omniscience hallucination: 64% (vs Fable 5.2 59%)</span>
+<span class="diff-line diff-del">- apimodels/claude-fable-5-2-prompts: third-party API reseller</span>
+<span class="diff-line diff-del">- TripoGrowthLab/awesome-opus-5-5-prompts: commercial vendor bias</span>
+<span class="diff-line diff-add">+ Proof bar: live URL + real cost receipt + FPS + playtest bot</span></pre>
+          </div>
+          <div class="sim-verdict" data-tone="bad">
+            <span class="verdict-badge">Due diligence</span>
+            <h3>Demand live demos and metered receipts, not social clips</h3>
+            <ul class="verdict-points">
+              <li><strong>Proxy warning:</strong> Do not route production API keys through third-party reseller gateways (<code>apimodels.app</code>) for cheaper headline rates.</li>
+              <li><strong>Plan masking:</strong> A <code>$200/mo</code> Pro tier hides true metered burn—compare against direct list pricing (Opus 5.5 <code>$4/$20</code>, Fable 5.2 <code>$8/$40</code>).</li>
+              <li><strong>Solvability gate:</strong> Reuse the <em>Deadfall</em> 104-run automated playtest bot pattern (<code>0/104 → 22/104</code>) to verify games actually finish.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="sim-live" id="sim-live" role="status">Stage 1: Zero-asset procedural Three.js scenes (gremlin-church MIT, navis).</p>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="section-kicker kicker-amber">01 · Inspected frame evidence</div>
+    <h2>Receipts, omissions, and contradictions from keyframes</h2>
+    <div class="grid-2">
+      <figure class="card">
+        <img class="media-img" src="evidence/xikhar-sumie-scene.jpg" alt="Sumi-e stylized 3D game frame with HUD and ledge climbing attributed to xikhar" loading="lazy">
+        <figcaption class="media-cap"><strong><code>BayOupeBCAU</code> · 0:04.</strong> Polished sumi-e visuals and HUD confirmed, but no playable URL, Blender breakdown, or API receipt is disclosed.</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/cold-signal-title-only.jpg" alt="Title and controls screen for Cold Signal FPS game" loading="lazy">
+        <figcaption class="media-cap"><strong><code>BayOupeBCAU</code> · 2:19.</strong> “One-prompt 3D FPS” shows title/controls screen only—no combat loop proof, hiding a 2-hour loop and MCP spend.</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/lightning-cost-receipt.jpg" alt="Riding a Lightning Bolt demo showing telemetry overlay and 182 min $17.57 real API cost badge" loading="lazy">
+        <figcaption class="media-cap"><strong><code>BayOupeBCAU</code> · 4:55.</strong> Rare transparent receipt: <code>182 min · $17.57 real API cost</code> verified on screen (single simulation, not a game).</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/cathedral-ice-opus-receipt.jpg" alt="Cathedral of Ice split comparison showing Opus 5.5 $45.97 and 3h 11m 26s overlay and visible whale-ice clipping" loading="lazy">
+        <figcaption class="media-cap"><strong><code>BayOupeBCAU</code> · 5:43.</strong> Displays Opus <code>$45.97 / 3h 11m 26s</code> only (Fable’s claimed <code>$81.10</code> receipt is missing) with visible whale-ice clipping.</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/aftershock-early-access.jpg" alt="Post claiming Aftershock was one-shotted alongside quoted disclosure of OpenAI early access" loading="lazy">
+        <figcaption class="media-cap"><strong><code>SNiOGPa752Q</code> · 14:08.</strong> “One-shotted” claim appears beside OpenAI early-access disclosure; video later reveals <strong>301 Codex sessions &amp; 400+ updates</strong>.</figcaption>
+      </figure>
+      <figure class="card">
+        <img class="media-img" src="evidence/sagrada-6404-objects.jpg" alt="Blender viewport showing Sagrada Familia scene counter reading Objects 1/6,404" loading="lazy">
+        <figcaption class="media-cap"><strong><code>SNiOGPa752Q</code> · 16:54.</strong> Blender viewport confirms <code>1/6,404</code> objects, though total API spend and manual cleanup ratio remain undisclosed.</figcaption>
+      </figure>
+    </div>
+
+    <div class="trace-grid">
+      <figure class="trace" data-verdict="Verified">
+        <figcaption>Spike S2 · local Claude CLI</figcaption>
+        <div><span>Result:</span> Sonnet solo <code>$0.5601</code> vs Opus <code>$1.5408</code></div>
+        <div><span>Check:</span> Both <code>12/12</code> rubric + <code>node --check</code></div>
+        <strong><em>Verified</em>Small scenes favor fast solo model</strong>
+      </figure>
+      <figure class="trace" data-verdict="Skip">
+        <figcaption>SNiOGPa752Q · 14:08</figcaption>
+        <div><span>Claim:</span> <em>Aftershock</em> “one-shotted”</div>
+        <div><span>Reality:</span> 301 Codex sessions, 400+ updates, early access</div>
+        <strong><em>Skip</em>Never budget off social “one-shot” posts</strong>
+      </figure>
+      <figure class="trace" data-verdict="Claim">
+        <figcaption>BayOupeBCAU · 5:15–5:47</figcaption>
+        <div><span>Claim:</span> Fable 5.2 <code>$81.10</code> beat Opus <code>$45.97</code></div>
+        <div><span>Gap:</span> Fable receipt absent; clipping visible</div>
+        <strong><em>Claim</em>Unbalanced side-by-side comparison</strong>
+      </figure>
+    </div>
+  </section>
+
+  <section id="fixes">
+    <div class="section-kicker kicker-coral">02 · Common issues and scope limits</div>
+    <h2>Symptoms, single fixes, and where each route breaks</h2>
+    <div class="fix-grid">
+      <article class="fix-card">
+        <div class="mini-code">
+          <span class="diff-line diff-del">Opus planner ($1+) on 2-file diorama</span>
+          <span class="diff-line diff-add">Run Sonnet 5.5 solo ($0.56)</span>
+        </div>
+        <div class="fix-body">
+          <h3>Planner overhead exceeds savings</h3>
+          <p class="fix-line"><strong>Fix:</strong> Reserve flagship planners for multi-module or parallel-worker projects where the plan amortizes across many files.</p>
+        </div>
+      </article>
+      <article class="fix-card">
+        <div class="mini-code">
+          <span class="diff-line diff-del">Astra request crosses 272K tokens</span>
+          <span class="diff-line diff-add">Entire request jumps $8/$40 -&gt; $16/$60</span>
+        </div>
+        <div class="fix-body">
+          <h3>Surprise 2× token-cliff billing</h3>
+          <p class="fix-line"><strong>Fix:</strong> Keep context sliced under 272K and cap autonomous loops with hard dollar limits.</p>
+        </div>
+      </article>
+      <article class="fix-card">
+        <div class="mini-code">
+          <span class="diff-line diff-del">Procedural blobs fail organic anatomy</span>
+          <span class="diff-line diff-add">Pair CC0 .glb + LLM engine code</span>
+        </div>
+        <div class="fix-body">
+          <h3>Where zero-asset scenes break</h3>
+          <p class="fix-line"><strong>Fix:</strong> Import MakeHuman + Quaternius or scripted Blender <code>.glb</code> assets instead of hand-coding characters in Three.js.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="routes">
+    <div class="section-kicker kicker-cyan">03 · Route comparison</div>
+    <h2>Model and asset stacks by project scale</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Stack</th><th scope="col">List / typical cost</th><th scope="col">Best fit</th><th scope="col">Key limit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sonnet 5.5 solo + procedural Three.js</strong></td><td><code>~$0.56</code> / 2-file diorama (S2)</td><td>Small interactive scenes &amp; UI shells</td><td>Weaker organic hero silhouettes</td></tr>
+          <tr><td><strong>Opus 5.5 solo</strong> (<code>$4/$20</code>)</td><td><code>~$1.54</code> / 2-file diorama (S2)</td><td>Richer GLSL shaders &amp; single-shot polish</td><td>2.75× Sonnet cost on tiny scopes</td></tr>
+          <tr><td><strong>Fable 5.2 planner + Opus 5.5 workers</strong></td><td><code>$8/$40</code> coord + <code>$4/$20</code> workers</td><td>Multi-day games with parallel modules</td><td>Overkill for &lt;3 files (base cache overhead)</td></tr>
+          <tr><td><strong>GPT-6.3 Astra</strong> (<code>$8/$40</code>, <code>$16/$60</code> &gt;272K)</td><td><code>~$6.13/task</code> AA Index 64</td><td>Agentic coding &amp; native A/V critique</td><td>64% hallucination rate; 272K price cliff</td></tr>
+          <tr><td><strong>Local CC0 + Blender <code>bpy</code></strong></td><td><code>$0</code> asset license cost</td><td>Commercial games needing clean ownership</td><td>Requires local Blender setup &amp; cleanup</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="section-kicker kicker-mint">04 · Decisions</div>
+    <h2>Adopt, adapt, spike, and skip decisions</h2>
+    <div class="decision-grid">
+      <article class="decision adopt">
+        <p class="kicker">Adopt</p>
+        <h3>Use on every build</h3>
+        <ul>
+          <li>Record cost + wall-clock receipts per AI 3D run.</li>
+          <li>Modular layout from <code>gremlin-church</code> (MIT).</li>
+          <li>Automated solvability smoke bots (<em>Deadfall</em> pattern).</li>
+          <li>Hard dollar caps on autonomous loops.</li>
+        </ul>
+      </article>
+      <article class="decision adapt">
+        <p class="kicker">Adapt</p>
+        <h3>Match routing to scale</h3>
+        <ul>
+          <li>Fast solo model for 1–2 file prototypes.</li>
+          <li>Flagship planner + parallel workers only on multi-module builds.</li>
+          <li>Hybrid code engine + Blender/CC0 <code>.glb</code> assets.</li>
+        </ul>
+      </article>
+      <article class="decision spike">
+        <p class="kicker">Spike</p>
+        <h3>Still worth testing</h3>
+        <ul>
+          <li>Headless Chromium WebGL screenshot &amp; p95 FPS audit of <code>gremlin-church</code>.</li>
+          <li>WebGPU vs. WebGL2 fallback matrix (Three.js TSL).</li>
+        </ul>
+      </article>
+      <article class="decision skip">
+        <p class="kicker">Skip</p>
+        <h3>Avoid these traps</h3>
+        <ul>
+          <li>Routing keys through third-party proxy gateways (<code>apimodels.app</code>).</li>
+          <li>Trusting unplayable X clips labeled “one-prompt”.</li>
+          <li>Shipping free-tier Hi3D/Tripo meshes in commercial repos.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="prompts">
+    <div class="section-kicker kicker-cyan">05 · Reusable prompt</div>
+    <h2>Cost-capped Three.js diorama brief</h2>
+    <div class="prompt-box">
+      <details>
+        <summary>Build a modular zero-asset Three.js scene with receipt tracking</summary>
+        <pre data-copy="Copy prompt">Build a modular zero-asset Three.js diorama for [SCENE] split into index.html and scene.js (Pipeline, Controls, Atmosphere, Soundscape).
+Constraints:
+- Hard dollar cap: [$CAP]. Stay under 272K context tokens if using GPT-6.3 Astra.
+- Include OrbitControls, 3 camera presets, resize handler, delta clamping, WebGL context-loss fallback, and a live FPS counter.
+- Do NOT download external assets or use paid 3D MCPs unless explicitly authorized with license checks.
+- Report exact wall-clock time, model/tokens, cost, syntax check output, and any unverified visual limitations (never claim FPS or visual polish without rendering).</pre>
+      </details>
+    </div>
+  </section>
+
+  <details>
+    <summary>Sources, spike receipts, and execution boundaries (2026-12-23)</summary>
+    <ul>
+      <li><strong><code>BayOupeBCAU</code> (Shipbench, 2026-12-15):</strong> Finalized note <code>vb-workspace/notes/wild-3d-games-people-have-built-with-ai-three-js.md</code>.</li>
+      <li><strong><code>SNiOGPa752Q</code> (Matt Wolfe, 2026-12-15):</strong> Finalized note <code>vb-workspace/notes/gpt-6-3-astra-is-way-better-than-i-expected.md</code>.</li>
+      <li><strong>Local Spike S2:</strong> <code>docs/architecture/spikes/s2-threejs-model-routing-2026-12-23.md</code> (Claude Code CLI <code>2.1.347</code>, Node <code>node --check</code>).</li>
+      <li><strong>Related guides:</strong> <a href="../gpt-astra-fal-3d-prototype/guide.html">GPT-6.3 Astra + fal MCP prototype</a> · <a href="../claude-blender-to-threejs/guide.html">Blender-to-Three.js specs</a> · <a href="../ai-game-characters-and-rigs/guide.html">MakeHuman + Quaternius rigs</a>.</li>
+      <li><strong>Execution boundary:</strong> No live WebGL screenshot capture or iGPU FPS benchmark ran (Playwright absent). <code>winchxyz/navis</code> license remains unchecked. Browser visual inspection of this HTML guide was not run in this session.</li>
+    </ul>
+  </details>
+
+  <footer>
+    <a href="../index.html">&#8592; All Video Buddy guides</a>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</main>
+</body>
+</html>

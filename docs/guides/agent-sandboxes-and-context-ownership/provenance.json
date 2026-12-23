@@ -1,0 +1,53 @@
+{
+  "guide": "agent-sandboxes-and-context-ownership",
+  "checked_date": "2026-12-23",
+  "sources": [
+    {
+      "video_id": "BDE_vHWeMAI",
+      "channel": "PEXT",
+      "role": "primary"
+    },
+    {
+      "video_id": "MZNovNlP-kY",
+      "channel": "James Layne",
+      "role": "primary"
+    },
+    {
+      "video_id": "yHTCaBaFWxI",
+      "channel": "Maitis",
+      "role": "primary"
+    }
+  ],
+  "files": [
+    {
+      "path": "guide.html",
+      "bytes": 21284,
+      "sha256": "a64f71fdb126e501a083367c46ea2e34e6a14ac1335768adb2987a84ed131ebe"
+    },
+    {
+      "path": "evidence/interoperable-md-quote.jpg",
+      "bytes": 166158,
+      "sha256": "e9eae0161714b3256f7208396545d9d6d0e16ba03d60cdaee9617cf3158098d2"
+    },
+    {
+      "path": "evidence/ha-locks-exposed.jpg",
+      "bytes": 243764,
+      "sha256": "7bbaed4f34a9a8f094c7aac4d0c9209eff5cc522516956d366f8b7f46efcaad3"
+    },
+    {
+      "path": "evidence/claude-ultra-tier-ui.jpg",
+      "bytes": 173685,
+      "sha256": "9fb737f7c8d1d8a5fa039b3199887fad175f6f4f183d9be9b975c7fd5efc276f"
+    },
+    {
+      "path": "evidence/autolane-curbside-car.jpg",
+      "bytes": 222303,
+      "sha256": "ee7571b0448739f6b8cbaf34d26f116d4c427fe59f07b714732a4bde6136fac4"
+    },
+    {
+      "path": "evidence/ipad-tailscale-mcp-bridge.jpg",
+      "bytes": 119198,
+      "sha256": "4ac14e64897593daeba980279534d075092eadd2a05290d4034f91963bbcf33f"
+    }
+  ]
+}

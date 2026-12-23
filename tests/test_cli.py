@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from video_buddy.cli import main
+from video_buddy.cli import _normalize_leading_hyphen_ids, main
 
 
 def test_fetch_retains_downloaded_video(tmp_path, monkeypatch, capsys):
@@ -122,6 +122,42 @@ def test_init_no_models_skips_model_install(
     exit_code = main(["init", str(target), "--no-models"])
 
     assert exit_code == 0
+
+
+def test_normalize_leading_hyphen_video_ids() -> None:
+    assert _normalize_leading_hyphen_ids(["finalize", "-jcZ_h6n7xE"]) == [
+        "finalize",
+        "--",
+        "-jcZ_h6n7xE",
+    ]
+    assert _normalize_leading_hyphen_ids(
+        ["--json", "render", "-jcZ_h6n7xE", "--workspace", "ws"]
+    ) == ["--json", "render", "--workspace", "ws", "--", "-jcZ_h6n7xE"]
+    assert _normalize_leading_hyphen_ids(
+        ["render", "abc123def45", "--workspace", "ws"]
+    ) == ["render", "abc123def45", "--workspace", "ws"]
+
+
+def test_render_accepts_leading_hyphen_video_id_without_separator(
+    tmp_path: Path,
+) -> None:
+    workspace = tmp_path / "ws"
+    intermediate = workspace / "intermediates"
+    intermediate.mkdir(parents=True)
+    vid = "-jcZ_h6n7xE"
+    (intermediate / f"video_{vid}.json").write_text(
+        json.dumps(
+            {
+                "video_id": vid,
+                "title": "Hyphen Video",
+                "channel": "Chan",
+                "captions": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert main(["render", vid, "--workspace", str(workspace)]) == 0
+    assert (intermediate / f"note_{vid}.md").is_file()
 
 
 def test_fetch_writes_video_json(

@@ -265,6 +265,72 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "id": "landmarks-contact-sheets-and-two-guides-2026-12-23",
+    "date": "2026-12-23",
+    "kind": "shipped",
+    "title": "Two new guides live plus silent-video and layout checks",
+    "summary": "Guides covering AI-built 3D web scenes and personal agent sandboxes are now published, silent clips automatically build a full-timeline overview grid, and strict checks now catch missing page layout pieces.",
+    "changes": [
+      "Added the Three.js cost guide with real routing receipts and six verified frames.",
+      "Added the agent sandboxes guide covering lock exposure, ACLs, and offline storage myths.",
+      "Added automatic overview grids for silent clips and layout checks plus hyphen-ID parsing."
+    ],
+    "workstreams": [
+      "Guides",
+      "Pipeline"
+    ],
+    "tryIt": {
+      "label": "Open the Three.js cost guide",
+      "href": "guides/threejs-ai-build-cost-and-architecture/guide.html"
+    },
+    "visual": {
+      "type": "steps",
+      "fidelity": "live",
+      "caption": "Three follow-up improvements shipped",
+      "items": [
+        {
+          "label": "Layout landmark check",
+          "state": "done",
+          "note": "Flags missing header/hero/status"
+        },
+        {
+          "label": "Silent clip overview",
+          "state": "done",
+          "note": "Auto 4x4 grid + hyphen IDs"
+        },
+        {
+          "label": "Three.js cost guide",
+          "state": "done",
+          "note": "6 captures + S2 receipts"
+        },
+        {
+          "label": "Agent sandboxes guide",
+          "state": "done",
+          "note": "5 captures + ACL audit"
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Three.js cost and architecture guide",
+        "href": "guides/threejs-ai-build-cost-and-architecture/guide.html"
+      },
+      {
+        "label": "Agent sandboxes and context guide",
+        "href": "guides/agent-sandboxes-and-context-ownership/guide.html"
+      },
+      {
+        "label": "Meta Muse Video 2 guide",
+        "href": "guides/meta-muse-video-2-workflow/guide.html"
+      },
+      {
+        "label": "All learning guides",
+        "href": "guides/index.html"
+      }
+    ],
+    "details": "Added structural landmark checks (.vb-bar, .gd-subbar, .gd-hero, role=status) to validate_guides.py --strict-depot, automatic 4x4 timestamped Pillow contact sheets on silent/low-speech videos (--contact-sheet auto|always|off), leading-hyphen YouTube ID CLI normalization, and two new strict-CSP Depot guides with SHA-256 provenance manifests. Browser visual inspection and live HA/Tailscale ACL execution remain unrun here."
+  },
+  {
     "id": "muse-guide-and-s1-s3-spikes-2026-12-23",
     "date": "2026-12-23",
     "kind": "shipped",
@@ -406,7 +472,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-23T19:31:14.183Z",
+  "generated": "2026-12-23T20:39:18.744Z",
   "frontier": ["07","26","27","30","33","34","21","44","61","68","69","65","70"],
   "executionOrder": ["65","68","69","70","72","73","74","75","76","77","78","79","80"],
   "tickets": [

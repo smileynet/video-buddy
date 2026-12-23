@@ -156,3 +156,22 @@ def test_depot_html_starter_passes_strict_depot_check(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert validate_html_pages([page], strict_depot=True) == []
+
+
+def test_strict_depot_flags_missing_structural_landmarks(tmp_path: Path) -> None:
+    page = tmp_path / "missing_landmarks.html"
+    page.write_text(
+        "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+        "<title>Plain topic guide</title></head>"
+        "<body class='gd-page'>"
+        "<nav aria-label='Main'><a href='#top'>Top</a></nav>"
+        "<h1 id='top'>Plain topic guide</h1>"
+        "<button type='button' data-set-scene='s1' aria-pressed='true'>One</button>"
+        "</body></html>",
+        encoding="utf-8",
+    )
+    errs = "\n".join(validate_html_pages([page], strict_depot=True))
+    assert "missing .vb-bar" in errs
+    assert "missing .gd-subbar" in errs
+    assert "missing .gd-hero" in errs
+    assert 'without a role="status" live region' in errs

@@ -10,8 +10,11 @@ import pytest
 
 from video_buddy.cli import main
 from video_buddy.frames.capture import (
+    build_contact_sheet,
+    capture_video_frames,
     extract_frames,
     format_timestamp_human,
+    is_low_speech_transcript,
     parse_timestamp_ms,
     select_frames,
 )
@@ -276,7 +279,7 @@ def test_frames_command_writes_metadata(
 
     monkeypatch.setattr(
         "video_buddy.cli.capture_video_frames",
-        lambda video_id, media_dir, max_frames, cookies_from_browser=None, ffmpeg_bin=None, scene_detection_max_duration_s=600: {
+        lambda video_id, media_dir, max_frames, cookies_from_browser=None, ffmpeg_bin=None, scene_detection_max_duration_s=600, contact_sheet=False: {
             "video_id": video_id,
             "total_extracted": 2,
             "total_selected": 1,
@@ -336,3 +339,81 @@ def test_extract_frames_spreads_candidates_across_many_scenes(
     timestamps = [parse_timestamp_ms(frame) for frame in frames]
     assert max(timestamps) > 450_000
     assert len(frames) <= 200
+
+
+def test_is_low_speech_transcript_detects_silent_and_hallucinated_clips() -> None:
+    assert is_low_speech_transcript([], 90) is True
+    assert (
+        is_low_speech_transcript(
+            [
+                {"text": "¶¶"},
+                {"text": "[Music]"},
+                {"text": "Transcribed by ESO, translated by"},
+                {"text": "I"},
+            ],
+            90,
+        )
+        is True
+    )
+    assert is_low_speech_transcript([{"text": "hello world"}], 5) is False
+    assert (
+        is_low_speech_transcript(
+            [{"text": " ".join(["word"] * 40)}],
+            60,
+        )
+        is False
+    )
+
+
+def test_build_contact_sheet_writes_timestamped_jpeg(tmp_path: Path) -> None:
+    from PIL import Image
+
+    frames = []
+    for i in range(20):
+        path = tmp_path / f"frame_{(i + 1) * 5000:08d}.jpg"
+        Image.new("RGB", (320, 180), color=(i * 10, 40, 80)).save(path)
+        frames.append(path)
+    out = tmp_path / "contact_sheet.jpg"
+    timestamps = build_contact_sheet(frames, out, cols=4, rows=4, tile_width=160)
+    assert out.is_file()
+    assert len(timestamps) == 16
+    assert timestamps[0] == "0:05"
+    assert timestamps[-1] == "1:40"
+    with Image.open(out) as sheet:
+        assert sheet.size == (640, 360)
+
+
+def test_capture_video_frames_writes_contact_sheet_when_enabled(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from PIL import Image
+
+    media_dir = tmp_path / "media"
+    dummy_video = tmp_path / "clip.mp4"
+    dummy_video.write_bytes(b"mp4")
+
+    def fake_extract(video_path, scenes, output_dir, **kwargs):
+        output_dir.mkdir(parents=True, exist_ok=True)
+        paths = []
+        for ts in (1000, 30000, 60000):
+            p = output_dir / f"frame_{ts:08d}.jpg"
+            Image.new("RGB", (160, 90), color=(20, 50, 90)).save(p)
+            paths.append(p)
+        return paths
+
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.download_video", lambda *a, **kw: dummy_video
+    )
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.detect_scenes", lambda *a, **kw: [(0.0, 60.0)]
+    )
+    monkeypatch.setattr("video_buddy.frames.capture.extract_frames", fake_extract)
+    meta = capture_video_frames(
+        "abc123def45",
+        media_dir=media_dir,
+        max_frames=2,
+        contact_sheet=True,
+    )
+    assert meta["contact_sheet"] == "contact_sheet.jpg"
+    assert meta["contact_sheet_timestamps"] == ["0:01", "0:30", "1:00"]
+    assert (media_dir / "contact_sheet.jpg").is_file()

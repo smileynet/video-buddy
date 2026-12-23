@@ -157,7 +157,11 @@ def _render_video(payload: dict[str, Any], *, template: str) -> str:
         "transcript": _build_transcript(payload.get("captions", [])),
         "timestamps": _build_timestamps(payload.get("captions", []))
         or "<!-- no timestamps available -->",
-        "visual_notes": _build_visual_notes(payload.get("frames", []))
+        "visual_notes": _build_visual_notes(
+            payload.get("frames", []),
+            contact_sheet=payload.get("contact_sheet"),
+            video_id=str(payload.get("video_id") or ""),
+        )
         or "<!-- no frames captured -->",
         "referenced_links": _build_referenced_links_section(
             payload.get("description_links"),
@@ -281,8 +285,18 @@ def _format_timestamp(seconds: float) -> str:
     return f"{minutes}:{secs:02d}"
 
 
-def _build_visual_notes(frames: list[dict]) -> str:
+def _build_visual_notes(
+    frames: list[dict],
+    *,
+    contact_sheet: str | None = None,
+    video_id: str = "",
+) -> str:
     sections = []
+    sheet_vid = video_id or (str(frames[0].get("video_id") or "") if frames else "")
+    if contact_sheet and sheet_vid:
+        sections.append(
+            f"### Full-Timeline Contact Sheet\n\n![{contact_sheet}](media/{sheet_vid}/{contact_sheet})"
+        )
     for frame in frames or []:
         if not frame.get("should_include", True):
             continue
