@@ -8,7 +8,11 @@ import time
 from typing import Any
 
 from .fetch.article import detect_doi, detect_source_type
-from .fetch.youtube import extract_video_id, fetch_video
+from .fetch.youtube import (
+    extract_description_links,
+    extract_video_id,
+    fetch_video,
+)
 
 
 def _find_breakdown(workspace, day: str, video_id: str) -> Path | None:
@@ -97,6 +101,12 @@ def fetch_digest_urls(
                     {"url": url, "video_id": vid, "stage": "fetch", "error": str(exc)}
                 )
                 continue
+        raw_links = data.get("description_links")
+        if raw_links is None:
+            raw_links = extract_description_links(data.get("description"))
+        primary_links = [
+            link for link in raw_links if link.get("kind") != "social_or_sponsor"
+        ]
         items.append(
             {
                 "url": url,
@@ -107,6 +117,8 @@ def fetch_digest_urls(
                 "view_count": data.get("view_count"),
                 "upload_date": data.get("upload_date", ""),
                 "description_snippet": snippet(data.get("description")),
+                "description_links": primary_links,
+                "description_link_count": len(raw_links),
                 # Older cached fetches can say has_captions with an empty list.
                 "has_captions": bool(data.get("has_captions") and data.get("captions")),
                 "already_in_notes": bool(list(workspace.notes.glob(f"**/*{vid}*.md"))),

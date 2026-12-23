@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, Mock, patch
 import pytest
 
 from video_buddy.fetch.youtube import (
+    extract_description_links,
     extract_source_repos,
     extract_video_id,
     fetch_captions,
@@ -78,6 +79,37 @@ class TestFetchMetadata:
         assert result["channel"] == "Test Channel"
         opts = mock_cls.call_args.args[0]
         assert opts["ignore_no_formats_error"] is True
+
+
+class TestExtractDescriptionLinks:
+    def test_classifies_dedupes_and_strips_punctuation(self) -> None:
+        desc = "\n".join(
+            [
+                "Code repo: https://github.com/org/demo).",
+                "Duplicate: https://github.com/org/demo/",
+                "Paper: https://arxiv.org/abs/2501.00001,",
+                "Docs: https://docs.example.org/guide!",
+                "Project: https://mytool.dev/showcase.",
+                "Related video: https://youtu.be/abc123def45",
+                "Support: https://patreon.com/creator",
+                "Sponsor: https://tool.example/?utm_source=yt",
+            ]
+        )
+        links = extract_description_links(desc)
+        assert [item["kind"] for item in links] == [
+            "repo",
+            "paper",
+            "docs",
+            "project",
+            "video",
+            "social_or_sponsor",
+            "social_or_sponsor",
+        ]
+        assert links[0]["url"] == "https://github.com/org/demo"
+        assert links[1]["url"] == "https://arxiv.org/abs/2501.00001"
+        assert links[2]["url"] == "https://docs.example.org/guide"
+        assert links[3]["url"] == "https://mytool.dev/showcase"
+        assert links[0]["context"] == "Code repo"
 
 
 class TestFetchCaptions:

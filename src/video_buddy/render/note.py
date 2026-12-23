@@ -4,6 +4,8 @@ from datetime import date
 import re
 from typing import Any
 
+from ..fetch.youtube import extract_description_links
+
 VIDEO_DEFAULT_TEMPLATE = """---
 video_id: "{{video_id}}"
 title: "{{title}}"
@@ -35,9 +37,17 @@ tags: []
 
 <!-- agent: fill Detailed Notes (sectioned markdown notes) -->
 
+## Claims, Challenge & Spikes
+
+<!-- agent: fill Claims, Challenge & Spikes (verified vs. unverified claims, sponsor/cost caveats, followed links/repos/prior art, Adopt/Adapt/Generalize/Skip ideas, candidate spikes with pass/fail criteria, and research topics) -->
+
 ## Visual Notes
 
 {{visual_notes}}
+
+## Referenced Links
+
+{{referenced_links}}
 
 ## Source Code
 
@@ -149,6 +159,11 @@ def _render_video(payload: dict[str, Any], *, template: str) -> str:
         or "<!-- no timestamps available -->",
         "visual_notes": _build_visual_notes(payload.get("frames", []))
         or "<!-- no frames captured -->",
+        "referenced_links": _build_referenced_links_section(
+            payload.get("description_links"),
+            payload.get("description"),
+        )
+        or "<!-- no description links found -->",
         "source_code": _build_source_code_section(
             payload.get("frames", []), payload.get("source_repos")
         )
@@ -289,6 +304,40 @@ def _build_visual_notes(frames: list[dict]) -> str:
                 block += "\n\n> " + "\n> ".join(cleaned)
         sections.append(block)
     return "\n\n".join(sections)
+
+
+def _build_referenced_links_section(
+    description_links: list[dict] | None,
+    description: str | None = None,
+) -> str:
+    links = (
+        description_links
+        if description_links is not None
+        else extract_description_links(description)
+    )
+    if not links:
+        return ""
+    primary: list[str] = []
+    social: list[str] = []
+    for link in links:
+        url = str(link.get("url") or "").strip()
+        if not url:
+            continue
+        kind = str(link.get("kind") or "project")
+        domain = str(link.get("domain") or url)
+        context = str(link.get("context") or "").strip()
+        label = f"[{domain}]({url})"
+        bullet = f"- `{kind}` {label}" + (f" - {context}" if context else "")
+        if kind == "social_or_sponsor":
+            social.append(bullet)
+        else:
+            primary.append(bullet)
+    parts: list[str] = []
+    if primary:
+        parts.append("### Projects, Repos, Papers & Docs\n\n" + "\n".join(primary))
+    if social:
+        parts.append("### Social, Channel & Sponsor Links\n\n" + "\n".join(social))
+    return "\n\n".join(parts)
 
 
 def _build_source_code_section(

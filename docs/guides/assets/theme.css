@@ -1,0 +1,195 @@
+/* Video Buddy Depot-aligned dark reading theme.
+ * Offline-first: uses crisp system fallbacks without broken external font URLs.
+ * Strict CSP compatible: no inline styles or scripts required. */
+:root {
+  color-scheme: dark;
+  --bg: #06070c;
+  --panel: #0d1018;
+  --panel2: #121726;
+  --line: #1e2536;
+  --ink: #e9ecf5;
+  --muted: #a5aec6;
+  --body: #c6cbe0;
+  --green: #39ff8f;
+  --cyan: #2ee8ff;
+  --magenta: #ff3fd8;
+  --amber: #ffb22e;
+  --coral: #ff5c8a;
+  --font-display: Archivo, "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font: 17px/1.55 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.wrap,
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.14;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  margin-top: 6px;
+}
+
+h2 {
+  font-size: clamp(1.38rem, 2.5vw, 1.9rem);
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.08rem;
+  margin-top: 20px;
+}
+
+p {
+  margin: 0 0 12px;
+  max-width: 74ch;
+}
+
+.lede {
+  font-size: 1.1rem;
+  max-width: 66ch;
+}
+
+section {
+  margin-top: 48px;
+  scroll-margin-top: 24px;
+}
+
+a,
+summary {
+  color: var(--cyan);
+  text-underline-offset: 4px;
+}
+
+strong {
+  color: var(--ink);
+}
+
+a:hover {
+  color: #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+details {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details[open] > summary {
+  margin-bottom: 12px;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+}
+
+pre {
+  display: block;
+  width: 100%;
+  background: #070a11;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: 10px;
+  padding: 14px 16px;
+  white-space: pre-wrap;
+  margin: 14px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green);
+  color: var(--bg);
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 9px;
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffffff;
+  color: var(--bg);
+}
+
+footer {
+  max-width: 1120px;
+  margin: 48px auto 0;
+  padding: 22px 22px 38px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .wrap,
+  main {
+    padding: 0 16px;
+  }
+  .lede {
+    font-size: 1rem;
+  }
+  section {
+    margin-top: 34px;
+  }
+}

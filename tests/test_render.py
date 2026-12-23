@@ -20,8 +20,30 @@ def test_render_note_for_video_includes_placeholders() -> None:
 
     assert 'video_id: "abc123def45"' in note
     assert "<!-- agent: fill Quick Summary" in note
+    assert "## Claims, Challenge & Spikes" in note
+    assert "## Referenced Links" in note
     assert "hello" in note
     assert "- 0:00 - hello" in note
+
+
+def test_render_note_groups_referenced_links_with_fallback() -> None:
+    note = render_note(
+        {
+            "video_id": "abc123def45",
+            "title": "Link Test",
+            "description": (
+                "Repo: https://github.com/example/project\n"
+                "Sponsor: https://patreon.com/example\n"
+            ),
+            "channel": "Chan",
+            "captions": [],
+        }
+    )
+
+    assert "### Projects, Repos, Papers & Docs" in note
+    assert "`repo` [github.com](https://github.com/example/project)" in note
+    assert "### Social, Channel & Sponsor Links" in note
+    assert "`social_or_sponsor` [patreon.com](https://patreon.com/example)" in note
 
 
 def test_render_note_for_article_includes_full_text() -> None:
@@ -96,6 +118,9 @@ def test_render_command_writes_draft_note(tmp_path: Path) -> None:
     assert "hello from transcript" in text
     assert "visible text" in text
     assert (intermediate / "agent-prompts" / "abc123def45_summary.md").is_file()
+    assert (
+        intermediate / "agent-prompts" / "abc123def45_claims-and-spikes.md"
+    ).is_file()
 
 
 def test_render_command_accepts_custom_template(tmp_path: Path) -> None:

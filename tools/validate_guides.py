@@ -29,11 +29,28 @@ VOID_TAGS = frozenset(
     }
 )
 SKIP_TEXT_TAGS = frozenset({"code", "pre", "script", "style"})
+HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4"})
+INTERACTIVE_DATA_ATTRS = frozenset(
+    {"data-set-scene", "data-hub-filter", "data-ba-view"}
+)
 RAW_MD_PATTERN = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|^#{1,6}\s)", re.MULTILINE)
+BANNED_HEADING_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("timing gimmick", re.compile(r"\b10-second\b", re.IGNORECASE)),
+    ("editorial qualifier", re.compile(r"\bwithout burning\b", re.IGNORECASE)),
+    ("hype qualifier", re.compile(r"\bactually ship\b", re.IGNORECASE)),
+    ("hype qualifier", re.compile(r"\bdisgustingly good\b", re.IGNORECASE)),
+    ("clickbait phrase", re.compile(r"\bsecret workflow\b", re.IGNORECASE)),
+    ("clickbait phrase", re.compile(r"\bnew ai video meta\b", re.IGNORECASE)),
+    (
+        "imperative pitch slogan",
+        re.compile(r"\bpick\b[^.!?]{1,40}\.\s*see\b", re.IGNORECASE),
+    ),
+)
+_CODE_TOKEN_RE = re.compile(r"[./_:=-]|^--")
 
 
 class GuideHTMLValidator(HTMLParser):
-    """Parse an HTML page and collect element IDs, links, images, and raw Markdown leaks."""
+    """Parse an HTML page and collect IDs, links, assets, leaks, and Depot lint data."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -41,23 +58,114 @@ class GuideHTMLValidator(HTMLParser):
         self.ids: set[str] = set()
         self.links: list[str] = []
         self.images: list[str] = []
+        self.stylesheets: list[str] = []
+        self.script_srcs: list[str] = []
         self.leaks: list[str] = []
         self._skip_depth = 0
 
+        # Depot strict-mode inspection records
+        self.is_depot_styled = False
+        self.style_tag_count = 0
+        self.inline_script_count = 0
+        self.module_script_count = 0
+        self.non_deferred_script_srcs: list[str] = []
+        self.inline_style_attrs: list[str] = []
+        self.event_handler_attrs: list[str] = []
+        self.img_missing_alt: list[str] = []
+        self.nav_missing_label = 0
+        self.buttons_missing_type: list[str] = []
+        self.buttons_missing_aria_pressed: list[str] = []
+        self.headings: list[tuple[str, str]] = []
+        self.heading_codes: list[tuple[str, str]] = []
+        self._active_title_or_heading: str | None = None
+        self._heading_buf: list[str] = []
+        self._in_heading_code = False
+        self._heading_code_buf: list[str] = []
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        attr_map = dict(attrs)
+        attr_map = {k.lower(): v for k, v in attrs}
         if elem_id := attr_map.get("id"):
             self.ids.add(elem_id)
+
+        if tag == "body" and "gd-page" in (attr_map.get("class") or "").split():
+            self.is_depot_styled = True
+
+        if tag == "style":
+            self.style_tag_count += 1
+
+        if tag == "script":
+            src = attr_map.get("src")
+            script_type = (attr_map.get("type") or "").strip().lower()
+            if script_type == "module":
+                self.module_script_count += 1
+            if src:
+                self.script_srcs.append(src)
+                if "defer" not in attr_map:
+                    self.non_deferred_script_srcs.append(src)
+            else:
+                self.inline_script_count += 1
+
+        if tag == "link":
+            rel = (attr_map.get("rel") or "").lower()
+            href = attr_map.get("href")
+            if href and "stylesheet" in rel.split():
+                self.stylesheets.append(href)
+                if "assets/theme.css" in href.replace("\\", "/"):
+                    self.is_depot_styled = True
+
+        if "style" in attr_map:
+            self.inline_style_attrs.append(tag)
+        for key in attr_map:
+            if key.startswith("on") and len(key) > 2:
+                self.event_handler_attrs.append(f"{tag}[{key}]")
+
+        if tag == "img":
+            src = attr_map.get("src") or ""
+            if src:
+                self.images.append(src)
+            if "alt" not in attr_map:
+                self.img_missing_alt.append(src or "<img without src>")
+
+        if tag == "nav" and not (
+            attr_map.get("aria-label") or attr_map.get("aria-labelledby")
+        ):
+            self.nav_missing_label += 1
+
+        if tag == "button" and (INTERACTIVE_DATA_ATTRS & set(attr_map)):
+            marker = next(iter(sorted(INTERACTIVE_DATA_ATTRS & set(attr_map))))
+            if (attr_map.get("type") or "").lower() != "button":
+                self.buttons_missing_type.append(marker)
+            if "aria-pressed" not in attr_map:
+                self.buttons_missing_aria_pressed.append(marker)
+
+        if tag in HEADING_TAGS or tag == "title":
+            self._active_title_or_heading = tag
+            self._heading_buf = []
+        if tag == "code" and self._active_title_or_heading in HEADING_TAGS:
+            self._in_heading_code = True
+            self._heading_code_buf = []
+
         if tag in SKIP_TEXT_TAGS:
             self._skip_depth += 1
         if tag not in VOID_TAGS:
             self.stack.append(tag)
         if tag == "a" and (href := attr_map.get("href")):
             self.links.append(href)
-        if tag == "img" and (src := attr_map.get("src")):
-            self.images.append(src)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "code" and self._in_heading_code:
+            code_text = " ".join("".join(self._heading_code_buf).split())
+            if self._active_title_or_heading:
+                self.heading_codes.append((self._active_title_or_heading, code_text))
+            self._in_heading_code = False
+            self._heading_code_buf = []
+
+        if tag == self._active_title_or_heading:
+            text = " ".join("".join(self._heading_buf).split())
+            self.headings.append((tag, text))
+            self._active_title_or_heading = None
+            self._heading_buf = []
+
         if tag in SKIP_TEXT_TAGS and self._skip_depth > 0:
             self._skip_depth -= 1
         if tag in VOID_TAGS:
@@ -70,6 +178,10 @@ class GuideHTMLValidator(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._skip_depth == 0 and RAW_MD_PATTERN.search(data):
             self.leaks.append(data.strip()[:100])
+        if self._active_title_or_heading is not None:
+            self._heading_buf.append(data)
+        if self._in_heading_code:
+            self._heading_code_buf.append(data)
 
 
 def parse_html_file(path: Path) -> GuideHTMLValidator:
@@ -84,8 +196,93 @@ def parse_html_file(path: Path) -> GuideHTMLValidator:
     return parser
 
 
-def validate_html_pages(pages: list[Path]) -> list[str]:
-    """Validate HTML structure, relative images, links, and fragment anchors."""
+def _check_local_asset(page: Path, ref: str, kind: str, errors: list[str]) -> None:
+    if ref.startswith(("http://", "https://", "data:")):
+        return
+    clean_ref = ref.partition("#")[0].partition("?")[0]
+    if not clean_ref:
+        return
+    target = (page.parent / clean_ref).resolve()
+    if not target.is_file():
+        errors.append(f"{page}: missing {kind} {ref!r}")
+
+
+def _check_depot_parser(page: Path, parser: GuideHTMLValidator) -> list[str]:
+    errors: list[str] = []
+    if parser.style_tag_count:
+        errors.append(
+            f"{page}: [depot] forbidden <style> tag(s) ({parser.style_tag_count}); use external CSS"
+        )
+    if parser.inline_script_count:
+        errors.append(
+            f"{page}: [depot] forbidden inline <script> tag(s) ({parser.inline_script_count}); use deferred external JS"
+        )
+    if parser.module_script_count:
+        errors.append(
+            f'{page}: [depot] forbidden type="module" script(s) ({parser.module_script_count}); use classic deferred JS'
+        )
+    for src in parser.non_deferred_script_srcs:
+        errors.append(f"{page}: [depot] script {src!r} missing defer attribute")
+    if parser.inline_style_attrs:
+        errors.append(
+            f'{page}: [depot] forbidden inline style="" attribute(s) on {sorted(set(parser.inline_style_attrs))}'
+        )
+    if parser.event_handler_attrs:
+        errors.append(
+            f"{page}: [depot] forbidden inline event handler(s): {sorted(set(parser.event_handler_attrs))}"
+        )
+
+    for tag, text in parser.headings:
+        for reason, pattern in BANNED_HEADING_PATTERNS:
+            if pattern.search(text):
+                errors.append(f"{page}: [depot] banned {reason} in <{tag}>: {text!r}")
+        if tag in {"h1", "h2"} and "?" in text:
+            errors.append(
+                f"{page}: [depot] rhetorical question mark in <{tag}>: {text!r}"
+            )
+
+    for tag, code_text in parser.heading_codes:
+        if code_text and not _CODE_TOKEN_RE.search(code_text):
+            errors.append(
+                f"{page}: [depot] ordinary word wrapped in <code> inside <{tag}>: {code_text!r}"
+            )
+
+    for img_src in parser.img_missing_alt:
+        errors.append(f"{page}: [depot] <img> missing alt attribute: {img_src!r}")
+    if parser.nav_missing_label:
+        errors.append(
+            f"{page}: [depot] <nav> missing aria-label/aria-labelledby ({parser.nav_missing_label})"
+        )
+    for attr in parser.buttons_missing_type:
+        errors.append(
+            f'{page}: [depot] interactive button ({attr}) missing type="button"'
+        )
+    for attr in parser.buttons_missing_aria_pressed:
+        errors.append(
+            f"{page}: [depot] interactive button ({attr}) missing aria-pressed"
+        )
+    return errors
+
+
+def validate_depot_conformance(pages: list[Path]) -> list[str]:
+    """Validate strict GrungeBytes Depot CSP, heading-voice, and a11y rules."""
+    errors: list[str] = []
+    for page in pages:
+        try:
+            parser = parse_html_file(page)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{page}: {exc}")
+            continue
+        errors.extend(_check_depot_parser(page, parser))
+    return errors
+
+
+def validate_html_pages(
+    pages: list[Path],
+    *,
+    strict_depot: bool = False,
+) -> list[str]:
+    """Validate HTML structure, relative images/assets, links, anchors, and Depot rules."""
     errors: list[str] = []
     parsed: dict[Path, GuideHTMLValidator] = {}
 
@@ -101,11 +298,11 @@ def validate_html_pages(pages: list[Path]) -> list[str]:
             continue
         parser = parsed[resolved]
         for src in parser.images:
-            if src.startswith(("http://", "https://", "data:")):
-                continue
-            target = (page.parent / src).resolve()
-            if not target.is_file():
-                errors.append(f"{page}: missing image {src!r}")
+            _check_local_asset(page, src, "image", errors)
+        for href in parser.stylesheets:
+            _check_local_asset(page, href, "stylesheet", errors)
+        for src in parser.script_srcs:
+            _check_local_asset(page, src, "script", errors)
 
         for href in parser.links:
             if href.startswith(("http://", "https://", "mailto:")):
@@ -130,6 +327,9 @@ def validate_html_pages(pages: list[Path]) -> list[str]:
                         continue
                 if frag not in parsed[target].ids:
                     errors.append(f"{page}: missing cross-page anchor {href!r}")
+
+        if strict_depot or parser.is_depot_styled:
+            errors.extend(_check_depot_parser(page, parser))
     return errors
 
 
@@ -227,15 +427,31 @@ def main(argv: list[str] | None = None) -> int:
         default=Path("vb-workspace/intermediates"),
         help="Optional workspace intermediates dir for source/transcript hash checks",
     )
+    parser.add_argument(
+        "--no-workspace-hashes",
+        action="store_true",
+        help="Skip comparing provenance source hashes against local vb-workspace files",
+    )
+    parser.add_argument(
+        "--strict-depot",
+        action="store_true",
+        help="Enforce strict Depot CSP, heading-voice, and self-a11y rules on all checked pages",
+    )
     args = parser.parse_args(argv)
 
     discovered_pages, discovered_prov = discover_guides_and_provenance(args.guides_root)
     pages = args.pages if args.pages is not None else discovered_pages
-    provenance = args.provenance if args.provenance is not None else discovered_prov
+    if args.provenance is not None:
+        provenance = args.provenance
+    elif args.pages is not None:
+        provenance = []
+    else:
+        provenance = discovered_prov
 
-    errors = validate_html_pages(pages)
+    intermediates = None if args.no_workspace_hashes else args.intermediates_dir
+    errors = validate_html_pages(pages, strict_depot=args.strict_depot)
     errors.extend(
-        validate_provenance_files(provenance, intermediates_dir=args.intermediates_dir)
+        validate_provenance_files(provenance, intermediates_dir=intermediates)
     )
 
     if errors:

@@ -1128,6 +1128,15 @@ def _write_companion_prompts(
         "summary": "Fill the Quick Summary section in the draft note with 2-3 concise sentences grounded only in the source material.",
         "concepts": "Fill the Key Concepts section in the draft note as a concise markdown bullet list of the core concepts and why they matter here.",
         "detailed-notes": "Fill the Detailed Notes section in the draft note with clear sectioned notes based only on the source material.",
+        "claims-and-spikes": (
+            "Follow non-sponsor description links and search for mentioned projects, repos, papers, and prior art. "
+            "Fill the Claims, Challenge & Spikes section in the draft note: "
+            "(1) challenge creator claims (never assume statements are fact; distinguish demonstrated on screen, "
+            "creator claim unverified, primary-source verified, and locally tested; flag sponsors, hidden hardware/cost, "
+            "and failure conditions); "
+            "(2) extract generalized/transferable ideas categorized as Adopt, Adapt, Generalize, or Skip; "
+            "(3) propose falsifiable spikes (hypothesis, smallest experiment, pass/fail criterion) and deeper research topics."
+        ),
         "timestamps": "Fill the Timestamps section in the draft note as a markdown bullet list of notable moments from the source material.",
     }
     title = str(

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Video Buddy badge">
+  <path d="M10 4h44l6 6v44l-6 6H10l-6-6V10z" fill="#0e1418" stroke="#ffb22e" stroke-width="4"/>
+  <rect x="12" y="13" width="40" height="30" rx="4" fill="#121726" stroke="#2ee8ff" stroke-width="3"/>
+  <path d="M27 20l14 8-14 8z" fill="#39ff8f"/>
+  <rect x="12" y="49" width="10" height="5" rx="2" fill="#39ff8f"/>
+  <rect x="27" y="49" width="10" height="5" rx="2" fill="#ffb22e"/>
+  <rect x="42" y="49" width="10" height="5" rx="2" fill="#ff3fd8"/>
+</svg>

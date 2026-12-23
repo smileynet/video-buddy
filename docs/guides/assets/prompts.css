@@ -1,0 +1,93 @@
+.prompt-box {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+.prompt-box details {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: none;
+}
+
+.prompt-box summary {
+  padding: 16px 148px 16px 16px;
+  min-height: 58px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.prompt-box details[open] > summary {
+  margin-bottom: 0;
+}
+
+.prompt-box button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--bg);
+  font: 600 14.5px var(--font-body);
+}
+
+.prompt-box button:hover {
+  background: #ffffff;
+}
+
+.prompt-box pre {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--body);
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-left: 3px solid var(--magenta);
+  border-radius: 0 0 12px 12px;
+  background: #070a11;
+  padding: 16px;
+  user-select: all;
+}
+
+.prompt-box [role="status"]:not(:empty) {
+  display: block;
+  color: var(--green);
+  font-size: 14px;
+  padding: 0 16px 10px;
+}
+
+.copy-buffer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.prompt-box :focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .prompt-box summary {
+    padding: 14px 122px 14px 12px;
+    font-size: 15.5px;
+  }
+  .prompt-box button {
+    padding: 7px 9px;
+    font-size: 13.5px;
+  }
+}

@@ -42,6 +42,117 @@ REPO_URL_PATTERNS = [
         r"(?:/src/[A-Za-z0-9_.-/]+)?"
     ),
 ]
+DESCRIPTION_URL_PATTERN = re.compile(r"https?://[^\s<>\"'`]+")
+_TRAILING_URL_PUNCT = ".,;:!?)]}>'\""
+_REPO_HOSTS = (
+    "github.com",
+    "gitlab.com",
+    "bitbucket.org",
+    "codeberg.org",
+    "huggingface.co",
+    "sr.ht",
+)
+_PAPER_HOSTS = (
+    "arxiv.org",
+    "doi.org",
+    "openreview.net",
+    "semanticscholar.org",
+    "dl.acm.org",
+    "ieeexplore.ieee.org",
+)
+_SOCIAL_OR_SPONSOR_HOSTS = (
+    "patreon.com",
+    "skool.com",
+    "discord.gg",
+    "discord.com",
+    "x.com",
+    "twitter.com",
+    "instagram.com",
+    "tiktok.com",
+    "ko-fi.com",
+    "buymeacoffee.com",
+    "linkedin.com",
+    "linktr.ee",
+)
+_AFFILIATE_QUERY_KEYS = frozenset({"utm_source", "ref", "aff", "affiliate", "via"})
+
+
+def _classify_description_link(url: str, domain: str, query: str) -> str:
+    host = domain.lower()
+    if host.startswith("www."):
+        host = host[4:]
+
+    def _matches_host(candidates: tuple[str, ...]) -> bool:
+        return any(host == c or host.endswith(f".{c}") for c in candidates)
+
+    if _matches_host(_REPO_HOSTS):
+        return "repo"
+    if _matches_host(_PAPER_HOSTS):
+        return "paper"
+    if (
+        host.startswith(("docs.", "developer."))
+        or "readthedocs" in host
+        or "wiki" in host
+        or host == "learn.microsoft.com"
+        or host == "developer.mozilla.org"
+        or host.endswith(".mdn.io")
+    ):
+        return "docs"
+    if host in ("youtube.com", "youtu.be", "m.youtube.com"):
+        return "video"
+    query_keys = {k.lower() for k in parse_qs(query)}
+    if _matches_host(_SOCIAL_OR_SPONSOR_HOSTS) or (query_keys & _AFFILIATE_QUERY_KEYS):
+        return "social_or_sponsor"
+    return "project"
+
+
+def _normalize_description_url(raw_url: str) -> str:
+    url = raw_url.rstrip(_TRAILING_URL_PUNCT)
+    # Handle unbalanced trailing closing paren left after stripping outer prose parens.
+    while url.endswith(")") and url.count(")") > url.count("("):
+        url = url[:-1].rstrip(_TRAILING_URL_PUNCT)
+    return url
+
+
+def extract_description_links(description: str | None) -> list[dict]:
+    """Extract, deduplicate, and classify HTTP(S) links from a video description."""
+    if not description:
+        return []
+
+    links: list[dict] = []
+    seen: set[str] = set()
+    for line in description.splitlines():
+        matches = list(DESCRIPTION_URL_PATTERN.finditer(line))
+        if not matches:
+            continue
+        context_text = DESCRIPTION_URL_PATTERN.sub("", line)
+        context_text = re.sub(r"\s+", " ", context_text).strip(" -|:•\t")
+        if len(context_text) > 120:
+            context_text = context_text[:117].rstrip() + "..."
+        for match in matches:
+            url = _normalize_description_url(match.group(0))
+            if not url:
+                continue
+            parsed = urlparse(url)
+            if parsed.scheme not in ("http", "https") or not parsed.netloc:
+                continue
+            norm_key = f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{parsed.path}"
+            if parsed.query:
+                norm_key += f"?{parsed.query}"
+            norm_key = norm_key.rstrip("/")
+            if norm_key in seen:
+                continue
+            seen.add(norm_key)
+            domain = parsed.netloc.lower()
+            links.append(
+                {
+                    "url": url,
+                    "domain": domain,
+                    "kind": _classify_description_link(url, domain, parsed.query),
+                    "context": context_text,
+                }
+            )
+    return links
 
 
 def extract_video_id(url: str) -> str:
@@ -268,11 +379,13 @@ def fetch_video(url: str, cookies_from_browser: str | None = None) -> dict:
         metadata.get("description"),
         captions if has_captions else None,
     )
+    description_links = extract_description_links(metadata.get("description"))
     return {
         **metadata,
         "has_captions": has_captions,
         "captions": captions,
         "source_repos": source_repos,
+        "description_links": description_links,
         "cookies_from_browser": cookies_from_browser or "",
         "fetched_at": datetime.now(timezone.utc).isoformat(),
     }

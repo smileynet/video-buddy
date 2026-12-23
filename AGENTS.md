@@ -20,16 +20,18 @@ Preferred linkage:
    - `needs_agent_fill = true` means the draft still needs prose.
    - `enrichment = true` means an existing digest breakdown was found; enrich it in-place.
 3. **If enrichment is false (normal intake):**
-   a. Read the draft note in `vb-workspace/intermediates/note_<id>.md`.
-   b. Read the companion prompts in `vb-workspace/intermediates/agent-prompts/`.
-   c. Fill these sections directly in the draft note:
+   a. Read the draft note in `vb-workspace/intermediates/note_<id>.md` (including `## Referenced Links`) and inspect keyframe pixels when visual claims, settings, or UI labels matter.
+   b. Read the companion prompts in `vb-workspace/intermediates/agent-prompts/` (including `claims-and-spikes`).
+   c. Follow non-sponsor description links and research referenced projects, repos, papers, and open/local prior art. Challenge creator claims instead of assuming them as fact.
+   d. Fill these sections directly in the draft note:
       - Quick Summary
       - Key Concepts
       - Detailed Notes
+      - Claims, Challenge & Spikes
       - Timestamps refinement when useful
-   d. If you produced `vb-workspace/intermediates/concepts_<id>.json`, run `uv run video-buddy --json extract-concepts <id>`.
-   e. Run `uv run video-buddy --json finalize <id>`.
-   f. Return the final note path from the finalize payload.
+   e. If you produced `vb-workspace/intermediates/concepts_<id>.json`, run `uv run video-buddy --json extract-concepts <id>`.
+   f. Run `uv run video-buddy --json finalize <id>`.
+   g. Return the final note path from the finalize payload.
 4. **If enrichment is true (existing breakdown):**
    a. Read frame metadata from `vb-workspace/intermediates/frames_<id>/frames_meta.json`.
    b. Read the existing breakdown at `breakdown_path`.
@@ -63,12 +65,13 @@ Digest is a transcript-based analysis workflow. Every video gets a full breakdow
 
 ## Agent-owned work
 
-For teaching or applying a video, infer the reader’s goal and read [video-guide authoring guidance](docs/agents/video-guide-authoring.md) and use [the reusable guide template](docs/templates/video-guide.md). Teach the source first; keep proposed worked examples and tool experiments separate unless the source itself is a worked walkthrough. Where choices matter, weigh relevant hosted/local alternatives by fit, complexity and cost. Research gaps and disclose optional depth. Keep using the CLI for mechanical work.
+For teaching or applying a video, infer the reader’s goal and read [video-guide authoring guidance](docs/agents/video-guide-authoring.md), [the Markdown content outline](docs/templates/video-guide.md), and [the Depot-aligned HTML starter](docs/templates/video-guide-depot.html). Author HTML guides using the shared strict-CSP assets in `docs/guides/assets/` and validate with `uv run python tools/validate_guides.py --strict-depot --pages <guide.html>`. Teach the source accurately while challenging claims, following description links/prior art, generalizing reusable ideas, and proposing falsifiable spikes and research topics. Keep proposed worked examples and tool experiments separate unless the source itself is a worked walkthrough. Where choices matter, weigh relevant hosted/local alternatives by fit, complexity and cost. Keep using the CLI for mechanical work.
 
-The CLI handles the mechanical pipeline. The agent owns:
+The CLI handles the mechanical pipeline (including extracting and classifying `description_links`). The agent owns:
 - Quick Summary
 - Key Concepts
 - Detailed Notes
+- Claims, Challenge & Spikes (challenged claims, sponsor/cost caveats, followed links/repos/prior art, Adopt/Adapt/Generalize/Skip ideas, candidate spikes, research topics)
 - per-video digest breakdowns (full analysis notes)
 - per-video digest summaries (triage entries for the digest note)
 - timestamp refinement when useful

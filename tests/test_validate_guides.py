@@ -97,3 +97,62 @@ def test_existing_diy_and_recent_guides_pass_validator() -> None:
     ]
     assert validate_html_pages(pages) == []
     assert validate_provenance_files(provenances) == []
+
+
+def test_strict_depot_catches_csp_heading_and_a11y_violations(
+    tmp_path: Path,
+) -> None:
+    bad = tmp_path / "bad.html"
+    bad.write_text(
+        "<!doctype html><html><head><title>10-Second Guide</title>"
+        "<style>body{color:red}</style>"
+        "<script>alert(1)</script>"
+        '<script type="module" src="x.js"></script>'
+        "</head>"
+        '<body class="gd-page">'
+        '<nav><a href="#a">Link</a></nav>'
+        '<h1 id="a" style="color:red">What Should You <code>Ship</code>?</h1>'
+        '<img src="missing.png">'
+        '<button data-set-scene="s1" onclick="go()">Go</button>'
+        "</body></html>",
+        encoding="utf-8",
+    )
+    errs = validate_html_pages([bad], strict_depot=True)
+    joined = "\n".join(errs)
+    assert "forbidden <style>" in joined
+    assert "forbidden inline <script>" in joined
+    assert 'forbidden type="module"' in joined
+    assert 'forbidden inline style=""' in joined
+    assert "forbidden inline event handler" in joined
+    assert "timing gimmick" in joined
+    assert "rhetorical question mark" in joined
+    assert "ordinary word wrapped in <code>" in joined
+    assert "missing alt attribute" in joined
+    assert "missing aria-label" in joined
+    assert 'missing type="button"' in joined
+    assert "missing aria-pressed" in joined
+
+
+def test_depot_html_starter_passes_strict_depot_check(tmp_path: Path) -> None:
+    guide_dir = tmp_path / "sample-guide"
+    guide_dir.mkdir()
+    assets_src = ROOT / "docs/guides/assets"
+    assets_dst = tmp_path / "assets"
+    assets_dst.mkdir()
+    for asset in assets_src.iterdir():
+        if asset.is_file():
+            (assets_dst / asset.name).write_bytes(asset.read_bytes())
+    index = tmp_path / "index.html"
+    index.write_text("<!doctype html><html><body></body></html>", encoding="utf-8")
+    template = (ROOT / "docs/templates/video-guide-depot.html").read_text(
+        encoding="utf-8"
+    )
+    # Replace placeholder title/heading tokens so generic check runs cleanly
+    page = guide_dir / "guide.html"
+    page.write_text(
+        template.replace("{{Topic and scope}}", "Sample guide topic").replace(
+            "{{Plain sentence-case noun title}}", "Sample guide topic"
+        ),
+        encoding="utf-8",
+    )
+    assert validate_html_pages([page], strict_depot=True) == []
