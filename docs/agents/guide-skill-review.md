@@ -53,3 +53,23 @@ The bounded behavioral trial used only a supplied conceptual-video summary (roug
 ## Learner-task revision — 28 October 2026
 
 Reader feedback accepted the browser and Blender directions but found narration quiz-like. Updated the skill, project guidance, portable references and template: start with the learner’s actual job and usable result; use practical actions, output inspection and recovery rather than required written justifications. Reflection remains optional unless assessment is requested. The narration fixture task-v13 now applies the video’s ideas through a manual short-take/revision/assembly path. Source comparisons explain choices; added steps are labeled application guidance. Source timestamps and frame mapping remain attached to their original topics. Optional automation/model experiments stay separate. A/B parity, keyboard disclosures, mobile layout, local links and draft retention passed; the final canonical note was refreshed via CLI. No human outcome or end-to-end export claim.
+
+## Playwright review workflow and skill update proposals — 27 December 2026
+
+A three-round headless Chrome Playwright review (`tools/review_guides_pw.mjs`, 59 HTML pages / 118 viewport checks at `1440×900` and `375×812` under strict Monolith CSP) caught critical desktop/mobile image-grid overflow (`1266 px` / `1639 px`) on three newly authored Depot guides, an odd-card orphan gallery slot, boxed `<code>` chips on plain English words, stale index counts, raw backticks in `docs/status.html`, and hyphen-split inline video IDs — all missed by static validation alone. Video Buddy's authoring docs, `AGENTS.md`, `REVIEW.md`, templates, and tracked `video-guide` candidate skill now include the Playwright CLI review loop.
+
+No external/global skill directories were modified in this pass. The following skill updates are **proposed for owner approval**:
+
+1. **Sync and promote `video-guide` (High priority):** `C:/Users/uosmi/.codex/skills/video-guide/SKILL.md` is still on the 28 October 2026 legacy version (pre-Depot, pre-strict-CSP, pre-critical-challenge/spikes, pre-Playwright CLI loop), and `video-guide` is not installed in Antigravity (`~/.gemini/config/skills/`) or Claude Code (`~/.claude/skills/`).
+   - **Recommendation:** Refresh Codex's installed `video-guide` from `docs/agents/skill-candidates/video-guide/`, and install the same synced bundle in Antigravity and Claude Code if you want automatic discovery there.
+2. **Extend `grey-matter` `code-review` (`references/visual-critics.md`) (Medium priority):** Add a concise "Static-HTML / strict-CSP Playwright checklist" capturing the four lessons verified across 59 HTML pages:
+   - Serve over loopback HTTP with production strict CSP injected (`sandbox allow-scripts; default-src 'self'; frame-ancestors 'none'`) instead of `file://`.
+   - Call `window.scrollTo(0, 0)` before `fullPage` screenshots so sticky sub-bars do not freeze mid-page after clicking lower-page controls.
+   - Exempt intentional `object-fit: cover` and `object-fit: contain` boxes from aspect-ratio distortion heuristics.
+   - Pair automated DOM/CSP sweeps with mandatory `read_file` pixel inspection of flagged and newly authored pages.
+   - **Recommendation:** Add this short checklist to `visual-critics.md` so future HTML reviews reuse those catches automatically.
+3. **Tighten `grey-matter` `delivery-dashboard` (`add-entry.mjs` / `dashboard-template.html`) (Low priority):**
+   - Add a raw-backtick / Markdown-token lint warning for `details` prose in `add-entry.mjs` (caught stray backticks in `docs/status.html`).
+   - Either deduplicate Overview vs. History DOM IDs (`ov-e-...` / `hist-e-...`) or document the intentional duplicate `#e-...` IDs so generic Playwright duplicate-ID checks stay noise-free.
+   - **Recommendation:** Defer template ID changes until the next `delivery-dashboard` maintenance pass; consider the `add-entry.mjs` raw-token check first since it is low-risk.
+4. **Keep `media-critic` (`media-helper`) separate (Boundary decision — no change):** Keep `media-critic` scoped to raster sprites, 3D renders, SVGs, audio, and video frames via `mh critic`; keep HTML DOM, strict-CSP, and responsive Playwright review in `video-guide` and `code-review/references/visual-critics.md`.

@@ -32,6 +32,7 @@ Start from `docs/templates/video-guide-depot.html` wired to shared assets under 
 
 ## Verify before publishing
 
-1. Run `uv run python tools/validate_guides.py --strict-depot --pages <guide.html>`.
-2. Run `uv run pre-commit run --files <changed-files>`.
-3. Record artifact checks, UI/browser observations (naming viewport and browser, or marking uninspected), human reports, and spike/execution results separately.
+1. Run static validation: `uv run python tools/validate_guides.py --strict-depot --pages <guide.html> [--provenance <provenance.json>]`.
+2. Run the Playwright CLI browser review and iterate loop: `node tools/review_guides_pw.mjs --round 1 --only <slug>__guide` (omit `--only` for a full sweep when shared `docs/guides/assets/` change; outside Video Buddy, use the workspace's Playwright or browser tool). Inspect rendered `1440×900` and `375×812` screenshots via `read_file`, fix visual/layout/interactive defects, re-run with bumped `--round <N+1>` until clean, and refresh `provenance.json` hashes + re-run step 1 after the final HTML edit.
+3. Run `uv run pre-commit run --files <changed-files>`.
+4. Record artifact checks, UI/browser observations (naming browser, viewports, and date — or marking uninspected), human reports, and spike/execution results separately.

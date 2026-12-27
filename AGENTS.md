@@ -65,7 +65,7 @@ Digest is a transcript-based analysis workflow. Every video gets a full breakdow
 
 ## Agent-owned work
 
-For teaching or applying a video, infer the reader’s goal and read [video-guide authoring guidance](docs/agents/video-guide-authoring.md), [the Markdown content outline](docs/templates/video-guide.md), and [the Depot-aligned HTML starter](docs/templates/video-guide-depot.html). Author HTML guides using the shared strict-CSP assets in `docs/guides/assets/` and validate with `uv run python tools/validate_guides.py --strict-depot --pages <guide.html>`. Teach the source accurately while challenging claims, following description links/prior art, generalizing reusable ideas, and proposing falsifiable spikes and research topics. Keep proposed worked examples and tool experiments separate unless the source itself is a worked walkthrough. Where choices matter, weigh relevant hosted/local alternatives by fit, complexity and cost. Keep using the CLI for mechanical work.
+For teaching or applying a video, infer the reader’s goal and read [video-guide authoring guidance](docs/agents/video-guide-authoring.md), [the Markdown content outline](docs/templates/video-guide.md), and [the Depot-aligned HTML starter](docs/templates/video-guide-depot.html). Author HTML guides using the shared strict-CSP assets in `docs/guides/assets/` and validate with `uv run python tools/validate_guides.py --strict-depot --pages <guide.html>`, then run the Playwright visual/interactive review (`node tools/review_guides_pw.mjs --round 1 --only <slug>__guide`) and inspect the rendered desktop/mobile PNGs in `.scratch/pw-review/` before finalizing. Teach the source accurately while challenging claims, following description links/prior art, generalizing reusable ideas, and proposing falsifiable spikes and research topics. Keep proposed worked examples and tool experiments separate unless the source itself is a worked walkthrough. Where choices matter, weigh relevant hosted/local alternatives by fit, complexity and cost. Keep using the CLI for mechanical work.
 
 The CLI handles the mechanical pipeline (including extracting and classifying `description_links`). The agent owns:
 - Quick Summary
@@ -134,6 +134,8 @@ Remote execution support exists for:
 ## Verification
 
 When code or docs change, run the relevant tests you touched and `pre-commit` on changed files (`uv run pre-commit run --files <paths>`; pre-commit is in the `dev` extra).
+
+When HTML guides or `docs/guides/assets/` change, run `uv run python tools/validate_guides.py` (`--strict-depot` for Depot guides) and `node tools/review_guides_pw.mjs` (targeted `--only <slug>__guide` for single/batch guide edits, full sweep for shared CSS/JS edits), inspect the rendered `1440×900` and `375×812` PNGs in `.scratch/pw-review/`, and refresh `provenance.json` hashes after the final visual HTML edit.
 
 When validating the user workflow, prefer a real end-to-end `/intake` or `/digest` style run over isolated unit checks.
 

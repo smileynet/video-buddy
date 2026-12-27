@@ -56,10 +56,36 @@ Never treat a video creator's statement as verified fact. Every intake and guide
 4. **Synthesize the whole guide first.** Open on the learner's decision/task, a brief resource-first lede, and an upfront interactive stage (`#sim-stage`), inline SVG diagram, or crisp overview map before section details. Do not imitate a video's delayed reveal.
 5. **Structure the body for two depths.** Put the main claim verdicts, visual symptom→fix cards, Adopt/Adapt/Spike/Skip decisions, scope limits, and flat checklist in the skim path. Put raw technical receipts, timestamps, license details, link tables, and provenance notes inside collapsed `<details>` drawers.
 6. **Weigh route choices honestly.** Apply hard fit constraints first (task, privacy/local handling, platform, license), then compare setup/upkeep and total cost (subscriptions, retakes, GPU/VRAM, storage). Distinguish code licenses from model-weight terms.
-7. **Validate & publish.** Run:
-   - `uv run python tools/validate_guides.py --strict-depot --pages <guide.html>`
-   - `uv run pre-commit run --files <changed-files>`
-   Inspect desktop (`1440 px`) and mobile (`375 px`) layouts when a browser tool is available; if browser inspection is unavailable, record that explicitly rather than claiming UI verification.
+7. **Validate & publish.** Run the three verification gates in order:
+   1. Static validation: `uv run python tools/validate_guides.py --strict-depot --pages <guide.html> [--provenance <provenance.json>]`
+   2. Playwright CLI browser review + PNG inspection loop (below): `node tools/review_guides_pw.mjs --round 1 --only <slug>__guide` (or full sweep when shared `docs/guides/assets/` change). After any final HTML edit, recompute `provenance.json` hashes and re-run step 1.
+   3. `uv run pre-commit run --files <changed-files>`
+   If browser inspection is unavailable, record that explicitly in the guide's `<details>` execution-boundary note rather than claiming UI verification.
+
+## Browser review loop (Playwright CLI)
+
+Run `tools/review_guides_pw.mjs` before publishing any new or revised HTML guide:
+
+- **Targeted check (single/batch guide edits):** `node tools/review_guides_pw.mjs --round 1 --only <slug>__guide`
+- **Full sweep (shared `docs/guides/assets/` changes):** `node tools/review_guides_pw.mjs --round 1` (covers all HTML pages under `docs/guides/` plus `docs/status.html`).
+- **Zero-dependency runtime:** resolves `playwright` / `playwright-core` from `PLAYWRIGHT_MODULE`, `NODE_PATH`, or the existing local npm cache without adding `node_modules` to the repo, and launches `CHROME_BIN`, system Chrome (`channel: "chrome"`), or cached Playwright Chromium headless.
+
+Automated checks run over loopback HTTP with strict Monolith CSP (`sandbox allow-scripts; default-src 'self'; frame-ancestors 'none'`) injected on Depot pages:
+
+- Desktop (`1440×900`) and mobile (`375×812`) viewports.
+- Console, page, HTTP (`>= 400`), and CSP errors.
+- Broken images and aspect-ratio distortion (exempting intentional `object-fit: cover` and `object-fit: contain`).
+- Horizontal overflow (`scrollWidth > innerWidth`) with offending element diagnostics.
+- `.prompt-box` copy button vs. `<summary>` overlaps.
+- Interactive controls: `[data-set-scene]` stage toggles, `[data-hub-filter]` filters, `.prompt-box button` copy confirmation under strict sandbox CSP, and `status.html` tabs.
+- Presentation hygiene: raw Markdown/template tokens outside `<code>`/`<pre>`, empty headings, body font size `< 14 px`, duplicate DOM IDs, and sticky `.gd-subbar` height.
+
+**Mandatory visual inspection and iterate loop:**
+
+1. Open the captured PNGs in gitignored `.scratch/pw-review/round-<N>/shots/` (`_fold`, `_full`, `_stage2`) with an image-capable reader (`read_file`). Clean JSON counts alone do **not** constitute visual acceptance — pixel inspection catches odd-card orphan grids, badge wrapping, inline hyphenated-ID splits, and fold density.
+2. Fix systemic CSS defects in `docs/guides/assets/guide-visual.css` and page-level defects in the guide HTML.
+3. Bump `--round <N+1>` and re-run until clean. If two consecutive rounds fail to clear a defect, stop and reassess the root cause rather than tweaking blindly.
+4. After the final visual HTML edit, recompute `provenance.json` (`bytes`, `sha256`), re-run `uv run python tools/validate_guides.py --strict-depot --pages <guide.html> --provenance <provenance.json>`, and record the exact browser, viewports, and check date inside the guide's `<details>` execution-boundary note.
 
 ## Evidence & readiness reporting
 

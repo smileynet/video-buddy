@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
  * Playwright visual, interactive, CSP, and presentation reviewer for Video Buddy guides.
- * Resolves `playwright` or `playwright-core` from NODE_PATH or existing local cache
- * without adding node_modules to the repository.
+ * Resolves `playwright` or `playwright-core` from `PLAYWRIGHT_MODULE`, `NODE_PATH`,
+ * or existing local cache without adding node_modules to the repository.
+ * Optional env vars:
+ *   PLAYWRIGHT_MODULE  Absolute path or package name for playwright/playwright-core
+ *   CHROME_BIN         Absolute path to a Chrome/Chromium executable
  *
  * Usage:
  *   node tools/review_guides_pw.mjs --round 1 [--only slug1,slug2]
@@ -34,12 +37,13 @@ function parseArgs(argv) {
 
 function loadPlaywright() {
   const candidates = [
+    process.env.PLAYWRIGHT_MODULE,
     "playwright",
     "playwright-core",
     "C:\\Users\\uosmi\\AppData\\Local\\npm-cache\\_npx\\e41f203b7505f1fb\\node_modules\\playwright-core",
     "D:\\code\\ebb-analyzer\\node_modules\\playwright-core",
     "D:\\code\\web-puzzle-slicer\\tools\\node_modules\\playwright-core",
-  ];
+  ].filter(Boolean);
   for (const mod of candidates) {
     try {
       const pw = require(mod);
@@ -476,12 +480,18 @@ async function main() {
 
   let browser;
   try {
-    try {
-      browser = await pw.chromium.launch({ channel: "chrome", headless: true });
-      console.log("Browser: system Chrome (headless)");
-    } catch {
-      browser = await pw.chromium.launch({ headless: true });
-      console.log("Browser: cached Playwright Chromium (headless)");
+    const chromeBin = process.env.CHROME_BIN;
+    if (chromeBin && existsSync(chromeBin)) {
+      browser = await pw.chromium.launch({ executablePath: chromeBin, headless: true });
+      console.log("Browser: CHROME_BIN (headless)");
+    } else {
+      try {
+        browser = await pw.chromium.launch({ channel: "chrome", headless: true });
+        console.log("Browser: system Chrome (headless)");
+      } catch {
+        browser = await pw.chromium.launch({ headless: true });
+        console.log("Browser: cached Playwright Chromium (headless)");
+      }
     }
 
     const viewports = [

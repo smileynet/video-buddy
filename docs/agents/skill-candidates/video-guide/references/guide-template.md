@@ -75,6 +75,6 @@ Source: [{{creator and video}}]({{video_url}}). Reviewed {{readable_date}}. Scop
 - **Frames inspected:** {{list of inspected frames}}
 - **Executed locally:** {{exact environment/inputs/results, or "Not executed locally"}}
 - **Artifact checks:** {{validate_guides.py --strict-depot result}}
-- **UI / browser inspection:** {{viewport + browser, or "Not inspected in browser"}}
+- **UI / browser inspection:** {{`node tools/review_guides_pw.mjs --round <N> --only <slug>__guide` — `1440×900` & `375×812` PNG inspection + browser/date, or "Not inspected in browser"}}
 
 </details>
