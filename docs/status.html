@@ -265,6 +265,72 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <script type="application/json" id="gm-entries">
 [
   {
+    "id": "playwright-guide-review-2026-12-27",
+    "date": "2026-12-27",
+    "kind": "shipped",
+    "title": "All guides verified and polished for desktop and mobile",
+    "summary": "Every guide passed live desktop and phone browser checks under strict security rules. Fixed wide-image layout blowouts on three newer guides, balanced an evidence gallery card, cleaned up guide counts, and prevented short video IDs from splitting across lines.",
+    "changes": [
+      "Fixed desktop and phone overflow across all three newer visual guides.",
+      "Balanced the agent sandboxes evidence grid and tightened short video ID wrapping.",
+      "Updated stale guide counts on the index and verified interactive tabs and copy buttons."
+    ],
+    "workstreams": [
+      "Guides",
+      "Quality"
+    ],
+    "tryIt": {
+      "label": "Open all learning guides",
+      "href": "guides/index.html"
+    },
+    "visual": {
+      "type": "steps",
+      "fidelity": "live",
+      "caption": "Three-round headless Chrome review across 58 guides and this dashboard",
+      "items": [
+        {
+          "label": "Full sweep",
+          "state": "done",
+          "note": "58 guides + dashboard checked"
+        },
+        {
+          "label": "Overflow & grid fixes",
+          "state": "done",
+          "note": "Media width, span-2, nowrap IDs"
+        },
+        {
+          "label": "Interactive checks",
+          "state": "done",
+          "note": "Scene tabs, filters, copy, CSP"
+        },
+        {
+          "label": "Round 3 verify",
+          "state": "done",
+          "note": "12/12 clean, zero distortions"
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Agent sandboxes and context guide",
+        "href": "guides/agent-sandboxes-and-context-ownership/guide.html"
+      },
+      {
+        "label": "Meta Muse Video 2 guide",
+        "href": "guides/meta-muse-video-2-workflow/guide.html"
+      },
+      {
+        "label": "Three.js cost and architecture guide",
+        "href": "guides/threejs-ai-build-cost-and-architecture/guide.html"
+      },
+      {
+        "label": "17-video intake proposal",
+        "href": "guides/proposals/2026-12-23.html"
+      }
+    ],
+    "details": "Added reusable Playwright reviewer tools/review_guides_pw.mjs using cached playwright-core + system Chrome headless with strict Monolith CSP headers (sandbox allow-scripts; default-src 'self'; frame-ancestors 'none'). Round 1 swept 59 HTML pages (118 checks at 1440x900 and 375x812); all 54 legacy guides passed overflow/console/broken-image/interactive checks, while 3 new Depot guides showed media-img grid blowout (1266px desktop / 1639px mobile overflow). Fixed .media-img, figure.card, .card.span-2, min-width:0, .trace badge alignment, and .hero-lead code white-space:nowrap in guide-visual.css; replaced boxed code on plain phrases; updated index counts; ignored object-fit:contain box ratios in the reviewer's distortion check; updated execution boundaries on all 4 Depot pages and recomputed SHA-256 provenance.json manifests. Round 2 cleared all Depot/index pages; Round 3 verified 12/12 clean with 0 distorted images across the 4 Depot pages plus native-browser guide/review. Remaining status.html text check notes are intentional duplicate entry IDs rendered by the shipped delivery-dashboard Overview/History template."
+  },
+  {
     "id": "landmarks-contact-sheets-and-two-guides-2026-12-23",
     "date": "2026-12-23",
     "kind": "shipped",
@@ -464,7 +530,7 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
         "href": "agents/research/intake-guides-spikes-proposal-2026-12-23.md"
       }
     ],
-    "details": "End-to-end test across seventeen YouTube submissions. Strict static checks, automated tests, and pre-commit passed; browser visual review and experiments S1 through S10 have not run yet. Leading-hyphen IDs require `--` before the ID in finalize, and silent comparison clips highlight uniform frame-sampling blind spots."
+    "details": "End-to-end test across seventeen YouTube submissions. Strict static checks, automated tests, and pre-commit passed; experiments S1 through S3 subsequently ran and shipped. Leading-hyphen IDs now parse directly without a double-dash separator, and silent comparison clips now build automatic overview grids."
   }
 ]
 </script>
@@ -472,9 +538,9 @@ h3.group{font-size:13px;margin:16px 0 8px;color:var(--muted);letter-spacing:.07e
 <!-- Ticket snapshot for the Plan tab. Generated: run scripts/snapshot-tickets.mjs; do not edit by hand. -->
 <script type="application/json" id="gm-tickets">
 {
-  "generated": "2026-12-23T20:39:18.744Z",
+  "generated": "2026-12-27T17:37:02.038Z",
   "frontier": ["07","26","27","30","33","34","21","44","61","68","69","65","70"],
-  "executionOrder": ["65","68","69","70","72","73","74","75","76","77","78","79","80"],
+  "executionOrder": ["44","18","45","46","61","54","56","21","26","27","22","57","58","59","60","30","33","34","28","35","38","39","07","08","09","10","11","37","40","19","20","47","48","49","50","51","52","53","55","42","43","41","17","29","31","32","24","14","15","23","36","25","01","02","03","04","05","06","12","13","16","65","68","69","70","72","73","74","75","76","77","78","79","80"],
   "tickets": [
     {"id":"01","title":"Evaluate CrisperWhisper against current Whisper pipeline","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"cffba889b3865e483bfd4463b00f33018da6641f"},
     {"id":"02","title":"Add WhisperX backend for word-level timestamps + diarization","status":"done","priority":"high","blocked_by":[],"tags":[],"body_id":"1e1d536b0abe74ca0e095c01156f707d71c81069"},

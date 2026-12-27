@@ -240,6 +240,10 @@
   margin: 0 0 18px;
 }
 
+.gd-page .hero-lead code {
+  white-space: nowrap;
+}
+
 .gd-page code {
   font-family: var(--gd-mono);
   font-size: 0.88em;
@@ -533,16 +537,18 @@
 
 .gd-page .trace > strong {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-wrap: nowrap;
+  align-items: flex-start;
   gap: 8px;
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 8px;
   font-size: 13.5px;
+  line-height: 1.4;
   color: var(--gd-ink);
 }
 
 .gd-page .trace em {
+  flex: none;
   font-style: normal;
   font-family: var(--gd-mono);
   font-size: 11px;
@@ -553,6 +559,7 @@
   background: var(--gd-cyan-dim);
   border: 1px solid rgba(46, 232, 255, 0.4);
   color: var(--gd-cyan);
+  margin-top: 1px;
 }
 
 .gd-page .trace[data-verdict="Verified"] em {
@@ -587,11 +594,64 @@
   gap: 14px;
 }
 
+.gd-page .grid-2 > *,
+.gd-page .trace-grid > *,
+.gd-page .fix-grid > *,
+.gd-page .choice-grid > *,
+.gd-page .decision-grid > *,
+.gd-page .hub-cards > *,
+.gd-page .sim-scene > * {
+  min-width: 0;
+}
+
+.gd-page .grid-2 + .trace-grid {
+  margin-top: 18px;
+}
+
 .gd-page .card {
   background: var(--gd-surface);
   border: 1px solid var(--gd-border);
   border-radius: 14px;
-  padding: 18px;
+  padding: 16px;
+  margin: 0;
+}
+
+.gd-page figure.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gd-page .media-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--gd-border);
+  background: var(--gd-bg);
+}
+
+.gd-page .media-cap {
+  font-size: 13.5px;
+  color: var(--gd-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.gd-page .media-cap strong {
+  color: var(--gd-text);
+}
+
+.gd-page .grid-2 .card.span-2 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.gd-page .grid-2 .card.span-2 .media-cap {
+  font-size: 14.5px;
 }
 
 .gd-page .card-coral { border-top: 3px solid var(--gd-coral); }
@@ -1025,6 +1085,7 @@
 @media (max-width: 780px) {
   .gd-page .sim-scene,
   .gd-page .grid-2,
+  .gd-page .grid-2 .card.span-2,
   .gd-page .fix-grid,
   .gd-page .fix-grid.two,
   .gd-page .choice-grid,

@@ -314,7 +314,7 @@
         <ul>
           <li>Anthropic status buckets for ticket triage.</li>
           <li>3D clay → contact-sheet iteration loops.</li>
-          <li><code>Deadfall</code> smoke bots for generated demos.</li>
+          <li><em>Deadfall</em> smoke bots for generated demos.</li>
           <li>Domain vocabulary specs (<code>BVH</code>, <code>POM</code>, horizon map).</li>
         </ul>
       </article>
@@ -334,7 +334,7 @@
         <ul>
           <li>“1 cr/s”, “one-shotted”, and “DAWs killed” headlines.</li>
           <li>Third-party API proxy gateways (<code>apimodels.app</code>).</li>
-          <li><code>Always allow</code> + admin HA lock access.</li>
+          <li><em>Always allow</em> + admin HA lock access.</li>
           <li>SMPL-restricted mocap inside commercial games.</li>
         </ul>
       </article>
@@ -359,9 +359,9 @@ Keep local-only vs. hosted API constraints visible and never claim broader valid
     <summary>Workflow retro, CLI catches, and execution status (2026-12-23)</summary>
     <p><strong>Full Markdown dossier:</strong> <code>docs/agents/research/intake-guides-spikes-proposal-2026-12-23.md</code>. All 16 finalized notes live under <code>vb-workspace/notes/</code> (gitignored workspace). <code>nai-69JPPWI</code> was skipped because YouTube requires channel <code>Student</code> membership.</p>
     <ul>
-      <li><strong>CLI bug noticed:</strong> Leading-hyphen IDs (<code>-jcZ_h6n7xE</code>) require <code>finalize -- -jcZ_h6n7xE</code>.</li>
+      <li><strong>CLI bug resolved:</strong> Leading-hyphen IDs (<code>-jcZ_h6n7xE</code>) originally required <code>--</code>; now normalized automatically in <code>cli.py</code>.</li>
       <li><strong>Keyframe path note:</strong> Images live in <code>vb-workspace/notes/media/&lt;id&gt;/</code>, while <code>intermediates/frames_&lt;id&gt;/</code> holds metadata JSON only.</li>
-      <li><strong>Evidence boundaries:</strong> Artifact check via <code>tools/validate_guides.py --strict-depot</code> runs in this session; no browser UI inspection or human reader trial has run on this HTML page yet; none of spikes S1–S10 have executed yet.</li>
+      <li><strong>Evidence boundaries:</strong> Passed <code>tools/validate_guides.py --strict-depot</code> and headless Chrome Playwright visual, filter, scene-switcher, copy-button, and strict-CSP checks at <code>1440×900</code> and <code>375×812</code> (2026-12-27). Follow-up status: Spikes S1–S3 executed on 2026-12-23; S4–S10 remain proposed.</li>
     </ul>
   </details>
 
