@@ -65,6 +65,8 @@ Digest is a transcript-based analysis workflow. Every video gets a full breakdow
 
 ## Agent-owned work
 
+For batch watch-list briefings (5+ links or playlists), read [video-briefing](docs/agents/skill-candidates/video-briefing/SKILL.md) (paired with [video-batch-intake](docs/agents/skill-candidates/video-batch-intake/SKILL.md) and [visual-moment-curation](docs/agents/skill-candidates/visual-moment-curation/SKILL.md)) and use `tools/batch_intake.py` and `tools/build_briefing.py` backed by `vb-workspace/briefings/<date>/items.json`.
+
 For teaching or applying a video, infer the reader’s goal and read [video-guide authoring guidance](docs/agents/video-guide-authoring.md), [the Markdown content outline](docs/templates/video-guide.md), and [the Depot-aligned HTML starter](docs/templates/video-guide-depot.html). Author HTML guides using the shared strict-CSP assets in `docs/guides/assets/` and validate with `uv run python tools/validate_guides.py --strict-depot --pages <guide.html>`, then run the Playwright visual/interactive review (`node tools/review_guides_pw.mjs --round 1 --only <slug>__guide`) and inspect the rendered desktop/mobile PNGs in `.scratch/pw-review/` before finalizing. Teach the source accurately while challenging claims, following description links/prior art, generalizing reusable ideas, and proposing falsifiable spikes and research topics. Keep proposed worked examples and tool experiments separate unless the source itself is a worked walkthrough. Where choices matter, weigh relevant hosted/local alternatives by fit, complexity and cost. Keep using the CLI for mechanical work.
 
 The CLI handles the mechanical pipeline (including extracting and classifying `description_links`). The agent owns:

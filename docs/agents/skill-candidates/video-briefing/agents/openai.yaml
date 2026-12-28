@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Briefing"
+  short_description: "Distill playlists and link batches into visual watch-list briefings"
+  default_prompt: "Use $video-briefing to turn these links into a visual watch-list briefing with watch-or-skip verdicts, Mark read, and Watch later."

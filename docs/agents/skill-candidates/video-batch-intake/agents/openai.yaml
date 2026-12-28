@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Batch Intake"
+  short_description: "Fetch, transcribe, extract frames, and shard 5+ videos safely"
+  default_prompt: "Use $video-batch-intake to process this batch of videos into finalized notes and curation JSONs."

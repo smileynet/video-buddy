@@ -1,6 +1,6 @@
 {
   "guide": "video-briefing-2026-12-28",
-  "checked_date": "2026-12-28",
+  "checked_date": "December 28, 2026",
   "sources": [
     {
       "video_id": "KIadIqLawJs",
@@ -316,18 +316,18 @@
   "files": [
     {
       "path": "guide.html",
-      "bytes": 655341,
-      "sha256": "f6cc18bcb00a45e25e47e826078fdb2a33622582603f87a212a6b88748db78ac"
+      "bytes": 656328,
+      "sha256": "0277530953d283cebc395d7cb4b5d857b6880c830910d1ad6fd182e6463c6bbf"
     },
     {
       "path": "browse.css",
-      "bytes": 25618,
-      "sha256": "a743702a8d4584e8cf3f0e0632e32047aed26f69957ff90072accde5f0054a51"
+      "bytes": 26406,
+      "sha256": "fec3982f44ab2f4472357712bed9531a13033f9eaab0e317cff3808ca7e84dea"
     },
     {
       "path": "browse.js",
-      "bytes": 13175,
-      "sha256": "428adcc067fa88b1b8ca3aa68557d610c32f51bb68d7683be442e26238fe4e86"
+      "bytes": 18316,
+      "sha256": "a0a239566a550a59093f858568d0249d09b66fd87d5f35094af7a984d412b7a6"
     },
     {
       "path": "media/24YcoFhniv8_1.jpg",

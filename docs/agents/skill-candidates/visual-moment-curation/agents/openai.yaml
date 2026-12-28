@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Moment Curation"
+  short_description: "Pick, audit, and optimize high-signal video keyframes for web guides"
+  default_prompt: "Use $visual-moment-curation to inspect extracted frames and select the best 2–3 moments per video."

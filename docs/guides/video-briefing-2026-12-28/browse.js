@@ -13,27 +13,47 @@
   const hideReadBtn = document.getElementById('hide-read-toggle');
   const resetReadBtn = document.getElementById('reset-read-btn');
   const reviewedCountEl = document.getElementById('reviewed-count');
+  const wlPillCountEl = document.getElementById('wl-pill-count');
   const statusEl = document.getElementById('filter-status');
   const emptyState = document.getElementById('bf-empty');
   const emptyMsg = document.getElementById('bf-empty-msg');
   const resetBtn = document.getElementById('bf-reset-filters');
   const emptyShowReadBtn = document.getElementById('bf-show-reviewed');
+
   const cards = Array.from(document.querySelectorAll('.bf-card[data-group]'));
   const sections = Array.from(document.querySelectorAll('.bf-section[data-section-theme]'));
   const railGroups = Array.from(document.querySelectorAll('.bf-rail-group[data-rail-theme]'));
   const railItems = Array.from(document.querySelectorAll('.bf-rail-item[data-rail-id]'));
+
+  const wlSection = document.getElementById('watch-later-section');
+  const wlList = document.getElementById('watch-later-list');
+  const wlMeta = document.getElementById('wl-meta');
+  const wlRailGroup = document.getElementById('rail-watch-later');
+  const wlRailList = document.getElementById('rail-watch-later-list');
 
   const queueOpenBtn = document.getElementById('queue-open-btn');
   const queueCountEl = document.getElementById('queue-count');
   const queueDialog = document.getElementById('queue-dialog');
   const queueListEl = document.getElementById('queue-list');
   const queueSummaryEl = document.getElementById('queue-summary');
+  const queueJumpBtn = document.getElementById('queue-jump-btn');
 
   const lightbox = document.getElementById('frame-lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbTitle = document.getElementById('lb-title');
   const lbCap = document.getElementById('lb-cap');
   const lbJump = document.getElementById('lb-jump');
+
+  // Remember each card's home theme container and order so removing from Watch later restores it cleanly.
+  const cardOrigin = new Map();
+  const listOrder = new Map();
+  cards.forEach((card) => {
+    const parent = card.parentElement;
+    if (!parent) return;
+    const idx = listOrder.get(parent) || 0;
+    cardOrigin.set(card, { list: parent, order: idx });
+    listOrder.set(parent, idx + 1);
+  });
 
   function loadStoredSet(key) {
     try {
@@ -81,6 +101,9 @@
     read: loadStoredSet(READ_KEY),
   };
 
+  // Ensure any persisted read video is cleared from watch-later on load.
+  state.read.forEach((id) => state.queue.delete(id));
+
   function formatDuration(totalSec) {
     const mins = Math.round(totalSec / 60);
     if (mins < 60) return `${mins} min`;
@@ -89,11 +112,73 @@
     return rem ? `${hrs}h ${rem}m` : `${hrs}h`;
   }
 
+  function relocateCards() {
+    if (!wlList) return;
+    const toRestore = new Map();
+
+    cards.forEach((card) => {
+      const id = card.dataset.videoId || '';
+      const inWatchLater = state.queue.has(id) && !state.read.has(id);
+      if (inWatchLater) {
+        if (card.parentElement !== wlList) wlList.appendChild(card);
+      } else {
+        const origin = cardOrigin.get(card);
+        if (origin && card.parentElement !== origin.list) {
+          if (!toRestore.has(origin.list)) toRestore.set(origin.list, []);
+          toRestore.get(origin.list).push({ card, order: origin.order });
+        }
+      }
+    });
+
+    // Re-insert restored cards into their original theme position in order.
+    toRestore.forEach((entries, listEl) => {
+      entries.sort((a, b) => a.order - b.order);
+      entries.forEach(({ card, order }) => {
+        const siblings = Array.from(listEl.children);
+        const before = siblings.find((sib) => {
+          const sibOrigin = cardOrigin.get(sib);
+          return sibOrigin && sibOrigin.order > order;
+        });
+        listEl.insertBefore(card, before || null);
+      });
+    });
+  }
+
+  function renderWatchLaterRail(visibleWlCards) {
+    if (!wlRailGroup || !wlRailList) return;
+    wlRailList.textContent = '';
+    wlRailGroup.hidden = visibleWlCards.length === 0;
+    const titleEl = wlRailGroup.querySelector('.bf-rail-wl-count');
+    if (titleEl) titleEl.textContent = String(visibleWlCards.length);
+    visibleWlCards.forEach((card) => {
+      const id = card.dataset.videoId || '';
+      const li = document.createElement('li');
+      li.className = 'bf-rail-item';
+      const a = document.createElement('a');
+      a.className = 'bf-rail-link';
+      a.href = `#vid-${id}`;
+      const dot = document.createElement('span');
+      dot.className = `bf-vdot v-${card.dataset.verdict || 'skim'}`;
+      dot.setAttribute('aria-hidden', 'true');
+      const txt = document.createElement('span');
+      txt.textContent = card.dataset.title || '';
+      a.appendChild(dot);
+      a.appendChild(txt);
+      li.appendChild(a);
+      wlRailList.appendChild(li);
+    });
+  }
+
   function applyFilters() {
+    relocateCards();
+
     const q = state.query.trim().toLowerCase();
-    const visibleIds = new Set();
+    const visibleUnreviewedIds = new Set();
     const visibleThemes = new Set();
+    const visibleWlCards = [];
     let hiddenByRead = 0;
+    let totalWlSec = 0;
+    let totalWlCount = 0;
 
     cards.forEach((card) => {
       const theme = card.dataset.group || '';
@@ -101,14 +186,27 @@
       const id = card.dataset.videoId || '';
       const hay = (card.dataset.search || '').toLowerCase();
       const isRead = state.read.has(id);
+      const inWatchLater = state.queue.has(id) && !isRead;
 
       card.classList.toggle('is-read', isRead);
+      if (inWatchLater) {
+        totalWlCount += 1;
+        totalWlSec += Number(card.dataset.durationSec || '0');
+      }
 
       const themeOk = state.theme === 'all' || theme === state.theme;
       const searchOk = !q || hay.includes(q);
+
+      if (inWatchLater) {
+        const showWl = state.verdict !== 'read' && themeOk && searchOk;
+        card.hidden = !showWl;
+        if (showWl) visibleWlCards.push(card);
+        return;
+      }
+
       let verdictOk = true;
       if (state.verdict === 'queued') {
-        verdictOk = state.queue.has(id);
+        verdictOk = false;
       } else if (state.verdict === 'read') {
         verdictOk = isRead;
       } else if (state.verdict !== 'all') {
@@ -123,7 +221,7 @@
       const show = themeOk && searchOk && verdictOk && hideOk;
       card.hidden = !show;
       if (show) {
-        visibleIds.add(id);
+        visibleUnreviewedIds.add(id);
         visibleThemes.add(theme);
       }
     });
@@ -132,21 +230,35 @@
       sec.hidden = !visibleThemes.has(sec.dataset.sectionTheme || '');
     });
 
+    if (wlSection) {
+      wlSection.hidden = state.verdict === 'read' || visibleWlCards.length === 0;
+    }
+
+    if (wlMeta) {
+      const label = totalWlCount === 1 ? '1 video' : `${totalWlCount} videos`;
+      wlMeta.textContent = totalWlCount ? `${label} · ${formatDuration(totalWlSec)} to watch` : '0 videos';
+    }
+
     railGroups.forEach((grp) => {
       grp.hidden = !visibleThemes.has(grp.dataset.railTheme || '');
     });
 
     railItems.forEach((li) => {
       const id = li.dataset.railId || '';
-      li.hidden = !visibleIds.has(id);
+      li.hidden = !visibleUnreviewedIds.has(id);
       const a = li.querySelector('.bf-rail-link');
       if (a) a.classList.toggle('is-read', state.read.has(id));
     });
 
+    renderWatchLaterRail(visibleWlCards);
+
+    const totalVisible = visibleUnreviewedIds.size + visibleWlCards.length;
     if (emptyState) {
-      emptyState.hidden = visibleIds.size > 0;
-      if (emptyMsg && visibleIds.size === 0) {
-        if (state.read.size === cards.length && state.verdict !== 'read' && !q) {
+      emptyState.hidden = totalVisible > 0;
+      if (emptyMsg && totalVisible === 0) {
+        if (state.verdict === 'queued') {
+          emptyMsg.textContent = 'No videos in Watch later yet. Tap "+ Watch later" on any card to move it here.';
+        } else if (state.read.size === cards.length && state.verdict !== 'read' && !q) {
           emptyMsg.textContent = 'All caught up. You have marked every video as read.';
         } else if (state.verdict === 'read' && state.read.size === 0) {
           emptyMsg.textContent = 'No videos marked as read yet.';
@@ -177,21 +289,18 @@
       hideReadBtn.textContent = `Hide read (${state.read.size})`;
     }
 
-    if (reviewedCountEl) {
-      reviewedCountEl.textContent = String(state.read.size);
-    }
-
-    if (resetReadBtn) {
-      resetReadBtn.hidden = state.read.size === 0;
-    }
+    if (reviewedCountEl) reviewedCountEl.textContent = String(state.read.size);
+    if (wlPillCountEl) wlPillCountEl.textContent = String(totalWlCount);
+    if (queueCountEl) queueCountEl.textContent = String(totalWlCount);
+    if (resetReadBtn) resetReadBtn.hidden = state.read.size === 0;
 
     if (statusEl) {
-      const readNote = hiddenByRead
-        ? ` · ${hiddenByRead} read hidden`
-        : state.read.size
-          ? ` · ${state.read.size} read`
-          : '';
-      statusEl.textContent = `Showing ${visibleIds.size} of ${cards.length} videos${readNote}`;
+      const extras = [];
+      if (totalWlCount && state.verdict !== 'queued') extras.push(`${totalWlCount} watch later`);
+      if (hiddenByRead) extras.push(`${hiddenByRead} read hidden`);
+      else if (state.read.size && state.verdict !== 'read') extras.push(`${state.read.size} read`);
+      const suffix = extras.length ? ` · ${extras.join(' · ')}` : '';
+      statusEl.textContent = `Showing ${visibleUnreviewedIds.size} unreviewed${state.verdict === 'queued' ? ` (${visibleWlCards.length} in Watch later)` : ''}${suffix}`;
     }
   }
 
@@ -203,31 +312,31 @@
       btn.textContent = marked ? '✓ Read' : 'Mark read';
     });
     saveStoredSet(READ_KEY, state.read);
+    saveStoredSet(QUEUE_KEY, state.queue);
     applyFilters();
   }
 
   function updateQueueUI() {
-    if (queueCountEl) {
-      queueCountEl.textContent = String(state.queue.size);
-    }
     document.querySelectorAll('[data-queue-id]').forEach((btn) => {
       const id = btn.dataset.queueId || '';
-      const saved = state.queue.has(id);
+      const saved = state.queue.has(id) && !state.read.has(id);
       btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
-      btn.textContent = saved ? '✓ Saved' : '+ Watch later';
+      btn.textContent = saved ? 'In Watch later' : '+ Watch later';
     });
     saveStoredSet(QUEUE_KEY, state.queue);
-    if (state.verdict === 'queued') {
-      applyFilters();
-    }
+    applyFilters();
   }
 
   function renderQueueDialog() {
     if (!queueListEl || !queueSummaryEl) return;
     queueListEl.textContent = '';
-    const queuedCards = cards.filter((c) => state.queue.has(c.dataset.videoId || ''));
+    const queuedCards = cards.filter((c) => {
+      const id = c.dataset.videoId || '';
+      return state.queue.has(id) && !state.read.has(id);
+    });
+    if (queueJumpBtn) queueJumpBtn.hidden = queuedCards.length === 0;
     if (!queuedCards.length) {
-      queueSummaryEl.textContent = 'No videos saved yet. Tap "+ Watch later" on any card to build your viewing list.';
+      queueSummaryEl.textContent = 'No videos in Watch later yet. Tap "+ Watch later" on any card to move it into your Watch later section.';
       return;
     }
     let totalSec = 0;
@@ -271,7 +380,7 @@
       li.appendChild(rm);
       queueListEl.appendChild(li);
     });
-    queueSummaryEl.textContent = `${queuedCards.length} video(s) saved · approx. ${formatDuration(totalSec)} total watch time`;
+    queueSummaryEl.textContent = `${queuedCards.length} video(s) in Watch later · approx. ${formatDuration(totalSec)} total watch time`;
   }
 
   themeButtons.forEach((btn) => {
@@ -344,8 +453,13 @@
     btn.addEventListener('click', () => {
       const id = btn.dataset.readId || '';
       if (!id) return;
-      if (state.read.has(id)) state.read.delete(id);
-      else state.read.add(id);
+      if (state.read.has(id)) {
+        state.read.delete(id);
+      } else {
+        state.read.add(id);
+        state.queue.delete(id);
+      }
+      updateQueueUI();
       updateReadUI();
     });
   });
@@ -354,8 +468,13 @@
     btn.addEventListener('click', () => {
       const id = btn.dataset.queueId || '';
       if (!id) return;
-      if (state.queue.has(id)) state.queue.delete(id);
-      else state.queue.add(id);
+      if (state.queue.has(id)) {
+        state.queue.delete(id);
+      } else {
+        state.read.delete(id);
+        state.queue.add(id);
+      }
+      updateReadUI();
       updateQueueUI();
     });
   });
@@ -364,6 +483,15 @@
     queueOpenBtn.addEventListener('click', () => {
       renderQueueDialog();
       if (typeof queueDialog.showModal === 'function') queueDialog.showModal();
+    });
+  }
+
+  if (queueJumpBtn && queueDialog && wlSection) {
+    queueJumpBtn.addEventListener('click', () => {
+      queueDialog.close();
+      state.verdict = 'queued';
+      applyFilters();
+      wlSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 

@@ -201,20 +201,21 @@ async function auditPageViewport(browser, baseUrl, item, vp, shotsDir, forceShot
   // Wait briefly for deferred scripts and eager images
   await page.waitForTimeout(250);
 
-  // Trigger lazy images to load before inspecting image integrity
+  // Trigger lazy images to load without slow scrolling across 50k+ px hubs
   await page.evaluate(async () => {
     const imgs = Array.from(document.querySelectorAll("img"));
     for (const img of imgs) {
       img.loading = "eager";
     }
-    const maxScroll = document.documentElement.scrollHeight;
-    for (let y = 0; y <= maxScroll; y += 600) {
+    const maxScroll = Math.min(document.documentElement.scrollHeight, 12000);
+    for (let y = 0; y <= maxScroll; y += 900) {
       window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 25));
+      await new Promise((r) => setTimeout(r, 20));
     }
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(250);
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.waitForTimeout(200);
 
   const domAudit = await page.evaluate(() => {
     const docOverflow = document.documentElement.scrollWidth - window.innerWidth;
@@ -445,12 +446,21 @@ async function auditPageViewport(browser, baseUrl, item, vp, shotsDir, forceShot
     await page.waitForTimeout(80);
     const tag = `${item.slug}_${vp.width}`;
     const foldPath = join(shotsDir, `${tag}_fold.png`);
-    await page.screenshot({ path: foldPath, fullPage: false });
+    await page.screenshot({ path: foldPath, fullPage: false, timeout: 15000 });
     record.shots.push(relative(ROOT, foldPath).replace(/\\/g, "/"));
     if (forceShot) {
-      const fullPath = join(shotsDir, `${tag}_full.png`);
-      await page.screenshot({ path: fullPath, fullPage: true });
-      record.shots.push(relative(ROOT, fullPath).replace(/\\/g, "/"));
+      if (domAudit.scrollHeight > 25000) {
+        await page.evaluate(() => window.scrollTo(0, 660));
+        await page.waitForTimeout(80);
+        const midPath = join(shotsDir, `${tag}_mid.png`);
+        await page.screenshot({ path: midPath, fullPage: false, timeout: 15000 });
+        record.shots.push(relative(ROOT, midPath).replace(/\\/g, "/"));
+        await page.evaluate(() => window.scrollTo(0, 0));
+      } else {
+        const fullPath = join(shotsDir, `${tag}_full.png`);
+        await page.screenshot({ path: fullPath, fullPage: true, timeout: 15000 });
+        record.shots.push(relative(ROOT, fullPath).replace(/\\/g, "/"));
+      }
     }
     // Capture interactive state shot on desktop Depot pages
     if (forceShot && item.isDepot && vp.width === 1440 && domAudit.sceneBtnCount >= 2) {
