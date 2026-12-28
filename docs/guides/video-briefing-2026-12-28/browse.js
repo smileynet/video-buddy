@@ -1,14 +1,23 @@
 (() => {
   'use strict';
 
+  const READ_KEY = 'vb-briefing-2026-12-28:read';
+  const QUEUE_KEY = 'vb-briefing-2026-12-28:queue';
+  const HIDE_KEY = 'vb-briefing-2026-12-28:hide-read';
+
   const body = document.body;
   const themeButtons = Array.from(document.querySelectorAll('[data-hub-filter]'));
   const verdictButtons = Array.from(document.querySelectorAll('[data-verdict-filter]'));
   const densityButtons = Array.from(document.querySelectorAll('[data-density-btn]'));
   const searchInput = document.getElementById('briefing-search');
+  const hideReadBtn = document.getElementById('hide-read-toggle');
+  const resetReadBtn = document.getElementById('reset-read-btn');
+  const reviewedCountEl = document.getElementById('reviewed-count');
   const statusEl = document.getElementById('filter-status');
   const emptyState = document.getElementById('bf-empty');
+  const emptyMsg = document.getElementById('bf-empty-msg');
   const resetBtn = document.getElementById('bf-reset-filters');
+  const emptyShowReadBtn = document.getElementById('bf-show-reviewed');
   const cards = Array.from(document.querySelectorAll('.bf-card[data-group]'));
   const sections = Array.from(document.querySelectorAll('.bf-section[data-section-theme]'));
   const railGroups = Array.from(document.querySelectorAll('.bf-rail-group[data-rail-theme]'));
@@ -26,11 +35,50 @@
   const lbCap = document.getElementById('lb-cap');
   const lbJump = document.getElementById('lb-jump');
 
+  function loadStoredSet(key) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (!raw) return new Set();
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? new Set(arr.filter((v) => typeof v === 'string')) : new Set();
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveStoredSet(key, setObj) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+    } catch {
+      // Strict sandbox CSP blocks storage; fall back silently to in-memory state.
+    }
+  }
+
+  function loadStoredBool(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw === null) return fallback;
+      return raw === 'true';
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveStoredBool(key, val) {
+    try {
+      window.localStorage.setItem(key, val ? 'true' : 'false');
+    } catch {
+      // Ignore under strict sandbox CSP.
+    }
+  }
+
   const state = {
     theme: 'all',
     verdict: 'all',
     query: '',
-    queue: new Set(),
+    hideRead: loadStoredBool(HIDE_KEY, true),
+    queue: loadStoredSet(QUEUE_KEY),
+    read: loadStoredSet(READ_KEY),
   };
 
   function formatDuration(totalSec) {
@@ -45,20 +93,34 @@
     const q = state.query.trim().toLowerCase();
     const visibleIds = new Set();
     const visibleThemes = new Set();
+    let hiddenByRead = 0;
 
     cards.forEach((card) => {
       const theme = card.dataset.group || '';
       const verdict = card.dataset.verdict || '';
       const id = card.dataset.videoId || '';
       const hay = (card.dataset.search || '').toLowerCase();
+      const isRead = state.read.has(id);
+
+      card.classList.toggle('is-read', isRead);
 
       const themeOk = state.theme === 'all' || theme === state.theme;
-      const verdictOk =
-        state.verdict === 'all' ||
-        (state.verdict === 'queued' ? state.queue.has(id) : verdict === state.verdict);
       const searchOk = !q || hay.includes(q);
+      let verdictOk = true;
+      if (state.verdict === 'queued') {
+        verdictOk = state.queue.has(id);
+      } else if (state.verdict === 'read') {
+        verdictOk = isRead;
+      } else if (state.verdict !== 'all') {
+        verdictOk = verdict === state.verdict;
+      }
 
-      const show = themeOk && verdictOk && searchOk;
+      const hideOk = state.verdict === 'read' || !state.hideRead || !isRead;
+      if (themeOk && searchOk && verdictOk && !hideOk) {
+        hiddenByRead += 1;
+      }
+
+      const show = themeOk && searchOk && verdictOk && hideOk;
       card.hidden = !show;
       if (show) {
         visibleIds.add(id);
@@ -75,11 +137,26 @@
     });
 
     railItems.forEach((li) => {
-      li.hidden = !visibleIds.has(li.dataset.railId || '');
+      const id = li.dataset.railId || '';
+      li.hidden = !visibleIds.has(id);
+      const a = li.querySelector('.bf-rail-link');
+      if (a) a.classList.toggle('is-read', state.read.has(id));
     });
 
     if (emptyState) {
       emptyState.hidden = visibleIds.size > 0;
+      if (emptyMsg && visibleIds.size === 0) {
+        if (state.read.size === cards.length && state.verdict !== 'read' && !q) {
+          emptyMsg.textContent = 'All caught up. You have marked every video as read.';
+        } else if (state.verdict === 'read' && state.read.size === 0) {
+          emptyMsg.textContent = 'No videos marked as read yet.';
+        } else {
+          emptyMsg.textContent = 'No videos match your current filters.';
+        }
+      }
+      if (emptyShowReadBtn) {
+        emptyShowReadBtn.hidden = state.read.size === 0 || state.verdict === 'read';
+      }
     }
 
     themeButtons.forEach((btn) => {
@@ -94,15 +171,39 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    if (statusEl) {
-      const parts = [];
-      if (state.theme !== 'all') parts.push('theme filter');
-      if (state.verdict === 'queued') parts.push('saved queue');
-      else if (state.verdict !== 'all') parts.push(`${state.verdict} filter`);
-      if (q) parts.push(`search "${state.query.trim()}"`);
-      const suffix = parts.length ? ` (${parts.join(', ')})` : '';
-      statusEl.textContent = `Showing ${visibleIds.size} of ${cards.length} videos${suffix}`;
+    if (hideReadBtn) {
+      hideReadBtn.classList.toggle('active', state.hideRead);
+      hideReadBtn.setAttribute('aria-pressed', state.hideRead ? 'true' : 'false');
+      hideReadBtn.textContent = `Hide read (${state.read.size})`;
     }
+
+    if (reviewedCountEl) {
+      reviewedCountEl.textContent = String(state.read.size);
+    }
+
+    if (resetReadBtn) {
+      resetReadBtn.hidden = state.read.size === 0;
+    }
+
+    if (statusEl) {
+      const readNote = hiddenByRead
+        ? ` · ${hiddenByRead} read hidden`
+        : state.read.size
+          ? ` · ${state.read.size} read`
+          : '';
+      statusEl.textContent = `Showing ${visibleIds.size} of ${cards.length} videos${readNote}`;
+    }
+  }
+
+  function updateReadUI() {
+    document.querySelectorAll('[data-read-id]').forEach((btn) => {
+      const id = btn.dataset.readId || '';
+      const marked = state.read.has(id);
+      btn.setAttribute('aria-pressed', marked ? 'true' : 'false');
+      btn.textContent = marked ? '✓ Read' : 'Mark read';
+    });
+    saveStoredSet(READ_KEY, state.read);
+    applyFilters();
   }
 
   function updateQueueUI() {
@@ -115,6 +216,7 @@
       btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
       btn.textContent = saved ? '✓ Saved' : '+ Watch later';
     });
+    saveStoredSet(QUEUE_KEY, state.queue);
     if (state.verdict === 'queued') {
       applyFilters();
     }
@@ -186,6 +288,29 @@
     });
   });
 
+  if (hideReadBtn) {
+    hideReadBtn.addEventListener('click', () => {
+      state.hideRead = !state.hideRead;
+      saveStoredBool(HIDE_KEY, state.hideRead);
+      applyFilters();
+    });
+  }
+
+  if (resetReadBtn) {
+    resetReadBtn.addEventListener('click', () => {
+      state.read.clear();
+      if (state.verdict === 'read') state.verdict = 'all';
+      updateReadUI();
+    });
+  }
+
+  if (emptyShowReadBtn) {
+    emptyShowReadBtn.addEventListener('click', () => {
+      state.verdict = 'read';
+      applyFilters();
+    });
+  }
+
   densityButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const mode = btn.dataset.densityBtn || 'read';
@@ -215,6 +340,16 @@
     });
   }
 
+  document.querySelectorAll('[data-read-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.readId || '';
+      if (!id) return;
+      if (state.read.has(id)) state.read.delete(id);
+      else state.read.add(id);
+      updateReadUI();
+    });
+  });
+
   document.querySelectorAll('[data-queue-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.queueId || '';
@@ -240,7 +375,7 @@
       lbImg.hidden = !lbImg.src;
       lbTitle.textContent = btn.dataset.lightboxTitle || '';
       lbCap.textContent = btn.dataset.lightboxCap || '';
-      lbJump.href = btn.dataset.lightboxUrl || '#';
+      lbJump.href = btn.dataset.lightboxUrl || '#top';
       lbJump.textContent = `Jump to ${btn.dataset.lightboxTs || 'moment'} on YouTube ↗`;
       if (typeof lightbox.showModal === 'function') lightbox.showModal();
     });
@@ -253,13 +388,12 @@
     });
   });
 
-  // Close native dialog on backdrop click
   document.querySelectorAll('dialog.bf-dialog').forEach((dlg) => {
     dlg.addEventListener('click', (ev) => {
       if (ev.target === dlg && typeof dlg.close === 'function') dlg.close();
     });
   });
 
-  applyFilters();
   updateQueueUI();
+  updateReadUI();
 })();

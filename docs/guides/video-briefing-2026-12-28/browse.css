@@ -588,6 +588,14 @@
   color: var(--bf-muted);
 }
 
+.bf-page .bf-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.bf-page .bf-rtoggle,
 .bf-page .bf-qtoggle {
   appearance: none;
   display: inline-flex;
@@ -604,6 +612,18 @@
   cursor: pointer;
   margin: 0;
   white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.bf-page .bf-rtoggle:hover {
+  border-color: var(--c-big-picture);
+  color: var(--bf-ink);
+}
+
+.bf-page .bf-rtoggle[aria-pressed="true"] {
+  background: rgba(96, 165, 250, 0.16);
+  border-color: rgba(96, 165, 250, 0.52);
+  color: #93c5fd;
 }
 
 .bf-page .bf-qtoggle:hover {
@@ -615,6 +635,87 @@
   background: rgba(57, 255, 143, 0.15);
   border-color: rgba(57, 255, 143, 0.55);
   color: var(--c-security);
+}
+
+.bf-page .bf-card.is-read {
+  opacity: 0.68;
+  border-left-color: #475569;
+  box-shadow: none;
+}
+
+.bf-page .bf-card.is-read:hover {
+  opacity: 0.92;
+}
+
+.bf-page .bf-vbtn[data-verdict-filter="read"][aria-pressed="true"] {
+  background: rgba(96, 165, 250, 0.15);
+  border-color: rgba(96, 165, 250, 0.52);
+  color: #93c5fd;
+}
+
+.bf-page .bf-hide-read[aria-pressed="true"] {
+  background: rgba(192, 132, 252, 0.14);
+  border-color: rgba(192, 132, 252, 0.48);
+  color: #d8b4fe;
+}
+
+.bf-page .bf-verdict-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.bf-page .bf-reset-read {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--bf-border-hi);
+  color: var(--bf-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.bf-page .bf-reset-read:hover {
+  color: var(--bf-ink);
+  border-color: var(--c-craft-cinema);
+}
+
+.bf-page .bf-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.bf-page .bf-btn-ghost {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bf-surface-2);
+  border: 1px solid var(--bf-border-hi);
+  color: var(--bf-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.bf-page .bf-btn-ghost:hover {
+  border-color: var(--c-ai-coding);
+}
+
+.bf-page .bf-rail-link.is-read {
+  opacity: 0.52;
+  text-decoration: line-through;
 }
 
 .bf-page .bf-title {

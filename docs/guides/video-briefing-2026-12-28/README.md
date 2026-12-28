@@ -1,6 +1,6 @@
 # Video briefing (2026-12-28)
 
-Visual briefing covering **27 non-music videos** (8 watch-full picks, 15 core-idea summaries, 4 follow-along references).
+Visual briefing covering **62 non-music videos** (16 watch-full picks, 39 core-idea summaries, 7 follow-along references).
 
 ## Skipped music links (4)
 
@@ -15,7 +15,11 @@ Visual briefing covering **27 non-music videos** (8 watch-full picks, 15 core-id
 
 ## Files
 
-- `guide.html` — responsive dark-mode neon interactive briefing
+- `guide.html` — responsive dark-mode neon interactive briefing with mark-read tracking
 - `browse.css` / `browse.js` — external strict-CSP styling and client-side filtering
-- `media/` — optimized key-moment stills (max 800 px wide, JPEG quality 82)
+- `media/` — optimized key-moment stills (max 800 px wide, JPEG quality 80)
 - `provenance.json` — SHA-256 checksums and source video IDs
+
+## Duplicate playlist links already included (12)
+
+- `9QQpiqUG7HU`, `RaDAoaHBmos`, `glGSrEJWmEg`, `3wZ9ZoEEV_A`, `a2yueEeZ3Uw`, `24YcoFhniv8`, `DfPt2vHxUOM`, `nEkQ_v6_K88`, `cvrT57Z8f1Q`, `6ay2jp29jJs`, `IVl_aaBqCnU`, `pOXjgLcSyN4`
