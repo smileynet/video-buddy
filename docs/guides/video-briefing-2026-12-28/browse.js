@@ -38,6 +38,16 @@
   const queueSummaryEl = document.getElementById('queue-summary');
   const queueJumpBtn = document.getElementById('queue-jump-btn');
 
+  const syncOpenBtn = document.getElementById('sync-open-btn');
+  const syncDialog = document.getElementById('sync-dialog');
+  const syncModeLabel = document.getElementById('sync-mode-label');
+  const syncLinkInput = document.getElementById('sync-link-input');
+  const syncCopyBtn = document.getElementById('sync-copy-btn');
+  const syncJsonBox = document.getElementById('sync-json-box');
+  const syncExportBtn = document.getElementById('sync-export-btn');
+  const syncImportBtn = document.getElementById('sync-import-btn');
+  const syncFeedback = document.getElementById('sync-feedback');
+
   const lightbox = document.getElementById('frame-lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbTitle = document.getElementById('lb-title');
@@ -103,6 +113,91 @@
 
   // Ensure any persisted read video is cleared from watch-later on load.
   state.read.forEach((id) => state.queue.delete(id));
+
+  let suppressBroadcast = false;
+  const knownIds = new Set(cards.map((c) => c.dataset.videoId || '').filter(Boolean));
+
+  function getSnapshot() {
+    return {
+      read: Array.from(state.read).sort(),
+      queue: Array.from(state.queue).filter((id) => !state.read.has(id)).sort(),
+      hideRead: state.hideRead,
+    };
+  }
+
+  function broadcastState() {
+    if (suppressBroadcast) return;
+    window.dispatchEvent(new CustomEvent('vb:state-change', { detail: getSnapshot() }));
+  }
+
+  function buildSyncLink() {
+    const snap = getSnapshot();
+    const base = window.location.href.split('#')[0];
+    if (!snap.read.length && !snap.queue.length) return base;
+    return `${base}#s=2.${snap.read.join(',')}.${snap.queue.join(',')}`;
+  }
+
+  function applyHashSyncOnLoad() {
+    const rawHash = window.location.hash || '';
+    if (!rawHash.startsWith('#s=2.')) return false;
+    const payload = rawHash.slice(5);
+    const parts = payload.split('.');
+    if (parts.length < 2) return false;
+    const incomingRead = (parts[0] || '').split(',').filter((id) => knownIds.has(id));
+    const incomingQueue = (parts[1] || '').split(',').filter((id) => knownIds.has(id));
+    incomingRead.forEach((id) => {
+      state.read.add(id);
+      state.queue.delete(id);
+    });
+    incomingQueue.forEach((id) => {
+      if (!state.read.has(id)) state.queue.add(id);
+    });
+    try {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch {
+      // Ignore under strict sandbox CSP.
+    }
+    return incomingRead.length > 0 || incomingQueue.length > 0;
+  }
+
+  function refreshSyncDialog() {
+    if (syncLinkInput) syncLinkInput.value = buildSyncLink();
+    if (syncJsonBox) syncJsonBox.value = JSON.stringify(getSnapshot(), null, 2);
+  }
+
+  function copyTextFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.className = 'vb-sr-copy';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function syncButtonsAndSave() {
+    document.querySelectorAll('[data-read-id]').forEach((btn) => {
+      const id = btn.dataset.readId || '';
+      const marked = state.read.has(id);
+      btn.setAttribute('aria-pressed', marked ? 'true' : 'false');
+      btn.textContent = marked ? '✓ Read' : 'Mark read';
+    });
+    document.querySelectorAll('[data-queue-id]').forEach((btn) => {
+      const id = btn.dataset.queueId || '';
+      const saved = state.queue.has(id) && !state.read.has(id);
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? 'In Watch later' : '+ Watch later';
+    });
+    saveStoredSet(READ_KEY, state.read);
+    saveStoredSet(QUEUE_KEY, state.queue);
+    saveStoredBool(HIDE_KEY, state.hideRead);
+    applyFilters();
+    if (syncDialog && syncDialog.open) refreshSyncDialog();
+    broadcastState();
+  }
 
   function formatDuration(totalSec) {
     const mins = Math.round(totalSec / 60);
@@ -305,26 +400,11 @@
   }
 
   function updateReadUI() {
-    document.querySelectorAll('[data-read-id]').forEach((btn) => {
-      const id = btn.dataset.readId || '';
-      const marked = state.read.has(id);
-      btn.setAttribute('aria-pressed', marked ? 'true' : 'false');
-      btn.textContent = marked ? '✓ Read' : 'Mark read';
-    });
-    saveStoredSet(READ_KEY, state.read);
-    saveStoredSet(QUEUE_KEY, state.queue);
-    applyFilters();
+    syncButtonsAndSave();
   }
 
   function updateQueueUI() {
-    document.querySelectorAll('[data-queue-id]').forEach((btn) => {
-      const id = btn.dataset.queueId || '';
-      const saved = state.queue.has(id) && !state.read.has(id);
-      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
-      btn.textContent = saved ? 'In Watch later' : '+ Watch later';
-    });
-    saveStoredSet(QUEUE_KEY, state.queue);
-    applyFilters();
+    syncButtonsAndSave();
   }
 
   function renderQueueDialog() {
@@ -522,6 +602,111 @@
     });
   });
 
-  updateQueueUI();
-  updateReadUI();
+  if (syncOpenBtn && syncDialog) {
+    syncOpenBtn.addEventListener('click', () => {
+      if (syncFeedback) syncFeedback.textContent = '';
+      refreshSyncDialog();
+      if (typeof syncDialog.showModal === 'function') syncDialog.showModal();
+    });
+  }
+
+  if (syncCopyBtn && syncLinkInput) {
+    syncCopyBtn.addEventListener('click', () => {
+      refreshSyncDialog();
+      const val = syncLinkInput.value;
+      const done = (ok) => {
+        if (syncFeedback) {
+          syncFeedback.textContent = ok
+            ? 'Sync link copied. Open it on another device to import your picks.'
+            : 'Select the link field above and copy it manually.';
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(val).then(() => done(true), () => done(copyTextFallback(val)));
+      } else {
+        done(copyTextFallback(val));
+      }
+    });
+  }
+
+  if (syncExportBtn) {
+    syncExportBtn.addEventListener('click', () => {
+      refreshSyncDialog();
+      const jsonText = JSON.stringify(getSnapshot(), null, 2);
+      try {
+        const blob = new Blob([jsonText], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'video-briefing-picks.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (syncFeedback) syncFeedback.textContent = 'Downloaded video-briefing-picks.json.';
+      } catch {
+        if (syncFeedback) syncFeedback.textContent = 'Copy the JSON from the box above to back up your picks.';
+      }
+    });
+  }
+
+  if (syncImportBtn && syncJsonBox) {
+    syncImportBtn.addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(syncJsonBox.value || '{}');
+        const nextRead = Array.isArray(parsed.read) ? parsed.read.filter((id) => knownIds.has(id)) : [];
+        const nextQueue = Array.isArray(parsed.queue) ? parsed.queue.filter((id) => knownIds.has(id)) : [];
+        state.read = new Set(nextRead);
+        state.queue = new Set(nextQueue.filter((id) => !state.read.has(id)));
+        if (typeof parsed.hideRead === 'boolean') state.hideRead = parsed.hideRead;
+        syncButtonsAndSave();
+        if (syncFeedback) {
+          syncFeedback.textContent = `Imported ${state.read.size} read and ${state.queue.size} Watch later picks.`;
+        }
+      } catch {
+        if (syncFeedback) syncFeedback.textContent = 'Could not parse JSON. Paste a valid backup object.';
+      }
+    });
+  }
+
+  // Event bridge for optional live sync server (zero fetch() calls inside static bundle).
+  window.addEventListener('vb:apply-state', (ev) => {
+    const d = ev.detail;
+    if (!d || typeof d !== 'object') return;
+    suppressBroadcast = true;
+    try {
+      const rList = Array.isArray(d.read) ? d.read.filter((id) => knownIds.has(id)) : [];
+      const qList = Array.isArray(d.queue) ? d.queue.filter((id) => knownIds.has(id)) : [];
+      if (d.mode === 'replace') {
+        state.read = new Set(rList);
+        state.queue = new Set(qList.filter((id) => !state.read.has(id)));
+      } else {
+        rList.forEach((id) => {
+          state.read.add(id);
+          state.queue.delete(id);
+        });
+        qList.forEach((id) => {
+          if (!state.read.has(id)) state.queue.add(id);
+        });
+      }
+      if (typeof d.hideRead === 'boolean') state.hideRead = d.hideRead;
+      syncButtonsAndSave();
+    } finally {
+      suppressBroadcast = false;
+    }
+  });
+
+  window.addEventListener('vb:sync-status', (ev) => {
+    if (!syncModeLabel || !ev.detail) return;
+    syncModeLabel.textContent = ev.detail.text || 'Saved in this browser';
+    syncModeLabel.classList.toggle('is-live', Boolean(ev.detail.synced));
+  });
+
+  const importedFromHash = applyHashSyncOnLoad();
+  suppressBroadcast = !importedFromHash;
+  syncButtonsAndSave();
+  suppressBroadcast = false;
+  if (importedFromHash && statusEl) {
+    statusEl.textContent = `${statusEl.textContent} · picks synced from link`;
+  }
 })();

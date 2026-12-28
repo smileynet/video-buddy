@@ -466,6 +466,7 @@ def build_briefing(
       </div>
       <div class="bf-verdict-right">
         <button type="button" class="bf-vbtn bf-hide-read active" id="hide-read-toggle" aria-pressed="true">Hide read (0)</button>
+        <button type="button" class="bf-vbtn bf-sync-btn" id="sync-open-btn">Sync</button>
         <button type="button" class="bf-reset-read" id="reset-read-btn" hidden>Reset read</button>
         <p class="bf-status" id="filter-status" role="status">Showing {total_videos} unreviewed</p>
       </div>
@@ -525,6 +526,34 @@ def build_briefing(
     <ul class="bf-queue-list" id="queue-list"></ul>
     <div class="bf-queue-jump">
       <button type="button" class="bf-btn-primary" id="queue-jump-btn" hidden>Open Watch later section</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="bf-dialog" id="sync-dialog" aria-labelledby="sync-title">
+  <div class="bf-dlg-head">
+    <h3 id="sync-title">Sync picks across devices</h3>
+    <button type="button" class="bf-dlg-close" data-dialog-close>Close</button>
+  </div>
+  <div class="bf-dlg-body">
+    <div class="bf-sync-badge" id="sync-mode-label">Saved in this browser</div>
+    <div class="bf-sync-block">
+      <h4>One-click sync link</h4>
+      <p>Copy this link and open it on another machine or phone to load your current Mark read and Watch later picks there.</p>
+      <div class="bf-sync-row">
+        <input type="text" id="sync-link-input" class="bf-sync-input" readonly aria-label="Sync link URL">
+        <button type="button" class="bf-btn-primary" id="sync-copy-btn">Copy link</button>
+      </div>
+    </div>
+    <div class="bf-sync-block">
+      <h4>Backup or restore JSON</h4>
+      <p>Download your picks as a tiny JSON file, or paste a saved backup below to restore them.</p>
+      <textarea id="sync-json-box" class="bf-sync-textarea" aria-label="Backup JSON for read and Watch later picks"></textarea>
+      <div class="bf-sync-row">
+        <button type="button" class="bf-btn-ghost" id="sync-export-btn">Export JSON</button>
+        <button type="button" class="bf-btn-primary" id="sync-import-btn">Import JSON</button>
+      </div>
+      <p class="bf-sync-feedback" id="sync-feedback" role="status"></p>
     </div>
   </div>
 </dialog>

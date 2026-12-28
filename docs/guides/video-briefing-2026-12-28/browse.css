@@ -747,6 +747,110 @@
   margin-top: 14px;
 }
 
+/* Sync dialog and trigger */
+.bf-page .bf-sync-btn {
+  border-color: rgba(46, 232, 255, 0.38);
+  color: var(--c-ai-coding);
+}
+
+.bf-page .bf-sync-btn:hover {
+  border-color: var(--c-ai-coding);
+  background: rgba(46, 232, 255, 0.12);
+}
+
+.bf-page .bf-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--gd-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(152, 164, 190, 0.12);
+  border: 1px solid rgba(152, 164, 190, 0.34);
+  color: var(--bf-body);
+  margin-bottom: 14px;
+}
+
+.bf-page .bf-sync-badge.is-live {
+  background: rgba(57, 255, 143, 0.14);
+  border-color: rgba(57, 255, 143, 0.46);
+  color: var(--c-security);
+}
+
+.bf-page .bf-sync-block {
+  background: var(--bf-surface);
+  border: 1px solid var(--bf-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.bf-page .bf-sync-block:last-child {
+  margin-bottom: 0;
+}
+
+.bf-page .bf-sync-block h4 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  color: var(--bf-ink);
+}
+
+.bf-page .bf-sync-block p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--bf-muted);
+}
+
+.bf-page .bf-sync-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.bf-page .bf-sync-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: var(--bf-well);
+  border: 1px solid var(--bf-border-hi);
+  color: var(--bf-ink);
+  font-family: var(--gd-mono);
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.bf-page .bf-sync-textarea {
+  width: 100%;
+  min-height: 92px;
+  background: var(--bf-well);
+  border: 1px solid var(--bf-border-hi);
+  color: var(--bf-ink);
+  font-family: var(--gd-mono);
+  font-size: 12px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.bf-page .bf-sync-feedback {
+  margin: 8px 0 0;
+  font-family: var(--gd-mono);
+  font-size: 12px;
+  color: var(--c-ai-coding);
+  min-height: 1.2em;
+}
+
+.bf-page .vb-sr-copy {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  opacity: 0;
+}
+
 .bf-page .bf-title {
   font-family: var(--font-display);
   font-size: clamp(1.22rem, 1.9vw, 1.48rem);

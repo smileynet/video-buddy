@@ -22,7 +22,7 @@ Read [`references/briefing-schema.md`](references/briefing-schema.md) for the it
    - Browser & strict CSP: `node tools/review_guides_pw.mjs --round 1 --only video-briefing-<date>__guide` — inspect captured desktop (`1440×900`) and mobile (`375×812`) PNGs via `read_file`. Fix layout defects and bump `--round` until clean.
    - Stateful UX check: verify `Mark read` hides a card and clears it from Watch later, `+ Watch later` moves a card out of its unreviewed theme list into `#watch-later-section`, removing restores it in original order, `Reviewed (N)` reveals cleared cards, and persistence works without errors under both normal origin and strict sandbox CSP.
    - Pre-commit: `uv run --no-sync pre-commit run --files <changed-files>`.
-6. **Publish and report.** Commit and push tracked guide/tool files, resolve LAN (mDNS) and Tailscale links via `serve-hub.mjs`, lead with outcomes and top **Watch full** picks, and report skipped music, duplicate, or gated links plainly.
+6. **Publish and report.** Commit and push tracked guide/tool files, resolve LAN (mDNS) and Tailscale links via `serve-hub.mjs` (or launch `tools/serve_briefing.py` for automatic cross-device sync), lead with outcomes and top **Watch full** picks, and report skipped music, duplicate, or gated links plainly.
 
 ## Completion criteria
 

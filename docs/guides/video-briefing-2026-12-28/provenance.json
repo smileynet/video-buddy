@@ -316,18 +316,18 @@
   "files": [
     {
       "path": "guide.html",
-      "bytes": 656328,
-      "sha256": "0277530953d283cebc395d7cb4b5d857b6880c830910d1ad6fd182e6463c6bbf"
+      "bytes": 657885,
+      "sha256": "e698c0307765aeb9056b4dec885f060c7400fc5ce142e895ec2918713a7d802f"
     },
     {
       "path": "browse.css",
-      "bytes": 26406,
-      "sha256": "fec3982f44ab2f4472357712bed9531a13033f9eaab0e317cff3808ca7e84dea"
+      "bytes": 28443,
+      "sha256": "2c693d8f940a9d70ce9720be57db39125019eb3a3b0b3d4b868b629dca9700f6"
     },
     {
       "path": "browse.js",
-      "bytes": 18316,
-      "sha256": "a0a239566a550a59093f858568d0249d09b66fd87d5f35094af7a984d412b7a6"
+      "bytes": 25313,
+      "sha256": "7d6c8b9ec9519d90a247cbb02b0b3659d760308cbd687d50bb9ee3532c33fbec"
     },
     {
       "path": "media/24YcoFhniv8_1.jpg",
