@@ -73,3 +73,12 @@ No external/global skill directories were modified in this pass. The following s
    - Either deduplicate Overview vs. History DOM IDs (`ov-e-...` / `hist-e-...`) or document the intentional duplicate `#e-...` IDs so generic Playwright duplicate-ID checks stay noise-free.
    - **Recommendation:** Defer template ID changes until the next `delivery-dashboard` maintenance pass; consider the `add-entry.mjs` raw-token check first since it is low-risk.
 4. **Keep `media-critic` (`media-helper`) separate (Boundary decision — no change):** Keep `media-critic` scoped to raster sprites, 3D renders, SVGs, audio, and video frames via `mh critic`; keep HTML DOM, strict-CSP, and responsive Playwright review in `video-guide` and `code-review/references/visual-critics.md`.
+
+### Applied — 28 December 2026
+
+All three approved updates were applied:
+
+- **`video-guide` synced and installed:** Copied the tracked candidate bundle (`SKILL.md`, `agents/openai.yaml`, and synced `references/`) into Codex (`~/.codex/skills/video-guide`), Antigravity (`~/.gemini/config/skills/video-guide`), and Claude Code (`~/.claude/skills/video-guide`). Verified matching SHA-256 hashes for `SKILL.md` and `references/authoring.md` across all three targets.
+- **`grey-matter` `code-review` updated:** Added the four-item `Static-HTML and strict-CSP Playwright checks` section to `skills/engineering/code-review/references/visual-critics.md`.
+- **`grey-matter` `delivery-dashboard` updated:** Added `RAW_MARKDOWN` (`**...**` and paired `` `...` ``) warnings on `title`, `summary`, `changes`, and `details` inside `check-dashboard.mjs` (enforced by `add-entry.mjs` and `--strict`), plus unit tests in `scripts/delivery-dashboard.test.mjs`. Template DOM IDs (`#e-...`) remain deferred as recommended.
+- **Deployment status:** `grey-matter` `deploy.mjs` refreshed Codex, Claude Code, OpenCode, Kiro, Kimi Code, ZCode, DSH, and Qwen. Antigravity's `grey-matter` plugin folder was locked by the running app; the validated bundle is staged at `D:\code\grey-matter\dist\agy-plugin` for `agy plugin install D:\code\grey-matter\dist\agy-plugin` once Antigravity closes. (`kirocrew` is not on `PATH`; its app bundle was built only.)
