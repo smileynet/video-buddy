@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import __version__
+from . import __version__, progress
 from .batch_digest import (
     _find_breakdown,
     compile_digest,
@@ -88,7 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["auto", "float16", "float32", "int8", "int8_float16"],
         help="Whisper compute type.",
     )
-    transcribe_parser.set_defaults(handler=_handle_transcribe)
+    transcribe_parser.set_defaults(handler=_handle_transcribe, tracked="transcribe")
     transcribe_parser.add_argument(
         "--diarize",
         action="store_true",
@@ -106,7 +106,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--video-json", help="Workspace-external video JSON file."
     )
     _add_diarization_args(diarize_parser)
-    diarize_parser.set_defaults(handler=_handle_diarize)
+    diarize_parser.set_defaults(handler=_handle_diarize, tracked="diarize")
 
     frames_parser = subparsers.add_parser(
         "frames", help="Capture representative frames and optionally OCR them."
@@ -244,7 +244,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Re-transcribe even when transcript_<id>.json already exists "
         "(by default an existing readable transcript is reused).",
     )
-    ingest_parser.set_defaults(handler=_handle_ingest)
+    ingest_parser.set_defaults(handler=_handle_ingest, tracked="ingest")
 
     digest_parser = subparsers.add_parser(
         "digest", help="Batch digest workflow for YouTube URLs."
@@ -266,7 +266,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--cookies-from-browser",
         help="Browser profile name for authenticated YouTube fetches.",
     )
-    digest_fetch.set_defaults(handler=_handle_digest_fetch)
+    digest_fetch.set_defaults(handler=_handle_digest_fetch, tracked="digest fetch")
 
     digest_transcribe = digest_subparsers.add_parser(
         "transcribe", help="Transcribe captionless videos in a digest manifest."
@@ -287,7 +287,9 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["auto", "float16", "float32", "int8", "int8_float16"],
         help="Whisper compute type.",
     )
-    digest_transcribe.set_defaults(handler=_handle_digest_transcribe)
+    digest_transcribe.set_defaults(
+        handler=_handle_digest_transcribe, tracked="digest transcribe"
+    )
 
     digest_compile = digest_subparsers.add_parser(
         "compile", help="Compile per-video summaries into a digest note."
@@ -325,7 +327,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["auto", "float16", "float32", "int8", "int8_float16"],
         help="Whisper compute type.",
     )
-    digest_run.set_defaults(handler=_handle_digest_run)
+    digest_run.set_defaults(handler=_handle_digest_run, tracked="digest run")
 
     init_parser = subparsers.add_parser(
         "init", help="Create a workspace skeleton and annotated config."
@@ -349,7 +351,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Allow initialization into an existing non-empty directory.",
     )
-    init_parser.set_defaults(handler=_handle_init)
+    init_parser.set_defaults(handler=_handle_init, tracked="init")
 
     models_parser = subparsers.add_parser(
         "models", help="Inspect or manage cached models."
@@ -368,7 +370,9 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="*",
         help="Bundle names or raw model names (comma-separated tokens accepted).",
     )
-    install_parser.set_defaults(handler=_handle_models_install)
+    install_parser.set_defaults(
+        handler=_handle_models_install, tracked="models install"
+    )
     remove_parser = models_subparsers.add_parser(
         "remove", help="Remove model selectors from the cache."
     )
@@ -396,6 +400,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     deploy_backends.add_argument("name", help="Configured backend name.")
     deploy_backends.set_defaults(handler=_handle_backends_deploy)
+
+    status_parser = subparsers.add_parser(
+        "status", help="Show progress of current and recent runs."
+    )
+    _add_workspace_args(status_parser)
+    status_parser.add_argument(
+        "--limit", type=int, default=3, help="Recent runs to include (default 3)."
+    )
+    status_parser.set_defaults(handler=_handle_status)
 
     return parser
 
@@ -511,6 +524,11 @@ def main(argv: list[str] | None = None) -> int:
         parser.print_help(sys.stderr)
         return 2
     try:
+        if getattr(args, "tracked", None):
+            with progress.track_run(
+                _resolve_context(args).workspace.runs, args.tracked
+            ):
+                return handler(args)
         return handler(args)
     except SystemExit as exc:
         if isinstance(exc.code, str):
@@ -590,7 +608,8 @@ def _handle_transcribe(args: argparse.Namespace) -> int:
     if args.diarize:
         _validate_diarization_args(args, targets)
     outputs = []
-    for video_id, video_json_path in targets:
+    for index, (video_id, video_json_path) in enumerate(targets, start=1):
+        progress.item(index, len(targets), video_id)
         captions = _transcribe_path(args, context, video_json_path)
         if args.diarize:
             captions = _diarize_path(args, context, video_id, video_json_path, captions)
@@ -664,7 +683,8 @@ def _handle_diarize(args: argparse.Namespace) -> int:
     targets = _transcribe_targets(args, context.workspace)
     _validate_diarization_args(args, targets)
     outputs = []
-    for video_id, video_json_path in targets:
+    for index, (video_id, video_json_path) in enumerate(targets, start=1):
+        progress.item(index, len(targets), video_id)
         path = context.workspace.transcript_json(video_id)
         if not path.is_file():
             raise FileNotFoundError(
@@ -821,6 +841,7 @@ def _handle_ingest(args: argparse.Namespace) -> int:
     context = _resolve_context(args)
     steps: list[dict[str, Any]] = []
     context.workspace.ensure_layout()
+    progress.step("Fetching source")
     payload, source_path = _fetch_to_workspace(
         context.workspace,
         args.url,
@@ -866,6 +887,7 @@ def _handle_ingest(args: argparse.Namespace) -> int:
                 captions_for_sheet,
                 payload.get("duration"),
             )
+            progress.step("Capturing frames")
             metadata = capture_video_frames(
                 video_id,
                 media_dir=context.workspace.media_for(video_id),
@@ -1033,6 +1055,23 @@ def _handle_digest_run(args: argparse.Namespace) -> int:
         path=str(manifest_path),
         extra={"counts": manifest.get("counts", {})},
     )
+    return 0
+
+
+def _handle_status(args: argparse.Namespace) -> int:
+    runs_dir = _resolve_context(args).workspace.runs
+    runs = progress.load_runs(runs_dir, limit=args.limit)
+    disk = progress.disk_report(runs_dir)
+    if args.json:
+        _emit_success(
+            args,
+            verb="status",
+            scope="runs",
+            path=str(runs_dir),
+            extra={"runs": runs, "disk": disk},
+        )
+    else:
+        print(progress.format_status(runs, disk))
     return 0
 
 
@@ -1391,6 +1430,7 @@ def _transcribe_path(
             Path(tmp_dir),
             cookies_from_browser=payload.get("cookies_from_browser") or None,
         )
+        progress.step(f"Transcribing on {backend.name}")
         if engine == "crisperwhisper" and hasattr(backend, "run_crisperwhisper"):
             return backend.run_crisperwhisper(
                 audio_path,

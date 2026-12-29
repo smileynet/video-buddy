@@ -5,6 +5,7 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import progress
 from .model_catalog import default_bundle, resolve_model_selection
 from .transcribe.pipeline import detect_device
 
@@ -108,4 +109,10 @@ def _download_whisper_model(model_name: str, output_dir: Path) -> None:
     from faster_whisper.utils import download_model
 
     output_dir.parent.mkdir(parents=True, exist_ok=True)
+    # snapshot_download is called with progress disabled, so watch the folder grow.
+    progress.step(
+        f"Downloading speech model {model_name}",
+        unit="bytes",
+        measure=lambda: progress.directory_bytes(output_dir),
+    )
     download_model(model_name, output_dir=str(output_dir))

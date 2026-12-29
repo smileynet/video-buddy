@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Iterator
 import functools
 import json
 import os
@@ -8,6 +9,7 @@ import sys
 import tempfile
 from typing import Any
 
+from .. import progress
 from ..fetch.yt_dlp_opts import apply_youtube_auth
 
 
@@ -63,11 +65,21 @@ def download_audio(
 ) -> Path:
     import yt_dlp
 
+    progress.step("Downloading audio", unit="bytes")
+
+    def report(event: dict[str, Any]) -> None:
+        if event["status"] == "downloading":
+            progress.advance(
+                event.get("downloaded_bytes") or 0,
+                event.get("total_bytes") or event.get("total_bytes_estimate"),
+            )
+
     ydl_opts = {
         "format": "bestaudio/best",
         "quiet": True,
         "no_warnings": True,
         "outtmpl": str(output_dir / "audio.%(ext)s"),
+        "progress_hooks": [report],
     }
     apply_youtube_auth(ydl_opts, cookies_from_browser)
 
@@ -95,16 +107,25 @@ def load_model(
         if cached_path.exists():
             model_ref = cached_path
 
+    progress.step("Loading speech model (downloads on first use)")
     return WhisperModel(str(model_ref), device=device, compute_type=compute_type)
 
 
 def transcribe_audio(audio_path: Path, model: Any) -> list[dict]:
-    segments, _ = model.transcribe(str(audio_path), vad_filter=True)
-    captions = _segments_to_captions(segments)
+    progress.step("Transcribing", unit="seconds")
+    segments, info = model.transcribe(str(audio_path), vad_filter=True)
+    captions = _segments_to_captions(_report_segments(segments, info.duration))
     if captions:
         return captions
-    segments, _ = model.transcribe(str(audio_path), vad_filter=False)
-    return _segments_to_captions(segments)
+    progress.step("Transcribing again without silence filtering", unit="seconds")
+    segments, info = model.transcribe(str(audio_path), vad_filter=False)
+    return _segments_to_captions(_report_segments(segments, info.duration))
+
+
+def _report_segments(segments: Iterable[Any], duration: float) -> Iterator[Any]:
+    for segment in segments:
+        progress.advance(segment.end, duration)
+        yield segment
 
 
 def transcribe_video_json(
@@ -255,6 +276,7 @@ def transcribe_video_json_whisperx(
         )
 
         # Step 1: Transcribe
+        progress.step("Transcribing")
         model = whisperx.load_model(
             resolved_model,
             resolved_device,
@@ -267,6 +289,7 @@ def transcribe_video_json_whisperx(
         _clear_cuda_cache()
 
         # Step 2: Align (word-level timestamps)
+        progress.step("Aligning words")
         language = result.get("language", "en")
         model_a, metadata = whisperx.load_align_model(
             language_code=language, device=resolved_device

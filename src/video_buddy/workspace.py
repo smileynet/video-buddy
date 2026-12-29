@@ -23,6 +23,7 @@ class Workspace:
     media: Path
     model_cache: Path
     repo_clone_root: Path
+    runs: Path
     templates: Path | None = None
 
     @classmethod
@@ -55,6 +56,8 @@ class Workspace:
             repo_clone_root=_resolve_path(
                 overrides.repo_clone_root, cache_home / "video-buddy" / "repos"
             ),
+            # Beside the model cache, so `status` works from any folder.
+            runs=cache_home / "video-buddy" / "runs",
             templates=_resolve_optional_path(overrides.templates),
         )
 

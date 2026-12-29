@@ -27,6 +27,7 @@ This document is the implementation-facing companion to `SPEC.md`. `SPEC.md` cap
 - YouTube fetch
 - article/paper fetch
 - local transcribe
+- live run status for downloads, transcription and speaker separation (`video-buddy status`)
 - local frames capture
 - local OCR (`easyocr` / `tesseract` / `off`)
 - basic GitHub correlation

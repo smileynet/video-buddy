@@ -128,6 +128,7 @@ Implemented now:
 - `ingest`
 - `digest {fetch,transcribe,compile,run}`
 - `backends {list,deploy}`
+- `status` (progress of current and recent runs, from any folder; use it to answer "how far along is it?")
 
 Remote execution support exists for:
 - Whisper via configured SSH backends

@@ -12,6 +12,7 @@ import sys
 import tarfile
 import tempfile
 
+from .. import progress
 from .pipeline import download_audio
 
 _RELEASES = "https://github.com/k2-fsa/sherpa-onnx/releases/download"
@@ -26,9 +27,17 @@ def _download(url: str, target: Path) -> None:
     try:
         with requests.get(url, stream=True, timeout=(30, 180)) as response:
             response.raise_for_status()
+            progress.step(
+                "Downloading speaker model",
+                total=int(response.headers.get("Content-Length", 0)) or None,
+                unit="bytes",
+            )
+            received = 0
             with temporary.open("wb") as stream:
                 for chunk in response.iter_content(1024 * 1024):
                     stream.write(chunk)
+                    received += len(chunk)
+                    progress.advance(received)
         temporary.replace(target)
     finally:
         temporary.unlink(missing_ok=True)
@@ -158,16 +167,18 @@ def detect_speakers(
     if not len(samples):
         raise RuntimeError("Media contains no audio samples")
     last_progress = -1
+    progress.step("Separating speakers", unit="chunks")
 
-    def progress(done, total):
+    def report(done, total):
         nonlocal last_progress
+        progress.advance(done, total)
         percent = int(100 * done / total) if total else 100
         if percent // 5 > last_progress // 5:
             print(f"Speaker diarization: {percent}%", file=sys.stderr, flush=True)
             last_progress = percent
         return 0
 
-    result = diarizer.process(samples, callback=progress).sort_by_start_time()
+    result = diarizer.process(samples, callback=report).sort_by_start_time()
     labels = {}
     turns = []
     for turn in result:

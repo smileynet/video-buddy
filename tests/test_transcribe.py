@@ -66,7 +66,8 @@ def test_transcribe_audio_retries_without_vad() -> None:
     empty_segment = Mock(text="   ", start=0.0, end=1.0)
     real_segment = Mock(text=" hello ", start=1.0, end=3.0)
     model = Mock()
-    model.transcribe.side_effect = [([empty_segment], None), ([real_segment], None)]
+    info = Mock(duration=3.0)
+    model.transcribe.side_effect = [([empty_segment], info), ([real_segment], info)]
 
     captions = transcribe_audio(Path("audio.mp3"), model)
 

@@ -7,6 +7,7 @@ import sys
 import time
 from typing import Any
 
+from . import progress
 from .fetch.article import detect_doi, detect_source_type
 from .fetch.youtube import (
     extract_description_links,
@@ -82,11 +83,13 @@ def fetch_digest_urls(
         seen.add(vid)
         deduped.append((url, vid))
 
+    progress.step("Fetching video details")
     items: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
     for index, (url, vid) in enumerate(deduped):
         if index > 0 and delay > 0:
             time.sleep(delay)
+        progress.item(index + 1, len(deduped), vid)
         cache_file = workspace.video_json(vid)
         if cache_file.exists():
             data = json.loads(cache_file.read_text(encoding="utf-8"))
@@ -159,12 +162,13 @@ def transcribe_manifest(
 ) -> tuple[dict, Path]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     updated = 0
-    for item in manifest.get("items", []):
-        if item.get("has_captions"):
-            continue
-        video_id = str(item.get("video_id") or "")
-        if not video_id:
-            continue
+    pending = [
+        str(item["video_id"])
+        for item in manifest.get("items", [])
+        if not item.get("has_captions") and item.get("video_id")
+    ]
+    for index, video_id in enumerate(pending, start=1):
+        progress.item(index, len(pending), video_id)
         captions = transcribe_fn(workspace.video_json(video_id))
         workspace.transcript_json(video_id).write_text(
             json.dumps(captions, indent=2, sort_keys=True), encoding="utf-8"
