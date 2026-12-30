@@ -5,7 +5,9 @@ from unittest.mock import MagicMock, Mock, patch
 import pytest
 
 from video_buddy.fetch.youtube import (
+    detect_video_source,
     extract_description_links,
+    extract_instagram_id,
     extract_source_repos,
     extract_video_id,
     fetch_captions,
@@ -301,3 +303,57 @@ class TestFetchVideo:
         )
 
         assert result["cookies_from_browser"] == "firefox"
+
+    def test_extract_instagram_id_and_detect_video_source(self) -> None:
+        assert (
+            extract_instagram_id("https://www.instagram.com/reels/DhjJsqVzuMD/")
+            == "DhjJsqVzuMD"
+        )
+        assert (
+            extract_instagram_id("https://instagram.com/reel/AbCdEf12345/")
+            == "AbCdEf12345"
+        )
+        assert (
+            extract_instagram_id("https://m.instagram.com/p/ZyXwVu98765/")
+            == "ZyXwVu98765"
+        )
+        assert extract_instagram_id("https://example.com/reels/DhjJsqVzuMD/") is None
+        assert detect_video_source("https://youtu.be/dQw4w9WgXcQ") == (
+            "youtube",
+            "dQw4w9WgXcQ",
+        )
+        assert detect_video_source("https://www.instagram.com/reels/DhjJsqVzuMD/") == (
+            "instagram",
+            "DhjJsqVzuMD",
+        )
+        assert detect_video_source("https://example.com/article") is None
+
+    @patch("video_buddy.fetch.youtube.fetch_captions")
+    @patch("video_buddy.fetch.youtube.fetch_metadata")
+    def test_fetch_video_supports_instagram_reel_without_captions(
+        self,
+        mock_fetch_metadata: Mock,
+        mock_fetch_captions: Mock,
+    ) -> None:
+        url = "https://www.instagram.com/reels/DhjJsqVzuMD/"
+        mock_fetch_metadata.return_value = {
+            "video_id": "DhjJsqVzuMD",
+            "source": "instagram",
+            "url": url,
+            "title": "Video by robtramonte",
+            "channel": "robtramonte",
+            "channel_id": None,
+            "description": "Oregon Trail co-op pitch",
+            "thumbnail": "thumb.jpg",
+            "duration": None,
+            "upload_date": "20261229",
+            "view_count": None,
+        }
+
+        result = fetch_video(url)
+
+        assert result["source"] == "instagram"
+        assert result["url"] == url
+        assert result["has_captions"] is False
+        assert result["captions"] == []
+        mock_fetch_captions.assert_not_called()

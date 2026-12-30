@@ -20,7 +20,7 @@ from .concepts import process_concepts_file
 from .config import CliWorkspaceArgs, ResolvedContext, resolve_context_from_sources
 from .correlate.repo import correlate_video
 from .fetch.article import fetch_article
-from .fetch.youtube import extract_video_id, fetch_video
+from .fetch.youtube import detect_video_source, fetch_video
 from .frames.capture import (
     capture_video_frames,
     is_low_speech_transcript,
@@ -723,6 +723,7 @@ def _handle_frames(args: argparse.Namespace) -> int:
         metadata = capture_video_frames(
             video_id,
             media_dir=context.workspace.media_for(video_id),
+            url=payload.get("url") or None,
             max_frames=args.max_frames
             if args.max_frames is not None
             else cfg.max_per_video,
@@ -891,6 +892,7 @@ def _handle_ingest(args: argparse.Namespace) -> int:
             metadata = capture_video_frames(
                 video_id,
                 media_dir=context.workspace.media_for(video_id),
+                url=payload.get("url") or None,
                 max_frames=args.max_frames
                 if args.max_frames is not None
                 else context.config.frames.max_per_video,
@@ -1225,11 +1227,11 @@ def _readable_transcript(path: Path) -> bool:
 
 
 def _fetch_to_workspace(workspace, url: str, cookies_from_browser: str | None):
-    try:
-        video_id = extract_video_id(url)
-    except ValueError:
+    detected = detect_video_source(url)
+    if detected is None:
         payload = fetch_article(url=url)
         return payload, workspace.article_json(payload["source_id"])
+    _source, video_id = detected
     payload = fetch_video(url, cookies_from_browser=cookies_from_browser)
     return payload, workspace.video_json(video_id)
 
@@ -1426,7 +1428,8 @@ def _transcribe_path(
     resolved_model = model or default_model_name(resolved_device)
     with tempfile.TemporaryDirectory() as tmp_dir:
         audio_path = download_audio(
-            f"https://www.youtube.com/watch?v={payload['video_id']}",
+            payload.get("url")
+            or f"https://www.youtube.com/watch?v={payload['video_id']}",
             Path(tmp_dir),
             cookies_from_browser=payload.get("cookies_from_browser") or None,
         )

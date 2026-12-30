@@ -279,7 +279,7 @@ def test_frames_command_writes_metadata(
 
     monkeypatch.setattr(
         "video_buddy.cli.capture_video_frames",
-        lambda video_id, media_dir, max_frames, cookies_from_browser=None, ffmpeg_bin=None, scene_detection_max_duration_s=600, contact_sheet=False: {
+        lambda video_id, media_dir, max_frames, url=None, cookies_from_browser=None, ffmpeg_bin=None, scene_detection_max_duration_s=600, contact_sheet=False: {
             "video_id": video_id,
             "total_extracted": 2,
             "total_selected": 1,
@@ -417,3 +417,27 @@ def test_capture_video_frames_writes_contact_sheet_when_enabled(
     assert meta["contact_sheet"] == "contact_sheet.jpg"
     assert meta["contact_sheet_timestamps"] == ["0:01", "0:30", "1:00"]
     assert (media_dir / "contact_sheet.jpg").is_file()
+
+
+def test_capture_video_frames_forwards_explicit_url(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    media_dir = tmp_path / "media"
+    dummy_video = tmp_path / "clip.mp4"
+    dummy_video.write_bytes(b"mp4")
+    captured_urls: list[str] = []
+
+    def fake_download(url, output_dir, **kwargs):
+        captured_urls.append(url)
+        return dummy_video
+
+    monkeypatch.setattr("video_buddy.frames.capture.download_video", fake_download)
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.detect_scenes", lambda *a, **kw: [(0.0, 10.0)]
+    )
+    monkeypatch.setattr(
+        "video_buddy.frames.capture.extract_frames", lambda *a, **kw: []
+    )
+    reel_url = "https://www.instagram.com/reels/DhjJsqVzuMD/"
+    capture_video_frames("DhjJsqVzuMD", media_dir=media_dir, url=reel_url)
+    assert captured_urls == [reel_url]

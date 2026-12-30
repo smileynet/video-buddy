@@ -165,6 +165,9 @@ def transcribe_video_json(
 
 
 def _video_url_from_payload(payload: dict[str, Any]) -> str:
+    url = str(payload.get("url") or "").strip()
+    if url:
+        return url
     video_id = str(payload.get("video_id") or "").strip()
     if not video_id:
         raise RuntimeError("video_json is missing video_id")

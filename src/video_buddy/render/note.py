@@ -10,8 +10,8 @@ VIDEO_DEFAULT_TEMPLATE = """---
 video_id: "{{video_id}}"
 title: "{{title}}"
 description: "{{description}}"
-source: youtube
-url: "https://www.youtube.com/watch?v={{video_id}}"
+source: {{source}}
+url: "{{url}}"
 thumbnail: "{{thumbnail}}"
 channel: "{{channel}}"
 channel_id: "{{channel_id}}"
@@ -144,6 +144,11 @@ def _render_video(payload: dict[str, Any], *, template: str) -> str:
         body = template
     replacements = {
         "video_id": str(payload.get("video_id") or ""),
+        "source": str(payload.get("source") or "youtube"),
+        "url": str(
+            payload.get("url")
+            or f"https://www.youtube.com/watch?v={payload.get('video_id') or ''}"
+        ),
         "title": _yaml_escape(str(payload.get("title") or "")),
         "title_raw": str(payload.get("title") or ""),
         "description": _yaml_escape(str(payload.get("description") or "")),

@@ -28,6 +28,8 @@ _captions_session = requests.Session()
 _captions_session.mount("https://", HTTPAdapter(max_retries=_CAPTIONS_RETRY))
 
 VIDEO_ID_PATTERN = re.compile(r"^[a-zA-Z0-9_-]{11}$")
+INSTAGRAM_HOSTS = ("instagram.com", "www.instagram.com", "m.instagram.com")
+INSTAGRAM_REEL_PATTERN = re.compile(r"^/(?:reel|reels|p)/([A-Za-z0-9_-]{6,32})(?:/|$)")
 REPO_URL_PATTERNS = [
     re.compile(
         r"https?://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)"
@@ -182,6 +184,27 @@ def extract_video_id(url: str) -> str:
     raise ValueError(f"Invalid YouTube URL: {url}")
 
 
+def extract_instagram_id(url: str) -> str | None:
+    if not url:
+        return None
+    parsed = urlparse(url)
+    if parsed.netloc.lower() in INSTAGRAM_HOSTS:
+        match = INSTAGRAM_REEL_PATTERN.match(parsed.path)
+        if match:
+            return match.group(1)
+    return None
+
+
+def detect_video_source(url: str) -> tuple[str, str] | None:
+    try:
+        return ("youtube", extract_video_id(url))
+    except ValueError:
+        reel_id = extract_instagram_id(url)
+        if reel_id:
+            return ("instagram", reel_id)
+        return None
+
+
 def parse_vtt(vtt_content: str | None) -> list[dict]:
     if not vtt_content:
         return []
@@ -251,6 +274,8 @@ def fetch_metadata(url: str, cookies_from_browser: str | None = None) -> dict:
 
     return {
         "video_id": info.get("id"),
+        "source": (detect_video_source(url) or ("youtube", ""))[0],
+        "url": info.get("webpage_url") or url,
         "title": info.get("title"),
         "channel": info.get("channel") or info.get("uploader"),
         "channel_id": info.get("channel_id"),
@@ -370,11 +395,21 @@ def extract_source_repos(
 
 
 def fetch_video(url: str, cookies_from_browser: str | None = None) -> dict:
-    extract_video_id(url)
+    detected = detect_video_source(url)
+    if detected is None:
+        raise ValueError(f"Unsupported video URL: {url}")
+    source, detected_id = detected
     metadata = fetch_metadata(url, cookies_from_browser=cookies_from_browser)
-    captions, has_captions = fetch_captions(
-        url, cookies_from_browser=cookies_from_browser
-    )
+    if not metadata.get("video_id"):
+        metadata["video_id"] = detected_id
+    metadata["source"] = source
+    metadata["url"] = metadata.get("url") or url
+    if source == "youtube":
+        captions, has_captions = fetch_captions(
+            url, cookies_from_browser=cookies_from_browser
+        )
+    else:
+        captions, has_captions = [], False
     source_repos = extract_source_repos(
         metadata.get("description"),
         captions if has_captions else None,

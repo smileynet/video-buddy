@@ -234,3 +234,29 @@ def test_build_transcript_uses_text_when_no_intended() -> None:
     ]
     result = _build_transcript(captions)
     assert "Regular transcript text" in result
+
+
+def test_render_note_uses_source_and_url_with_youtube_default() -> None:
+    reel_note = render_note(
+        {
+            "video_id": "DhjJsqVzuMD",
+            "source": "instagram",
+            "url": "https://www.instagram.com/reels/DhjJsqVzuMD/",
+            "title": "Reel Pitch",
+            "channel": "robtramonte",
+            "captions": [],
+        }
+    )
+    assert "source: instagram" in reel_note
+    assert 'url: "https://www.instagram.com/reels/DhjJsqVzuMD/"' in reel_note
+
+    yt_note = render_note(
+        {
+            "video_id": "abc123def45",
+            "title": "Default YouTube",
+            "channel": "Chan",
+            "captions": [],
+        }
+    )
+    assert "source: youtube" in yt_note
+    assert 'url: "https://www.youtube.com/watch?v=abc123def45"' in yt_note

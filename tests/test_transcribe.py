@@ -158,3 +158,46 @@ def test_transcribe_command_writes_transcript_json(
 
     assert exit_code == 0
     assert (intermediate / "transcript_abc123def45.json").is_file()
+
+
+@patch("video_buddy.transcribe.pipeline.load_model")
+@patch("video_buddy.transcribe.pipeline.download_audio")
+@patch("video_buddy.transcribe.pipeline.transcribe_audio")
+@patch("video_buddy.transcribe.pipeline.detect_device", return_value="cpu")
+def test_transcribe_video_json_uses_explicit_url_and_falls_back_to_youtube(
+    mock_detect: Mock,
+    mock_transcribe_audio: Mock,
+    mock_download_audio: Mock,
+    mock_load_model: Mock,
+    tmp_path: Path,
+) -> None:
+    mock_download_audio.return_value = tmp_path / "audio.m4a"
+    mock_load_model.return_value = object()
+    mock_transcribe_audio.return_value = [{"start": 0.0, "duration": 1.0, "text": "ok"}]
+
+    reel_url = "https://www.instagram.com/reels/DhjJsqVzuMD/"
+    reel_json = tmp_path / "video_DhjJsqVzuMD.json"
+    reel_json.write_text(
+        json.dumps(
+            {
+                "video_id": "DhjJsqVzuMD",
+                "url": reel_url,
+                "has_captions": False,
+                "captions": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    transcribe_video_json(reel_json)
+    assert mock_download_audio.call_args.args[0] == reel_url
+
+    yt_json = tmp_path / "video_abc123def45.json"
+    yt_json.write_text(
+        json.dumps({"video_id": "abc123def45", "has_captions": False, "captions": []}),
+        encoding="utf-8",
+    )
+    transcribe_video_json(yt_json)
+    assert (
+        mock_download_audio.call_args.args[0]
+        == "https://www.youtube.com/watch?v=abc123def45"
+    )

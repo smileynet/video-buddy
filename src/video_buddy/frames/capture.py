@@ -118,7 +118,7 @@ def download_video(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     ydl_opts = {
-        "format": "bv*[vcodec^=avc]+ba/bv*[vcodec^=hev]+ba/best",
+        "format": "bv*[vcodec^=avc]+ba/bv*[vcodec^=hev]+ba/bv*+ba/best",
         "merge_output_format": "mp4",
         "quiet": True,
         "no_warnings": True,
@@ -384,6 +384,7 @@ def capture_video_frames(
     video_id: str,
     *,
     media_dir: Path,
+    url: str | None = None,
     max_frames: int = 15,
     cookies_from_browser: str | None = None,
     timeout: int = 600,
@@ -395,7 +396,7 @@ def capture_video_frames(
     download_dir = media_dir / "_download"
     raw_frames_dir = media_dir / "_frames_tmp"
     video_path = download_video(
-        video_url(video_id),
+        url or video_url(video_id),
         download_dir,
         timeout=timeout,
         cookies_from_browser=cookies_from_browser,
